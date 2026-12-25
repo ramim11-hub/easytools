@@ -112,3 +112,25 @@ themeToggle.addEventListener("click", function () {
         themeToggle.textContent = "Dark Mode";
     }
 });
+
+const characterText = document.getElementById("characterText");
+
+if (characterText) {
+    characterText.addEventListener("input", function () {
+        const text = characterText.value;
+
+        document.getElementById("characterTotal").textContent =
+            "With spaces: " + text.length;
+
+        document.getElementById("characterNoSpaces").textContent =
+            "Without spaces: " + text.replace(/\s/g, "").length;
+    });
+}
+
+
+
+
+
+
+
+
