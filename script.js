@@ -167,7 +167,7 @@ function removeExtraSpaces() {
   const result = document.getElementById("spaceResult");
 
   input.value = input.value.trim().replace(/\s+/g, " ");
-  result.textContent = "Extra spaces removed.";
+  result.textContent = "Success! Extra spaces removed.";
 }
 
 
