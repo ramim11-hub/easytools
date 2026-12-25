@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
     <title>EasyTools</title>
     <link rel="stylesheet" href="style.css">
-</head>    
+</head>
 <body>
     <header>
         <button id="themeToggle" type="button">Dark Mode</button>
@@ -19,119 +18,113 @@
         <p>All your daily tools in one place.</p>
     </section>
 
+    <main class="tools">
+        <a class="card" href="#word-counter">
+            <h3>Word Counter</h3>
+            <p>Count words and characters.</p>
+        </a>
 
-<main class="tools">
-<main class="tools">
-  <a class="card" href="#word-counter">
-    <h3>Word Counter</h3>
-    <p>Count words and characters.</p>
-  </a>
+        <a class="card" href="#text-converter">
+            <h3>Text Converter</h3>
+            <p>Convert uppercase and lowercase.</p>
+        </a>
 
-  <a class="card" href="#text-converter">
-    <h3>Text Converter</h3>
-    <p>Convert uppercase and lowercase.</p>
-  </a>
+        <a class="card" href="#calculator">
+            <h3>Calculator</h3>
+            <p>Perform basic calculations.</p>
+        </a>
 
-  <a class="card" href="#calculator">
-    <h3>Calculator</h3>
-    <p>Perform basic calculations.</p>
-  </a>
+        <a class="card" href="#character-counter">
+            <h3>Character Counter</h3>
+            <p>Count characters with and without spaces.</p>
+        </a>
 
-  <a class="card" href="#character-counter">
-    <h3>Character Counter</h3>
-    <p>Count characters with and without spaces.</p>
-  </a>
+        <a class="card" href="#case-converter">
+            <h3>Case Converter</h3>
+            <p>Convert text to uppercase, lowercase or title case.</p>
+        </a>
+    </main>
 
-  <a class="card" href="#case-converter">
-    <h3>Case Converter</h3>
-    <p>Convert text to uppercase, lowercase or title case.</p>
-  </a>
-</main>
+    <section class="counter" id="word-counter">
+        <h2>Word Counter</h2>
 
-<section id="case-converter" class="counter">
-  <h2>Case Converter</h2>
+        <textarea
+            id="inputText"
+            placeholder="Type or paste your text here..."
+            rows="8"
+        ></textarea>
 
-  <textarea id="caseText"
-    placeholder="Enter your text here"
-    rows="5"></textarea>
+        <div class="results">
+            <p id="wordCount">Words: 0</p>
+            <p id="charCount">Characters: 0</p>
+        </div>
 
-  <button onclick="toUpperCase()">UPPERCASE</button>
-  <button onclick="toLowerCase()">lowercase</button>
-  <button onclick="toTitleCase()">Title Case</button>
-</section>
+        <button id="clearBtn">Clear Text</button>
+    </section>
 
-<section class="counter" id="word-counter">
-  <h2>Word Counter</h2>
+    <section class="converter" id="text-converter">
+        <h2>Text Converter</h2>
 
-  <textarea
-    id="inputText"
-    placeholder="Type or paste your text here..."
-    rows="8"
-  ></textarea>
+        <textarea
+            id="converterText"
+            rows="6"
+            placeholder="Type or paste your text here..."
+        ></textarea>
 
-  <div class="results">
-    <p id="wordCount">Words: 0</p>
-    <p id="charCount">Characters: 0</p>
-  </div>
+        <div class="converter-buttons">
+            <button id="upperBtn">UPPERCASE</button>
+            <button id="lowerBtn">lowercase</button>
+            <button id="copyBtn">Copy Text</button>
+        </div>
 
-  <button id="clearBtn">Clear Text</button>
-</section>
+        <p id="copyStatus" aria-live="polite"></p>
+    </section>
 
-<section class="converter" id="text-converter">
-    <h2>Text Converter</h2>
+    <section id="character-counter" class="tool-section">
+        <h2>Character Counter</h2>
 
-    <textarea
-        id="converterText"
-        rows="6"
-        placeholder="Type or paste your text here..."
-    ></textarea>
+        <textarea id="characterText" rows="6"
+            placeholder="Type or paste your text here..."></textarea>
 
-    <div class="converter-buttons">
-        <button id="upperBtn">UPPERCASE</button>
-        <button id="lowerBtn">lowercase</button>
-        <button id="copyBtn">Copy Text</button>
-    </div>
+        <p id="characterTotal">With spaces: 0</p>
+        <p id="characterNoSpaces">Without spaces: 0</p>
+    </section>
 
-    <p id="copyStatus" aria-live="polite"></p>
-</section>
+    <section id="case-converter" class="counter">
+        <h2>Case Converter</h2>
 
-<section id="character-counter" class="tool-section">
-    <h2>Character Counter</h2>
+        <textarea
+            id="caseText"
+            placeholder="Enter your text here"
+            rows="5"
+        ></textarea>
 
-    <textarea id="characterText" rows="6"
-        placeholder="Type or paste your text here..."></textarea>
+        <button onclick="toUpperCase()">UPPERCASE</button>
+        <button onclick="toLowerCase()">lowercase</button>
+        <button onclick="toTitleCase()">Title Case</button>
+    </section>
 
-    <p id="characterTotal">With spaces: 0</p>
-    <p id="characterNoSpaces">Without spaces: 0</p>
-</section>
+    <section id="calculator" class="tool-section">
+        <h2>Calculator</h2>
 
+        <input type="number" id="num1"
+            placeholder="Enter first number">
 
-    
+        <input type="number" id="num2"
+            placeholder="Enter second number">
 
+        <select id="operation">
+            <option value="+">Addition (+)</option>
+            <option value="-">Subtraction (-)</option>
+            <option value="*">Multiplication (*)</option>
+            <option value="/">Division (/)</option>
+        </select>
 
+        <button onclick="calculate()">Calculate</button>
 
-<section id="calculator" class="tool-section">
-    <h2>Calculator</h2>
+        <p id="calcResult">Result: </p>
+    </section>
 
-    <input type="number" id="num1"
-        placeholder="Enter first number">
-
-    <input type="number" id="num2"
-        placeholder="Enter second number">
-
-    <select id="operation">
-        <option value="+">Addition (+)</option>
-        <option value="-">Subtraction (-)</option>
-        <option value="*">Multiplication (*)</option>
-        <option value="/">Division (/)</option>
-    </select>
-
-    <button onclick="calculate()">Calculate</button>
-
-    <p id="calcResult">Result: </p>
-</section>
-
-  <script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
