@@ -129,7 +129,21 @@ if (characterText) {
 
 
 
+function toUpperCase() {
+  const text = document.getElementById("caseText");
+  text.value = text.value.toUpperCase();
+}
 
+function toLowerCase() {
+  const text = document.getElementById("caseText");
+  text.value = text.value.toLowerCase();
+}
+
+function toTitleCase() {
+  const text = document.getElementById("caseText");
+  text.value = text.value.toLowerCase()
+    .replace(/\b\w/g, char => char.toUpperCase());
+}
 
 
 
