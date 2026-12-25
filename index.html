@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>EasyTools</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <button id="themeToggle" type="button">Dark Mode</button>
+        <h1>EasyTools</h1>
+    </header>
+
+    <section class="hero">
+        <h2>Free Online Tools</h2>
+        <p>All your daily tools in one place.</p>
+    </section>
+
+
+<main class="tools">
+    <a class="card" href="#word-counter">
+        <h3>Word Counter</h3>
+        <p>Count words and characters.</p>
+    </a>
+
+    <a class="card" href="#text-converter">
+        <h3>Text Converter</h3>
+        <p>Convert uppercase and lowercase.</p>
+    </a>
+</main>
+
+
+
+   <section class="counter" id="word-counter">
+    <h2>Word Counter</h2>
+
+    <textarea
+        id="inputText"
+        placeholder="Type or paste your text here..."
+        rows="8"
+    ></textarea>
+
+    <div class="results">
+        <p id="wordCount">Words: 0</p>
+        <p id="charCount">Characters: 0</p>
+    </div>
+
+    <button id="clearBtn">Clear Text</button>
+</section>
+
+<section class="converter" id="text-converter">
+    <h2>Text Converter</h2>
+
+    <textarea
+        id="converterText"
+        rows="6"
+        placeholder="Type or paste your text here..."
+    ></textarea>
+
+    <div class="converter-buttons">
+        <button id="upperBtn">UPPERCASE</button>
+        <button id="lowerBtn">lowercase</button>
+        <button id="copyBtn">Copy Text</button>
+    </div>
+
+    <p id="copyStatus" aria-live="polite"></p>
+</section>
+
+    <script src="script.js"></script>
+
+
+<section id="calculator" class="tool-section">
+    <h2>Calculator</h2>
+
+    <input type="number" id="num1"
+        placeholder="Enter first number">
+
+    <input type="number" id="num2"
+        placeholder="Enter second number">
+
+    <select id="operation">
+        <option value="+">Addition (+)</option>
+        <option value="-">Subtraction (-)</option>
+        <option value="*">Multiplication (*)</option>
+        <option value="/">Division (/)</option>
+    </select>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <p id="calcResult">Result: </p>
+</section>
+
+
+
+</body>
+</html>

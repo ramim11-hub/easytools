@@ -1,0 +1,114 @@
+const input = document.getElementById("inputText");
+const wordCount = document.getElementById("wordCount");
+const charCount = document.getElementById("charCount");
+const clearBtn = document.getElementById("clearBtn");
+
+function updateCount() {
+    const text = input.value.trim();
+
+    const words = text === ""
+        ? 0
+        : text.split(/\s+/).length;
+
+    wordCount.textContent = "Words: " + words;
+    charCount.textContent =
+        "Characters: " + input.value.length;
+}
+
+input.addEventListener("input", updateCount);
+
+clearBtn.addEventListener("click", function () {
+    input.value = "";
+    updateCount();
+});
+
+
+const converterText = document.getElementById("converterText");
+const upperBtn = document.getElementById("upperBtn");
+const lowerBtn = document.getElementById("lowerBtn");
+const copyBtn = document.getElementById("copyBtn");
+const copyStatus = document.getElementById("copyStatus");
+
+upperBtn.addEventListener("click", function () {
+    converterText.value = converterText.value.toUpperCase();
+    copyStatus.textContent = "";
+});
+
+lowerBtn.addEventListener("click", function () {
+    converterText.value = converterText.value.toLowerCase();
+    copyStatus.textContent = "";
+});
+
+copyBtn.addEventListener("click", async function () {
+    try {
+        await navigator.clipboard.writeText(converterText.value);
+        copyStatus.textContent = "Text copied!";
+    } catch {
+        copyStatus.textContent = "Copy failed. Select the text and copy it manually.";
+    }
+});
+
+converterText.addEventListener("input", function () {
+    copyStatus.textContent = "";
+});
+
+
+
+function calculate() {
+    const first = document.getElementById("num1").value;
+    const second = document.getElementById("num2").value;
+
+    const operation = document.getElementById("operation").value;
+    const result = document.getElementById("calcResult");
+
+    if (first === "" || second === "") {
+        result.textContent = "Please enter both numbers.";
+        return;
+    }
+
+    const num1 = Number(first);
+    const num2 = Number(second);
+
+    let answer;
+
+    if (operation === "+") {
+        answer = num1 + num2;
+    } else if (operation === "-") {
+        answer = num1 - num2;
+    } else if (operation === "*") {
+        answer = num1 * num2;
+    } else if (operation === "/") {
+        if (num2 === 0) {
+            result.textContent = "Cannot divide by zero.";
+            return;
+        }
+
+        answer = num1 / num2;
+    }
+
+    result.textContent = "Result: " + answer;
+}
+
+
+const themeToggle = document.getElementById("themeToggle");
+
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+    themeToggle.textContent = "Light Mode";
+}
+
+themeToggle.addEventListener("click", function () {
+    document.body.classList.toggle("dark-mode");
+
+    const isDark = document.body.classList.contains("dark-mode");
+
+    if (isDark) {
+        localStorage.setItem("theme", "dark");
+        themeToggle.textContent = "Light Mode";
+    } else {
+        localStorage.setItem("theme", "light");
+        themeToggle.textContent = "Dark Mode";
+    }
+});
