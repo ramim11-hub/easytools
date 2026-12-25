@@ -148,3 +148,31 @@ function toTitleCase() {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function removeExtraSpaces() {
+  const input = document.getElementById("spaceText");
+  const result = document.getElementById("spaceResult");
+
+  input.value = input.value.trim().replace(/\s+/g, " ");
+  result.textContent = "Extra spaces removed.";
+}
+
+
+
+
+
+
+
