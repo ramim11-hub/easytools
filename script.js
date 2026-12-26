@@ -428,6 +428,12 @@ if (homeLink) {
     homeLink.textContent = lang === "bn" ? "← হোম" : "← Home";
 }
 
+const menuSettings = document.getElementById("menuSettings");
+
+if (menuSettings) {
+    menuSettings.textContent = lang === "bn" ? "সেটিংস" : "Settings";
+}
+
     
 }
 
