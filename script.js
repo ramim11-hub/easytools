@@ -434,6 +434,13 @@ if (menuSettings) {
     menuSettings.textContent = lang === "bn" ? "সেটিংস" : "Settings";
 }
 
+const menuHome = document.getElementById("menuHome");
+
+if (menuHome) {
+    menuHome.textContent = lang === "bn" ? "হোম" : "Home";
+}
+    
+    
     
 }
 
