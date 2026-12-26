@@ -178,11 +178,14 @@ function removeExtraSpaces() {
 
 
 
+
 function generateQR() {
     const text = document.getElementById("qrText").value.trim();
     const result = document.getElementById("qrResult");
+    const downloadBtn = document.getElementById("downloadQR");
 
     result.innerHTML = "";
+    downloadBtn.hidden = true;
 
     if (text === "") {
         result.textContent = "Please enter text or a link.";
@@ -199,7 +202,30 @@ function generateQR() {
         width: 200,
         height: 200
     });
+
+    downloadBtn.hidden = false;
 }
+
+
+
+
+function downloadQR() {
+    const canvas = document.querySelector("#qrResult canvas");
+
+    if (!canvas) {
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.download = "EasyTools-QR.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+}
+
+
+
+
+
 
 
 
