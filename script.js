@@ -409,6 +409,18 @@ updateSettingsLanguage();
 
 if (languageSelect) {
     languageSelect.addEventListener("change", updateSettingsLanguage);
+
+ const themeToggle = document.getElementById("themeToggle");
+
+if (themeToggle) {
+    const isDark = document.body.classList.contains("dark-mode");
+
+    if (lang === "bn") {
+        themeToggle.textContent = isDark ? "লাইট মোড" : "ডার্ক মোড";
+    } else {
+        themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+}   
 }
 
 
