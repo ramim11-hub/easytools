@@ -189,17 +189,17 @@ function generateQR() {
         return;
     }
 
+    if (typeof QRCode === "undefined") {
+        result.textContent = "QR library did not load.";
+        return;
+    }
+
     new QRCode(result, {
         text: text,
         width: 200,
         height: 200
     });
 }
-
-
-
-
-
 
 
 
