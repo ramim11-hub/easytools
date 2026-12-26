@@ -366,3 +366,57 @@ button:active {
 
 
 
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+}
+
+.menu-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 26px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.side-menu {
+    display: none;
+    position: absolute;
+    right: 20px;
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 8px;
+    min-width: 160px;
+    z-index: 1000;
+    box-shadow: 0 4px 15px #0003;
+}
+
+.side-menu a {
+    display: block;
+    padding: 12px 16px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.side-menu a:hover {
+    background: #334155;
+}
+
+.side-menu.open {
+    display: block;
+}
+
+
+
+
+
+
+
+
+
+
