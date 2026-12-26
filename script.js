@@ -226,7 +226,36 @@ function downloadQR() {
 
 
 
+function generatePassword() {
+    const length = Number(
+        document.getElementById("passwordLength").value
+    );
 
+    const result = document.getElementById("passwordResult");
+
+    if (!Number.isInteger(length) || length < 8 || length > 64) {
+        result.textContent = "Enter a length between 8 and 64.";
+        return;
+    }
+
+    const chars =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+        "abcdefghijklmnopqrstuvwxyz" +
+        "0123456789!@#$%^&*()";
+
+    let password = "";
+
+    while (password.length < length) {
+        const random = crypto.getRandomValues(new Uint8Array(1))[0];
+        const limit = 256 - (256 % chars.length);
+
+        if (random < limit) {
+            password += chars[random % chars.length];
+        }
+    }
+
+    result.textContent = password;
+}
 
 
 
