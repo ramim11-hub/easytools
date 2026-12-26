@@ -321,6 +321,8 @@ function checkWinner() {
 
     if (roundWon) {
         gameStatus.textContent = "Player " + currentPlayer + " Wins!";
+
+        gameStatus.classList.add("winner");
         gameActive = false;
         return;
     }
@@ -342,6 +344,8 @@ function restartGame() {
     gameState = ["", "", "", "", "", "", "", "", ""];
 
     gameStatus.textContent = "Player X's turn";
+
+    gameStatus.classList.remove("winner", "draw");
 
     cells.forEach(cell => {
         cell.textContent = "";
