@@ -421,6 +421,14 @@ if (themeToggle) {
         themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
     }
 }   
+
+const homeLink = document.getElementById("homeLink");
+
+if (homeLink) {
+    homeLink.textContent = lang === "bn" ? "← হোম" : "← Home";
+}
+
+    
 }
 
 
