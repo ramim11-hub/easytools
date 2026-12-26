@@ -176,3 +176,30 @@ function removeExtraSpaces() {
 
 
 
+
+
+function generateQR() {
+    const text = document.getElementById("qrText").value.trim();
+    const result = document.getElementById("qrResult");
+
+    result.innerHTML = "";
+
+    if (text === "") {
+        result.textContent = "Please enter text or a link.";
+        return;
+    }
+
+    new QRCode(result, {
+        text: text,
+        width: 200,
+        height: 200
+    });
+}
+
+
+
+
+
+
+
+
