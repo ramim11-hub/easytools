@@ -261,7 +261,9 @@ button:active {
 
 
 
-
+#downloadQR[hidden] {
+    display: none !important;
+}
 
 
 
