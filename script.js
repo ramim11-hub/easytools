@@ -204,6 +204,7 @@ function generateQR() {
     });
 
     downloadBtn.hidden = false;
+    downloadBtn.style.setProperty("display", "inline-block", "important");
 }
 
 
