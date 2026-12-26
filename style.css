@@ -302,3 +302,49 @@ button:active {
     margin: 15px auto;
 }
 
+
+
+
+
+
+
+
+
+/* Tic Tac Toe Board Fix */
+
+#tic-tac-toe #gameBoard {
+    display: grid !important;
+    grid-template-columns: repeat(3, 80px) !important;
+    grid-template-rows: repeat(3, 80px) !important;
+    gap: 8px !important;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+#tic-tac-toe .cell {
+    width: 80px !important;
+    height: 80px !important;
+    min-width: 80px;
+    padding: 0 !important;
+    font-size: 35px !important;
+    border: 2px solid #4a90e2;
+    border-radius: 10px;
+    background: white;
+    color: #222;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
