@@ -1,63 +1,76 @@
+// Word Counter
 const input = document.getElementById("inputText");
 const wordCount = document.getElementById("wordCount");
 const charCount = document.getElementById("charCount");
 const clearBtn = document.getElementById("clearBtn");
 
 function updateCount() {
-    const text = input.value.trim();
+    if (!input || !wordCount || !charCount) return;
 
-    const words = text === ""
-        ? 0
-        : text.split(/\s+/).length;
+    const text = input.value.trim();
+    const words = text === "" ? 0 : text.split(/\s+/).length;
 
     wordCount.textContent = "Words: " + words;
-    charCount.textContent =
-        "Characters: " + input.value.length;
+    charCount.textContent = "Characters: " + input.value.length;
 }
 
-input.addEventListener("input", updateCount);
+if (input) {
+    input.addEventListener("input", updateCount);
+}
 
-clearBtn.addEventListener("click", function () {
-    input.value = "";
-    updateCount();
-});
+if (clearBtn && input) {
+    clearBtn.addEventListener("click", function () {
+        input.value = "";
+        updateCount();
+    });
+}
 
 
+// Text Converter
 const converterText = document.getElementById("converterText");
 const upperBtn = document.getElementById("upperBtn");
 const lowerBtn = document.getElementById("lowerBtn");
 const copyBtn = document.getElementById("copyBtn");
 const copyStatus = document.getElementById("copyStatus");
 
-upperBtn.addEventListener("click", function () {
-    converterText.value = converterText.value.toUpperCase();
-    copyStatus.textContent = "";
-});
+if (upperBtn && converterText) {
+    upperBtn.addEventListener("click", function () {
+        converterText.value = converterText.value.toUpperCase();
+        if (copyStatus) copyStatus.textContent = "";
+    });
+}
 
-lowerBtn.addEventListener("click", function () {
-    converterText.value = converterText.value.toLowerCase();
-    copyStatus.textContent = "";
-});
+if (lowerBtn && converterText) {
+    lowerBtn.addEventListener("click", function () {
+        converterText.value = converterText.value.toLowerCase();
+        if (copyStatus) copyStatus.textContent = "";
+    });
+}
 
-copyBtn.addEventListener("click", async function () {
-    try {
-        await navigator.clipboard.writeText(converterText.value);
-        copyStatus.textContent = "Text copied!";
-    } catch {
-        copyStatus.textContent = "Copy failed. Select the text and copy it manually.";
-    }
-});
+if (copyBtn && converterText) {
+    copyBtn.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(converterText.value);
+            if (copyStatus) copyStatus.textContent = "Text copied!";
+        } catch {
+            if (copyStatus) {
+                copyStatus.textContent = "Copy failed. Copy manually.";
+            }
+        }
+    });
+}
 
-converterText.addEventListener("input", function () {
-    copyStatus.textContent = "";
-});
+if (converterText && copyStatus) {
+    converterText.addEventListener("input", function () {
+        copyStatus.textContent = "";
+    });
+}
 
 
-
+// Calculator
 function calculate() {
     const first = document.getElementById("num1").value;
     const second = document.getElementById("num2").value;
-
     const operation = document.getElementById("operation").value;
     const result = document.getElementById("calcResult");
 
@@ -84,108 +97,107 @@ function calculate() {
         }
 
         answer = num1 / num2;
+    } else {
+        result.textContent = "Select an operation.";
+        return;
     }
 
     result.textContent = "Result: " + answer;
 }
 
 
+// Dark Mode
 const themeToggle = document.getElementById("themeToggle");
-
 const savedTheme = localStorage.getItem("theme");
 
 if (savedTheme === "dark") {
     document.body.classList.add("dark-mode");
-    themeToggle.textContent = "Light Mode";
 }
 
-themeToggle.addEventListener("click", function () {
-    document.body.classList.toggle("dark-mode");
+if (themeToggle) {
+    themeToggle.textContent =
+        savedTheme === "dark" ? "Light Mode" : "Dark Mode";
 
-    const isDark = document.body.classList.contains("dark-mode");
+    themeToggle.addEventListener("click", function () {
+        document.body.classList.toggle("dark-mode");
 
-    if (isDark) {
-        localStorage.setItem("theme", "dark");
-        themeToggle.textContent = "Light Mode";
-    } else {
-        localStorage.setItem("theme", "light");
-        themeToggle.textContent = "Dark Mode";
-    }
-});
+        const isDark = document.body.classList.contains("dark-mode");
 
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+
+        themeToggle.textContent =
+            isDark ? "Light Mode" : "Dark Mode";
+    });
+}
+
+
+// Character Counter
 const characterText = document.getElementById("characterText");
 
 if (characterText) {
     characterText.addEventListener("input", function () {
         const text = characterText.value;
+        const total = document.getElementById("characterTotal");
+        const noSpaces = document.getElementById("characterNoSpaces");
 
-        document.getElementById("characterTotal").textContent =
-            "With spaces: " + text.length;
+        if (total) {
+            total.textContent = "With spaces: " + text.length;
+        }
 
-        document.getElementById("characterNoSpaces").textContent =
-            "Without spaces: " + text.replace(/\s/g, "").length;
+        if (noSpaces) {
+            noSpaces.textContent =
+                "Without spaces: " + text.replace(/\s/g, "").length;
+        }
     });
 }
 
 
-
+// Case Converter
 function toUpperCase() {
-  const text = document.getElementById("caseText");
-  text.value = text.value.toUpperCase();
+    const text = document.getElementById("caseText");
+    if (text) text.value = text.value.toUpperCase();
 }
 
 function toLowerCase() {
-  const text = document.getElementById("caseText");
-  text.value = text.value.toLowerCase();
+    const text = document.getElementById("caseText");
+    if (text) text.value = text.value.toLowerCase();
 }
 
 function toTitleCase() {
-  const text = document.getElementById("caseText");
-  text.value = text.value.toLowerCase()
-    .replace(/\b\w/g, char => char.toUpperCase());
+    const text = document.getElementById("caseText");
+
+    if (text) {
+        text.value = text.value.toLowerCase()
+            .replace(/\b\w/g, char => char.toUpperCase());
+    }
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// Remove Extra Spaces
 function removeExtraSpaces() {
-  const input = document.getElementById("spaceText");
-  const result = document.getElementById("spaceResult");
+    const input = document.getElementById("spaceText");
+    const result = document.getElementById("spaceResult");
 
-  input.value = input.value.trim().replace(/\s+/g, " ");
-  result.textContent = "Success! Extra spaces removed.";
+    if (!input || !result) return;
+
+    input.value = input.value.trim().replace(/\s+/g, " ");
+    result.textContent = "Success! Extra spaces removed.";
 }
 
 
-
-
-
-
-
-
-
-
+// QR Code Generator
 function generateQR() {
-    const text = document.getElementById("qrText").value.trim();
+    const qrText = document.getElementById("qrText");
     const result = document.getElementById("qrResult");
     const downloadBtn = document.getElementById("downloadQR");
 
+    if (!qrText || !result || !downloadBtn) return;
+
+    const text = qrText.value.trim();
+
     result.innerHTML = "";
     downloadBtn.hidden = true;
+    downloadBtn.style.setProperty("display", "none", "important");
 
     if (text === "") {
         result.textContent = "Please enter text or a link.";
@@ -207,15 +219,10 @@ function generateQR() {
     downloadBtn.style.setProperty("display", "inline-block", "important");
 }
 
-
-
-
 function downloadQR() {
     const canvas = document.querySelector("#qrResult canvas");
 
-    if (!canvas) {
-        return;
-    }
+    if (!canvas) return;
 
     const link = document.createElement("a");
     link.download = "EasyTools-QR.png";
@@ -224,14 +231,14 @@ function downloadQR() {
 }
 
 
-
-
+// Password Generator
 function generatePassword() {
-    const length = Number(
-        document.getElementById("passwordLength").value
-    );
-
+    const lengthInput = document.getElementById("passwordLength");
     const result = document.getElementById("passwordResult");
+
+    if (!lengthInput || !result) return;
+
+    const length = Number(lengthInput.value);
 
     if (!Number.isInteger(length) || length < 8 || length > 64) {
         result.textContent = "Enter a length between 8 and 64.";
@@ -258,24 +265,13 @@ function generatePassword() {
 }
 
 
-
-
-
-
-
-
-
-
-
 // Tic-Tac-Toe Game
-
 const cells = document.querySelectorAll(".cell");
 const gameStatus = document.getElementById("gameStatus");
 const resetGame = document.getElementById("resetGame");
 
 let currentPlayer = "X";
 let gameActive = true;
-
 let gameState = ["", "", "", "", "", "", "", "", ""];
 
 const winningCombinations = [
@@ -290,12 +286,10 @@ const winningCombinations = [
 ];
 
 function handleCellClick(event) {
-    const clickedCell = event.target;
+    const clickedCell = event.currentTarget;
     const clickedIndex = Array.from(cells).indexOf(clickedCell);
 
-    if (gameState[clickedIndex] !== "" || !gameActive) {
-        return;
-    }
+    if (gameState[clickedIndex] !== "" || !gameActive) return;
 
     gameState[clickedIndex] = currentPlayer;
     clickedCell.textContent = currentPlayer;
@@ -304,9 +298,7 @@ function handleCellClick(event) {
 }
 
 function checkWinner() {
-    let roundWon = false;
-
-    for (let combination of winningCombinations) {
+    for (const combination of winningCombinations) {
         const [a, b, c] = combination;
 
         if (
@@ -314,17 +306,11 @@ function checkWinner() {
             gameState[a] === gameState[b] &&
             gameState[a] === gameState[c]
         ) {
-            roundWon = true;
-            break;
+            gameStatus.textContent = "Player " + currentPlayer + " Wins!";
+            gameStatus.classList.add("winner");
+            gameActive = false;
+            return;
         }
-    }
-
-    if (roundWon) {
-        gameStatus.textContent = "Player " + currentPlayer + " Wins!";
-
-        gameStatus.classList.add("winner");
-        gameActive = false;
-        return;
     }
 
     if (!gameState.includes("")) {
@@ -334,7 +320,6 @@ function checkWinner() {
     }
 
     currentPlayer = currentPlayer === "X" ? "O" : "X";
-
     gameStatus.textContent = "Player " + currentPlayer + "'s turn";
 }
 
@@ -344,7 +329,6 @@ function restartGame() {
     gameState = ["", "", "", "", "", "", "", "", ""];
 
     gameStatus.textContent = "Player X's turn";
-
     gameStatus.classList.remove("winner", "draw");
 
     cells.forEach(cell => {
@@ -352,21 +336,16 @@ function restartGame() {
     });
 }
 
-cells.forEach(cell => {
-    cell.addEventListener("click", handleCellClick);
-});
+if (gameStatus && resetGame) {
+    cells.forEach(cell => {
+        cell.addEventListener("click", handleCellClick);
+    });
 
-resetGame.addEventListener("click", restartGame);
-
-
-
-
+    resetGame.addEventListener("click", restartGame);
+}
 
 
-
-
-
-
+// Hamburger Menu
 const menuBtn = document.getElementById("menuBtn");
 const sideMenu = document.getElementById("sideMenu");
 
@@ -375,12 +354,3 @@ if (menuBtn && sideMenu) {
         sideMenu.classList.toggle("open");
     });
 }
-
-
-
-
-
-
-
-
-
