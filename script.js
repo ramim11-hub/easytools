@@ -385,7 +385,31 @@ if (languageSelect) {
 
 
 
+function updateSettingsLanguage() {
+    const lang = localStorage.getItem("language") || "en";
 
+    const settingsTitle = document.getElementById("settingsTitle");
+    const themesTitle = document.getElementById("themesTitle");
+    const languageTitle = document.getElementById("languageTitle");
+
+    if (settingsTitle) {
+        settingsTitle.textContent = lang === "bn" ? "সেটিংস" : "Settings";
+    }
+
+    if (themesTitle) {
+        themesTitle.textContent = lang === "bn" ? "থিম" : "Themes";
+    }
+
+    if (languageTitle) {
+        languageTitle.textContent = lang === "bn" ? "ভাষা" : "Language";
+    }
+}
+
+updateSettingsLanguage();
+
+if (languageSelect) {
+    languageSelect.addEventListener("change", updateSettingsLanguage);
+}
 
 
 
