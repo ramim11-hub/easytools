@@ -429,3 +429,24 @@ button:active {
 
 
 
+
+
+
+.main-header {
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.menu-btn {
+    order: -1;
+}
+
+.side-menu {
+    left: 20px;
+    right: auto;
+}
+
+
+
+
+
