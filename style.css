@@ -341,7 +341,25 @@ button:active {
 
 
 
+#gameStatus {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 15px 0;
+    color: #4a90e2;
+}
 
+#gameStatus.winner {
+    color: #00c853;
+    font-size: 28px;
+    padding: 12px;
+    background: #e8f5e9;
+    border-radius: 12px;
+}
+
+#gameStatus.draw {
+    color: #ff9800;
+}
 
 
 
