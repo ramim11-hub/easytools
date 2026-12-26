@@ -367,6 +367,18 @@ resetGame.addEventListener("click", restartGame);
 
 
 
+const menuBtn = document.getElementById("menuBtn");
+const sideMenu = document.getElementById("sideMenu");
+
+if (menuBtn && sideMenu) {
+    menuBtn.addEventListener("click", function () {
+        sideMenu.classList.toggle("open");
+    });
+}
+
+
+
+
 
 
 
