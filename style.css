@@ -416,7 +416,16 @@ button:active {
 
 
 
+.side-menu {
+    position: fixed;
+    top: 75px;
+    right: 20px;
+    z-index: 9999;
+}
 
+.side-menu.open {
+    display: block;
+}
 
 
 
