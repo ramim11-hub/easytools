@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Game - EasyTools</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="main-header">
+    <h2>EasyTools</h2>
+    <button id="menuBtn" class="menu-btn" type="button">☰</button>
+</header>
+
+<nav id="sideMenu" class="side-menu">
+    <a id="menuHome" href="index.html">Home</a>
+    <a id="menuSettings" href="settings.html">Settings</a>
+    <a id="menuHistory" href="history.html">History</a>
+    <a href="#" id="shareBtn">Share</a>
+    <a id="menuAbout" href="about.html">About EasyTools</a>
+</nav>
+
+<header>
+    <button id="themeToggle" type="button">Dark Mode</button>
+    <h1>EasyTools</h1>
+</header>
+
+<section id="tic-tac-toe" class="tool-section">
+    <h2>Tic-Tac-Toe Game</h2>
+
+    <p id="gameStatus" aria-live="polite">Player X's turn</p>
+
+    <div id="gameBoard">
+        <button class="cell" type="button" aria-label="Cell 1"></button>
+        <button class="cell" type="button" aria-label="Cell 2"></button>
+        <button class="cell" type="button" aria-label="Cell 3"></button>
+
+        <button class="cell" type="button" aria-label="Cell 4"></button>
+        <button class="cell" type="button" aria-label="Cell 5"></button>
+        <button class="cell" type="button" aria-label="Cell 6"></button>
+
+        <button class="cell" type="button" aria-label="Cell 7"></button>
+        <button class="cell" type="button" aria-label="Cell 8"></button>
+        <button class="cell" type="button" aria-label="Cell 9"></button>
+    </div>
+
+    <button id="resetGame" type="button">Restart Game</button>
+</section>
+
+<div style="text-align: center; margin: 20px;">
+    <a class="card" href="index.html">← Home</a>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
