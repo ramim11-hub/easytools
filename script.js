@@ -548,7 +548,25 @@ translateDescriptions();
 
 
 
+function translateHero() {
+    const lang = localStorage.getItem("language") || "en";
+    const title = document.querySelector(".hero h2");
+    const description = document.querySelector(".hero p");
 
+    if (title) {
+        title.textContent = lang === "bn"
+            ? "ফ্রি অনলাইন টুলস"
+            : "Free Online Tools";
+    }
+
+    if (description) {
+        description.textContent = lang === "bn"
+            ? "দৈনন্দিন কাজের সব টুলস এক জায়গায়।"
+            : "All your daily tools in one place.";
+    }
+}
+
+translateHero();
 
 
 
