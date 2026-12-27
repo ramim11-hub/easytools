@@ -10,6 +10,7 @@ function translate(english, bangla) {
     return isBangla() ? bangla : english;
 }
 
+
 // =========================
 // Side Menu
 // =========================
@@ -31,6 +32,7 @@ if (menuBtn && sideMenu) {
         }
     });
 }
+
 
 // =========================
 // Dark Mode
@@ -69,6 +71,7 @@ if (themeToggle) {
     });
 }
 
+
 // =========================
 // Share Website
 // =========================
@@ -79,7 +82,10 @@ if (shareBtn) {
     shareBtn.addEventListener("click", async function (event) {
         event.preventDefault();
 
-        const url = new URL("index.html", window.location.href).href;
+        const url = new URL(
+            "index.html",
+            window.location.href
+        ).href;
 
         try {
             if (navigator.share) {
@@ -89,17 +95,28 @@ if (shareBtn) {
                 });
             } else if (navigator.clipboard) {
                 await navigator.clipboard.writeText(url);
-                alert(translate("Link copied!", "লিংক কপি হয়েছে!"));
+
+                alert(translate(
+                    "Link copied!",
+                    "লিংক কপি হয়েছে!"
+                ));
             } else {
-                prompt(translate("Copy this link:", "লিংকটি কপি করো:"), url);
+                prompt(
+                    translate("Copy this link:", "লিংকটি কপি করো:"),
+                    url
+                );
             }
         } catch (error) {
             if (error.name !== "AbortError") {
-                prompt(translate("Copy this link:", "লিংকটি কপি করো:"), url);
+                prompt(
+                    translate("Copy this link:", "লিংকটি কপি করো:"),
+                    url
+                );
             }
         }
     });
 }
+
 
 // =========================
 // Word Counter
@@ -136,6 +153,7 @@ if (clearBtn && inputText) {
     });
 }
 
+
 // =========================
 // Text Converter
 // =========================
@@ -149,12 +167,16 @@ const copyStatus = document.getElementById("copyStatus");
 if (upperBtn && converterText) {
     upperBtn.addEventListener("click", function () {
         converterText.value = converterText.value.toUpperCase();
+
+        if (copyStatus) copyStatus.textContent = "";
     });
 }
 
 if (lowerBtn && converterText) {
     lowerBtn.addEventListener("click", function () {
         converterText.value = converterText.value.toLowerCase();
+
+        if (copyStatus) copyStatus.textContent = "";
     });
 }
 
@@ -180,6 +202,7 @@ if (copyBtn && converterText) {
     });
 }
 
+
 // =========================
 // Character Counter
 // =========================
@@ -189,7 +212,9 @@ const characterTotal = document.getElementById("characterTotal");
 const characterNoSpaces = document.getElementById("characterNoSpaces");
 
 function updateCharacterCount() {
-    if (!characterText || !characterTotal || !characterNoSpaces) return;
+    if (!characterText || !characterTotal || !characterNoSpaces) {
+        return;
+    }
 
     const text = characterText.value;
 
@@ -206,22 +231,30 @@ if (characterText) {
     updateCharacterCount();
 }
 
+
 // =========================
 // Case Converter
 // =========================
 
 function toUpperCase() {
     const field = document.getElementById("caseText");
-    if (field) field.value = field.value.toUpperCase();
+
+    if (field) {
+        field.value = field.value.toUpperCase();
+    }
 }
 
 function toLowerCase() {
     const field = document.getElementById("caseText");
-    if (field) field.value = field.value.toLowerCase();
+
+    if (field) {
+        field.value = field.value.toLowerCase();
+    }
 }
 
 function toTitleCase() {
     const field = document.getElementById("caseText");
+
     if (!field) return;
 
     field.value = field.value
@@ -230,6 +263,7 @@ function toTitleCase() {
             return word.charAt(0).toUpperCase() + word.slice(1);
         });
 }
+
 
 // =========================
 // Calculator
@@ -253,6 +287,15 @@ function calculate() {
 
     const a = Number(first.value);
     const b = Number(second.value);
+
+    if (!Number.isFinite(a) || !Number.isFinite(b)) {
+        result.textContent = translate(
+            "Enter valid numbers.",
+            "সঠিক সংখ্যা লিখো।"
+        );
+        return;
+    }
+
     let answer;
 
     switch (operation.value) {
@@ -276,16 +319,22 @@ function calculate() {
                 );
                 return;
             }
+
             answer = a / b;
             break;
 
         default:
+            result.textContent = translate(
+                "Select an operation.",
+                "একটি অপারেশন নির্বাচন করো।"
+            );
             return;
     }
 
     result.textContent =
         translate("Result: ", "ফলাফল: ") + answer;
 }
+
 
 // =========================
 // Remove Extra Spaces
@@ -299,6 +348,7 @@ function removeExtraSpaces() {
 
     result.textContent = field.value.trim().replace(/\s+/g, " ");
 }
+
 
 // =========================
 // QR Code Generator
@@ -342,7 +392,10 @@ function generateQR() {
         });
 
         if (downloadBtn) downloadBtn.hidden = false;
+
     } catch (error) {
+        result.replaceChildren();
+
         result.textContent = translate(
             "Could not generate QR code.",
             "QR কোড তৈরি হয়নি।"
@@ -352,6 +405,7 @@ function generateQR() {
 
 function downloadQR() {
     const result = document.getElementById("qrResult");
+
     if (!result) return;
 
     const canvas = result.querySelector("canvas");
@@ -364,12 +418,15 @@ function downloadQR() {
     if (!url) return;
 
     const link = document.createElement("a");
+
     link.href = url;
     link.download = "EasyTools-QR.png";
+
     document.body.appendChild(link);
     link.click();
     link.remove();
 }
+
 
 // =========================
 // Password Generator
@@ -405,15 +462,18 @@ function generatePassword() {
         "0123456789!@#$%^&*";
 
     let password = "";
+
     const limit = Math.floor(256 / chars.length) * chars.length;
 
     while (password.length < length) {
         const bytes = new Uint8Array(32);
-        crypto.getRandomValues(bytes);
+
+        window.crypto.getRandomValues(bytes);
 
         for (const byte of bytes) {
             if (byte < limit) {
                 password += chars[byte % chars.length];
+
                 if (password.length === length) break;
             }
         }
@@ -421,6 +481,7 @@ function generatePassword() {
 
     result.textContent = password;
 }
+
 
 // =========================
 // Tic-Tac-Toe Game
@@ -495,6 +556,10 @@ cells.forEach(function (cell, index) {
     });
 });
 
+if (cells.length === 9) {
+    updateGameTurn();
+}
+
 if (resetGame) {
     resetGame.addEventListener("click", function () {
         board = Array(9).fill("");
@@ -508,6 +573,7 @@ if (resetGame) {
         updateGameTurn();
     });
 }
+
 
 // =========================
 // Text to Speech
@@ -524,7 +590,9 @@ const speechStatus = document.getElementById("speechStatus");
 let currentUtterance = null;
 
 function setSpeechStatus(message) {
-    if (speechStatus) speechStatus.textContent = message;
+    if (speechStatus) {
+        speechStatus.textContent = message;
+    }
 }
 
 if (speechPlay && speechText) {
@@ -538,6 +606,7 @@ if (speechPlay && speechText) {
             "Text to Speech is not supported in this browser.",
             "এই ব্রাউজারে Text to Speech কাজ করে না।"
         ));
+
     } else {
         const synth = window.speechSynthesis;
 
@@ -552,14 +621,16 @@ if (speechPlay && speechText) {
                 return;
             }
 
-            // Pause করা থাকলে আবার পড়া শুরু করবে
             if (synth.paused && currentUtterance) {
                 synth.resume();
-                setSpeechStatus(translate("Playing...", "পড়া হচ্ছে..."));
+
+                setSpeechStatus(
+                    translate("Playing...", "পড়া হচ্ছে...")
+                );
+
                 return;
             }
 
-            // আগের কথা বন্ধ করে নতুন লেখা পড়বে
             currentUtterance = null;
             synth.cancel();
 
@@ -569,9 +640,12 @@ if (speechPlay && speechText) {
                 ? speechLanguage.value
                 : "en-US";
 
-            utterance.rate = speechRate
-                ? Number(speechRate.value)
-                : 1;
+            const rate = speechRate ? Number(speechRate.value) : 1;
+
+            utterance.rate =
+                Number.isFinite(rate) && rate >= 0.1 && rate <= 10
+                    ? rate
+                    : 1;
 
             const voices = synth.getVoices();
             const language = utterance.lang.toLowerCase();
@@ -587,7 +661,10 @@ if (speechPlay && speechText) {
 
             utterance.onstart = function () {
                 if (currentUtterance !== utterance) return;
-                setSpeechStatus(translate("Playing...", "পড়া হচ্ছে..."));
+
+                setSpeechStatus(
+                    translate("Playing...", "পড়া হচ্ছে...")
+                );
             };
 
             utterance.onend = function () {
@@ -602,8 +679,12 @@ if (speechPlay && speechText) {
 
                 currentUtterance = null;
 
-                if (event.error === "canceled" ||
-                    event.error === "interrupted") return;
+                if (
+                    event.error === "canceled" ||
+                    event.error === "interrupted"
+                ) {
+                    return;
+                }
 
                 setSpeechStatus(translate(
                     "Speech failed. Check your device's voice settings.",
@@ -619,6 +700,7 @@ if (speechPlay && speechText) {
             speechPause.addEventListener("click", function () {
                 if (synth.speaking && !synth.paused) {
                     synth.pause();
+
                     setSpeechStatus(translate(
                         "Paused. Press Play to resume.",
                         "বিরতি দেওয়া হয়েছে। আবার Play চাপো।"
@@ -632,7 +714,9 @@ if (speechPlay && speechText) {
                 currentUtterance = null;
                 synth.cancel();
 
-                setSpeechStatus(translate("Stopped.", "পড়া বন্ধ হয়েছে।"));
+                setSpeechStatus(
+                    translate("Stopped.", "পড়া বন্ধ হয়েছে।")
+                );
             });
         }
     }
