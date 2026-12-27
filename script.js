@@ -328,7 +328,9 @@ function checkWinner() {
     }
 
     if (!gameState.includes("")) {
-        gameStatus.textContent = "It's a Draw!";
+        gameStatus.textContent = localStorage.getItem("language") === "bn"
+    ? "খেলা ড্র হয়েছে!"
+    : "It's a Draw!";
         gameActive = false;
         return;
     }
