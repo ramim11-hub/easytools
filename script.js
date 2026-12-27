@@ -514,7 +514,30 @@ translateHomeTools();
 
 
 
+function translateDescriptions() {
+    const lang = localStorage.getItem("language") || "en";
 
+    const descriptions = [
+        ["word-counter", "Count words and characters.", "শব্দ ও অক্ষর গণনা করুন।"],
+        ["text-converter", "Convert uppercase and lowercase.", "বড় ও ছোট হাতের অক্ষর পরিবর্তন করুন।"],
+        ["character-counter", "Count characters with and without spaces.", "স্পেসসহ ও স্পেস ছাড়া অক্ষর গণনা করুন।"],
+        ["case-converter", "Convert text to uppercase, lowercase or title case.", "লেখার অক্ষরের ধরন পরিবর্তন করুন।"],
+        ["calculator", "Perform basic calculations.", "সাধারণ হিসাব করুন।"],
+        ["remove-extra-spaces", "Remove unnecessary spaces from text.", "লেখা থেকে অতিরিক্ত স্পেস সরান।"]
+    ];
+
+    descriptions.forEach(([id, english, bangla]) => {
+        const description = document.querySelector(
+            `.tools a[href="#${id}"] p`
+        );
+
+        if (description) {
+            description.textContent = lang === "bn" ? bangla : english;
+        }
+    });
+}
+
+translateDescriptions();
 
 
 
