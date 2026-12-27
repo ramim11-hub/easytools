@@ -1,6 +1,6 @@
-// ====================
-// LANGUAGE HELPER
-// ====================
+// =========================
+// EasyTools - Language
+// =========================
 
 function isBangla() {
     return localStorage.getItem("language") === "bn";
@@ -10,181 +10,135 @@ function translate(english, bangla) {
     return isBangla() ? bangla : english;
 }
 
+// =========================
+// Side Menu
+// =========================
 
-// ====================
-// HISTORY SYSTEM
-// ====================
+const menuBtn = document.getElementById("menuBtn");
+const sideMenu = document.getElementById("sideMenu");
 
-function getHistory() {
-    try {
-        const data = JSON.parse(
-            localStorage.getItem("easytoolsHistory") || "[]"
-        );
-        return Array.isArray(data) ? data : [];
-    } catch {
-        return [];
-    }
-}
+if (menuBtn && sideMenu) {
+    menuBtn.addEventListener("click", function () {
+        sideMenu.classList.toggle("active");
+    });
 
-function saveHistory(tool, content = "", updateLatest = false) {
-    const history = getHistory();
-
-    const latest = history[0];
-
-    // টাইপ করার সময় একই রেকর্ড আপডেট করবে
-    if (
-        updateLatest &&
-        latest &&
-        latest.tool === tool
-    ) {
-        latest.content = content;
-        latest.date = new Date().toISOString();
-    } else {
-        history.unshift({
-            tool: tool,
-            content: content,
-            date: new Date().toISOString()
-        });
-    }
-
-    try {
-        localStorage.setItem(
-            "easytoolsHistory",
-            JSON.stringify(history.slice(0, 100))
-        );
-    } catch (error) {
-        console.log("History could not be saved.");
-    }
-}
-
-const toolNames = {
-    "word-counter": ["Word Counter", "শব্দ গণনা"],
-    "text-converter": ["Text Converter", "টেক্সট রূপান্তর"],
-    "character-counter": ["Character Counter", "অক্ষর গণনা"],
-    "case-converter": ["Case Converter", "অক্ষরের ধরন পরিবর্তন"],
-    "calculator": ["Calculator", "ক্যালকুলেটর"],
-    "remove-extra-spaces": ["Remove Extra Spaces", "অতিরিক্ত স্পেস সরান"],
-    "qr-generator": ["QR Code Generator", "কিউআর কোড জেনারেটর"],
-    "password-generator": ["Password Generator", "পাসওয়ার্ড জেনারেটর"],
-    "tic-tac-toe": ["Tic-Tac-Toe Game", "টিক-ট্যাক-টো গেম"]
-};
-
-function displayHistory() {
-    const list = document.getElementById("historyList");
-    const empty = document.getElementById("emptyHistory");
-    const clear = document.getElementById("clearHistory");
-
-    if (!list) return;
-
-    const history = getHistory();
-    list.innerHTML = "";
-
-    if (empty) {
-        empty.textContent = translate(
-            "No history yet.",
-            "এখনো কোনো হিস্ট্রি নেই।"
-        );
-        empty.hidden = history.length > 0;
-    }
-
-    if (clear) {
-        clear.hidden = history.length === 0;
-        clear.textContent = translate(
-            "Clear History",
-            "সব হিস্ট্রি মুছুন"
-        );
-    }
-
-    history.forEach(item => {
-        const li = document.createElement("li");
-        const title = document.createElement("strong");
-        const content = document.createElement("p");
-        const time = document.createElement("small");
-
-        const names = toolNames[item.tool];
-
-        title.textContent = names
-            ? translate(names[0], names[1])
-            : item.tool;
-
-        content.textContent = item.content
-            ? translate("Content: ", "লেখা: ") + item.content
-            : translate("No text saved.", "কোনো লেখা সংরক্ষিত নেই।");
-
-        const date = new Date(item.date);
-
-        time.textContent = isNaN(date.getTime())
-            ? ""
-            : date.toLocaleString(isBangla() ? "bn-BD" : "en-GB");
-
-        li.appendChild(title);
-        li.appendChild(content);
-        li.appendChild(time);
-
-        list.appendChild(li);
+    document.addEventListener("click", function (event) {
+        if (
+            !sideMenu.contains(event.target) &&
+            !menuBtn.contains(event.target)
+        ) {
+            sideMenu.classList.remove("active");
+        }
     });
 }
 
-function clearHistory() {
-    if (!confirm(translate(
-        "Delete all history?",
-        "সব হিস্ট্রি মুছে ফেলবে?"
-    ))) return;
+// =========================
+// Dark Mode
+// =========================
 
-    localStorage.removeItem("easytoolsHistory");
-    displayHistory();
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(dark) {
+    document.body.classList.toggle("dark", dark);
+    document.body.classList.toggle("dark-mode", dark);
+
+    if (themeToggle) {
+        themeToggle.textContent = dark
+            ? translate("Light Mode", "লাইট মোড")
+            : translate("Dark Mode", "ডার্ক মোড");
+    }
 }
 
-const clearHistoryBtn = document.getElementById("clearHistory");
+const savedTheme = localStorage.getItem("theme");
+const savedDarkMode = localStorage.getItem("darkMode");
 
-if (clearHistoryBtn) {
-    clearHistoryBtn.addEventListener("click", clearHistory);
+const darkEnabled = savedTheme
+    ? savedTheme === "dark"
+    : savedDarkMode === "true";
+
+applyTheme(darkEnabled);
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+        const dark = !document.body.classList.contains("dark");
+
+        localStorage.setItem("theme", dark ? "dark" : "light");
+        localStorage.setItem("darkMode", String(dark));
+
+        applyTheme(dark);
+    });
 }
 
+// =========================
+// Share Website
+// =========================
 
-// ====================
-// WORD COUNTER
-// ====================
+const shareBtn = document.getElementById("shareBtn");
 
-const input = document.getElementById("inputText");
+if (shareBtn) {
+    shareBtn.addEventListener("click", async function (event) {
+        event.preventDefault();
+
+        const url = new URL("index.html", window.location.href).href;
+
+        try {
+            if (navigator.share) {
+                await navigator.share({
+                    title: "EasyTools",
+                    url: url
+                });
+            } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(url);
+                alert(translate("Link copied!", "লিংক কপি হয়েছে!"));
+            } else {
+                prompt(translate("Copy this link:", "লিংকটি কপি করো:"), url);
+            }
+        } catch (error) {
+            if (error.name !== "AbortError") {
+                prompt(translate("Copy this link:", "লিংকটি কপি করো:"), url);
+            }
+        }
+    });
+}
+
+// =========================
+// Word Counter
+// =========================
+
+const inputText = document.getElementById("inputText");
 const wordCount = document.getElementById("wordCount");
 const charCount = document.getElementById("charCount");
 const clearBtn = document.getElementById("clearBtn");
 
-function updateCount() {
-    if (!input || !wordCount || !charCount) return;
+function updateWordCount() {
+    if (!inputText || !wordCount || !charCount) return;
 
-    const text = input.value.trim();
-    const words = text === "" ? 0 : text.split(/\s+/).length;
+    const text = inputText.value;
+    const trimmed = text.trim();
+    const words = trimmed ? trimmed.split(/\s+/).length : 0;
 
     wordCount.textContent =
         translate("Words: ", "শব্দ: ") + words;
 
     charCount.textContent =
-        translate("Characters: ", "অক্ষর: ") + input.value.length;
+        translate("Characters: ", "অক্ষর: ") + text.length;
 }
 
-if (input) {
-    input.addEventListener("input", function () {
-        updateCount();
-
-        if (input.value.trim()) {
-            saveHistory("word-counter", input.value, true);
-        }
-    });
+if (inputText) {
+    inputText.addEventListener("input", updateWordCount);
+    updateWordCount();
 }
 
-if (clearBtn && input) {
+if (clearBtn && inputText) {
     clearBtn.addEventListener("click", function () {
-        input.value = "";
-        updateCount();
+        inputText.value = "";
+        updateWordCount();
     });
 }
 
-
-// ====================
-// TEXT CONVERTER
-// ====================
+// =========================
+// Text Converter
+// =========================
 
 const converterText = document.getElementById("converterText");
 const upperBtn = document.getElementById("upperBtn");
@@ -194,54 +148,92 @@ const copyStatus = document.getElementById("copyStatus");
 
 if (upperBtn && converterText) {
     upperBtn.addEventListener("click", function () {
-        if (!converterText.value.trim()) return;
-
         converterText.value = converterText.value.toUpperCase();
-
-        saveHistory("text-converter", converterText.value);
-
-        if (copyStatus) copyStatus.textContent = "";
     });
 }
 
 if (lowerBtn && converterText) {
     lowerBtn.addEventListener("click", function () {
-        if (!converterText.value.trim()) return;
-
         converterText.value = converterText.value.toLowerCase();
-
-        saveHistory("text-converter", converterText.value);
-
-        if (copyStatus) copyStatus.textContent = "";
     });
 }
 
 if (copyBtn && converterText) {
     copyBtn.addEventListener("click", async function () {
+        if (!converterText.value) return;
+
         try {
             await navigator.clipboard.writeText(converterText.value);
 
             if (copyStatus) {
-                copyStatus.textContent = translate(
-                    "Text copied!",
-                    "লেখা কপি হয়েছে!"
-                );
+                copyStatus.textContent =
+                    translate("Copied!", "কপি হয়েছে!");
             }
-        } catch {
+        } catch (error) {
             if (copyStatus) {
                 copyStatus.textContent = translate(
-                    "Copy failed. Copy manually.",
-                    "কপি হয়নি। নিজে কপি করুন।"
+                    "Copy failed. Select the text to copy.",
+                    "কপি হয়নি। লেখাটি সিলেক্ট করে কপি করো।"
                 );
             }
         }
     });
 }
 
+// =========================
+// Character Counter
+// =========================
 
-// ====================
-// CALCULATOR
-// ====================
+const characterText = document.getElementById("characterText");
+const characterTotal = document.getElementById("characterTotal");
+const characterNoSpaces = document.getElementById("characterNoSpaces");
+
+function updateCharacterCount() {
+    if (!characterText || !characterTotal || !characterNoSpaces) return;
+
+    const text = characterText.value;
+
+    characterTotal.textContent =
+        translate("With spaces: ", "স্পেসসহ: ") + text.length;
+
+    characterNoSpaces.textContent =
+        translate("Without spaces: ", "স্পেস ছাড়া: ") +
+        text.replace(/\s/g, "").length;
+}
+
+if (characterText) {
+    characterText.addEventListener("input", updateCharacterCount);
+    updateCharacterCount();
+}
+
+// =========================
+// Case Converter
+// =========================
+
+function toUpperCase() {
+    const field = document.getElementById("caseText");
+    if (field) field.value = field.value.toUpperCase();
+}
+
+function toLowerCase() {
+    const field = document.getElementById("caseText");
+    if (field) field.value = field.value.toLowerCase();
+}
+
+function toTitleCase() {
+    const field = document.getElementById("caseText");
+    if (!field) return;
+
+    field.value = field.value
+        .toLowerCase()
+        .replace(/\S+/g, function (word) {
+            return word.charAt(0).toUpperCase() + word.slice(1);
+        });
+}
+
+// =========================
+// Calculator
+// =========================
 
 function calculate() {
     const first = document.getElementById("num1");
@@ -253,213 +245,89 @@ function calculate() {
 
     if (first.value === "" || second.value === "") {
         result.textContent = translate(
-            "Please enter both numbers.",
-            "দুটি সংখ্যা লিখুন।"
+            "Enter both numbers.",
+            "দুটি সংখ্যা লিখো।"
         );
         return;
     }
 
-    const num1 = Number(first.value);
-    const num2 = Number(second.value);
-
+    const a = Number(first.value);
+    const b = Number(second.value);
     let answer;
 
-    if (operation.value === "+") {
-        answer = num1 + num2;
-    } else if (operation.value === "-") {
-        answer = num1 - num2;
-    } else if (operation.value === "*") {
-        answer = num1 * num2;
-    } else if (operation.value === "/") {
-        if (num2 === 0) {
-            result.textContent = translate(
-                "Cannot divide by zero.",
-                "শূন্য দিয়ে ভাগ করা যায় না।"
-            );
+    switch (operation.value) {
+        case "+":
+            answer = a + b;
+            break;
+
+        case "-":
+            answer = a - b;
+            break;
+
+        case "*":
+            answer = a * b;
+            break;
+
+        case "/":
+            if (b === 0) {
+                result.textContent = translate(
+                    "Cannot divide by zero.",
+                    "শূন্য দিয়ে ভাগ করা যায় না।"
+                );
+                return;
+            }
+            answer = a / b;
+            break;
+
+        default:
             return;
-        }
-        answer = num1 / num2;
-    } else {
-        return;
     }
 
     result.textContent =
         translate("Result: ", "ফলাফল: ") + answer;
-
-    saveHistory(
-        "calculator",
-        `${num1} ${operation.value} ${num2} = ${answer}`
-    );
 }
 
-
-// ====================
-// DARK MODE
-// ====================
-
-const themeToggle = document.getElementById("themeToggle");
-
-if (localStorage.getItem("theme") === "dark") {
-    document.body.classList.add("dark-mode");
-}
-
-function updateThemeButton() {
-    if (!themeToggle) return;
-
-    themeToggle.textContent =
-        document.body.classList.contains("dark-mode")
-            ? translate("Light Mode", "লাইট মোড")
-            : translate("Dark Mode", "ডার্ক মোড");
-}
-
-if (themeToggle) {
-    themeToggle.addEventListener("click", function () {
-        document.body.classList.toggle("dark-mode");
-
-        localStorage.setItem(
-            "theme",
-            document.body.classList.contains("dark-mode")
-                ? "dark"
-                : "light"
-        );
-
-        updateThemeButton();
-    });
-}
-
-
-// ====================
-// CHARACTER COUNTER
-// ====================
-
-const characterText = document.getElementById("characterText");
-
-function updateCharacterCount() {
-    if (!characterText) return;
-
-    const text = characterText.value;
-
-    const total = document.getElementById("characterTotal");
-    const noSpaces = document.getElementById("characterNoSpaces");
-
-    if (total) {
-        total.textContent =
-            translate("With spaces: ", "স্পেসসহ: ") + text.length;
-    }
-
-    if (noSpaces) {
-        noSpaces.textContent =
-            translate("Without spaces: ", "স্পেস ছাড়া: ") +
-            text.replace(/\s/g, "").length;
-    }
-}
-
-if (characterText) {
-    characterText.addEventListener("input", function () {
-        updateCharacterCount();
-
-        if (characterText.value.trim()) {
-            saveHistory(
-                "character-counter",
-                characterText.value,
-                true
-            );
-        }
-    });
-}
-
-
-// ====================
-// CASE CONVERTER
-// ====================
-
-function toUpperCase() {
-    const text = document.getElementById("caseText");
-
-    if (text && text.value.trim()) {
-        text.value = text.value.toUpperCase();
-        saveHistory("case-converter", text.value);
-    }
-}
-
-function toLowerCase() {
-    const text = document.getElementById("caseText");
-
-    if (text && text.value.trim()) {
-        text.value = text.value.toLowerCase();
-        saveHistory("case-converter", text.value);
-    }
-}
-
-function toTitleCase() {
-    const text = document.getElementById("caseText");
-
-    if (text && text.value.trim()) {
-        text.value = text.value.toLowerCase()
-            .replace(/\b\w/g, char => char.toUpperCase());
-
-        saveHistory("case-converter", text.value);
-    }
-}
-
-
-// ====================
-// REMOVE EXTRA SPACES
-// ====================
+// =========================
+// Remove Extra Spaces
+// =========================
 
 function removeExtraSpaces() {
-    const input = document.getElementById("spaceText");
+    const field = document.getElementById("spaceText");
     const result = document.getElementById("spaceResult");
 
-    if (!input || !result) return;
+    if (!field || !result) return;
 
-    if (!input.value.trim()) {
-        result.textContent = translate(
-            "Please enter text.",
-            "লেখা লিখুন।"
-        );
-        return;
-    }
-
-    input.value = input.value.trim().replace(/\s+/g, " ");
-
-    result.textContent = translate(
-        "Success! Extra spaces removed.",
-        "অতিরিক্ত স্পেস সরানো হয়েছে।"
-    );
-
-    saveHistory("remove-extra-spaces", input.value);
+    result.textContent = field.value.trim().replace(/\s+/g, " ");
 }
 
-
-// ====================
-// QR CODE GENERATOR
-// ====================
+// =========================
+// QR Code Generator
+// =========================
 
 function generateQR() {
-    const qrText = document.getElementById("qrText");
+    const field = document.getElementById("qrText");
     const result = document.getElementById("qrResult");
     const downloadBtn = document.getElementById("downloadQR");
 
-    if (!qrText || !result || !downloadBtn) return;
+    if (!field || !result) return;
 
-    const text = qrText.value.trim();
+    const text = field.value.trim();
 
-    result.innerHTML = "";
-    downloadBtn.hidden = true;
-    downloadBtn.style.setProperty("display", "none", "important");
+    result.replaceChildren();
+
+    if (downloadBtn) downloadBtn.hidden = true;
 
     if (!text) {
         result.textContent = translate(
-            "Please enter text or a link.",
-            "লেখা অথবা লিংক লিখুন।"
+            "Enter text or a link.",
+            "লেখা অথবা লিংক দাও।"
         );
         return;
     }
 
     if (typeof QRCode === "undefined") {
         result.textContent = translate(
-            "QR library did not load.",
+            "QR library could not load.",
             "QR লাইব্রেরি লোড হয়নি।"
         );
         return;
@@ -468,46 +336,44 @@ function generateQR() {
     try {
         new QRCode(result, {
             text: text,
-            width: 200,
-            height: 200
+            width: 220,
+            height: 220,
+            correctLevel: QRCode.CorrectLevel.M
         });
 
-        downloadBtn.hidden = false;
-        downloadBtn.style.setProperty(
-            "display", "inline-block", "important"
-        );
-
-        saveHistory("qr-generator", text);
-    } catch {
+        if (downloadBtn) downloadBtn.hidden = false;
+    } catch (error) {
         result.textContent = translate(
             "Could not generate QR code.",
-            "কিউআর কোড তৈরি করা যায়নি।"
+            "QR কোড তৈরি হয়নি।"
         );
     }
 }
 
 function downloadQR() {
-    const canvas = document.querySelector("#qrResult canvas");
-    const image = document.querySelector("#qrResult img");
+    const result = document.getElementById("qrResult");
+    if (!result) return;
+
+    const canvas = result.querySelector("canvas");
+    const image = result.querySelector("img");
+
+    const url = canvas
+        ? canvas.toDataURL("image/png")
+        : image ? image.src : "";
+
+    if (!url) return;
 
     const link = document.createElement("a");
-
-    if (canvas) {
-        link.href = canvas.toDataURL("image/png");
-    } else if (image) {
-        link.href = image.src;
-    } else {
-        return;
-    }
-
+    link.href = url;
     link.download = "EasyTools-QR.png";
+    document.body.appendChild(link);
     link.click();
+    link.remove();
 }
 
-
-// ====================
-// PASSWORD GENERATOR
-// ====================
+// =========================
+// Password Generator
+// =========================
 
 function generatePassword() {
     const lengthInput = document.getElementById("passwordLength");
@@ -520,7 +386,15 @@ function generatePassword() {
     if (!Number.isInteger(length) || length < 8 || length > 64) {
         result.textContent = translate(
             "Enter a length between 8 and 64.",
-            "৮ থেকে ৬৪-এর মধ্যে একটি দৈর্ঘ্য লিখুন।"
+            "৮ থেকে ৬৪-এর মধ্যে দৈর্ঘ্য দাও।"
+        );
+        return;
+    }
+
+    if (!window.crypto || !window.crypto.getRandomValues) {
+        result.textContent = translate(
+            "Secure random generation is unavailable.",
+            "নিরাপদ পাসওয়ার্ড তৈরি করা যাচ্ছে না।"
         );
         return;
     }
@@ -528,39 +402,39 @@ function generatePassword() {
     const chars =
         "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
         "abcdefghijklmnopqrstuvwxyz" +
-        "0123456789!@#$%^&*()";
+        "0123456789!@#$%^&*";
 
     let password = "";
+    const limit = Math.floor(256 / chars.length) * chars.length;
 
     while (password.length < length) {
-        const random = crypto.getRandomValues(new Uint8Array(1))[0];
-        const limit = 256 - (256 % chars.length);
+        const bytes = new Uint8Array(32);
+        crypto.getRandomValues(bytes);
 
-        if (random < limit) {
-            password += chars[random % chars.length];
+        for (const byte of bytes) {
+            if (byte < limit) {
+                password += chars[byte % chars.length];
+                if (password.length === length) break;
+            }
         }
     }
 
     result.textContent = password;
-
-    // পাসওয়ার্ডের আসল লেখা History-তে রাখা হবে না
-    saveHistory("password-generator");
 }
 
+// =========================
+// Tic-Tac-Toe Game
+// =========================
 
-// ====================
-// TIC-TAC-TOE
-// ====================
-
-const cells = document.querySelectorAll(".cell");
+const cells = document.querySelectorAll("#gameBoard .cell");
 const gameStatus = document.getElementById("gameStatus");
 const resetGame = document.getElementById("resetGame");
 
 let currentPlayer = "X";
-let gameActive = true;
-let gameState = Array(9).fill("");
+let gameOver = false;
+let board = Array(9).fill("");
 
-const winningCombinations = [
+const winningLines = [
     [0, 1, 2],
     [3, 4, 5],
     [6, 7, 8],
@@ -571,506 +445,195 @@ const winningCombinations = [
     [2, 4, 6]
 ];
 
-function updateTurnText() {
+function updateGameTurn() {
     if (!gameStatus) return;
 
     gameStatus.textContent = translate(
-        `Player ${currentPlayer}'s turn`,
-        `খেলোয়াড় ${currentPlayer}-এর পালা`
+        "Player " + currentPlayer + "'s turn",
+        "প্লেয়ার " + currentPlayer + "-এর পালা"
     );
 }
 
-function handleCellClick(event) {
-    const clickedCell = event.currentTarget;
-    const clickedIndex = Array.from(cells).indexOf(clickedCell);
+cells.forEach(function (cell, index) {
+    cell.addEventListener("click", function () {
+        if (gameOver || board[index]) return;
 
-    if (clickedIndex < 0 || clickedIndex > 8) return;
-    if (gameState[clickedIndex] !== "" || !gameActive) return;
+        board[index] = currentPlayer;
+        cell.textContent = currentPlayer;
 
-    if (gameState.every(cell => cell === "")) {
-        saveHistory("tic-tac-toe", "Game started");
-    }
+        const won = winningLines.some(function (line) {
+            return line.every(function (i) {
+                return board[i] === currentPlayer;
+            });
+        });
 
-    gameState[clickedIndex] = currentPlayer;
-    clickedCell.textContent = currentPlayer;
+        if (won) {
+            gameOver = true;
 
-    checkWinner();
-}
+            if (gameStatus) {
+                gameStatus.textContent = translate(
+                    "Player " + currentPlayer + " wins!",
+                    "প্লেয়ার " + currentPlayer + " জিতেছে!"
+                );
+            }
 
-function checkWinner() {
-    if (!gameStatus) return;
-
-    for (const combination of winningCombinations) {
-        const [a, b, c] = combination;
-
-        if (
-            gameState[a] !== "" &&
-            gameState[a] === gameState[b] &&
-            gameState[a] === gameState[c]
-        ) {
-            gameStatus.textContent = translate(
-                `Player ${currentPlayer} Wins!`,
-                `খেলোয়াড় ${currentPlayer} জিতেছে!`
-            );
-
-            gameStatus.classList.add("winner");
-            gameActive = false;
             return;
         }
-    }
 
-    if (!gameState.includes("")) {
-        gameStatus.textContent = translate(
-            "It's a Draw!",
-            "খেলা ড্র হয়েছে!"
-        );
+        if (board.every(Boolean)) {
+            gameOver = true;
 
-        gameStatus.classList.add("draw");
-        gameActive = false;
-        return;
-    }
+            if (gameStatus) {
+                gameStatus.textContent = translate("Draw!", "ড্র!");
+            }
 
-    currentPlayer = currentPlayer === "X" ? "O" : "X";
-    updateTurnText();
-}
+            return;
+        }
 
-function restartGame() {
-    currentPlayer = "X";
-    gameActive = true;
-    gameState = Array(9).fill("");
-
-    if (gameStatus) {
-        gameStatus.classList.remove("winner", "draw");
-    }
-
-    cells.forEach(cell => {
-        cell.textContent = "";
+        currentPlayer = currentPlayer === "X" ? "O" : "X";
+        updateGameTurn();
     });
+});
 
-    updateTurnText();
-}
+if (resetGame) {
+    resetGame.addEventListener("click", function () {
+        board = Array(9).fill("");
+        currentPlayer = "X";
+        gameOver = false;
 
-if (gameStatus && resetGame) {
-    updateTurnText();
+        cells.forEach(function (cell) {
+            cell.textContent = "";
+        });
 
-    cells.forEach(cell => {
-        cell.addEventListener("click", handleCellClick);
-    });
-
-    resetGame.addEventListener("click", restartGame);
-}
-
-
-// ====================
-// HAMBURGER MENU
-// ====================
-
-const menuBtn = document.getElementById("menuBtn");
-const sideMenu = document.getElementById("sideMenu");
-
-if (menuBtn && sideMenu) {
-    menuBtn.addEventListener("click", function () {
-        sideMenu.classList.toggle("open");
+        updateGameTurn();
     });
 }
 
+// =========================
+// Text to Speech
+// =========================
 
-// ====================
-// SHARE WEBSITE
-// ====================
+const speechText = document.getElementById("speechText");
+const speechLanguage = document.getElementById("speechLanguage");
+const speechRate = document.getElementById("speechRate");
+const speechPlay = document.getElementById("speechPlay");
+const speechPause = document.getElementById("speechPause");
+const speechStop = document.getElementById("speechStop");
+const speechStatus = document.getElementById("speechStatus");
 
-const shareBtn = document.getElementById("shareBtn");
+let currentUtterance = null;
 
-if (shareBtn) {
-    shareBtn.addEventListener("click", async function (event) {
-        event.preventDefault();
+function setSpeechStatus(message) {
+    if (speechStatus) speechStatus.textContent = message;
+}
 
-        const homeURL = new URL("index.html", window.location.href).href;
+if (speechPlay && speechText) {
+    if (!("speechSynthesis" in window)) {
+        speechPlay.disabled = true;
 
-        try {
-            if (navigator.share) {
-                await navigator.share({
-                    title: "EasyTools",
-                    url: homeURL
-                });
-            } else {
-                await navigator.clipboard.writeText(homeURL);
+        if (speechPause) speechPause.disabled = true;
+        if (speechStop) speechStop.disabled = true;
 
-                alert(translate(
-                    "Website link copied!",
-                    "ওয়েবসাইটের লিংক কপি হয়েছে!"
+        setSpeechStatus(translate(
+            "Text to Speech is not supported in this browser.",
+            "এই ব্রাউজারে Text to Speech কাজ করে না।"
+        ));
+    } else {
+        const synth = window.speechSynthesis;
+
+        speechPlay.addEventListener("click", function () {
+            const text = speechText.value.trim();
+
+            if (!text) {
+                setSpeechStatus(translate(
+                    "Enter some text first.",
+                    "আগে কিছু লেখা দাও।"
                 ));
+                return;
             }
-        } catch (error) {
-            if (error.name !== "AbortError") {
-                alert(translate(
-                    "Unable to share the link.",
-                    "লিংক শেয়ার করা যায়নি।"
+
+            // Pause করা থাকলে আবার পড়া শুরু করবে
+            if (synth.paused && currentUtterance) {
+                synth.resume();
+                setSpeechStatus(translate("Playing...", "পড়া হচ্ছে..."));
+                return;
+            }
+
+            // আগের কথা বন্ধ করে নতুন লেখা পড়বে
+            currentUtterance = null;
+            synth.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+
+            utterance.lang = speechLanguage
+                ? speechLanguage.value
+                : "en-US";
+
+            utterance.rate = speechRate
+                ? Number(speechRate.value)
+                : 1;
+
+            const voices = synth.getVoices();
+            const language = utterance.lang.toLowerCase();
+            const baseLanguage = language.split("-")[0];
+
+            const voice = voices.find(function (v) {
+                return v.lang.toLowerCase() === language;
+            }) || voices.find(function (v) {
+                return v.lang.toLowerCase().split("-")[0] === baseLanguage;
+            });
+
+            if (voice) utterance.voice = voice;
+
+            utterance.onstart = function () {
+                if (currentUtterance !== utterance) return;
+                setSpeechStatus(translate("Playing...", "পড়া হচ্ছে..."));
+            };
+
+            utterance.onend = function () {
+                if (currentUtterance !== utterance) return;
+
+                currentUtterance = null;
+                setSpeechStatus(translate("Finished.", "পড়া শেষ।"));
+            };
+
+            utterance.onerror = function (event) {
+                if (currentUtterance !== utterance) return;
+
+                currentUtterance = null;
+
+                if (event.error === "canceled" ||
+                    event.error === "interrupted") return;
+
+                setSpeechStatus(translate(
+                    "Speech failed. Check your device's voice settings.",
+                    "পড়া যায়নি। ডিভাইসের ভয়েস সেটিংস দেখো।"
                 ));
-            }
+            };
+
+            currentUtterance = utterance;
+            synth.speak(utterance);
+        });
+
+        if (speechPause) {
+            speechPause.addEventListener("click", function () {
+                if (synth.speaking && !synth.paused) {
+                    synth.pause();
+                    setSpeechStatus(translate(
+                        "Paused. Press Play to resume.",
+                        "বিরতি দেওয়া হয়েছে। আবার Play চাপো।"
+                    ));
+                }
+            });
         }
-    });
-}
 
+        if (speechStop) {
+            speechStop.addEventListener("click", function () {
+                currentUtterance = null;
+                synth.cancel();
 
-// ====================
-// LANGUAGE SETTINGS
-// ====================
-
-const languageSelect = document.getElementById("languageSelect");
-
-if (languageSelect) {
-    languageSelect.value = localStorage.getItem("language") || "en";
-
-    languageSelect.addEventListener("change", function () {
-        localStorage.setItem("language", languageSelect.value);
-        updateSettingsLanguage();
-        translatePage();
-    });
-}
-
-function updateSettingsLanguage() {
-    const settingsTitle = document.getElementById("settingsTitle");
-    const themesTitle = document.getElementById("themesTitle");
-    const languageTitle = document.getElementById("languageTitle");
-    const homeLink = document.getElementById("homeLink");
-
-    if (settingsTitle) {
-        settingsTitle.textContent = translate("Settings", "সেটিংস");
-    }
-
-    if (themesTitle) {
-        themesTitle.textContent = translate("Themes", "থিম");
-    }
-
-    if (languageTitle) {
-        languageTitle.textContent = translate("Language", "ভাষা");
-    }
-
-    if (homeLink) {
-        homeLink.textContent = translate("← Home", "← হোম");
-    }
-
-    updateThemeButton();
-}
-
-
-// ====================
-// MENU TRANSLATION
-// ====================
-
-function translateMenu() {
-    const menuItems = [
-        ["#menuHome", "Home", "হোম"],
-        ["#menuSettings", "Settings", "সেটিংস"],
-        ['a[href="history.html"]', "History", "হিস্ট্রি"],
-        ["#shareBtn", "Share", "শেয়ার"],
-        ['a[href="about.html"]', "About", "আমাদের সম্পর্কে"],
-        ['a[href="contact.html"]', "Contact", "যোগাযোগ"]
-    ];
-
-    menuItems.forEach(([selector, english, bangla]) => {
-        const item = document.querySelector(selector);
-
-        if (item) {
-            item.textContent = translate(english, bangla);
+                setSpeechStatus(translate("Stopped.", "পড়া বন্ধ হয়েছে।"));
+            });
         }
-    });
-}
-
-
-// ====================
-// HOME TOOLS TRANSLATION
-// ====================
-
-function translateHomeTools() {
-    Object.entries(toolNames).forEach(([id, names]) => {
-        const title = translate(names[0], names[1]);
-        const heading = document.querySelector(`#${id} h2`);
-
-        if (heading) heading.textContent = title;
-
-        const card = document.querySelector(`.tools a[href="#${id}"]`);
-
-        if (card) {
-            const cardTitle = card.querySelector("h3");
-
-            if (cardTitle) {
-                cardTitle.textContent = title;
-            } else {
-                card.textContent = title;
-            }
-        }
-    });
-
-    const qrCard = document.querySelector(
-        '.tools a[href="qr-generator.html"]'
-    );
-
-    if (qrCard) {
-        qrCard.textContent = translate(
-            "QR Code Generator",
-            "কিউআর কোড জেনারেটর"
-        );
     }
 }
-
-function translateDescriptions() {
-    const descriptions = [
-        ["word-counter", "Count words and characters.", "শব্দ ও অক্ষর গণনা করুন।"],
-        ["text-converter", "Convert uppercase and lowercase.", "বড় ও ছোট হাতের অক্ষর পরিবর্তন করুন।"],
-        ["character-counter", "Count characters with and without spaces.", "স্পেসসহ ও স্পেস ছাড়া অক্ষর গণনা করুন।"],
-        ["case-converter", "Convert text to uppercase, lowercase or title case.", "লেখার অক্ষরের ধরন পরিবর্তন করুন।"],
-        ["calculator", "Perform basic calculations.", "সাধারণ হিসাব করুন।"],
-        ["remove-extra-spaces", "Remove unnecessary spaces from text.", "লেখা থেকে অতিরিক্ত স্পেস সরান।"]
-    ];
-
-    descriptions.forEach(([id, english, bangla]) => {
-        const description = document.querySelector(
-            `.tools a[href="#${id}"] p`
-        );
-
-        if (description) {
-            description.textContent = translate(english, bangla);
-        }
-    });
-}
-
-function translateHero() {
-    const title = document.querySelector(".hero h2");
-    const description = document.querySelector(".hero p");
-
-    if (title) {
-        title.textContent = translate(
-            "Free Online Tools",
-            "ফ্রি অনলাইন টুলস"
-        );
-    }
-
-    if (description) {
-        description.textContent = translate(
-            "All your daily tools in one place.",
-            "দৈনন্দিন কাজের সব টুলস এক জায়গায়।"
-        );
-    }
-}
-
-function translateWordCounter() {
-    if (input) {
-        input.placeholder = translate(
-            "Type or paste your text here...",
-            "এখানে লেখা টাইপ বা পেস্ট করুন..."
-        );
-    }
-
-    if (clearBtn) {
-        clearBtn.textContent = translate("Clear Text", "লেখা মুছুন");
-    }
-}
-
-function translateTextConverter() {
-    if (converterText) {
-        converterText.placeholder = translate(
-            "Type or paste your text here...",
-            "এখানে লেখা টাইপ বা পেস্ট করুন..."
-        );
-    }
-
-    if (copyBtn) copyBtn.textContent = translate("Copy Text", "লেখা কপি করুন");
-    if (upperBtn) upperBtn.textContent = translate("Uppercase", "বড় হাতের অক্ষর");
-    if (lowerBtn) lowerBtn.textContent = translate("Lowercase", "ছোট হাতের অক্ষর");
-}
-
-function translateCharacterCounter() {
-    if (characterText) {
-        characterText.placeholder = translate(
-            "Type or paste your text here...",
-            "এখানে লেখা টাইপ বা পেস্ট করুন..."
-        );
-    }
-}
-
-function translateCaseConverter() {
-    const section = document.getElementById("case-converter");
-    if (!section) return;
-
-    const text = document.getElementById("caseText");
-
-    if (text) {
-        text.placeholder = translate(
-            "Enter your text here",
-            "এখানে লেখা লিখুন"
-        );
-    }
-
-    const buttons = [
-        ['button[onclick="toUpperCase()"]', "Uppercase", "বড় হাতের অক্ষর"],
-        ['button[onclick="toLowerCase()"]', "Lowercase", "ছোট হাতের অক্ষর"],
-        ['button[onclick="toTitleCase()"]', "Title Case", "শিরোনাম আকারে"]
-    ];
-
-    buttons.forEach(([selector, english, bangla]) => {
-        const button = section.querySelector(selector);
-        if (button) button.textContent = translate(english, bangla);
-    });
-}
-
-function translateCalculator() {
-    const section = document.getElementById("calculator");
-    if (!section) return;
-
-    const num1 = document.getElementById("num1");
-    const num2 = document.getElementById("num2");
-    const button = section.querySelector("button");
-
-    if (num1) num1.placeholder = translate("Enter first number", "প্রথম সংখ্যা লিখুন");
-    if (num2) num2.placeholder = translate("Enter second number", "দ্বিতীয় সংখ্যা লিখুন");
-
-    const operations = {
-        "+": ["Addition (+)", "যোগ (+)"],
-        "-": ["Subtraction (-)", "বিয়োগ (-)"],
-        "*": ["Multiplication (*)", "গুণ (*)"],
-        "/": ["Division (/)", "ভাগ (/)"]
-    };
-
-    section.querySelectorAll("#operation option").forEach(option => {
-        if (operations[option.value]) {
-            option.textContent = translate(
-                operations[option.value][0],
-                operations[option.value][1]
-            );
-        }
-    });
-
-    if (button) button.textContent = translate("Calculate", "হিসাব করুন");
-}
-
-function translateExtraSpaces() {
-    const section = document.getElementById("remove-extra-spaces");
-    if (!section) return;
-
-    const input = section.querySelector("textarea");
-    const button = section.querySelector("button");
-
-    if (input) {
-        input.placeholder = translate(
-            "Type or paste your text here...",
-            "এখানে লেখা টাইপ বা পেস্ট করুন..."
-        );
-    }
-
-    if (button) {
-        button.textContent = translate("Remove Spaces", "স্পেস সরান");
-    }
-}
-
-function translatePasswordGenerator() {
-    const section = document.getElementById("password-generator");
-    if (!section) return;
-
-    const label = section.querySelector("label");
-    const button = section.querySelector("button");
-
-    if (label) {
-        label.textContent = translate("Password Length", "পাসওয়ার্ডের দৈর্ঘ্য");
-    }
-
-    if (button) {
-        button.textContent = translate("Generate Password", "পাসওয়ার্ড তৈরি করুন");
-    }
-}
-
-function translateTicTacToe() {
-    const section = document.getElementById("tic-tac-toe");
-    if (!section) return;
-
-    const button = section.querySelector("#resetGame");
-
-    if (button) {
-        button.textContent = translate("Restart Game", "আবার শুরু করুন");
-    }
-
-    if (gameActive) updateTurnText();
-}
-
-function translateQRPage() {
-    const qrText = document.getElementById("qrText");
-    if (!qrText) return;
-
-    const section = qrText.closest(".tool-section");
-    if (!section) return;
-
-    const heading = section.querySelector("h2");
-    const downloadBtn = document.getElementById("downloadQR");
-
-    if (heading) {
-        heading.textContent = translate(
-            "QR Code Generator",
-            "কিউআর কোড জেনারেটর"
-        );
-    }
-
-    qrText.placeholder = translate(
-        "Enter text or a link",
-        "লেখা অথবা লিংক লিখুন"
-    );
-
-    const generateBtn = section.querySelector(
-        'button[onclick*="generateQR"]'
-    );
-
-    if (generateBtn) {
-        generateBtn.textContent = translate(
-            "Generate QR Code",
-            "কিউআর কোড তৈরি করুন"
-        );
-    }
-
-    if (downloadBtn) {
-        downloadBtn.textContent = translate(
-            "Download QR Code",
-            "কিউআর কোড ডাউনলোড করুন"
-        );
-    }
-}
-
-function translateHistory() {
-    const title = document.getElementById("historyTitle");
-    const homeLink = document.getElementById("historyHome");
-
-    if (title) title.textContent = translate("History", "হিস্ট্রি");
-    if (homeLink) homeLink.textContent = translate("← Home", "← হোম");
-
-    displayHistory();
-}
-
-
-// ====================
-// RUN ALL TRANSLATIONS
-// ====================
-
-function translatePage() {
-    document.documentElement.lang = isBangla() ? "bn" : "en";
-
-    translateMenu();
-    translateHomeTools();
-    translateDescriptions();
-    translateHero();
-    translateWordCounter();
-    translateTextConverter();
-    translateCharacterCounter();
-    translateCaseConverter();
-    translateCalculator();
-    translateExtraSpaces();
-    translatePasswordGenerator();
-    translateTicTacToe();
-    translateQRPage();
-    translateHistory();
-
-    updateCount();
-    updateCharacterCount();
-    updateThemeButton();
-}
-
-updateSettingsLanguage();
-translatePage();
