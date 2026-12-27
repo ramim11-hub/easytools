@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
     <title>QR Code Generator | EasyTools</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -19,16 +20,29 @@
             placeholder="Enter text or website link..."
         ></textarea>
 
-        <button onclick="generateQR()">Generate QR Code</button>
+        <button onclick="generateQR()">
+            Generate QR Code
+        </button>
 
         <div id="qrResult"></div>
 
-        <button id="downloadQR" onclick="downloadQR()" hidden>
+        <button id="downloadQR"
+                onclick="downloadQR()"
+                hidden>
             Download QR Code
         </button>
     </section>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        if (typeof QRCode === "undefined") {
+            document.write(
+                '<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"><\/script>'
+            );
+        }
+    </script>
+
     <script src="script.js"></script>
 
 </body>
