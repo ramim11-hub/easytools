@@ -318,7 +318,9 @@ function checkWinner() {
             gameState[a] === gameState[b] &&
             gameState[a] === gameState[c]
         ) {
-            gameStatus.textContent = "Player " + currentPlayer + " Wins!";
+             gameStatus.textContent = localStorage.getItem("language") === "bn"
+    ? `খেলোয়াড় ${currentPlayer} জিতেছে!`
+    : `Player ${currentPlayer} Wins!`;
             gameStatus.classList.add("winner");
             gameActive = false;
             return;
