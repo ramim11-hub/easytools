@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Text Converter - EasyTools</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="main-header">
+    <h2>EasyTools</h2>
+    <button id="menuBtn" class="menu-btn" type="button">☰</button>
+</header>
+
+<nav id="sideMenu" class="side-menu">
+    <a id="menuHome" href="index.html">Home</a>
+    <a id="menuSettings" href="settings.html">Settings</a>
+    <a id="menuHistory" href="history.html">History</a>
+    <a href="#" id="shareBtn">Share</a>
+    <a id="menuAbout" href="about.html">About EasyTools</a>
+</nav>
+
+<header>
+    <button id="themeToggle" type="button">Dark Mode</button>
+    <h1>EasyTools</h1>
+</header>
+
+<section class="converter" id="text-converter">
+    <h2>Text Converter</h2>
+
+    <textarea
+        id="converterText"
+        rows="6"
+        placeholder="Type or paste your text here..."
+    ></textarea>
+
+    <div class="converter-buttons">
+        <button id="upperBtn" type="button">UPPERCASE</button>
+        <button id="lowerBtn" type="button">lowercase</button>
+        <button id="copyBtn" type="button">Copy Text</button>
+    </div>
+
+    <p id="copyStatus" aria-live="polite"></p>
+</section>
+
+<div style="text-align: center; margin: 20px;">
+    <a class="card" href="index.html">← Home</a>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
