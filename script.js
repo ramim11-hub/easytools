@@ -574,6 +574,25 @@ translateHero();
 
 
 
+function translateWordCounter() {
+    const lang = localStorage.getItem("language") || "en";
+    const input = document.getElementById("inputText");
+    const clearBtn = document.getElementById("clearBtn");
+
+    if (input) {
+        input.placeholder = lang === "bn"
+            ? "এখানে লেখা টাইপ বা পেস্ট করুন..."
+            : "Type or paste your text here...";
+    }
+
+    if (clearBtn) {
+        clearBtn.textContent = lang === "bn"
+            ? "লেখা মুছুন"
+            : "Clear Text";
+    }
+}
+
+translateWordCounter();
 
 
 
@@ -582,6 +601,50 @@ translateHero();
 
 
 
+function translateTextConverter() {
+    const lang = localStorage.getItem("language") || "en";
+
+    const input = document.getElementById("converterText");
+    const copyBtn = document.getElementById("copyBtn");
+
+    if (input) {
+        input.placeholder = lang === "bn"
+            ? "এখানে লেখা টাইপ বা পেস্ট করুন..."
+            : "Type or paste your text here...";
+    }
+
+    if (copyBtn) {
+        copyBtn.textContent = lang === "bn"
+            ? "লেখা কপি করুন"
+            : "Copy Text";
+    }
+}
+
+translateTextConverter();
+
+
+
+
+
+function translateCharacterCounter() {
+    const lang = localStorage.getItem("language") || "en";
+    const input = document.getElementById("characterText");
+    const heading = document.querySelector("#character-counter h2");
+
+    if (heading) {
+        heading.textContent = lang === "bn"
+            ? "অক্ষর গণনা"
+            : "Character Counter";
+    }
+
+    if (input) {
+        input.placeholder = lang === "bn"
+            ? "এখানে লেখা টাইপ বা পেস্ট করুন..."
+            : "Type or paste your text here...";
+    }
+}
+
+translateCharacterCounter();
 
 
 
@@ -589,34 +652,140 @@ translateHero();
 
 
 
+function translateCaseConverter() {
+    const lang = localStorage.getItem("language") || "en";
+
+    const heading = document.querySelector("#case-converter h2");
+    const input = document.getElementById("caseText");
+    const titleBtn = document.querySelector(
+        '#case-converter button[onclick="toTitleCase()"]'
+    );
+
+    if (heading) {
+        heading.textContent = lang === "bn"
+            ? "অক্ষরের ধরন পরিবর্তন"
+            : "Case Converter";
+    }
+
+    if (input) {
+        input.placeholder = lang === "bn"
+            ? "এখানে লেখা লিখুন"
+            : "Enter your text here";
+    }
+
+    if (titleBtn) {
+        titleBtn.textContent = lang === "bn"
+            ? "শিরোনাম আকারে"
+            : "Title Case";
+    }
+}
+
+translateCaseConverter();
 
 
 
 
 
 
+function translateCalculator() {
+    const lang = localStorage.getItem("language") || "en";
+    const section = document.getElementById("calculator");
+
+    if (!section) return;
+
+    const bn = lang === "bn";
+
+    section.querySelector("h2").textContent =
+        bn ? "ক্যালকুলেটর" : "Calculator";
+
+    document.getElementById("num1").placeholder =
+        bn ? "প্রথম সংখ্যা লিখুন" : "Enter first number";
+
+    document.getElementById("num2").placeholder =
+        bn ? "দ্বিতীয় সংখ্যা লিখুন" : "Enter second number";
+
+    const operations = {
+        "+": ["Addition (+)", "যোগ (+)"],
+        "-": ["Subtraction (-)", "বিয়োগ (-)"],
+        "*": ["Multiplication (*)", "গুণ (*)"],
+        "/": ["Division (/)", "ভাগ (/)"]
+    };
+
+    section.querySelectorAll("#operation option").forEach(option => {
+        option.textContent = operations[option.value][bn ? 1 : 0];
+    });
+
+    section.querySelector("button").textContent =
+        bn ? "হিসাব করুন" : "Calculate";
+}
+
+translateCalculator();
 
 
 
 
 
 
+function translateExtraSpaces() {
+    const section = document.getElementById("remove-extra-spaces");
+    if (!section) return;
+
+    const bn = localStorage.getItem("language") === "bn";
+
+    section.querySelector("h2").textContent =
+        bn ? "অতিরিক্ত স্পেস সরান" : "Remove Extra Spaces";
+
+    section.querySelector("textarea").placeholder =
+        bn ? "এখানে লেখা টাইপ বা পেস্ট করুন..."
+           : "Type or paste your text here...";
+
+    section.querySelector("button").textContent =
+        bn ? "স্পেস সরান" : "Remove Spaces";
+}
+
+translateExtraSpaces();
 
 
 
 
 
 
+function translatePasswordGenerator() {
+    const section = document.getElementById("password-generator");
+    if (!section) return;
+
+    const bn = localStorage.getItem("language") === "bn";
+
+    section.querySelector("h2").textContent =
+        bn ? "পাসওয়ার্ড জেনারেটর" : "Password Generator";
+
+    section.querySelector("label").textContent =
+        bn ? "পাসওয়ার্ডের দৈর্ঘ্য" : "Password Length";
+
+    section.querySelector("button").textContent =
+        bn ? "পাসওয়ার্ড তৈরি করুন" : "Generate Password";
+}
+
+translatePasswordGenerator();
 
 
 
 
 
+function translateTicTacToe() {
+    const section = document.getElementById("tic-tac-toe");
+    if (!section) return;
 
+    const bn = localStorage.getItem("language") === "bn";
 
+    section.querySelector("h2").textContent =
+        bn ? "টিক-ট্যাক-টো গেম" : "Tic-Tac-Toe Game";
 
+    section.querySelector("#resetGame").textContent =
+        bn ? "আবার শুরু করুন" : "Restart Game";
+}
 
-
+translateTicTacToe();
 
 
 
