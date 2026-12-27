@@ -336,7 +336,7 @@ function checkWinner() {
     }
 
     currentPlayer = currentPlayer === "X" ? "O" : "X";
-    gameStatus.textContent = "Player " + currentPlayer + "'s turn";
+    updateTurnText();
 }
 
 function restartGame() {
