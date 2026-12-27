@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - EasyTools</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="tool-section">
+        <a href="index.html">← হোম পেজে ফিরে যাও</a>
+
+        <h2>ব্যবহারের ইতিহাস</h2>
+
+        <div id="historyList"></div>
+
+        <button id="clearHistory" type="button">
+            ইতিহাস মুছে ফেলো
+        </button>
+    </main>
+
+    <script>
+        const historyList = document.getElementById("historyList");
+        const clearHistory = document.getElementById("clearHistory");
+
+        function showHistory() {
+            let history = [];
+
+            try {
+                history = JSON.parse(
+                    localStorage.getItem("easytoolsHistory") || "[]"
+                );
+            } catch (error) {
+                history = [];
+            }
+
+            historyList.innerHTML = "";
+
+            if (!Array.isArray(history) || history.length === 0) {
+                historyList.textContent = "এখনো কোনো ইতিহাস নেই।";
+                clearHistory.style.display = "none";
+                return;
+            }
+
+            clearHistory.style.display = "";
+
+            history.slice().reverse().forEach(function(item) {
+                const entry = document.createElement("div");
+                entry.className = "history-item";
+
+                if (typeof item === "string") {
+                    entry.textContent = item;
+                } else if (item && typeof item === "object") {
+                    const name = item.name || item.toolName ||
+                                 item.tool || item.id || "Tool";
+
+                    const time = item.timestamp || item.time || item.date;
+
+                    entry.textContent = name;
+
+                    if (time) {
+                        const date = new Date(time);
+
+                        if (!isNaN(date.getTime())) {
+                            entry.textContent += " — " +
+                                date.toLocaleString("bn-BD");
+                        }
+                    }
+                }
+
+                historyList.appendChild(entry);
+            });
+        }
+
+        clearHistory.addEventListener("click", function() {
+            if (confirm("সব ইতিহাস মুছে ফেলতে চাও?")) {
+                localStorage.removeItem("easytoolsHistory");
+                showHistory();
+            }
+        });
+
+        showHistory();
+    </script>
+
+</body>
+</html>
