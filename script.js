@@ -285,6 +285,18 @@ const winningCombinations = [
     [2, 4, 6]
 ];
 
+
+function updateTurnText() {
+    const bn = localStorage.getItem("language") === "bn";
+
+    gameStatus.textContent = bn
+        ? `খেলোয়াড় ${currentPlayer}-এর পালা`
+        : `Player ${currentPlayer}'s turn`;
+}
+
+
+
+
 function handleCellClick(event) {
     const clickedCell = event.currentTarget;
     const clickedIndex = Array.from(cells).indexOf(clickedCell);
