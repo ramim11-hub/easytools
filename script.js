@@ -464,7 +464,47 @@ if (menuHome) {
 
 
 
+function translateHomeTools() {
+    const lang = localStorage.getItem("language") || "en";
 
+    const tools = [
+        ["word-counter", "Word Counter", "শব্দ গণনা"],
+        ["text-converter", "Text Converter", "টেক্সট রূপান্তর"],
+        ["character-counter", "Character Counter", "অক্ষর গণনা"],
+        ["case-converter", "Case Converter", "অক্ষরের ধরন পরিবর্তন"],
+        ["calculator", "Calculator", "ক্যালকুলেটর"],
+        ["remove-extra-spaces", "Remove Extra Spaces", "অতিরিক্ত ফাঁকা স্থান সরান"],
+        ["qr-generator", "QR Code Generator", "কিউআর কোড জেনারেটর"],
+        ["password-generator", "Password Generator", "পাসওয়ার্ড জেনারেটর"],
+        ["tic-tac-toe", "Tic-Tac-Toe Game", "টিক-ট্যাক-টো গেম"]
+    ];
+
+    tools.forEach(([id, english, bangla]) => {
+        const title = lang === "bn" ? bangla : english;
+
+        const heading = document.querySelector(`#${id} h2`);
+        if (heading) {
+            heading.textContent = title;
+        }
+
+        const card = document.querySelector(`.tools a[href="#${id}"]`);
+        if (card) {
+            const cardTitle = card.querySelector("h3");
+            if (cardTitle) {
+                cardTitle.textContent = title;
+            } else {
+                card.textContent = title;
+            }
+        }
+    });
+
+    const qrCard = document.querySelector('.tools a[href="qr-generator.html"]');
+    if (qrCard) {
+        qrCard.textContent = lang === "bn" ? "কিউআর কোড জেনারেটর" : "QR Code Generator";
+    }
+}
+
+translateHomeTools();
 
 
 
