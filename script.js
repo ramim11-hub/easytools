@@ -388,6 +388,14 @@ if (languageSelect) {
 function updateSettingsLanguage() {
     const lang = localStorage.getItem("language") || "en";
 
+const wordCounterTitle = document.getElementById("wordCounterTitle");
+
+if (wordCounterTitle) {
+    wordCounterTitle.textContent = lang === "bn" ? "শব্দ গণনা" : "Word Counter";
+}
+
+    
+
     const settingsTitle = document.getElementById("settingsTitle");
     const themesTitle = document.getElementById("themesTitle");
     const languageTitle = document.getElementById("languageTitle");
