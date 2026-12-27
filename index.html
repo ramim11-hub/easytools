@@ -3,7 +3,9 @@
 <head>
     <meta name="google-site-verification" content="CO_UYELIdVtW8C3Dp2UK2nosFsjfxWJvwl9iPtiArwQ" />
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>EasyTools</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -21,7 +23,6 @@
     <a id="menuHistory" href="history.html">History</a>
     <a href="#" id="shareBtn">Share</a>
     <a id="menuAbout" href="about.html">About EasyTools</a>
-    <a id="menuContact" href="contact.html">Contact</a>
 </nav>
 
 <header>
@@ -36,252 +37,48 @@
 
 <main class="tools">
 
-    <a class="card" href="#word-counter">
-        <h3>Word Counter</h3>
-        <p>Count words and characters.</p>
+    <a class="card" href="word-counter.html">
+        Word Counter
     </a>
 
-    <a class="card" href="#text-converter">
-        <h3>Text Converter</h3>
-        <p>Convert uppercase and lowercase.</p>
+    <a class="card" href="text-converter.html">
+        Text Converter
     </a>
 
-    <a class="card" href="#character-counter">
-        <h3>Character Counter</h3>
-        <p>Count characters with and without spaces.</p>
+    <a class="card" href="character-counter.html">
+        Character Counter
     </a>
 
-    <a class="card" href="#case-converter">
-        <h3>Case Converter</h3>
-        <p>Convert text to uppercase, lowercase or title case.</p>
+    <a class="card" href="case-converter.html">
+        Case Converter
     </a>
 
-    <a class="card" href="#calculator">
-        <h3>Calculator</h3>
-        <p>Perform basic calculations.</p>
+    <a class="card" href="calculator.html">
+        Calculator
     </a>
 
-    <a class="card" href="#remove-extra-spaces">
-        <h3>Remove Extra Spaces</h3>
-        <p>Remove unnecessary spaces from text.</p>
+    <a class="card" href="remove-spaces.html">
+        Remove Extra Spaces
     </a>
 
     <a class="card" href="qr-generator.html">
         QR Code Generator
     </a>
 
-    <a class="card" href="#password-generator">
+    <a class="card" href="password-generator.html">
         Password Generator
     </a>
 
-    <a class="card" href="#tic-tac-toe">
+    <a class="card" href="tic-tac-toe.html">
         Tic-Tac-Toe Game
     </a>
 
-    <!-- New Text to Speech Card -->
-    <a class="card" href="#text-to-speech">
-        <h3>Text to Speech</h3>
-        <p>Listen to your written text.</p>
+    <a class="card" href="text-to-speech.html">
+        Text to Speech
     </a>
 
 </main>
 
-<section class="counter" id="word-counter">
-    <h2 id="wordCounterTitle">Word Counter</h2>
-
-    <textarea
-        id="inputText"
-        placeholder="Type or paste your text here..."
-        rows="8"
-    ></textarea>
-
-    <div class="results">
-        <p id="wordCount">Words: 0</p>
-        <p id="charCount">Characters: 0</p>
-    </div>
-
-    <button id="clearBtn">Clear Text</button>
-</section>
-
-<section class="converter" id="text-converter">
-    <h2>Text Converter</h2>
-
-    <textarea
-        id="converterText"
-        rows="6"
-        placeholder="Type or paste your text here..."
-    ></textarea>
-
-    <div class="converter-buttons">
-        <button id="upperBtn">UPPERCASE</button>
-        <button id="lowerBtn">lowercase</button>
-        <button id="copyBtn">Copy Text</button>
-    </div>
-
-    <p id="copyStatus" aria-live="polite"></p>
-</section>
-
-<section id="character-counter" class="tool-section">
-    <h2>Character Counter</h2>
-
-    <textarea
-        id="characterText"
-        rows="6"
-        placeholder="Type or paste your text here..."
-    ></textarea>
-
-    <p id="characterTotal">With spaces: 0</p>
-    <p id="characterNoSpaces">Without spaces: 0</p>
-</section>
-
-<section id="case-converter" class="counter">
-    <h2>Case Converter</h2>
-
-    <textarea
-        id="caseText"
-        placeholder="Enter your text here"
-        rows="5"
-    ></textarea>
-
-    <button onclick="toUpperCase()">UPPERCASE</button>
-    <button onclick="toLowerCase()">lowercase</button>
-    <button onclick="toTitleCase()">Title Case</button>
-</section>
-
-<section id="calculator" class="tool-section">
-    <h2>Calculator</h2>
-
-    <input
-        type="number"
-        id="num1"
-        placeholder="Enter first number"
-    >
-
-    <input
-        type="number"
-        id="num2"
-        placeholder="Enter second number"
-    >
-
-    <select id="operation">
-        <option value="+">Addition (+)</option>
-        <option value="-">Subtraction (-)</option>
-        <option value="*">Multiplication (*)</option>
-        <option value="/">Division (/)</option>
-    </select>
-
-    <button onclick="calculate()">Calculate</button>
-    <p id="calcResult">Result:</p>
-</section>
-
-<section id="remove-extra-spaces" class="tool-section">
-    <h2>Remove Extra Spaces</h2>
-
-    <textarea
-        id="spaceText"
-        rows="6"
-        placeholder="Type or paste your text here..."
-    ></textarea>
-
-    <button onclick="removeExtraSpaces()">Remove Spaces</button>
-    <p id="spaceResult"></p>
-</section>
-
-<section id="qr-generator" class="tool-section">
-    <h2>QR Code Generator</h2>
-
-    <textarea
-        id="qrText"
-        rows="4"
-        placeholder="Enter text or website link..."
-    ></textarea>
-
-    <button onclick="generateQR()">Generate QR Code</button>
-
-    <div id="qrResult"></div>
-
-    <button id="downloadQR" onclick="downloadQR()" hidden>
-        Download QR Code
-    </button>
-</section>
-
-<section id="password-generator" class="tool-section">
-    <h2>Password Generator</h2>
-
-    <label for="passwordLength">Password Length</label>
-
-    <input
-        type="number"
-        id="passwordLength"
-        min="8"
-        max="64"
-        value="16"
-    >
-
-    <button onclick="generatePassword()">
-        Generate Password
-    </button>
-
-    <p id="passwordResult"></p>
-</section>
-
-<section id="tic-tac-toe" class="tool-section">
-    <h2>Tic-Tac-Toe Game</h2>
-
-    <p id="gameStatus">Player X's turn</p>
-
-    <div id="gameBoard">
-        <button class="cell"></button>
-        <button class="cell"></button>
-        <button class="cell"></button>
-
-        <button class="cell"></button>
-        <button class="cell"></button>
-        <button class="cell"></button>
-
-        <button class="cell"></button>
-        <button class="cell"></button>
-        <button class="cell"></button>
-    </div>
-
-    <button id="resetGame">Restart Game</button>
-</section>
-
-<!-- New Text to Speech Tool -->
-<section id="text-to-speech" class="tool-section">
-    <h2>Text to Speech</h2>
-
-    <textarea
-        id="speechText"
-        rows="6"
-        placeholder="Type or paste your text here..."
-    ></textarea>
-
-    <label for="speechLanguage">Language</label>
-
-    <select id="speechLanguage">
-        <option value="en-US">English</option>
-        <option value="bn-BD">বাংলা</option>
-    </select>
-
-    <label for="speechRate">Reading Speed</label>
-
-    <select id="speechRate">
-        <option value="0.75">Slow</option>
-        <option value="1" selected>Normal</option>
-        <option value="1.25">Fast</option>
-    </select>
-
-    <div class="converter-buttons">
-        <button type="button" id="speechPlay">▶ Play</button>
-        <button type="button" id="speechPause">⏸ Pause</button>
-        <button type="button" id="speechStop">⏹ Stop</button>
-    </div>
-
-    <p id="speechStatus" aria-live="polite"></p>
-</section>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="script.js"></script>
 
 </body>
