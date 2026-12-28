@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EasyTools Unit Converter - Convert length, weight, temperature, area and volume easily.">
+<title>Unit Converter | EasyTools</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172033;
+    padding: 15px;
+    transition: .3s;
+}
+
+.container {
+    max-width: 750px;
+    margin: 25px auto;
+}
+
+header {
+    background: #2563eb;
+    color: white;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 14px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+select, input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 16px;
+    background: white;
+    color: #172033;
+    outline: none;
+}
+
+select:focus, input:focus {
+    border-color: #2563eb;
+}
+
+.unit-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.convert-btn {
+    background: #2563eb;
+    color: white;
+    width: 100%;
+}
+
+.convert-btn:hover {
+    background: #1d4ed8;
+}
+
+.reset-btn {
+    background: #64748b;
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.swap-btn {
+    background: #0f766e;
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.result {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 20px;
+    text-align: center;
+    display: none;
+}
+
+.result h3 {
+    color: #1d4ed8;
+    margin-bottom: 10px;
+}
+
+.result-value {
+    font-size: 25px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.error {
+    color: #dc2626;
+    margin-top: 12px;
+    text-align: center;
+    display: none;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark-mode .card {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background: #334155;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark-mode .result {
+    background: #172554;
+    border-color: #1e40af;
+}
+
+body.dark-mode .result h3 {
+    color: #93c5fd;
+}
+
+body.dark-mode .back-link {
+    color: #93c5fd;
+}
+
+body.dark-mode footer {
+    color: #94a3b8;
+}
+
+@media(max-width: 500px) {
+    .unit-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .card {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1 id="pageTitle">Unit Converter</h1>
+    <p id="pageSubtitle">Convert different units easily</p>
+</header>
+
+<div class="card">
+
+    <label id="categoryLabel">Select Category</label>
+    <select id="category">
+        <option value="length">Length</option>
+        <option value="weight">Weight</option>
+        <option value="temperature">Temperature</option>
+        <option value="area">Area</option>
+        <option value="volume">Volume</option>
+        <option value="time">Time</option>
+    </select>
+
+    <label id="valueLabel">Enter Value</label>
+    <input type="number" id="inputValue" placeholder="Enter a number" step="any">
+
+    <div class="unit-row">
+        <div>
+            <label id="fromLabel">From</label>
+            <select id="fromUnit"></select>
+        </div>
+
+        <div>
+            <label id="toLabel">To</label>
+            <select id="toUnit"></select>
+        </div>
+    </div>
+
+    <button class="swap-btn" id="swapBtn" type="button">⇄ Swap Units</button>
+    <button class="convert-btn" id="convertBtn" type="button">Convert</button>
+    <button class="reset-btn" id="resetBtn" type="button">Reset</button>
+
+    <div class="error" id="error"></div>
+
+    <div class="result" id="result">
+        <h3 id="resultTitle">Conversion Result</h3>
+        <div class="result-value" id="resultValue"></div>
+    </div>
+
+</div>
+
+<a href="index.html" class="back-link" id="backLink">← Back to Home</a>
+
+<footer>
+    © 2026 EasyTools. All Rights Reserved.
+</footer>
+
+</div>
+
+<script>
+// Language
+function isBangla() {
+    return localStorage.getItem("language") === "bn";
+}
+
+function translate(english, bangla) {
+    return isBangla() ? bangla : english;
+}
+
+// Conversion Units
+const units = {
+    length: {
+        meter: 1,
+        kilometer: 1000,
+        centimeter: 0.01,
+        millimeter: 0.001,
+        mile: 1609.344,
+        yard: 0.9144,
+        foot: 0.3048,
+        inch: 0.0254
+    },
+
+    weight: {
+        kilogram: 1,
+        gram: 0.001,
+        milligram: 0.000001,
+        pound: 0.45359237,
+        ounce: 0.028349523125,
+        ton: 1000
+    },
+
+    area: {
+        "Square Meter": 1,
+        "Square Kilometer": 1000000,
+        "Square Foot": 0.09290304,
+        "Square Inch": 0.00064516,
+        "Acre": 4046.8564224,
+        "Hectare": 10000
+    },
+
+    volume: {
+        Liter: 1,
+        Milliliter: 0.001,
+        "Cubic Meter": 1000,
+        "Cubic Centimeter": 0.001,
+        Gallon: 3.785411784,
+        Cup: 0.2365882365
+    },
+
+    time: {
+        Second: 1,
+        Minute: 60,
+        Hour: 3600,
+        Day: 86400,
+        Week: 604800,
+        Year: 31536000
+    }
+};
+
+const category = document.getElementById("category");
+const inputValue = document.getElementById("inputValue");
+const fromUnit = document.getElementById("fromUnit");
+const toUnit = document.getElementById("toUnit");
+const result = document.getElementById("result");
+const resultValue = document.getElementById("resultValue");
+const error = document.getElementById("error");
+
+// Unit names for display
+const banglaNames = {
+    meter: "মিটার",
+    kilometer: "কিলোমিটার",
+    centimeter: "সেন্টিমিটার",
+    millimeter: "মিলিমিটার",
+    mile: "মাইল",
+    yard: "গজ",
+    foot: "ফুট",
+    inch: "ইঞ্চি",
+    kilogram: "কিলোগ্রাম",
+    gram: "গ্রাম",
+    milligram: "মিলিগ্রাম",
+    pound: "পাউন্ড",
+    ounce: "আউন্স",
+    ton: "টন",
+    "Square Meter": "বর্গমিটার",
+    "Square Kilometer": "বর্গকিলোমিটার",
+    "Square Foot": "বর্গফুট",
+    "Square Inch": "বর্গইঞ্চি",
+    Acre: "একর",
+    Hectare: "হেক্টর",
+    Liter: "লিটার",
+    Milliliter: "মিলিলিটার",
+    "Cubic Meter": "ঘনমিটার",
+    "Cubic Centimeter": "ঘনসেন্টিমিটার",
+    Gallon: "গ্যালন",
+    Cup: "কাপ",
+    Second: "সেকেন্ড",
+    Minute: "মিনিট",
+    Hour: "ঘণ্টা",
+    Day: "দিন",
+    Week: "সপ্তাহ",
+    Year: "বছর",
+    Celsius: "সেলসিয়াস",
+    Fahrenheit: "ফারেনহাইট",
+    Kelvin: "কেলভিন"
+};
+
+function displayUnit(unit) {
+    return isBangla() ? (banglaNames[unit] || unit) : unit;
+}
+
+// Category change
+function updateUnits() {
+    const selected = category.value;
+
+    fromUnit.innerHTML = "";
+    toUnit.innerHTML = "";
+
+    let unitList = selected === "temperature"
+        ? ["Celsius", "Fahrenheit", "Kelvin"]
+        : Object.keys(units[selected]);
+
+    unitList.forEach((unit, index) => {
+        const option1 = document.createElement("option");
+        option1.value = unit;
+        option1.textContent = displayUnit(unit);
+
+        const option2 = document.createElement("option");
+        option2.value = unit;
+        option2.textContent = displayUnit(unit);
+
+        fromUnit.appendChild(option1);
+        toUnit.appendChild(option2);
+    });
+
+    if (unitList.length > 1) {
+        toUnit.selectedIndex = 1;
+    }
+
+    result.style.display = "none";
+    error.style.display = "none";
+}
+
+// Temperature conversion
+function convertTemperature(value, from, to) {
+    let celsius;
+
+    if (from === "Celsius") {
+        celsius = value;
+    } else if (from === "Fahrenheit") {
+        celsius = (value - 32) * 5 / 9;
+    } else {
+        celsius = value - 273.15;
+    }
+
+    if (to === "Celsius") return celsius;
+    if (to === "Fahrenheit") return (celsius * 9 / 5) + 32;
+    return celsius + 273.15;
+}
+
+// Convert
+function convert() {
+    const value = Number(inputValue.value);
+    const from = fromUnit.value;
+    const to = toUnit.value;
+    const selected = category.value;
+
+    error.style.display = "none";
+    result.style.display = "none";
+
+    if (inputValue.value.trim() === "" || !Number.isFinite(value)) {
+        error.textContent = translate(
+            "Please enter a valid number.",
+            "সঠিক একটি সংখ্যা লিখুন।"
+        );
+        error.style.display = "block";
+        return;
+    }
+
+    let answer;
+
+    if (selected === "temperature") {
+        answer = convertTemperature(value, from, to);
+    } else {
+        answer = value * units[selected][from] / units[selected][to];
+    }
+
+    if (!Number.isFinite(answer)) {
+        error.textContent = translate(
+            "Unable to convert this value.",
+            "এই মানটি রূপান্তর করা যাচ্ছে না।"
+        );
+        error.style.display = "block";
+        return;
+    }
+
+    const formatted = Number(answer.toFixed(10)).toLocaleString(
+        isBangla() ? "bn-BD" : "en-US",
+        { maximumFractionDigits: 10 }
+    );
+
+    resultValue.textContent =
+        formatted + " " + displayUnit(to);
+
+    result.style.display = "block";
+}
+
+// Swap Units
+function swapUnits() {
+    const temp = fromUnit.value;
+    fromUnit.value = toUnit.value;
+    toUnit.value = temp;
+    result.style.display = "none";
+    error.style.display = "none";
+}
+
+// Reset
+function resetConverter() {
+    inputValue.value = "";
+    category.value = "length";
+    updateUnits();
+    result.style.display = "none";
+    error.style.display = "none";
+}
+
+// Language Update
+function updateLanguage() {
+    document.getElementById("pageTitle").textContent =
+        translate("Unit Converter", "ইউনিট কনভার্টার");
+
+    document.getElementById("pageSubtitle").textContent =
+        translate("Convert different units easily", "সহজেই বিভিন্ন একক রূপান্তর করুন");
+
+    document.getElementById("categoryLabel").textContent =
+        translate("Select Category", "ক্যাটাগরি নির্বাচন করুন");
+
+    document.getElementById("valueLabel").textContent =
+        translate("Enter Value", "মান লিখুন");
+
+    document.getElementById("fromLabel").textContent =
+        translate("From", "যেখান থেকে");
+
+    document.getElementById("toLabel").textContent =
+        translate("To", "যেখানে");
+
+    document.getElementById("swapBtn").textContent =
+        translate("⇄ Swap Units", "⇄ একক পরিবর্তন");
+
+    document.getElementById("convertBtn").textContent =
+        translate("Convert", "রূপান্তর করুন");
+
+    document.getElementById("resetBtn").textContent =
+        translate("Reset", "রিসেট");
+
+    document.getElementById("resultTitle").textContent =
+        translate("Conversion Result", "রূপান্তরের ফলাফল");
+
+    document.getElementById("backLink").textContent =
+        translate("← Back to Home", "← হোমে ফিরে যান");
+
+    const categoryNames = {
+        length: ["Length", "দৈর্ঘ্য"],
+        weight: ["Weight", "ওজন"],
+        temperature: ["Temperature", "তাপমাত্রা"],
+        area: ["Area", "ক্ষেত্রফল"],
+        volume: ["Volume", "আয়তন"],
+        time: ["Time", "সময়"]
+    };
+
+    [...category.options].forEach(option => {
+        const names = categoryNames[option.value];
+        option.textContent = translate(names[0], names[1]);
+    });
+
+    updateUnits();
+}
+
+// Events
+category.addEventListener("change", updateUnits);
+document.getElementById("convertBtn").addEventListener("click", convert);
+document.getElementById("swapBtn").addEventListener("click", swapUnits);
+document.getElementById("resetBtn").addEventListener("click", resetConverter);
+
+inputValue.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        convert();
+    }
+});
+
+// Dark Mode
+function applyTheme() {
+    const theme = localStorage.getItem("theme");
+    document.body.classList.toggle("dark-mode", theme === "dark");
+}
+
+// Initial Setup
+updateLanguage();
+applyTheme();
+</script>
+
+</body>
+</html>
