@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Age Calculator | EasyTools</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="main-header">
+    <h2>EasyTools</h2>
+    <a href="index.html" class="card">Home</a>
+</header>
+
+<main class="tool-container">
+
+    <h1>🎂 Age Calculator</h1>
+    <p>Calculate your exact age.</p>
+
+    <label for="birthDate">Enter Your Date of Birth:</label>
+
+    <input
+        type="date"
+        id="birthDate"
+        max="2026-12-28"
+    >
+
+    <button type="button" id="calculateAge">
+        Calculate Age
+    </button>
+
+    <button type="button" id="clearAge">
+        Clear
+    </button>
+
+    <div id="ageResult" aria-live="polite"></div>
+
+</main>
+
+<script>
+const birthDate = document.getElementById("birthDate");
+const calculateBtn = document.getElementById("calculateAge");
+const clearBtn = document.getElementById("clearAge");
+const result = document.getElementById("ageResult");
+
+function calculateAge() {
+    if (!birthDate.value) {
+        result.textContent = "Please select your date of birth.";
+        return;
+    }
+
+    const today = new Date();
+    const dob = new Date(birthDate.value + "T00:00:00");
+
+    if (dob > today) {
+        result.textContent = "Birth date cannot be in the future.";
+        return;
+    }
+
+    let years = today.getFullYear() - dob.getFullYear();
+    let months = today.getMonth() - dob.getMonth();
+    let days = today.getDate() - dob.getDate();
+
+    if (days < 0) {
+        months--;
+        const previousMonthDays = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            0
+        ).getDate();
+
+        days += previousMonthDays;
+    }
+
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    result.textContent =
+        `Your Age: ${years} Years, ${months} Months, ${days} Days`;
+}
+
+function clearAge() {
+    birthDate.value = "";
+    result.textContent = "";
+}
+
+calculateBtn.addEventListener("click", calculateAge);
+clearBtn.addEventListener("click", clearAge);
+</script>
+
+</body>
+</html>
