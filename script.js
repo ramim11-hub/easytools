@@ -1,3 +1,4 @@
+
 // =========================
 // EasyTools - Language
 // =========================
@@ -19,8 +20,24 @@ const menuBtn = document.getElementById("menuBtn");
 const sideMenu = document.getElementById("sideMenu");
 
 if (menuBtn && sideMenu) {
-    menuBtn.addEventListener("click", function () {
-        sideMenu.classList.toggle("active");
+    sideMenu.classList.remove("active");
+    menuBtn.setAttribute("aria-expanded", "false");
+
+    menuBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const isOpen = sideMenu.classList.toggle("active");
+
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+        menuBtn.setAttribute(
+            "aria-label",
+            isOpen ? "Close menu" : "Open menu"
+        );
+    });
+
+    sideMenu.addEventListener("click", function (event) {
+        event.stopPropagation();
     });
 
     document.addEventListener("click", function (event) {
@@ -29,6 +46,16 @@ if (menuBtn && sideMenu) {
             !menuBtn.contains(event.target)
         ) {
             sideMenu.classList.remove("active");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.setAttribute("aria-label", "Open menu");
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            sideMenu.classList.remove("active");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.setAttribute("aria-label", "Open menu");
         }
     });
 }
