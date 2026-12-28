@@ -4,12 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Age Calculator | EasyTools</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header class="main-header">
@@ -19,16 +16,14 @@
 
 <main class="tool-container">
 
-    <h1>🎂 Age Calculator</h1>
-    <p>Calculate your exact age.</p>
+    <h1 id="pageTitle">🎂 Age Calculator</h1>
+    <p id="pageDescription">Calculate your exact age.</p>
 
-    <label for="birthDate">Enter Your Date of Birth:</label>
+    <label for="birthDate" id="dateLabel">
+        Enter Your Date of Birth:
+    </label>
 
-    <input
-        type="date"
-        id="birthDate"
-        max="2026-12-28"
-    >
+    <input type="date" id="birthDate">
 
     <button type="button" id="calculateAge">
         Calculate Age
@@ -44,30 +39,79 @@
 
 <script>
 const birthDate = document.getElementById("birthDate");
-const calculateBtn = document.getElementById("calculateAge");
-const clearBtn = document.getElementById("clearAge");
 const result = document.getElementById("ageResult");
+
+const isBangla = localStorage.getItem("language") === "bn";
+
+const translations = {
+    en: {
+        title: "🎂 Age Calculator",
+        description: "Calculate your exact age.",
+        date: "Enter Your Date of Birth:",
+        calculate: "Calculate Age",
+        clear: "Clear",
+        select: "Please select your date of birth.",
+        future: "Birth date cannot be in the future.",
+        age: (y, m, d) => `Your Age: ${y} Years, ${m} Months, ${d} Days`
+    },
+    bn: {
+        title: "🎂 বয়স ক্যালকুলেটর",
+        description: "আপনার সঠিক বয়স হিসাব করুন।",
+        date: "আপনার জন্ম তারিখ দিন:",
+        calculate: "বয়স হিসাব করুন",
+        clear: "মুছে ফেলুন",
+        select: "অনুগ্রহ করে জন্ম তারিখ নির্বাচন করুন।",
+        future: "ভবিষ্যতের তারিখ দেওয়া যাবে না।",
+        age: (y, m, d) => `আপনার বয়স: ${y} বছর, ${m} মাস, ${d} দিন`
+    }
+};
+
+const t = isBangla ? translations.bn : translations.en;
+
+document.getElementById("pageTitle").textContent = t.title;
+document.getElementById("pageDescription").textContent = t.description;
+document.getElementById("dateLabel").textContent = t.date;
+document.getElementById("calculateAge").textContent = t.calculate;
+document.getElementById("clearAge").textContent = t.clear;
+
+const today = new Date();
+
+function getLocalDateString(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+}
+
+birthDate.max = getLocalDateString(today);
 
 function calculateAge() {
     if (!birthDate.value) {
-        result.textContent = "Please select your date of birth.";
+        result.textContent = t.select;
         return;
     }
 
-    const today = new Date();
-    const dob = new Date(birthDate.value + "T00:00:00");
+    const [year, month, day] = birthDate.value.split("-").map(Number);
 
-    if (dob > today) {
-        result.textContent = "Birth date cannot be in the future.";
+    const dob = new Date(year, month - 1, day);
+
+    if (
+        dob.getFullYear() !== year ||
+        dob.getMonth() !== month - 1 ||
+        dob.getDate() !== day ||
+        dob > new Date(today.getFullYear(), today.getMonth(), today.getDate())
+    ) {
+        result.textContent = t.future;
         return;
     }
 
-    let years = today.getFullYear() - dob.getFullYear();
-    let months = today.getMonth() - dob.getMonth();
-    let days = today.getDate() - dob.getDate();
+    let years = today.getFullYear() - year;
+    let months = today.getMonth() - (month - 1);
+    let days = today.getDate() - day;
 
     if (days < 0) {
         months--;
+
         const previousMonthDays = new Date(
             today.getFullYear(),
             today.getMonth(),
@@ -82,8 +126,7 @@ function calculateAge() {
         months += 12;
     }
 
-    result.textContent =
-        `Your Age: ${years} Years, ${months} Months, ${days} Days`;
+    result.textContent = t.age(years, months, days);
 }
 
 function clearAge() {
@@ -91,8 +134,11 @@ function clearAge() {
     result.textContent = "";
 }
 
-calculateBtn.addEventListener("click", calculateAge);
-clearBtn.addEventListener("click", clearAge);
+document.getElementById("calculateAge")
+    .addEventListener("click", calculateAge);
+
+document.getElementById("clearAge")
+    .addEventListener("click", clearAge);
 </script>
 
 </body>
