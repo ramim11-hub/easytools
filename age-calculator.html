@@ -6,7 +6,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Age Calculator | EasyTools</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .age-inputs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .age-inputs input {
+            flex: 1;
+            min-width: 80px;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        #ageResult {
+            margin-top: 20px;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+    </style>
 </head>
+
 <body>
 
 <header class="main-header">
@@ -19,11 +45,18 @@
     <h1 id="pageTitle">🎂 Age Calculator</h1>
     <p id="pageDescription">Calculate your exact age.</p>
 
-    <label for="birthDate" id="dateLabel">
-        Enter Your Date of Birth:
-    </label>
+    <p id="dateLabel">Enter Your Date of Birth:</p>
 
-    <input type="date" id="birthDate">
+    <div class="age-inputs">
+        <input type="number" id="birthDay"
+            placeholder="Date" min="1" max="31">
+
+        <input type="number" id="birthMonth"
+            placeholder="Month" min="1" max="12">
+
+        <input type="number" id="birthYear"
+            placeholder="Year" min="1">
+    </div>
 
     <button type="button" id="calculateAge">
         Calculate Age
@@ -38,7 +71,9 @@
 </main>
 
 <script>
-const birthDate = document.getElementById("birthDate");
+const dayInput = document.getElementById("birthDay");
+const monthInput = document.getElementById("birthMonth");
+const yearInput = document.getElementById("birthYear");
 const result = document.getElementById("ageResult");
 
 const isBangla = localStorage.getItem("language") === "bn";
@@ -48,21 +83,30 @@ const translations = {
         title: "🎂 Age Calculator",
         description: "Calculate your exact age.",
         date: "Enter Your Date of Birth:",
+        day: "Date",
+        month: "Month",
+        year: "Year",
         calculate: "Calculate Age",
         clear: "Clear",
-        select: "Please select your date of birth.",
+        invalid: "Please enter a valid date, month and year.",
         future: "Birth date cannot be in the future.",
-        age: (y, m, d) => `Your Age: ${y} Years, ${m} Months, ${d} Days`
+        age: (y, m, d) =>
+            `Your Age: ${y} Years, ${m} Months, ${d} Days`
     },
+
     bn: {
         title: "🎂 বয়স ক্যালকুলেটর",
         description: "আপনার সঠিক বয়স হিসাব করুন।",
         date: "আপনার জন্ম তারিখ দিন:",
+        day: "তারিখ",
+        month: "মাস",
+        year: "বছর",
         calculate: "বয়স হিসাব করুন",
         clear: "মুছে ফেলুন",
-        select: "অনুগ্রহ করে জন্ম তারিখ নির্বাচন করুন।",
-        future: "ভবিষ্যতের তারিখ দেওয়া যাবে না।",
-        age: (y, m, d) => `আপনার বয়স: ${y} বছর, ${m} মাস, ${d} দিন`
+        invalid: "সঠিক তারিখ, মাস ও বছর দিন।",
+        future: "ভবিষ্যতের জন্ম তারিখ দেওয়া যাবে না।",
+        age: (y, m, d) =>
+            `আপনার বয়স: ${y} বছর, ${m} মাস, ${d} দিন`
     }
 };
 
@@ -71,36 +115,55 @@ const t = isBangla ? translations.bn : translations.en;
 document.getElementById("pageTitle").textContent = t.title;
 document.getElementById("pageDescription").textContent = t.description;
 document.getElementById("dateLabel").textContent = t.date;
+
+dayInput.placeholder = t.day;
+monthInput.placeholder = t.month;
+yearInput.placeholder = t.year;
+
 document.getElementById("calculateAge").textContent = t.calculate;
 document.getElementById("clearAge").textContent = t.clear;
 
-const today = new Date();
-
-function getLocalDateString(date) {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, "0");
-    const d = String(date.getDate()).padStart(2, "0");
-    return `${y}-${m}-${d}`;
-}
-
-birthDate.max = getLocalDateString(today);
-
 function calculateAge() {
-    if (!birthDate.value) {
-        result.textContent = t.select;
+    const day = Number(dayInput.value);
+    const month = Number(monthInput.value);
+    const year = Number(yearInput.value);
+
+    if (
+        !dayInput.value ||
+        !monthInput.value ||
+        !yearInput.value ||
+        !Number.isInteger(day) ||
+        !Number.isInteger(month) ||
+        !Number.isInteger(year) ||
+        day < 1 ||
+        month < 1 ||
+        month > 12 ||
+        year < 1
+    ) {
+        result.textContent = t.invalid;
         return;
     }
 
-    const [year, month, day] = birthDate.value.split("-").map(Number);
+    const today = new Date();
 
-    const dob = new Date(year, month - 1, day);
+    const birthDate = new Date(year, month - 1, day);
 
     if (
-        dob.getFullYear() !== year ||
-        dob.getMonth() !== month - 1 ||
-        dob.getDate() !== day ||
-        dob > new Date(today.getFullYear(), today.getMonth(), today.getDate())
+        birthDate.getFullYear() !== year ||
+        birthDate.getMonth() !== month - 1 ||
+        birthDate.getDate() !== day
     ) {
+        result.textContent = t.invalid;
+        return;
+    }
+
+    const todayDate = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
+    );
+
+    if (birthDate > todayDate) {
         result.textContent = t.future;
         return;
     }
@@ -130,7 +193,9 @@ function calculateAge() {
 }
 
 function clearAge() {
-    birthDate.value = "";
+    dayInput.value = "";
+    monthInput.value = "";
+    yearInput.value = "";
     result.textContent = "";
 }
 
