@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -27,6 +28,8 @@ body {
     line-height: 1.5;
 }
 
+/* Header */
+
 header {
     background: var(--primary);
     color: white;
@@ -52,6 +55,8 @@ header {
     box-shadow: none;
 }
 
+/* Side Menu */
+
 .side-menu {
     display: none;
     position: fixed;
@@ -65,7 +70,9 @@ header {
     box-shadow: 0 4px 15px #0002;
 }
 
-.side-menu.open {
+/* Supports both open and active classes */
+.side-menu.open,
+.side-menu.active {
     display: block;
 }
 
@@ -81,7 +88,7 @@ header {
     background: #334155;
 }
 
-/* Home page */
+/* Home Page */
 
 .hero {
     text-align: center;
@@ -129,7 +136,7 @@ header {
     margin-bottom: 8px;
 }
 
-/* Tool pages */
+/* Tool Pages */
 
 .counter,
 .converter,
@@ -467,7 +474,7 @@ body.dark-mode {
     background: #334155;
 }
 
-/* Mobile */
+/* Mobile Responsive */
 
 @media (max-width: 600px) {
     body {
