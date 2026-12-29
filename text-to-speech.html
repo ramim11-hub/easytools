@@ -1,11 +1,103 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>Text to Speech - EasyTools</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#004D40">
+
+    <title>Text to Speech | EasyTools</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .speech-container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 25px;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .speech-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #speechText {
+            width: 100%;
+            min-height: 150px;
+            padding: 14px;
+            margin-bottom: 18px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--page);
+            color: var(--text);
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        .speech-container label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        .speech-container select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--page);
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .speech-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .speech-buttons button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .speech-buttons button:hover {
+            background: var(--primary-hover);
+        }
+
+        .speech-buttons button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #speechStatus {
+            min-height: 25px;
+            margin-top: 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 15px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
 </head>
 
 <body>
@@ -29,8 +121,13 @@
     <h1>EasyTools</h1>
 </header>
 
-<section id="text-to-speech" class="tool-section">
-    <h2>Text to Speech</h2>
+<a href="index.html" class="back-link" id="backLink">
+    ← Back to Home
+</a>
+
+<main class="speech-container">
+
+    <h2 id="speechTitle">Text to Speech</h2>
 
     <textarea
         id="speechText"
@@ -38,33 +135,294 @@
         placeholder="Type or paste your text here..."
     ></textarea>
 
-    <label for="speechLanguage">Language</label>
+    <label for="speechLanguage" id="languageLabel">
+        Language
+    </label>
+
     <select id="speechLanguage">
         <option value="en-US">English</option>
         <option value="bn-BD">বাংলা</option>
     </select>
 
-    <label for="speechRate">Reading Speed</label>
+    <label for="speechRate" id="rateLabel">
+        Reading Speed
+    </label>
+
     <select id="speechRate">
         <option value="0.75">Slow</option>
         <option value="1" selected>Normal</option>
         <option value="1.25">Fast</option>
     </select>
 
-    <div class="converter-buttons">
+    <label for="speechVoice" id="voiceLabel">
+        Voice
+    </label>
+
+    <select id="speechVoice">
+        <option value="default">Default Voice</option>
+    </select>
+
+    <div class="speech-buttons">
         <button type="button" id="speechPlay">▶ Play</button>
         <button type="button" id="speechPause">⏸ Pause</button>
+        <button type="button" id="speechResume">▶ Resume</button>
         <button type="button" id="speechStop">⏹ Stop</button>
     </div>
 
     <p id="speechStatus" aria-live="polite"></p>
-</section>
 
-<div style="text-align: center; margin: 20px;">
-    <a class="card" href="index.html">← Home</a>
-</div>
+</main>
 
 <script src="script.js"></script>
 
+<script>
+(() => {
+    const textInput = document.getElementById("speechText");
+    const languageSelect = document.getElementById("speechLanguage");
+    const rateSelect = document.getElementById("speechRate");
+    const voiceSelect = document.getElementById("speechVoice");
+
+    const playBtn = document.getElementById("speechPlay");
+    const pauseBtn = document.getElementById("speechPause");
+    const resumeBtn = document.getElementById("speechResume");
+    const stopBtn = document.getElementById("speechStop");
+
+    const status = document.getElementById("speechStatus");
+
+    const bangla = localStorage.getItem("language") === "bn";
+
+    const speechSupported =
+        "speechSynthesis" in window &&
+        "SpeechSynthesisUtterance" in window;
+
+    let availableVoices = [];
+
+    document.getElementById("speechTitle").textContent =
+        bangla ? "টেক্সট টু স্পিচ" : "Text to Speech";
+
+    document.getElementById("backLink").textContent =
+        bangla ? "← হোমে ফিরে যান" : "← Back to Home";
+
+    document.getElementById("languageLabel").textContent =
+        bangla ? "ভাষা" : "Language";
+
+    document.getElementById("rateLabel").textContent =
+        bangla ? "পড়ার গতি" : "Reading Speed";
+
+    document.getElementById("voiceLabel").textContent =
+        bangla ? "কণ্ঠস্বর" : "Voice";
+
+    textInput.placeholder = bangla
+        ? "এখানে লেখা লিখুন অথবা পেস্ট করুন..."
+        : "Type or paste your text here...";
+
+    playBtn.textContent = bangla ? "▶ চালু করুন" : "▶ Play";
+    pauseBtn.textContent = bangla ? "⏸ বিরতি" : "⏸ Pause";
+    resumeBtn.textContent = bangla ? "▶ আবার চালু" : "▶ Resume";
+    stopBtn.textContent = bangla ? "⏹ বন্ধ করুন" : "⏹ Stop";
+
+    rateSelect.options[0].text = bangla ? "ধীরে" : "Slow";
+    rateSelect.options[1].text = bangla ? "স্বাভাবিক" : "Normal";
+    rateSelect.options[2].text = bangla ? "দ্রুত" : "Fast";
+
+    function showStatus(en, bn) {
+        status.textContent = bangla ? bn : en;
+    }
+
+    function loadVoices() {
+        if (!speechSupported) return;
+
+        availableVoices = window.speechSynthesis.getVoices();
+
+        const selectedLanguage = languageSelect.value.toLowerCase();
+
+        voiceSelect.innerHTML = "";
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "default";
+        defaultOption.textContent = bangla
+            ? "ডিফল্ট কণ্ঠস্বর"
+            : "Default Voice";
+
+        voiceSelect.appendChild(defaultOption);
+
+        const matchingVoices = availableVoices.filter(voice =>
+            voice.lang.toLowerCase().startsWith(
+                selectedLanguage.split("-")[0]
+            )
+        );
+
+        matchingVoices.forEach((voice, index) => {
+            const option = document.createElement("option");
+
+            option.value = String(availableVoices.indexOf(voice));
+            option.textContent = voice.name + " (" + voice.lang + ")";
+
+            voiceSelect.appendChild(option);
+        });
+
+        if (matchingVoices.length === 0) {
+            showStatus(
+                "No voice found for this language on your device.",
+                "আপনার ডিভাইসে এই ভাষার কোনো Voice পাওয়া যায়নি।"
+            );
+        }
+    }
+
+    function updateButtons() {
+        if (!speechSupported) return;
+
+        const speaking = window.speechSynthesis.speaking;
+        const paused = window.speechSynthesis.paused;
+
+        pauseBtn.disabled = !speaking || paused;
+        resumeBtn.disabled = !paused;
+        stopBtn.disabled = !speaking;
+    }
+
+    function playSpeech() {
+        if (!speechSupported) {
+            showStatus(
+                "Text-to-Speech is not supported by this browser.",
+                "আপনার ব্রাউজারে Text-to-Speech সমর্থিত নয়।"
+            );
+            return;
+        }
+
+        const text = textInput.value.trim();
+
+        if (!text) {
+            showStatus(
+                "Please enter some text first.",
+                "প্রথমে কিছু লেখা লিখুন।"
+            );
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+
+        utterance.lang = languageSelect.value;
+        utterance.rate = Number(rateSelect.value);
+
+        if (voiceSelect.value !== "default") {
+            const voice = availableVoices[
+                Number(voiceSelect.value)
+            ];
+
+            if (voice) {
+                utterance.voice = voice;
+            }
+        }
+
+        utterance.onstart = () => {
+            showStatus(
+                "Reading started...",
+                "পড়া শুরু হয়েছে..."
+            );
+            updateButtons();
+        };
+
+        utterance.onend = () => {
+            showStatus(
+                "Reading completed.",
+                "পড়া শেষ হয়েছে।"
+            );
+            updateButtons();
+        };
+
+        utterance.onerror = event => {
+            if (event.error === "canceled" ||
+                event.error === "interrupted") {
+                updateButtons();
+                return;
+            }
+
+            showStatus(
+                "Unable to read this text. Try another voice.",
+                "লেখাটি পড়া যাচ্ছে না। অন্য Voice চেষ্টা করুন।"
+            );
+
+            updateButtons();
+        };
+
+        window.speechSynthesis.speak(utterance);
+        updateButtons();
+    }
+
+    function pauseSpeech() {
+        if (speechSupported && window.speechSynthesis.speaking) {
+            window.speechSynthesis.pause();
+
+            showStatus(
+                "Reading paused.",
+                "পড়া বিরতি দেওয়া হয়েছে।"
+            );
+
+            updateButtons();
+        }
+    }
+
+    function resumeSpeech() {
+        if (speechSupported && window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+
+            showStatus(
+                "Reading resumed.",
+                "আবার পড়া শুরু হয়েছে।"
+            );
+
+            updateButtons();
+        }
+    }
+
+    function stopSpeech() {
+        if (speechSupported) {
+            window.speechSynthesis.cancel();
+
+            showStatus(
+                "Reading stopped.",
+                "পড়া বন্ধ করা হয়েছে।"
+            );
+
+            updateButtons();
+        }
+    }
+
+    languageSelect.addEventListener("change", () => {
+        if (speechSupported) {
+            window.speechSynthesis.cancel();
+        }
+
+        loadVoices();
+        updateButtons();
+    });
+
+    playBtn.addEventListener("click", playSpeech);
+    pauseBtn.addEventListener("click", pauseSpeech);
+    resumeBtn.addEventListener("click", resumeSpeech);
+    stopBtn.addEventListener("click", stopSpeech);
+
+    if (speechSupported) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+    } else {
+        [playBtn, pauseBtn, resumeBtn, stopBtn].forEach(button => {
+            button.disabled = true;
+        });
+
+        showStatus(
+            "Your browser does not support Text-to-Speech.",
+            "আপনার ব্রাউজারে Text-to-Speech কাজ করবে না।"
+        );
+    }
+
+    updateButtons();
+
+})();
+</script>
+
 </body>
 </html>
+```
