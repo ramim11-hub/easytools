@@ -1,4 +1,4 @@
-
+```javascript
 // =========================
 // EasyTools - Language
 // =========================
@@ -62,7 +62,7 @@ if (menuBtn && sideMenu) {
 
 
 // =========================
-// Dark Mode
+// Dark Mode - Deep Teal
 // =========================
 
 const themeToggle = document.getElementById("themeToggle");
@@ -75,21 +75,32 @@ function applyTheme(dark) {
         themeToggle.textContent = dark
             ? translate("Light Mode", "লাইট মোড")
             : translate("Dark Mode", "ডার্ক মোড");
+
+        themeToggle.setAttribute(
+            "aria-label",
+            dark ? "Switch to light mode" : "Switch to dark mode"
+        );
     }
 }
 
+// আগের Theme Settings পড়বে
 const savedTheme = localStorage.getItem("theme");
 const savedDarkMode = localStorage.getItem("darkMode");
 
-const darkEnabled = savedTheme
-    ? savedTheme === "dark"
-    : savedDarkMode === "true";
+let darkEnabled = false;
+
+if (savedTheme !== null) {
+    darkEnabled = savedTheme === "dark";
+} else if (savedDarkMode !== null) {
+    darkEnabled = savedDarkMode === "true";
+}
 
 applyTheme(darkEnabled);
 
+// Theme Toggle
 if (themeToggle) {
     themeToggle.addEventListener("click", function () {
-        const dark = !document.body.classList.contains("dark");
+        const dark = !document.body.classList.contains("dark-mode");
 
         localStorage.setItem("theme", dark ? "dark" : "light");
         localStorage.setItem("darkMode", String(dark));
@@ -748,3 +759,4 @@ if (speechPlay && speechText) {
         }
     }
 }
+```
