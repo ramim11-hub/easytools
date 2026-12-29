@@ -1,87 +1,196 @@
+```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#004D40">
+    <meta name="description" content="EasyTools usage history">
+
     <title>History - EasyTools</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .history-container {
+            max-width: 750px;
+            margin: 25px auto;
+        }
+
+        .history-item {
+            background: var(--page);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        #historyList {
+            margin-top: 18px;
+        }
+
+        .history-empty {
+            color: var(--muted);
+            padding: 15px 0;
+        }
+
+        #clearHistory {
+            margin-top: 18px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #clearHistory:hover {
+            opacity: 0.85;
+        }
+
+        .history-back {
+            display: inline-block;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
+
 <body>
 
-    <main class="tool-section">
-        <a href="index.html">← হোম পেজে ফিরে যাও</a>
+    <header class="main-header">
+        <a href="index.html" id="homeLink"
+           style="color:white;text-decoration:none;">
+            ← হোম পেজে ফিরে যাও
+        </a>
 
-        <h2>ব্যবহারের ইতিহাস</h2>
+        <h2 id="pageTitle">History</h2>
+    </header>
+
+    <main class="tool-section history-container">
+
+        <h2 id="historyTitle">ব্যবহারের ইতিহাস</h2>
 
         <div id="historyList"></div>
 
         <button id="clearHistory" type="button">
             ইতিহাস মুছে ফেলো
         </button>
+
     </main>
 
+    <script src="script.js"></script>
+
     <script>
-        const historyList = document.getElementById("historyList");
-        const clearHistory = document.getElementById("clearHistory");
+        (function () {
+            const bangla = localStorage.getItem("language") === "bn";
 
-        function showHistory() {
-            let history = [];
+            document.documentElement.lang = bangla ? "bn" : "en";
 
-            try {
-                history = JSON.parse(
-                    localStorage.getItem("easytoolsHistory") || "[]"
-                );
-            } catch (error) {
-                history = [];
-            }
+            document.title = bangla
+                ? "ইতিহাস - EasyTools"
+                : "History - EasyTools";
 
-            historyList.innerHTML = "";
+            document.getElementById("homeLink").textContent =
+                bangla ? "← হোম পেজে ফিরে যাও" : "← Back to Home";
 
-            if (!Array.isArray(history) || history.length === 0) {
-                historyList.textContent = "এখনো কোনো ইতিহাস নেই।";
-                clearHistory.style.display = "none";
-                return;
-            }
+            document.getElementById("pageTitle").textContent =
+                bangla ? "ইতিহাস" : "History";
 
-            clearHistory.style.display = "";
+            document.getElementById("historyTitle").textContent =
+                bangla ? "ব্যবহারের ইতিহাস" : "Usage History";
 
-            history.slice().reverse().forEach(function(item) {
-                const entry = document.createElement("div");
-                entry.className = "history-item";
+            const historyList = document.getElementById("historyList");
+            const clearHistory = document.getElementById("clearHistory");
 
-                if (typeof item === "string") {
-                    entry.textContent = item;
-                } else if (item && typeof item === "object") {
-                    const name = item.name || item.toolName ||
-                                 item.tool || item.id || "Tool";
+            clearHistory.textContent = bangla
+                ? "ইতিহাস মুছে ফেলো"
+                : "Clear History";
 
-                    const time = item.timestamp || item.time || item.date;
+            function showHistory() {
+                let history = [];
 
-                    entry.textContent = name;
-
-                    if (time) {
-                        const date = new Date(time);
-
-                        if (!isNaN(date.getTime())) {
-                            entry.textContent += " — " +
-                                date.toLocaleString("bn-BD");
-                        }
-                    }
+                try {
+                    history = JSON.parse(
+                        localStorage.getItem("easytoolsHistory") || "[]"
+                    );
+                } catch (error) {
+                    history = [];
                 }
 
-                historyList.appendChild(entry);
-            });
-        }
+                historyList.innerHTML = "";
 
-        clearHistory.addEventListener("click", function() {
-            if (confirm("সব ইতিহাস মুছে ফেলতে চাও?")) {
-                localStorage.removeItem("easytoolsHistory");
-                showHistory();
+                if (!Array.isArray(history) || history.length === 0) {
+                    const empty = document.createElement("p");
+                    empty.className = "history-empty";
+                    empty.textContent = bangla
+                        ? "এখনো কোনো ইতিহাস নেই।"
+                        : "No history available yet.";
+
+                    historyList.appendChild(empty);
+                    clearHistory.style.display = "none";
+                    return;
+                }
+
+                clearHistory.style.display = "";
+
+                history.slice().reverse().forEach(function (item) {
+                    const entry = document.createElement("div");
+                    entry.className = "history-item";
+
+                    if (typeof item === "string") {
+                        entry.textContent = item;
+                    } else if (item && typeof item === "object") {
+                        const name = item.name ||
+                                     item.toolName ||
+                                     item.tool ||
+                                     item.id ||
+                                     "Tool";
+
+                        const time = item.timestamp ||
+                                     item.time ||
+                                     item.date;
+
+                        entry.textContent = name;
+
+                        if (time) {
+                            const date = new Date(time);
+
+                            if (!isNaN(date.getTime())) {
+                                entry.textContent += " — " +
+                                    date.toLocaleString(
+                                        bangla ? "bn-BD" : "en-US"
+                                    );
+                            }
+                        }
+                    } else {
+                        return;
+                    }
+
+                    historyList.appendChild(entry);
+                });
             }
-        });
 
-        showHistory();
+            clearHistory.addEventListener("click", function () {
+                const message = bangla
+                    ? "সব ইতিহাস মুছে ফেলতে চাও?"
+                    : "Do you want to clear all history?";
+
+                if (confirm(message)) {
+                    localStorage.removeItem("easytoolsHistory");
+                    showHistory();
+                }
+            });
+
+            showHistory();
+        })();
     </script>
 
 </body>
 </html>
+```
