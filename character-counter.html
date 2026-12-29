@@ -1,18 +1,78 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#004D40">
+    <meta name="description" content="Count characters with and without spaces using EasyTools.">
+
     <title>Character Counter - EasyTools</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .character-counter {
+            max-width: 750px;
+            margin: 25px auto;
+            padding: 20px;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .character-counter textarea {
+            width: 100%;
+            min-height: 160px;
+            padding: 14px;
+            margin: 15px 0;
+            resize: vertical;
+            background: var(--page);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font: inherit;
+        }
+
+        .character-counter textarea::placeholder {
+            color: var(--muted);
+        }
+
+        .results {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .results p {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            background: var(--page);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .character-home {
+            text-align: center;
+            margin: 20px;
+        }
+    </style>
 </head>
 
 <body>
 
 <header class="main-header">
     <h2>EasyTools</h2>
-    <button id="menuBtn" class="menu-btn" type="button">☰</button>
+
+    <button id="menuBtn" class="menu-btn" type="button"
+            aria-label="Open menu" aria-expanded="false">☰</button>
 </header>
 
 <nav id="sideMenu" class="side-menu">
@@ -23,31 +83,86 @@
     <a id="menuAbout" href="about.html">About EasyTools</a>
 </nav>
 
-<header>
+<header class="page-header">
     <button id="themeToggle" type="button">Dark Mode</button>
     <h1>EasyTools</h1>
 </header>
 
-<section id="character-counter" class="tool-section">
-    <h2>Character Counter</h2>
+<main>
 
-    <textarea
-        id="characterText"
-        rows="6"
-        placeholder="Type or paste your text here..."
-    ></textarea>
+    <section id="character-counter" class="tool-section character-counter">
 
-    <div class="results" aria-live="polite">
-        <p id="characterTotal">With spaces: 0</p>
-        <p id="characterNoSpaces">Without spaces: 0</p>
+        <h2 id="characterTitle">Character Counter</h2>
+
+        <textarea
+            id="characterText"
+            rows="6"
+            placeholder="Type or paste your text here..."
+        ></textarea>
+
+        <div class="results" aria-live="polite">
+            <p id="characterTotal">With spaces: 0</p>
+            <p id="characterNoSpaces">Without spaces: 0</p>
+        </div>
+
+    </section>
+
+    <div class="character-home">
+        <a class="card" id="homeButton" href="index.html">← Home</a>
     </div>
-</section>
 
-<div style="text-align: center; margin: 20px;">
-    <a class="card" href="index.html">← Home</a>
-</div>
+</main>
 
 <script src="script.js"></script>
 
+<script>
+(function () {
+    const bangla = localStorage.getItem("language") === "bn";
+
+    const text = document.getElementById("characterText");
+    const total = document.getElementById("characterTotal");
+    const noSpaces = document.getElementById("characterNoSpaces");
+
+    document.documentElement.lang = bangla ? "bn" : "en";
+
+    document.title = bangla
+        ? "অক্ষর গণনা - EasyTools"
+        : "Character Counter - EasyTools";
+
+    document.getElementById("characterTitle").textContent =
+        bangla ? "অক্ষর গণনা" : "Character Counter";
+
+    text.placeholder = bangla
+        ? "এখানে লেখা লিখুন অথবা পেস্ট করুন..."
+        : "Type or paste your text here...";
+
+    document.getElementById("homeButton").textContent =
+        bangla ? "← হোম" : "← Home";
+
+    function updateCount() {
+        const value = text.value;
+
+        const withSpaces = Array.from(value).length;
+
+        const withoutSpaces = Array.from(
+            value.replace(/\s/gu, "")
+        ).length;
+
+        total.textContent = bangla
+            ? "স্পেসসহ অক্ষর: " + withSpaces
+            : "With spaces: " + withSpaces;
+
+        noSpaces.textContent = bangla
+            ? "স্পেস ছাড়া অক্ষর: " + withoutSpaces
+            : "Without spaces: " + withoutSpaces;
+    }
+
+    text.addEventListener("input", updateCount);
+
+    updateCount();
+})();
+</script>
+
 </body>
 </html>
+```
