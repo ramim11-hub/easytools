@@ -1,18 +1,83 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#004D40">
+    <meta name="description" content="Remove extra spaces from text easily with EasyTools.">
+
     <title>Remove Extra Spaces - EasyTools</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .space-tool {
+            max-width: 750px;
+            margin: 25px auto;
+            padding: 20px;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .space-tool textarea {
+            width: 100%;
+            min-height: 160px;
+            padding: 14px;
+            margin: 15px 0;
+            resize: vertical;
+            background: var(--page);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font: inherit;
+        }
+
+        .space-tool textarea::placeholder {
+            color: var(--muted);
+        }
+
+        .space-tool button {
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .space-tool button:hover {
+            background: var(--primary-hover);
+        }
+
+        #spaceResult {
+            margin-top: 15px;
+            padding: 12px;
+            min-height: 20px;
+            background: var(--page);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .space-home {
+            text-align: center;
+            margin: 20px;
+        }
+    </style>
 </head>
 
 <body>
 
 <header class="main-header">
     <h2>EasyTools</h2>
-    <button id="menuBtn" class="menu-btn" type="button">☰</button>
+
+    <button id="menuBtn" class="menu-btn" type="button"
+            aria-label="Open menu" aria-expanded="false">☰</button>
 </header>
 
 <nav id="sideMenu" class="side-menu">
@@ -23,32 +88,92 @@
     <a id="menuAbout" href="about.html">About EasyTools</a>
 </nav>
 
-<header>
+<header class="page-header">
     <button id="themeToggle" type="button">Dark Mode</button>
     <h1>EasyTools</h1>
 </header>
 
-<section id="remove-extra-spaces" class="tool-section">
-    <h2>Remove Extra Spaces</h2>
+<main>
 
-    <textarea
-        id="spaceText"
-        rows="6"
-        placeholder="Type or paste your text here..."
-    ></textarea>
+    <section id="remove-extra-spaces" class="tool-section space-tool">
 
-    <button type="button" onclick="removeExtraSpaces()">
-        Remove Spaces
-    </button>
+        <h2 id="spaceTitle">Remove Extra Spaces</h2>
 
-    <p id="spaceResult" aria-live="polite"></p>
-</section>
+        <textarea
+            id="spaceText"
+            rows="6"
+            placeholder="Type or paste your text here..."
+        ></textarea>
 
-<div style="text-align: center; margin: 20px;">
-    <a class="card" href="index.html">← Home</a>
-</div>
+        <button type="button" id="removeSpacesBtn">
+            Remove Spaces
+        </button>
+
+        <p id="spaceResult" aria-live="polite"></p>
+
+    </section>
+
+    <div class="space-home">
+        <a class="card" id="homeButton" href="index.html">← Home</a>
+    </div>
+
+</main>
 
 <script src="script.js"></script>
 
+<script>
+(function () {
+    const bangla = localStorage.getItem("language") === "bn";
+
+    const text = document.getElementById("spaceText");
+    const result = document.getElementById("spaceResult");
+    const removeBtn = document.getElementById("removeSpacesBtn");
+
+    document.documentElement.lang = bangla ? "bn" : "en";
+
+    document.title = bangla
+        ? "অতিরিক্ত স্পেস সরান - EasyTools"
+        : "Remove Extra Spaces - EasyTools";
+
+    document.getElementById("spaceTitle").textContent =
+        bangla ? "অতিরিক্ত স্পেস সরান" : "Remove Extra Spaces";
+
+    text.placeholder = bangla
+        ? "এখানে লেখা লিখুন অথবা পেস্ট করুন..."
+        : "Type or paste your text here...";
+
+    removeBtn.textContent = bangla
+        ? "অতিরিক্ত স্পেস সরান"
+        : "Remove Spaces";
+
+    document.getElementById("homeButton").textContent =
+        bangla ? "← হোম" : "← Home";
+
+    function removeExtraSpaces() {
+        if (!text.value.trim()) {
+            result.textContent = bangla
+                ? "আগে কিছু লেখা লিখুন!"
+                : "Please enter some text first!";
+            return;
+        }
+
+        const cleaned = text.value
+            .replace(/[^\S\r\n]+/gu, " ")
+            .replace(/ *\n */gu, "\n")
+            .replace(/\n{3,}/gu, "\n\n")
+            .trim();
+
+        text.value = cleaned;
+
+        result.textContent = bangla
+            ? "অতিরিক্ত স্পেস সরানো হয়েছে!"
+            : "Extra spaces removed successfully!";
+    }
+
+    removeBtn.addEventListener("click", removeExtraSpaces);
+})();
+</script>
+
 </body>
 </html>
+```
