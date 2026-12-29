@@ -1,189 +1,177 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#004D40">
+    <meta name="description" content="Learn more about EasyTools and the free online tools available on our website.">
+
     <title>About EasyTools</title>
 
+    <link rel="stylesheet" href="style.css">
+
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        .about-container {
+            max-width: 700px;
+            margin: 25px auto;
+            padding: 10px;
         }
 
-        :root {
-            --bg: #f3f5f9;
-            --card: #ffffff;
-            --text: #182033;
-            --muted: #64748b;
-            --border: #dbe2ea;
-            --accent: #2563eb;
-        }
-
-        body.dark {
-            --bg: #111827;
-            --card: #1f2937;
-            --text: #f3f4f6;
-            --muted: #b4bfce;
-            --border: #374151;
-            --accent: #60a5fa;
-        }
-
-        body {
-            background: var(--bg);
+        .about-card {
+            background: var(--surface);
             color: var(--text);
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .back {
-            display: inline-block;
-            color: var(--accent);
-            text-decoration: none;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-
-        .card {
-            background: var(--card);
             border: 1px solid var(--border);
             border-radius: 18px;
             padding: 24px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
-        .intro {
+        .about-intro {
             text-align: center;
         }
 
-        .logo {
+        .about-logo {
             display: grid;
             place-items: center;
             width: 64px;
             height: 64px;
             margin: 0 auto 14px;
             border-radius: 18px;
-            background: #2563eb;
+            background: var(--primary);
             color: white;
             font-size: 28px;
             font-weight: bold;
         }
 
-        h1 {
-            font-size: 30px;
-            margin-bottom: 8px;
+        .about-card h1 {
+            margin-bottom: 12px;
         }
 
-        h2 {
-            font-size: 20px;
+        .about-card h2 {
             margin-bottom: 14px;
         }
 
-        p {
+        .about-card p {
             color: var(--muted);
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
-        .version {
+        .about-version {
             display: inline-block;
-            margin-top: 12px;
-            padding: 6px 14px;
+            margin-top: 14px;
+            padding: 7px 14px;
             border-radius: 20px;
-            background: var(--bg);
-            color: var(--accent);
+            background: var(--page);
+            color: var(--primary);
             font-size: 14px;
         }
 
-        ul {
+        .about-tools {
             list-style: none;
+            padding: 0;
         }
 
-        li {
+        .about-tools li {
             padding: 12px 0;
             border-bottom: 1px solid var(--border);
+            color: var(--text);
         }
 
-        li:last-child {
+        .about-tools li:last-child {
             border-bottom: none;
+        }
+
+        .about-back {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
         }
     </style>
 </head>
 
 <body>
-    <main class="container">
-        <a href="index.html" class="back" id="back">
+
+    <header class="main-header">
+        <a href="index.html" id="back" style="color:white;text-decoration:none;">
             ← Back to Home
         </a>
+        <h2>EasyTools</h2>
+    </header>
 
-        <section class="card intro">
-            <div class="logo">ET</div>
+    <main class="about-container">
+
+        <section class="about-card about-intro">
+            <div class="about-logo">ET</div>
+
             <h1>EasyTools</h1>
-            <p id="description"></p>
-            <span class="version">Version 1.0</span>
+
+            <p id="description">
+                An online toolbox designed to make everyday tasks easier.
+            </p>
+
+            <span class="about-version">Version 1.0</span>
         </section>
 
-        <section class="card">
-            <h2 id="toolsTitle"></h2>
-            <ul id="toolsList"></ul>
+        <section class="about-card">
+            <h2 id="toolsTitle">Available Tools</h2>
+
+            <ul class="about-tools" id="toolsList"></ul>
         </section>
+
     </main>
 
+    <script src="script.js"></script>
+
     <script>
-        const isBangla =
-            localStorage.getItem("language") === "bn";
+        (function () {
+            const bangla = localStorage.getItem("language") === "bn";
 
-        document.documentElement.lang =
-            isBangla ? "bn" : "en";
+            document.documentElement.lang = bangla ? "bn" : "en";
 
-        const savedTheme = localStorage.getItem("theme");
-        const darkMode = localStorage.getItem("darkMode");
+            document.title = bangla
+                ? "EasyTools সম্পর্কে"
+                : "About EasyTools";
 
-        if (savedTheme === "dark" || darkMode === "true") {
-            document.body.classList.add("dark");
-        }
+            document.getElementById("back").textContent =
+                bangla ? "← হোমে ফিরে যাও" : "← Back to Home";
 
-        document.title = isBangla
-            ? "EasyTools সম্পর্কে"
-            : "About EasyTools";
+            document.getElementById("description").textContent =
+                bangla
+                    ? "দৈনন্দিন কাজ সহজ করার জন্য তৈরি একটি অনলাইন টুলবক্স।"
+                    : "An online toolbox designed to make everyday tasks easier.";
 
-        document.getElementById("back").textContent =
-            isBangla ? "← হোমে ফিরে যাও" : "← Back to Home";
+            document.getElementById("toolsTitle").textContent =
+                bangla ? "আমাদের টুলস" : "Available Tools";
 
-        document.getElementById("description").textContent =
-            isBangla
-                ? "দৈনন্দিন কাজ সহজ করার জন্য তৈরি একটি অনলাইন টুলবক্স।"
-                : "An online toolbox designed to make everyday tasks easier.";
+            const tools = [
+                ["Word Counter", "শব্দ গণনা"],
+                ["Character Counter", "অক্ষর গণনা"],
+                ["Text Converter", "টেক্সট কনভার্টার"],
+                ["Case Converter", "কেস কনভার্টার"],
+                ["Calculator", "ক্যালকুলেটর"],
+                ["Remove Extra Spaces", "অতিরিক্ত স্পেস মুছুন"],
+                ["QR Code Generator", "কিউআর কোড জেনারেটর"],
+                ["Password Generator", "পাসওয়ার্ড জেনারেটর"],
+                ["Tic-Tac-Toe", "টিক-ট্যাক-টো"],
+                ["Text to Speech", "টেক্সট থেকে ভয়েস"],
+                ["Age Calculator", "বয়স ক্যালকুলেটর"],
+                ["Cricket Game", "ক্রিকেট গেম"]
+            ];
 
-        document.getElementById("toolsTitle").textContent =
-            isBangla ? "আমাদের টুলস" : "Available Tools";
+            const list = document.getElementById("toolsList");
 
-        const tools = [
-            ["Word Counter", "শব্দ গণনা"],
-            ["Character Counter", "অক্ষর গণনা"],
-            ["Text Converter", "টেক্সট কনভার্টার"],
-            ["Case Converter", "কেস কনভার্টার"],
-            ["Calculator", "ক্যালকুলেটর"],
-            ["Remove Extra Spaces", "অতিরিক্ত স্পেস মুছুন"],
-            ["QR Code Generator", "কিউআর কোড জেনারেটর"],
-            ["Password Generator", "পাসওয়ার্ড জেনারেটর"],
-            ["Tic-Tac-Toe", "টিক-ট্যাক-টো"]
-        ];
-
-        const list = document.getElementById("toolsList");
-
-        tools.forEach(tool => {
-            const li = document.createElement("li");
-            li.textContent = tool[isBangla ? 1 : 0];
-            list.appendChild(li);
-        });
+            tools.forEach(function (tool) {
+                const li = document.createElement("li");
+                li.textContent = tool[bangla ? 1 : 0];
+                list.appendChild(li);
+            });
+        })();
     </script>
+
 </body>
 </html>
+```
