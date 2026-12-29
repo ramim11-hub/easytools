@@ -1,18 +1,81 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#004D40">
+    <meta name="description" content="Free online calculator for addition, subtraction, multiplication and division.">
+
     <title>Calculator - EasyTools</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .calculator-box {
+            max-width: 550px;
+            margin: 25px auto;
+            padding: 22px;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .calculator-box input,
+        .calculator-box select {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            background: var(--page);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .calculator-box button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .calculator-box button:hover {
+            background: var(--primary-hover);
+        }
+
+        #calcResult {
+            margin-top: 20px;
+            padding: 15px;
+            background: var(--page);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .calculator-home {
+            text-align: center;
+            margin: 20px;
+        }
+    </style>
 </head>
 
 <body>
 
 <header class="main-header">
     <h2>EasyTools</h2>
-    <button id="menuBtn" class="menu-btn" type="button">☰</button>
+
+    <button id="menuBtn" class="menu-btn" type="button"
+            aria-label="Open menu" aria-expanded="false">☰</button>
 </header>
 
 <nav id="sideMenu" class="side-menu">
@@ -23,45 +86,166 @@
     <a id="menuAbout" href="about.html">About EasyTools</a>
 </nav>
 
-<header>
+<header class="page-header">
     <button id="themeToggle" type="button">Dark Mode</button>
     <h1>EasyTools</h1>
 </header>
 
-<section id="calculator" class="tool-section">
-    <h2>Calculator</h2>
+<main>
 
-    <input
-        type="number"
-        id="num1"
-        placeholder="Enter first number"
-    >
+    <section id="calculator" class="tool-section calculator-box">
 
-    <input
-        type="number"
-        id="num2"
-        placeholder="Enter second number"
-    >
+        <h2 id="calculatorTitle">Calculator</h2>
 
-    <select id="operation">
-        <option value="+">Addition (+)</option>
-        <option value="-">Subtraction (-)</option>
-        <option value="*">Multiplication (*)</option>
-        <option value="/">Division (/)</option>
-    </select>
+        <input
+            type="number"
+            id="num1"
+            step="any"
+            placeholder="Enter first number"
+        >
 
-    <button type="button" onclick="calculate()">
-        Calculate
-    </button>
+        <input
+            type="number"
+            id="num2"
+            step="any"
+            placeholder="Enter second number"
+        >
 
-    <p id="calcResult" aria-live="polite">Result:</p>
-</section>
+        <select id="operation">
+            <option value="+">Addition (+)</option>
+            <option value="-">Subtraction (-)</option>
+            <option value="*">Multiplication (*)</option>
+            <option value="/">Division (/)</option>
+        </select>
 
-<div style="text-align: center; margin: 20px;">
-    <a class="card" href="index.html">← Home</a>
-</div>
+        <button type="button" id="calculateBtn">
+            Calculate
+        </button>
+
+        <p id="calcResult" aria-live="polite">Result:</p>
+
+    </section>
+
+    <div class="calculator-home">
+        <a class="card" id="homeButton" href="index.html">← Home</a>
+    </div>
+
+</main>
 
 <script src="script.js"></script>
 
+<script>
+(function () {
+    const bangla = localStorage.getItem("language") === "bn";
+
+    const num1 = document.getElementById("num1");
+    const num2 = document.getElementById("num2");
+    const operation = document.getElementById("operation");
+    const result = document.getElementById("calcResult");
+    const calculateBtn = document.getElementById("calculateBtn");
+
+    document.documentElement.lang = bangla ? "bn" : "en";
+
+    document.title = bangla
+        ? "ক্যালকুলেটর - EasyTools"
+        : "Calculator - EasyTools";
+
+    document.getElementById("calculatorTitle").textContent =
+        bangla ? "ক্যালকুলেটর" : "Calculator";
+
+    num1.placeholder = bangla
+        ? "প্রথম সংখ্যা লিখুন"
+        : "Enter first number";
+
+    num2.placeholder = bangla
+        ? "দ্বিতীয় সংখ্যা লিখুন"
+        : "Enter second number";
+
+    operation.options[0].textContent =
+        bangla ? "যোগ (+)" : "Addition (+)";
+
+    operation.options[1].textContent =
+        bangla ? "বিয়োগ (-)" : "Subtraction (-)";
+
+    operation.options[2].textContent =
+        bangla ? "গুণ (*)" : "Multiplication (*)";
+
+    operation.options[3].textContent =
+        bangla ? "ভাগ (/)" : "Division (/)";
+
+    calculateBtn.textContent =
+        bangla ? "হিসাব করুন" : "Calculate";
+
+    document.getElementById("homeButton").textContent =
+        bangla ? "← হোম" : "← Home";
+
+    function calculate() {
+        const a = num1.value.trim();
+        const b = num2.value.trim();
+
+        if (a === "" || b === "") {
+            result.textContent = bangla
+                ? "দয়া করে দুটি সংখ্যাই লিখুন।"
+                : "Please enter both numbers.";
+            return;
+        }
+
+        const first = Number(a);
+        const second = Number(b);
+
+        if (!Number.isFinite(first) || !Number.isFinite(second)) {
+            result.textContent = bangla
+                ? "সঠিক সংখ্যা লিখুন।"
+                : "Please enter valid numbers.";
+            return;
+        }
+
+        let answer;
+
+        switch (operation.value) {
+            case "+":
+                answer = first + second;
+                break;
+
+            case "-":
+                answer = first - second;
+                break;
+
+            case "*":
+                answer = first * second;
+                break;
+
+            case "/":
+                if (second === 0) {
+                    result.textContent = bangla
+                        ? "শূন্য দিয়ে ভাগ করা যায় না।"
+                        : "Cannot divide by zero.";
+                    return;
+                }
+
+                answer = first / second;
+                break;
+
+            default:
+                return;
+        }
+
+        result.textContent = (bangla ? "ফলাফল: " : "Result: ") +
+            Number(answer.toPrecision(12)).toString();
+    }
+
+    calculateBtn.addEventListener("click", calculate);
+
+    [num1, num2].forEach(function (input) {
+        input.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                calculate();
+            }
+        });
+    });
+})();
+</script>
+
 </body>
 </html>
+```
