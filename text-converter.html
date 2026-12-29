@@ -1,18 +1,86 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#004D40">
+    <meta name="description" content="Convert text to uppercase, lowercase and title case with EasyTools.">
+
     <title>Text Converter - EasyTools</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .converter {
+            max-width: 750px;
+            margin: 25px auto;
+            padding: 20px;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .converter textarea {
+            width: 100%;
+            min-height: 160px;
+            padding: 14px;
+            margin: 15px 0;
+            resize: vertical;
+            background: var(--page);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font: inherit;
+        }
+
+        .converter textarea::placeholder {
+            color: var(--muted);
+        }
+
+        .converter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .converter-buttons button {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+        }
+
+        .converter-buttons button:hover {
+            background: var(--primary-hover);
+        }
+
+        #copyStatus {
+            margin-top: 15px;
+            color: var(--success);
+            min-height: 22px;
+        }
+
+        .converter-home {
+            text-align: center;
+            margin: 20px;
+        }
+    </style>
 </head>
 
 <body>
 
 <header class="main-header">
     <h2>EasyTools</h2>
-    <button id="menuBtn" class="menu-btn" type="button">☰</button>
+    <button id="menuBtn" class="menu-btn" type="button"
+            aria-label="Open menu" aria-expanded="false">☰</button>
 </header>
 
 <nav id="sideMenu" class="side-menu">
@@ -23,34 +91,129 @@
     <a id="menuAbout" href="about.html">About EasyTools</a>
 </nav>
 
-<header>
+<header class="page-header">
     <button id="themeToggle" type="button">Dark Mode</button>
     <h1>EasyTools</h1>
 </header>
 
-<section class="converter" id="text-converter">
-    <h2>Text Converter</h2>
+<main>
 
-    <textarea
-        id="converterText"
-        rows="6"
-        placeholder="Type or paste your text here..."
-    ></textarea>
+    <section class="converter" id="text-converter">
 
-    <div class="converter-buttons">
-        <button id="upperBtn" type="button">UPPERCASE</button>
-        <button id="lowerBtn" type="button">lowercase</button>
-        <button id="copyBtn" type="button">Copy Text</button>
+        <h2 id="converterTitle">Text Converter</h2>
+
+        <textarea
+            id="converterText"
+            rows="6"
+            placeholder="Type or paste your text here..."
+        ></textarea>
+
+        <div class="converter-buttons">
+            <button id="upperBtn" type="button">UPPERCASE</button>
+            <button id="lowerBtn" type="button">lowercase</button>
+            <button id="titleBtn" type="button">Title Case</button>
+            <button id="copyBtn" type="button">Copy Text</button>
+        </div>
+
+        <p id="copyStatus" aria-live="polite"></p>
+
+    </section>
+
+    <div class="converter-home">
+        <a class="card" id="homeButton" href="index.html">← Home</a>
     </div>
 
-    <p id="copyStatus" aria-live="polite"></p>
-</section>
-
-<div style="text-align: center; margin: 20px;">
-    <a class="card" href="index.html">← Home</a>
-</div>
+</main>
 
 <script src="script.js"></script>
 
+<script>
+(function () {
+    const bangla = localStorage.getItem("language") === "bn";
+
+    const text = document.getElementById("converterText");
+    const upperBtn = document.getElementById("upperBtn");
+    const lowerBtn = document.getElementById("lowerBtn");
+    const titleBtn = document.getElementById("titleBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const copyStatus = document.getElementById("copyStatus");
+
+    document.documentElement.lang = bangla ? "bn" : "en";
+
+    document.title = bangla
+        ? "টেক্সট কনভার্টার - EasyTools"
+        : "Text Converter - EasyTools";
+
+    document.getElementById("converterTitle").textContent =
+        bangla ? "টেক্সট কনভার্টার" : "Text Converter";
+
+    text.placeholder = bangla
+        ? "এখানে লেখা লিখুন অথবা পেস্ট করুন..."
+        : "Type or paste your text here...";
+
+    upperBtn.textContent = "UPPERCASE";
+    lowerBtn.textContent = "lowercase";
+
+    titleBtn.textContent = bangla
+        ? "Title Case"
+        : "Title Case";
+
+    copyBtn.textContent = bangla
+        ? "লেখা কপি করুন"
+        : "Copy Text";
+
+    document.getElementById("homeButton").textContent =
+        bangla ? "← হোম" : "← Home";
+
+    upperBtn.addEventListener("click", function () {
+        text.value = text.value.toUpperCase();
+        copyStatus.textContent = "";
+    });
+
+    lowerBtn.addEventListener("click", function () {
+        text.value = text.value.toLowerCase();
+        copyStatus.textContent = "";
+    });
+
+    titleBtn.addEventListener("click", function () {
+        text.value = text.value.toLowerCase().replace(
+            /(^|[\s.!?])([a-z])/g,
+            function (match, separator, letter) {
+                return separator + letter.toUpperCase();
+            }
+        );
+
+        copyStatus.textContent = "";
+    });
+
+    copyBtn.addEventListener("click", async function () {
+        if (!text.value) {
+            copyStatus.textContent = bangla
+                ? "আগে কিছু লেখা লিখুন!"
+                : "Please enter some text first!";
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(text.value);
+
+            copyStatus.textContent = bangla
+                ? "লেখা কপি হয়েছে!"
+                : "Text copied successfully!";
+        } catch (error) {
+            text.focus();
+            text.select();
+
+            const copied = document.execCommand("copy");
+
+            copyStatus.textContent = copied
+                ? (bangla ? "লেখা কপি হয়েছে!" : "Text copied successfully!")
+                : (bangla ? "কপি করা যায়নি। লেখাটি সিলেক্ট করে কপি করুন।" : "Copy failed. Select and copy the text manually.");
+        }
+    });
+})();
+</script>
+
 </body>
 </html>
+```
