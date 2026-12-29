@@ -1,35 +1,64 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#004D40">
+
+    <meta name="description" content="EasyTools Settings - Change your website theme and language.">
+
     <title>Settings | EasyTools</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+    <!-- Header -->
     <header class="main-header">
-        <a id="homeLink" href="index.html" style="color: white; text-decoration: none;">← Home</a>
+
+        <a id="homeLink"
+           href="index.html"
+           style="color:white;text-decoration:none;">
+            ← Home
+        </a>
+
         <h2 id="settingsTitle">Settings</h2>
+
     </header>
 
+
+    <!-- Settings -->
     <main class="tool-section">
-        <h2 id="themesTitle">Themes</h2>
 
-        <button id="themeToggle" type="button">
-            Dark Mode
-        </button>
+        <!-- Theme Settings -->
+        <section>
+            <h2 id="themesTitle">Themes</h2>
 
-<h2 id="languageTitle">Language</h2>
+            <button id="themeToggle" type="button">
+                Dark Mode
+            </button>
+        </section>
 
-<select id="languageSelect">
-    <option value="en">English</option>
-    <option value="bn">বাংলা</option>
-</select>
-        
+
+        <!-- Language Settings -->
+        <section>
+            <h2 id="languageTitle">Language</h2>
+
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="bn">বাংলা</option>
+            </select>
+        </section>
+
     </main>
 
+
+    <!-- JavaScript -->
     <script src="script.js"></script>
+
 </body>
 </html>
+```
