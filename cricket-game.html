@@ -598,3 +598,266 @@ function loadVoices(){
            }
 
     
+    m.runs+=runs+extra;
+    m.extras+=extra;
+
+    if(runs%2===1)swapStrike();
+
+    if(wicket){
+        m.w++;
+        batter.out=true;
+        batter.dismissal=dismissal||"Wicket";
+
+        const wc=getWicketCommentary(
+            dismissedPlayer,
+            teams[m.batting].pronunciations[m.str],
+            batter.dismissal
+        );
+        line=wc.bangla;
+        englishLine=wc.english;
+
+        if(m.next<11){
+            m.str=m.next;
+            m.stats[m.str].played=true;
+            m.next++;
+        }
+    }
+
+    m.recent.push(tag||String(runs));
+    if(m.recent.length>30)m.recent.shift();
+
+    if(legal&&m.legal%6===0)swapStrike();
+
+    updateScore();
+    say(line||"রান হয়েছে "+runs+"!","Runs scored: "+runs+"!");
+    draw();
+
+    if(m.target!==null&&m.runs>=m.target){
+        endInnings();
+        return;
+    }
+
+    if(m.w>=10||(!m.test&&m.legal>=m.limit*6)){
+        endInnings();
+        return;
+    }
+
+    setPhase("ready");
+}
+
+/* Bowling */
+function bowl(){
+    if(phase!=="ready")return;
+
+    const settings=difficultySettings();
+    const speed=random(settings.speedMin,settings.speedMax);
+    const spin=$("bowler").value==="spin";
+    const duration=spin?1450:1100;
+
+    delivery={
+        start:performance.now(),
+        duration,
+        speed,
+        spin,
+        targetX:random(315,405),
+        targetY:random(360,405),
+        free:match.free
+    };
+
+    ball={x:360,y:225,h:0};
+    marker=null;
+    $("speed").textContent="Speed: "+Math.round(speed)+" km/h";
+    $("status").textContent="বল আসছে! সঠিক সময়ে HIT চাপো।";
+    setPhase("delivery");
+
+    const start=delivery.start;
+
+    function animate(now){
+        if(phase!=="delivery"||!delivery)return;
+
+        const progress=Math.min(1,(now-start)/duration);
+        const ease=progress*progress*(3-2*progress);
+
+        ball.x=360+(delivery.targetX-360)*ease;
+        ball.y=225+(delivery.targetY-225)*ease;
+        ball.h=Math.sin(progress*Math.PI)*4;
+
+        marker={x:ball.x,y:ball.y};
+        draw();
+
+        if(progress>=1){
+            ball=null;marker=null;draw();
+            if(phase==="delivery"){
+                finishBall({
+                    runs:0,legal:true,tag:"•",
+                    line:"কোনো রান হয়নি।",
+                    englishLine:"Dot ball."
+                });
+            }
+            return;
+        }
+        animation=requestAnimationFrame(animate);
+    }
+
+    animation=requestAnimationFrame(animate);
+}
+
+/* Batting */
+function hit(){
+    if(phase!=="delivery"||!delivery)return;
+
+    const d=delivery;
+    const progress=Math.min(1,(performance.now()-d.start)/d.duration);
+    const settings=difficultySettings();
+
+    cancelAnimationFrame(animation);
+    animation=0;
+
+    const timingError=Math.abs(progress-.86);
+    const good=timingError<=settings.window*.25;
+    const okay=timingError<=settings.window;
+
+    const mode=$("mode").value;
+    const shot=$("shot").value;
+
+    let runs=0;
+    let wicket=false;
+    let dismissal="";
+    const chance=Math.random();
+
+    if(!okay){
+        if(chance<settings.wicket){
+            wicket=true;
+            dismissal="Bowled";
+        }
+    }else if(mode==="def"){
+        if(good){
+            runs=chance<.55?1:chance<.78?2:0;
+        }else{
+            runs=chance<.5?0:1;
+        }
+    }else if(mode==="att"){
+        if(shot==="loft"){
+            if(chance<settings.wicket*.7){
+                wicket=true;dismissal="Caught";
+            }else{
+                runs=good?(chance<.48?6:chance<.78?4:chance<.91?2:1):
+                    (chance<.35?4:chance<.65?2:1);
+            }
+        }else{
+            runs=good?(chance<.2?4:chance<.62?2:1):
+                (chance<.15?4:chance<.5?2:1);
+        }
+    }else{
+        if(shot==="loft"&&chance<settings.wicket*.45){
+            wicket=true;dismissal="Caught";
+        }else{
+            runs=good?(chance<.18?6:chance<.43?4:chance<.75?2:1):
+                (chance<.12?4:chance<.42?2:1);
+        }
+    }
+
+    if(wicket){
+        finishBall({
+            wicket:true,runs:0,legal:true,tag:"W",
+            dismissal
+        });
+    }else{
+        finishBall({
+            runs,legal:true,tag:String(runs),
+            line:runs===0?"ডট বল!":
+                runs===4?"চার রান!":
+                runs===6?"ছক্কা!":
+                runs+" রান!",
+            englishLine:runs===0?"Dot ball!":
+                runs===4?"FOUR!":
+                runs===6?"SIX!":
+                runs+" runs!"
+        });
+    }
+
+    delivery=null;
+    ball=null;
+    marker=null;
+    draw();
+}
+
+$("bowl").addEventListener("click",bowl);
+$("hit").addEventListener("click",hit);
+
+/* Innings Result */
+function endInnings(){
+    if(phase==="interval"||phase==="finished")return;
+
+    cancelAnimationFrame(animation);
+    animation=0;
+    delivery=null;ball=null;marker=null;
+
+    const m=match;
+    const battingTeam=teams[m.batting].name;
+    const result=battingTeam+" "+m.runs+"/"+m.w+
+        " ("+Math.floor(m.legal/6)+"."+(m.legal%6)+")";
+
+    m.totals[m.innings]=m.runs;
+    m.history.push("Innings "+(m.innings+1)+": "+result);
+
+    if(m.innings===0){
+        m.innings=1;
+        setPhase("interval");
+        $("status").textContent="প্রথম ইনিংস শেষ। Next Innings চাপো।";
+        say("প্রথম ইনিংস শেষ!","First innings completed!");
+        updateScore();
+        return;
+    }
+
+    let winner="";
+    if(m.totals[0]>m.totals[1]){
+        winner=teams[m.sides[0]].name+" won!";
+    }else if(m.totals[1]>m.totals[0]){
+        winner=teams[m.sides[1]].name+" won!";
+    }else{
+        winner="Match tied!";
+    }
+
+    m.history.push("🏆 "+winner);
+    setPhase("finished");
+    $("status").textContent=winner;
+    say("ম্যাচ শেষ! "+winner,"Match finished! "+winner);
+    updateScore();
+}
+
+$("next").addEventListener("click",()=>{
+    if(phase!=="interval")return;
+    newInnings();
+});
+
+$("again").addEventListener("click",()=>{
+    if(!match)return;
+    $("game").hidden=true;
+    $("setup").hidden=false;
+    $("setupMsg").textContent="";
+    match=null;
+    setPhase("setup");
+});
+
+/* Exit Match */
+$("exit").addEventListener("click",()=>{
+    cancelAnimationFrame(animation);
+    animation=0;
+    delivery=null;ball=null;marker=null;
+    match=null;
+    edit=false;
+    $("game").hidden=true;
+    $("setup").hidden=false;
+    $("editControls").hidden=true;
+    $("fieldEdit").hidden=false;
+    setPhase("setup");
+});
+
+/* Initial Screen */
+setPhase("setup");
+draw();
+
+</script>
+</body>
+</html>
