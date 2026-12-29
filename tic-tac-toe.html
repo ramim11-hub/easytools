@@ -1,11 +1,129 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>Tic-Tac-Toe Game - EasyTools</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#004D40">
+
+    <title>Tic-Tac-Toe Game | EasyTools</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .game-container {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 25px;
+            text-align: center;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .game-container h2 {
+            margin-bottom: 20px;
+        }
+
+        #gameStatus {
+            margin: 15px 0 20px;
+            font-size: 19px;
+            font-weight: bold;
+            color: var(--primary-light);
+            min-height: 28px;
+        }
+
+        #gameBoard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 330px;
+            margin: 20px auto;
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: var(--page);
+            color: var(--text);
+            font-size: clamp(35px, 10vw, 55px);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cell:hover:not(:disabled) {
+            background: var(--border);
+        }
+
+        .cell:disabled {
+            cursor: not-allowed;
+            opacity: 1;
+        }
+
+        .cell.x {
+            color: #26A69A;
+        }
+
+        .cell.o {
+            color: #E09B38;
+        }
+
+        .cell.winner {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        #resetGame {
+            padding: 12px 25px;
+            margin-top: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #resetGame:hover {
+            background: var(--primary-hover);
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .score-box {
+            min-width: 100px;
+            padding: 12px;
+            background: var(--page);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .score-box strong {
+            display: block;
+            font-size: 23px;
+            margin-top: 5px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 15px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
 </head>
 
 <body>
@@ -28,10 +146,34 @@
     <h1>EasyTools</h1>
 </header>
 
-<section id="tic-tac-toe" class="tool-section">
-    <h2>Tic-Tac-Toe Game</h2>
+<a href="index.html" class="back-link" id="backLink">
+    ← Back to Home
+</a>
 
-    <p id="gameStatus" aria-live="polite">Player X's turn</p>
+<main class="game-container">
+
+    <h2 id="gameTitle">Tic-Tac-Toe Game</h2>
+
+    <div class="score-board">
+        <div class="score-box">
+            <span id="playerXLabel">Player X</span>
+            <strong id="scoreX">0</strong>
+        </div>
+
+        <div class="score-box">
+            <span id="playerOLabel">Player O</span>
+            <strong id="scoreO">0</strong>
+        </div>
+
+        <div class="score-box">
+            <span id="drawLabel">Draw</span>
+            <strong id="scoreDraw">0</strong>
+        </div>
+    </div>
+
+    <p id="gameStatus" aria-live="polite">
+        Player X's turn
+    </p>
 
     <div id="gameBoard">
         <button class="cell" type="button" aria-label="Cell 1"></button>
@@ -47,14 +189,170 @@
         <button class="cell" type="button" aria-label="Cell 9"></button>
     </div>
 
-    <button id="resetGame" type="button">Restart Game</button>
-</section>
+    <button id="resetGame" type="button">
+        Restart Game
+    </button>
 
-<div style="text-align: center; margin: 20px;">
-    <a class="card" href="index.html">← Home</a>
-</div>
+</main>
 
 <script src="script.js"></script>
 
+<script>
+(() => {
+    const cells = document.querySelectorAll("#gameBoard .cell");
+    const status = document.getElementById("gameStatus");
+    const resetBtn = document.getElementById("resetGame");
+
+    const scoreXElement = document.getElementById("scoreX");
+    const scoreOElement = document.getElementById("scoreO");
+    const scoreDrawElement = document.getElementById("scoreDraw");
+
+    const bangla = localStorage.getItem("language") === "bn";
+
+    let currentPlayer = "X";
+    let board = ["", "", "", "", "", "", "", "", ""];
+    let gameOver = false;
+
+    let scoreX = 0;
+    let scoreO = 0;
+    let scoreDraw = 0;
+
+    const winningCombinations = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6]
+    ];
+
+    document.getElementById("gameTitle").textContent =
+        bangla ? "টিক-ট্যাক-টো গেম" : "Tic-Tac-Toe Game";
+
+    document.getElementById("backLink").textContent =
+        bangla ? "← হোমে ফিরে যান" : "← Back to Home";
+
+    document.getElementById("playerXLabel").textContent =
+        bangla ? "খেলোয়াড় X" : "Player X";
+
+    document.getElementById("playerOLabel").textContent =
+        bangla ? "খেলোয়াড় O" : "Player O";
+
+    document.getElementById("drawLabel").textContent =
+        bangla ? "ড্র" : "Draw";
+
+    resetBtn.textContent =
+        bangla ? "আবার খেলুন" : "Restart Game";
+
+    function updateStatus() {
+        status.textContent = bangla
+            ? `খেলোয়াড় ${currentPlayer}-এর পালা`
+            : `Player ${currentPlayer}'s turn`;
+    }
+
+    function updateScore() {
+        scoreXElement.textContent = scoreX;
+        scoreOElement.textContent = scoreO;
+        scoreDrawElement.textContent = scoreDraw;
+    }
+
+    function checkWinner() {
+        for (const combination of winningCombinations) {
+            const [a, b, c] = combination;
+
+            if (
+                board[a] &&
+                board[a] === board[b] &&
+                board[a] === board[c]
+            ) {
+                return combination;
+            }
+        }
+
+        return null;
+    }
+
+    function handleCellClick(index) {
+        if (gameOver || board[index] !== "") {
+            return;
+        }
+
+        board[index] = currentPlayer;
+
+        cells[index].textContent = currentPlayer;
+        cells[index].classList.add(currentPlayer.toLowerCase());
+        cells[index].disabled = true;
+
+        const winningCombination = checkWinner();
+
+        if (winningCombination) {
+            gameOver = true;
+
+            winningCombination.forEach(position => {
+                cells[position].classList.add("winner");
+            });
+
+            if (currentPlayer === "X") {
+                scoreX++;
+            } else {
+                scoreO++;
+            }
+
+            updateScore();
+
+            status.textContent = bangla
+                ? `খেলোয়াড় ${currentPlayer} জিতেছে! 🎉`
+                : `Player ${currentPlayer} wins! 🎉`;
+
+            return;
+        }
+
+        if (board.every(cell => cell !== "")) {
+            gameOver = true;
+            scoreDraw++;
+            updateScore();
+
+            status.textContent = bangla
+                ? "খেলা ড্র হয়েছে!"
+                : "It's a Draw!";
+
+            return;
+        }
+
+        currentPlayer = currentPlayer === "X" ? "O" : "X";
+        updateStatus();
+    }
+
+    function restartGame() {
+        board = ["", "", "", "", "", "", "", "", ""];
+        currentPlayer = "X";
+        gameOver = false;
+
+        cells.forEach(cell => {
+            cell.textContent = "";
+            cell.disabled = false;
+            cell.classList.remove("x", "o", "winner");
+        });
+
+        updateStatus();
+    }
+
+    cells.forEach((cell, index) => {
+        cell.addEventListener("click", () => {
+            handleCellClick(index);
+        });
+    });
+
+    resetBtn.addEventListener("click", restartGame);
+
+    updateScore();
+    updateStatus();
+
+})();
+</script>
+
 </body>
 </html>
+```
