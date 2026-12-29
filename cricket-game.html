@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="bn">
 <head>
@@ -7,68 +8,336 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#172033;font:16px system-ui,sans-serif}
-main{max-width:850px;margin:auto;padding:12px}
-a{color:#2563eb}
-h1,h2{margin:10px 0}
-section{background:white;padding:14px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px #0001}
-label{display:block;margin:8px 0}
-input,select,button{font:inherit;padding:9px;border:1px solid #94a3b8;border-radius:8px;max-width:100%}
-input,select{background:white;color:#172033}
-button{background:#2563eb;color:white;border:0;cursor:pointer;margin:4px 2px}
-button:disabled{opacity:.5;cursor:default}
-button.alt{background:#475569}
-button.active{outline:3px solid #f59e0b}
-canvas{width:100%;display:block;touch-action:none;border-radius:12px;background:#21834c}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1;min-width:100px}
-.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
-.players input{width:100%}
-.muted{color:#475569;font-size:14px}
-table{width:100%;border-collapse:collapse}
-td,th{padding:7px;text-align:left;border-bottom:1px solid #ddd}
-#score{font-size:26px;font-weight:bold}
-#comment{min-height:48px;background:#e0f2fe;padding:10px;border-radius:8px}
-#balls span{display:inline-block;padding:5px 9px;margin:2px;background:#e2e8f0;border-radius:50%}
-#hit{font-size:23px;background:#15803d;width:100%;padding:14px}
+
+:root{
+    --page:#E0F2F1;
+    --surface:#FFFFFF;
+    --text:#173B36;
+    --muted:#54736D;
+    --border:#B2D5CE;
+    --primary:#004D40;
+    --hover:#00695C;
+    --menu:#003B32;
+}
+
+body{
+    margin:0;
+    background:var(--page);
+    color:var(--text);
+    font:16px system-ui,sans-serif;
+    transition:background .3s,color .3s;
+}
+
+main{
+    max-width:850px;
+    margin:auto;
+    padding:12px;
+}
+
+a{
+    color:var(--primary);
+    font-weight:600;
+}
+
+h1,h2{
+    margin:10px 0;
+    color:var(--primary);
+}
+
+section{
+    background:var(--surface);
+    color:var(--text);
+    padding:14px;
+    border-radius:14px;
+    margin:12px 0;
+    border:1px solid var(--border);
+    box-shadow:0 2px 8px #004d4015;
+}
+
+label{
+    display:block;
+    margin:8px 0;
+    font-weight:600;
+}
+
+input,select,button{
+    font:inherit;
+    padding:9px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    max-width:100%;
+}
+
+input,select{
+    background:var(--surface);
+    color:var(--text);
+}
+
+input:focus,select:focus{
+    outline:2px solid #26A69A;
+    outline-offset:2px;
+}
+
+button{
+    background:var(--primary);
+    color:white;
+    border:0;
+    cursor:pointer;
+    margin:4px 2px;
+    transition:background .2s;
+}
+
+button:hover{
+    background:var(--hover);
+}
+
+button:disabled{
+    opacity:.5;
+    cursor:default;
+}
+
+button.alt{
+    background:#54736D;
+}
+
+button.alt:hover{
+    background:#365E55;
+}
+
+button.active{
+    outline:3px solid #26A69A;
+}
+
+canvas{
+    width:100%;
+    display:block;
+    touch-action:none;
+    border-radius:12px;
+    background:#21834c;
+    border:2px solid var(--border);
+}
+
+.row{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+.row>*{
+    flex:1;
+    min-width:100px;
+}
+
+.players{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:6px;
+}
+
+.players input{
+    width:100%;
+}
+
+.muted{
+    color:var(--muted);
+    font-size:14px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+td,th{
+    padding:7px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+}
+
+th{
+    background:#DDEBE8;
+    color:var(--primary);
+}
+
+#score{
+    font-size:26px;
+    font-weight:bold;
+    color:var(--primary);
+}
+
+#comment{
+    min-height:48px;
+    background:#DDEBE8;
+    color:#004D40;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid var(--border);
+}
+
+#balls span{
+    display:inline-block;
+    padding:5px 9px;
+    margin:2px;
+    background:#DDEBE8;
+    color:#004D40;
+    border-radius:50%;
+    font-weight:bold;
+}
+
+#hit{
+    font-size:23px;
+    background:#00695C;
+    width:100%;
+    padding:14px;
+}
+
+#hit:hover{
+    background:#004D40;
+}
+
+#setupMsg{
+    color:#DC2626;
+    font-weight:600;
+}
 
 /* Dark Mode */
-body.dark-mode{
-    background:#0f172a;
-    color:#e2e8f0;
+
+body.dark-mode,
+body.dark{
+    --page:#102A27;
+    --surface:#183B35;
+    --text:#E5F5F1;
+    --muted:#A8C9C0;
+    --border:#365E55;
+    --primary:#26A69A;
+    --hover:#2BBBAD;
+    --menu:#092D27;
+
+    background:var(--page);
+    color:var(--text);
 }
-body.dark-mode a{
-    color:#93c5fd;
+
+body.dark-mode a,
+body.dark a{
+    color:#80CBC4;
 }
-body.dark-mode section{
-    background:#1e293b;
-    color:#e2e8f0;
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark h1,
+body.dark h2{
+    color:#80CBC4;
+}
+
+body.dark-mode section,
+body.dark section{
+    background:var(--surface);
+    color:var(--text);
+    border-color:var(--border);
     box-shadow:0 2px 8px #0005;
 }
+
 body.dark-mode input,
-body.dark-mode select{
-    background:#0f172a;
-    color:#e2e8f0;
-    border-color:#64748b;
+body.dark-mode select,
+body.dark input,
+body.dark select{
+    background:#214A42;
+    color:#E5F5F1;
+    border-color:var(--border);
 }
-body.dark-mode .muted{
-    color:#cbd5e1;
+
+body.dark-mode input::placeholder,
+body.dark input::placeholder{
+    color:#A8C9C0;
 }
+
+body.dark-mode .muted,
+body.dark .muted{
+    color:#A8C9C0;
+}
+
 body.dark-mode td,
-body.dark-mode th{
-    border-bottom-color:#475569;
+body.dark-mode th,
+body.dark td,
+body.dark th{
+    border-bottom-color:#365E55;
 }
-body.dark-mode #comment{
-    background:#164e63;
-    color:#e0f2fe;
+
+body.dark-mode th,
+body.dark th{
+    background:#214A42;
+    color:#80CBC4;
 }
-body.dark-mode #balls span{
-    background:#334155;
-    color:#f8fafc;
+
+body.dark-mode #score,
+body.dark #score{
+    color:#80CBC4;
+}
+
+body.dark-mode #comment,
+body.dark #comment{
+    background:#214A42;
+    color:#E5F5F1;
+    border-color:#365E55;
+}
+
+body.dark-mode #balls span,
+body.dark #balls span{
+    background:#28564D;
+    color:#E5F5F1;
+}
+
+body.dark-mode button.alt,
+body.dark button.alt{
+    background:#365E55;
+    color:#E5F5F1;
+}
+
+body.dark-mode button.alt:hover,
+body.dark button.alt:hover{
+    background:#54736D;
+}
+
+body.dark-mode #hit,
+body.dark #hit{
+    background:#008577;
+}
+
+body.dark-mode #hit:hover,
+body.dark #hit:hover{
+    background:#26A69A;
 }
 
 [hidden]{
     display:none!important;
+}
+
+@media(max-width:600px){
+    main{
+        padding:8px;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+    section{
+        padding:12px;
+    }
+
+    .row{
+        gap:5px;
+    }
+
+    td,th{
+        padding:6px 4px;
+        font-size:13px;
+    }
+
+    #score{
+        font-size:23px;
+    }
 }
 </style>
 </head>
@@ -220,11 +489,13 @@ body.dark-mode #balls span{
 // Dark Mode
 const savedTheme=localStorage.getItem('theme');
 
-if(savedTheme==='dark'){
-    document.body.classList.add('dark-mode');
-}else{
-    document.body.classList.remove('dark-mode');
-}
+const savedDarkMode=localStorage.getItem('darkMode');
+
+const darkEnabled=savedTheme?
+    savedTheme==='dark':
+    savedDarkMode==='true';
+
+document.body.classList.toggle('dark-mode',darkEnabled);
 
 // Main Helper
 const $=id=>document.getElementById(id);
