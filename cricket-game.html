@@ -107,6 +107,14 @@ body.dark-mode th,body.dark th{
     color:#DC2626;
     font-weight:bold;
 }
+.pronunciation-box{
+    margin-top:5px;padding:8px;
+    border:1px dashed var(--border);
+    border-radius:8px;
+}
+.pronunciation-box small{
+    display:block;color:var(--muted);margin-bottom:5px;
+}
 @media(max-width:600px){
     body{padding:7px}
     section{padding:12px}
@@ -162,9 +170,23 @@ body.dark-mode th,body.dark th{
 </div>
 
 <h2>টিম ও খেলোয়াড়ের নাম</h2>
-<label>যে টিমের নাম পরিবর্তন করবে<select id="editTeam"></select></label>
-<label>টিমের নাম<input id="teamName" maxlength="30"></label>
+<label>যে টিমের নাম পরিবর্তন করবে
+<select id="editTeam"></select>
+</label>
+
+<label>টিমের নাম
+<input id="teamName" maxlength="30">
+</label>
+
+<h3>খেলোয়াড়ের নাম ও উচ্চারণ</h3>
+<p class="muted">
+খেলোয়াড়ের নামের নিচে ইংরেজি অক্ষরে তার উচ্চারণ লিখবে।
+যেমন: Shakib Al Hasan।
+ফাঁকা রাখলে খেলোয়াড়ের নামই পড়ার চেষ্টা করবে।
+</p>
+
 <div class="players" id="names"></div>
+
 <button id="saveTeam">Save Team</button>
 <p id="saved" class="muted"></p>
 <button id="start">Start Match 🏏</button>
@@ -318,18 +340,27 @@ const stadiums=[
 
 let teams=defaults.map(name=>({
     name,
-    players:Array.from({length:11},(_,i)=>name+" "+(i+1))
+    players:Array.from({length:11},(_,i)=>name+" "+(i+1)),
+    pronunciations:Array(11).fill("")
 }));
 
 try{
     const saved=JSON.parse(localStorage.getItem("easyCricketTeams"));
     if(Array.isArray(saved)&&saved.length===20&&saved.every(t=>
         t&&typeof t.name==="string"&&Array.isArray(t.players)&&t.players.length===11
-    ))teams=saved;
+    )){
+        teams=saved.map(t=>({
+            ...t,
+            pronunciations:Array.isArray(t.pronunciations)&&t.pronunciations.length===11
+                ?t.pronunciations
+                :Array(11).fill("")
+        }));
+    }
 }catch(e){}
 
 let editing=0;
 let viewMode="2d";
+</script>
 
 function fillTeamOptions(){
     for(const id of ["teamA","teamB","editTeam"]){
@@ -355,10 +386,19 @@ function updateStadiumInfo(){
 function loadEditor(){
     editing=Number($("editTeam").value);
     $("teamName").value=teams[editing].name;
+    const pronunciations=Array.isArray(teams[editing].pronunciations)
+        ?teams[editing].pronunciations:Array(11).fill("");
     $("names").replaceChildren(...teams[editing].players.map((name,i)=>{
         const input=document.createElement("input");
         input.value=name;input.maxLength=30;
-        input.placeholder="Player "+(i+1);
+        input.placeholder="Player "+(i+1)+" name";
+        input.setAttribute("aria-label",input.placeholder);
+        return input;
+    }));
+    $("pronunciations").replaceChildren(...pronunciations.map((name,i)=>{
+        const input=document.createElement("input");
+        input.value=name||"";input.maxLength=50;
+        input.placeholder="Player "+(i+1)+" pronunciation";
         input.setAttribute("aria-label",input.placeholder);
         return input;
     }));
@@ -377,7 +417,10 @@ function saveTeam(){
     const players=[...$("names").children].map((input,i)=>
         input.value.trim()||"Player "+(i+1)
     );
-    teams[editing]={name,players};
+    const pronunciations=[...$("pronunciations").children].map(input=>
+        input.value.trim()
+    );
+    teams[editing]={name,players,pronunciations};
 
     try{
         localStorage.setItem("easyCricketTeams",JSON.stringify(teams));
@@ -834,7 +877,7 @@ function swapStrike(){
 }
 
 /* Wicket Commentary */
-function getWicketCommentary(playerName,dismissal){
+function getWicketCommentary(playerName,spokenName,dismissal){
     const bn={
         Bowled:"বোল্ড হয়েছেন",
         Caught:"ক্যাচ আউট হয়েছেন"
@@ -850,7 +893,7 @@ function getWicketCommentary(playerName,dismissal){
 
     return{
         bangla:"আউট! "+playerName+" "+typeBn+"!",
-        english:"OUT! "+playerName+" "+typeEn+"!"
+        english:"OUT! "+(spokenName||playerName)+" "+typeEn+"!"
     };
 }
 
@@ -873,8 +916,10 @@ function finishBall({
         batter.dismissal=dismissal||"Wicket";
         m.w++;
 
+        const spokenName=teams[m.batting].pronunciations?.[m.str]||dismissedPlayer;
         const wicketComment=getWicketCommentary(
             dismissedPlayer,
+            spokenName,
             batter.dismissal
         );
 
@@ -1156,4 +1201,7 @@ draw();
 </script>
 </body>
 </html>
+            
 
+
+    
