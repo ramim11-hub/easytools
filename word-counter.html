@@ -1,18 +1,90 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#004D40">
+    <meta name="description" content="Count words and characters easily with EasyTools.">
+
     <title>Word Counter - EasyTools</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .counter {
+            max-width: 750px;
+            margin: 25px auto;
+            padding: 20px;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .counter textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 14px;
+            margin: 15px 0;
+            resize: vertical;
+            background: var(--page);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font: inherit;
+        }
+
+        .counter textarea::placeholder {
+            color: var(--muted);
+        }
+
+        .results {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .results p {
+            flex: 1;
+            min-width: 130px;
+            padding: 14px;
+            background: var(--page);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        #clearBtn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        #clearBtn:hover {
+            opacity: 0.85;
+        }
+
+        .home-link {
+            display: block;
+            text-align: center;
+            margin: 20px;
+        }
+    </style>
 </head>
 
 <body>
 
 <header class="main-header">
     <h2>EasyTools</h2>
-    <button id="menuBtn" class="menu-btn" type="button">☰</button>
+    <button id="menuBtn" class="menu-btn" type="button"
+            aria-label="Open menu" aria-expanded="false">☰</button>
 </header>
 
 <nav id="sideMenu" class="side-menu">
@@ -23,33 +95,94 @@
     <a id="menuAbout" href="about.html">About EasyTools</a>
 </nav>
 
-<header>
+<header class="page-header">
     <button id="themeToggle" type="button">Dark Mode</button>
     <h1>EasyTools</h1>
 </header>
 
-<section class="counter" id="word-counter">
-    <h2 id="wordCounterTitle">Word Counter</h2>
+<main>
+    <section class="counter" id="word-counter">
 
-    <textarea
-        id="inputText"
-        placeholder="Type or paste your text here..."
-        rows="8"
-    ></textarea>
+        <h2 id="wordCounterTitle">Word Counter</h2>
 
-    <div class="results">
-        <p id="wordCount">Words: 0</p>
-        <p id="charCount">Characters: 0</p>
+        <textarea
+            id="inputText"
+            placeholder="Type or paste your text here..."
+            rows="8"
+        ></textarea>
+
+        <div class="results">
+            <p id="wordCount">Words: 0</p>
+            <p id="charCount">Characters: 0</p>
+        </div>
+
+        <button id="clearBtn" type="button">Clear Text</button>
+
+    </section>
+
+    <div class="home-link">
+        <a class="card" id="homeButton" href="index.html">← Home</a>
     </div>
-
-    <button id="clearBtn" type="button">Clear Text</button>
-</section>
-
-<div style="text-align: center; margin: 20px;">
-    <a class="card" href="index.html">← Home</a>
-</div>
+</main>
 
 <script src="script.js"></script>
 
+<script>
+(function () {
+    const bangla = localStorage.getItem("language") === "bn";
+
+    document.documentElement.lang = bangla ? "bn" : "en";
+    document.title = bangla
+        ? "শব্দ গণনা - EasyTools"
+        : "Word Counter - EasyTools";
+
+    const inputText = document.getElementById("inputText");
+    const wordCount = document.getElementById("wordCount");
+    const charCount = document.getElementById("charCount");
+    const clearBtn = document.getElementById("clearBtn");
+
+    document.getElementById("wordCounterTitle").textContent =
+        bangla ? "শব্দ গণনা" : "Word Counter";
+
+    inputText.placeholder = bangla
+        ? "এখানে লেখা লিখুন অথবা পেস্ট করুন..."
+        : "Type or paste your text here...";
+
+    clearBtn.textContent = bangla ? "লেখা মুছুন" : "Clear Text";
+
+    document.getElementById("homeButton").textContent =
+        bangla ? "← হোম" : "← Home";
+
+    function updateCount() {
+        const text = inputText.value;
+
+        const words = text.trim()
+            ? text.trim().split(/\s+/u).length
+            : 0;
+
+        const characters = text.length;
+
+        wordCount.textContent = bangla
+            ? "শব্দ: " + words
+            : "Words: " + words;
+
+        charCount.textContent = bangla
+            ? "অক্ষর: " + characters
+            : "Characters: " + characters;
+    }
+
+    inputText.addEventListener("input", updateCount);
+
+    clearBtn.addEventListener("click", function () {
+        inputText.value = "";
+        updateCount();
+        inputText.focus();
+    });
+
+    updateCount();
+})();
+</script>
+
 </body>
 </html>
+```
