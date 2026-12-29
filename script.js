@@ -11,6 +11,20 @@ function translate(english, bangla) {
     return isBangla() ? bangla : english;
 }
 
+// Language Settings
+const languageSelect = document.getElementById("languageSelect");
+
+if (languageSelect) {
+    languageSelect.value = isBangla() ? "bn" : "en";
+
+    languageSelect.addEventListener("change", function () {
+        const language = this.value === "bn" ? "bn" : "en";
+
+        localStorage.setItem("language", language);
+        location.reload();
+    });
+}
+
 
 // =========================
 // Side Menu
@@ -83,7 +97,6 @@ function applyTheme(dark) {
     }
 }
 
-// আগের Theme Settings পড়বে
 const savedTheme = localStorage.getItem("theme");
 const savedDarkMode = localStorage.getItem("darkMode");
 
@@ -97,7 +110,6 @@ if (savedTheme !== null) {
 
 applyTheme(darkEnabled);
 
-// Theme Toggle
 if (themeToggle) {
     themeToggle.addEventListener("click", function () {
         const dark = !document.body.classList.contains("dark-mode");
@@ -170,7 +182,7 @@ function updateWordCount() {
 
     const text = inputText.value;
     const trimmed = text.trim();
-    const words = trimmed ? trimmed.split(/\s+/).length : 0;
+    const words = trimmed ? trimmed.split(/\s+/u).length : 0;
 
     wordCount.textContent =
         translate("Words: ", "শব্দ: ") + words;
@@ -257,49 +269,17 @@ function updateCharacterCount() {
     const text = characterText.value;
 
     characterTotal.textContent =
-        translate("With spaces: ", "স্পেসসহ: ") + text.length;
+        translate("With spaces: ", "স্পেসসহ: ") +
+        Array.from(text).length;
 
     characterNoSpaces.textContent =
         translate("Without spaces: ", "স্পেস ছাড়া: ") +
-        text.replace(/\s/g, "").length;
+        Array.from(text.replace(/\s/gu, "")).length;
 }
 
 if (characterText) {
     characterText.addEventListener("input", updateCharacterCount);
     updateCharacterCount();
-}
-
-
-// =========================
-// Case Converter
-// =========================
-
-function toUpperCase() {
-    const field = document.getElementById("caseText");
-
-    if (field) {
-        field.value = field.value.toUpperCase();
-    }
-}
-
-function toLowerCase() {
-    const field = document.getElementById("caseText");
-
-    if (field) {
-        field.value = field.value.toLowerCase();
-    }
-}
-
-function toTitleCase() {
-    const field = document.getElementById("caseText");
-
-    if (!field) return;
-
-    field.value = field.value
-        .toLowerCase()
-        .replace(/\S+/g, function (word) {
-            return word.charAt(0).toUpperCase() + word.slice(1);
-        });
 }
 
 
@@ -384,7 +364,11 @@ function removeExtraSpaces() {
 
     if (!field || !result) return;
 
-    result.textContent = field.value.trim().replace(/\s+/g, " ");
+    result.textContent = field.value
+        .replace(/[^\S\r\n]+/gu, " ")
+        .replace(/ *\n */gu, "\n")
+        .replace(/\n{3,}/gu, "\n\n")
+        .trim();
 }
 
 
@@ -678,7 +662,9 @@ if (speechPlay && speechText) {
                 ? speechLanguage.value
                 : "en-US";
 
-            const rate = speechRate ? Number(speechRate.value) : 1;
+            const rate = speechRate
+                ? Number(speechRate.value)
+                : 1;
 
             utterance.rate =
                 Number.isFinite(rate) && rate >= 0.1 && rate <= 10
@@ -709,54 +695,7 @@ if (speechPlay && speechText) {
                 if (currentUtterance !== utterance) return;
 
                 currentUtterance = null;
-                setSpeechStatus(translate("Finished.", "পড়া শেষ।"));
-            };
-
-            utterance.onerror = function (event) {
-                if (currentUtterance !== utterance) return;
-
-                currentUtterance = null;
-
-                if (
-                    event.error === "canceled" ||
-                    event.error === "interrupted"
-                ) {
-                    return;
-                }
-
-                setSpeechStatus(translate(
-                    "Speech failed. Check your device's voice settings.",
-                    "পড়া যায়নি। ডিভাইসের ভয়েস সেটিংস দেখো।"
-                ));
-            };
-
-            currentUtterance = utterance;
-            synth.speak(utterance);
-        });
-
-        if (speechPause) {
-            speechPause.addEventListener("click", function () {
-                if (synth.speaking && !synth.paused) {
-                    synth.pause();
-
-                    setSpeechStatus(translate(
-                        "Paused. Press Play to resume.",
-                        "বিরতি দেওয়া হয়েছে। আবার Play চাপো।"
-                    ));
-                }
-            });
-        }
-
-        if (speechStop) {
-            speechStop.addEventListener("click", function () {
-                currentUtterance = null;
-                synth.cancel();
 
                 setSpeechStatus(
-                    translate("Stopped.", "পড়া বন্ধ হয়েছে।")
-                );
-            });
-        }
-    }
-}
-```
+                    translate("Finished.", "পড়া শেষ।")
+               
