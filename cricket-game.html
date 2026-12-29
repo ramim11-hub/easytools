@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -40,13 +41,8 @@ body.dark-mode,body.dark{
     color:var(--text);
 }
 
-main{
-    max-width:950px;
-    margin:auto;
-}
-
+main{max-width:950px;margin:auto}
 a{color:var(--primary);font-weight:bold}
-
 h1,h2,h3{color:var(--primary)}
 
 section{
@@ -109,7 +105,6 @@ button.active{outline:3px solid #26A69A}
 }
 
 .players input{width:100%}
-
 .muted{color:var(--muted);font-size:14px}
 
 canvas{
@@ -193,7 +188,6 @@ body.dark th{
 }
 
 #setupMsg{color:#DC2626;font-weight:bold}
-
 [hidden]{display:none!important}
 
 .view-buttons{
@@ -333,15 +327,27 @@ body.dark th{
 </select>
 </label>
 
+<label>Commentary Language
+<select id="commentLanguage">
+<option value="both" selected>বাংলা + English</option>
+<option value="bn">বাংলা</option>
+<option value="en">English</option>
+</select>
+</label>
+</div>
+
 <label>Commentary Voice
 <select id="voice">
 <option value="mute">Mute</option>
 <option value="male">Male</option>
-<option value="female">Female</option>
+<option value="female" selected>Female</option>
 <option value="both">Both</option>
 </select>
 </label>
-</div>
+
+<p id="voiceStatus" class="muted">
+Voice প্রস্তুত হচ্ছে...
+</p>
 
 <div class="view-buttons">
 <button id="game2D">2D View</button>
@@ -588,6 +594,7 @@ let ball=null;
 let marker=null;
 let match=null;
 let voiceTurn=0;
+let languageTurn=0;
 
 const bat={x:360,y:395};
 const bowlerPos={x:360,y:225};
@@ -615,8 +622,6 @@ function person(x,y,color,label){
 }
 
 function drawStadium3D(){
-    /* Perspective-style stadium rendering */
-
     const sky=ctx.createLinearGradient(0,0,0,230);
     sky.addColorStop(0,"#77BCE5");
     sky.addColorStop(1,"#D7F0F7");
@@ -749,9 +754,7 @@ function draw(){
         );
     }
 
-    if(marker){
-        circle(marker.x,marker.y,9,"#FEF08A");
-    }
+    if(marker)circle(marker.x,marker.y,9,"#FEF08A");
 
     if(ball){
         circle(ball.x,ball.y,7+(ball.h||0),"#fff");
@@ -876,52 +879,125 @@ $("doneField").onclick=()=>{
 };
 
 /* =========================
-   Commentary
+   Voice System
 ========================= */
 
-function say(message){
-    $("comment").textContent=message;
+let availableVoices=[];
 
-    if(!("speechSynthesis" in window))return;
-
-    const setting=$("voice").value;
-    if(setting==="mute")return;
-
-    const voices=speechSynthesis.getVoices();
-
-    let bangla=voices.filter(v=>v.lang.toLowerCase().startsWith("bn"));
-    let english=voices.filter(v=>v.lang.toLowerCase().startsWith("en"));
-    let available=bangla.length?bangla:english;
-
-    if(!available.length)return;
-
-    const male=available.find(v=>
-        /male|david|guy|ravi/i.test(v.name)&&
-        !/female/i.test(v.name)
-    );
-
-    const female=available.find(v=>
-        /female|zira|samantha|susan/i.test(v.name)
-    );
-
-    let selected=setting;
-
-    if(setting==="both"){
-        selected=voiceTurn++%2===0?"male":"female";
+function loadVoices(){
+    if(!("speechSynthesis" in window)){
+        $("voiceStatus").textContent="এই ব্রাউজারে Speech Synthesis সাপোর্ট নেই।";
+        return;
     }
 
+    availableVoices=speechSynthesis.getVoices();
+
+    if(!availableVoices.length){
+        $("voiceStatus").textContent="Voice লোড হচ্ছে...";
+        return;
+    }
+
+    const maleVoice=availableVoices.find(v=>
+        /microsoft david|microsoft mark|google uk english male/i.test(v.name)
+    );
+
+    const femaleVoice=availableVoices.find(v=>
+        /microsoft zira|google uk english female/i.test(v.name)
+    );
+
+    const banglaVoice=availableVoices.find(v=>
+        /^bn([-_]|$)/i.test(v.lang)
+    );
+
+    $("voiceStatus").textContent=
+        "Male: "+(maleVoice?maleVoice.name:"পাওয়া যায়নি")+
+        " | Female: "+(femaleVoice?femaleVoice.name:"পাওয়া যায়নি")+
+        " | বাংলা Voice: "+(banglaVoice?banglaVoice.name:"পাওয়া যায়নি");
+}
+
+if("speechSynthesis" in window){
+    loadVoices();
+    speechSynthesis.onvoiceschanged=loadVoices;
+}
+
+function getEnglishVoice(gender){
+    const voices=availableVoices.filter(v=>
+        /^en([-_]|$)/i.test(v.lang)
+    );
+
+    if(gender==="female"){
+        return voices.find(v=>
+            /microsoft zira|google uk english female/i.test(v.name)
+        )||voices.find(v=>/female|zira|samantha|susan/i.test(v.name));
+    }
+
+    return voices.find(v=>
+        /microsoft david|microsoft mark|google uk english male/i.test(v.name)
+    )||voices.find(v=>/male|david|mark|guy/i.test(v.name)&&!/female/i.test(v.name));
+}
+
+function getBanglaVoice(){
+    return availableVoices.find(v=>
+        /^bn([-_]|$)/i.test(v.lang)
+    );
+}
+
+function speakText(message,gender,language){
+    if(!("speechSynthesis" in window))return;
+
+    const voice=language==="bn"
+        ?getBanglaVoice()
+        :getEnglishVoice(gender);
+
+    if(!voice)return;
+
     const utterance=new SpeechSynthesisUtterance(message);
-
-    utterance.voice=(
-        selected==="male"?male:female
-    )||available[0];
-
-    utterance.lang=utterance.voice.lang;
-    utterance.pitch=selected==="male"?.85:1.12;
+    utterance.voice=voice;
+    utterance.lang=voice.lang;
     utterance.rate=1;
+    utterance.pitch=1;
 
     speechSynthesis.cancel();
     speechSynthesis.speak(utterance);
+}
+
+function say(bangla,english){
+    $("comment").textContent=bangla+" | "+english;
+
+    if(!("speechSynthesis" in window))return;
+
+    const voiceSetting=$("voice").value;
+    const languageSetting=$("commentLanguage").value;
+
+    if(voiceSetting==="mute")return;
+
+    let gender=voiceSetting;
+
+    if(voiceSetting==="both"){
+        gender=voiceTurn++%2===0?"male":"female";
+    }
+
+    let language=languageSetting;
+
+    if(languageSetting==="both"){
+        language=languageTurn++%2===0?"bn":"en";
+    }
+
+    const message=language==="bn"?bangla:english;
+
+    if(language==="bn"&&!getBanglaVoice()){
+        $("voiceStatus").textContent=
+            "বাংলা Voice তোমার Chrome-এ পাওয়া যায়নি। বাংলা Commentary লেখা দেখানো হচ্ছে।";
+        return;
+    }
+
+    if(language==="en"&&!getEnglishVoice(gender)){
+        $("voiceStatus").textContent=
+            "নির্বাচিত English Voice পাওয়া যায়নি। Voice List পরীক্ষা করো।";
+        return;
+    }
+
+    speakText(message,gender,language);
 }
 
 /* =========================
@@ -1034,7 +1110,7 @@ function newInnings(){
     $("speed").textContent="Speed: —";
     $("status").textContent="BOWL চাপো, তারপর সঠিক সময়ে HIT চাপো।";
 
-    say("নতুন ইনিংস শুরু!");
+    say("নতুন ইনিংস শুরু!","A new innings begins!");
 
     updateScore();
     draw();
@@ -1123,6 +1199,7 @@ function finishBall({
     legal=true,
     tag="",
     line="",
+    englishLine="",
     free=false
 }){
     const m=match;
@@ -1163,7 +1240,7 @@ function finishBall({
     delivery=null;
 
     draw();
-    say(line);
+    say(line,englishLine||line);
     updateScore();
 
     if(
@@ -1193,7 +1270,7 @@ function endInnings(){
         teams[m.batting].name+" — "+
         m.runs+"/"+m.w+" ("+
         Math.floor(m.legal/6)+"."+
-        m.legal%6+" overs)"
+        (m.legal%6)+" overs)"
     );
 
     const chased=m.target!==null&&m.runs>=m.target;
@@ -1208,18 +1285,22 @@ function endInnings(){
         const difference=m.totals[0]-m.totals[1];
 
         let result;
+        let englishResult;
 
         if(difference===0){
             result="ম্যাচ টাই!";
+            englishResult="The match is tied!";
         }else{
-            result=teams[m.sides[difference>0?0:1]].name+" জিতেছে!";
+            const winner=teams[m.sides[difference>0?0:1]].name;
+            result=winner+" জিতেছে!";
+            englishResult=winner+" have won the match!";
         }
 
         $("status").textContent="ম্যাচ শেষ। "+result;
-        say(result);
+        say(result,englishResult);
     }else{
         $("status").textContent="ইনিংস শেষ। Next Innings চাপো।";
-        say("ইনিংস শেষ!");
+        say("ইনিংস শেষ!","The innings has ended!");
     }
 
     updateScore();
@@ -1362,7 +1443,8 @@ function resolve(timing){
             extra:1,
             legal:false,
             tag:"Wd",
-            line:"Wide! ব্যাটার বলটি খেলতে পারলেন না।"
+            line:"ওয়াইড! ব্যাটার বলটি খেলতে পারেননি।",
+            englishLine:"Wide! The batter cannot reach the ball."
         });
         return;
     }
@@ -1374,6 +1456,7 @@ function resolve(timing){
     let wicket=false;
     let runs=0;
     let line="";
+    let englishLine="";
     let target=null;
 
     const miss=timing<.18;
@@ -1384,6 +1467,10 @@ function resolve(timing){
         line=wicket
             ?"বোল্ড! স্টাম্পে বল লেগেছে!"
             :"ডট বল! ব্যাটে বল লাগেনি।";
+
+        englishLine=wicket
+            ?"Bowled! The ball hits the stumps!"
+            :"Dot ball! The batter misses the ball.";
     }else{
         const angle=random(0,Math.PI*2);
 
@@ -1417,15 +1504,19 @@ function resolve(timing){
         ){
             wicket=true;
             line="ক্যাচ! ফিল্ডার বলটি ধরে ফেলেছেন!";
+            englishLine="Caught! The fielder takes the catch!";
         }else if(boundary){
             runs=loft?6:4;
             line=loft?"ছক্কা! দুর্দান্ত শট!":"চার! বাউন্ডারি!";
+            englishLine=loft?"Six! What a fantastic shot!":"Four! The ball reaches the boundary!";
         }else if(reach){
             runs=loft?1:Math.random()<.45?0:1;
             line="ফিল্ডার বল আটকে দিয়েছেন।";
+            englishLine="The fielder stops the ball.";
         }else{
             runs=pick([1,2,2,3]);
             line=runs+" রান! সুন্দর শট!";
+            englishLine=runs+" runs! A beautiful shot!";
         }
     }
 
@@ -1446,7 +1537,8 @@ function resolve(timing){
             tag:d.no
                 ?"Nb"+(runs?"+"+runs:"")
                 :wicket?"W":String(runs),
-            line:(d.no?"No Ball! Free Hit আসছে। ":"")+line
+            line:(d.no?"নো বল! ফ্রি হিট আসছে। ":"")+line,
+            englishLine:(d.no?"No ball! A free hit is coming. ":"")+englishLine
         });
     }
 
@@ -1492,3 +1584,4 @@ draw();
 </script>
 </body>
 </html>
+```
