@@ -3,7 +3,7 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#004D40">
 <title>Cricket Game | EasyTools</title>
 
@@ -12,17 +12,17 @@
 :root{
 --page:#E0F2F1;--surface:#fff;--text:#173B36;
 --muted:#54736D;--border:#B2D5CE;
---primary:#004D40;--hover:#00695C;
+--primary:#004D40;--hover:#00695C
 }
 body{
 margin:0;padding:12px;background:var(--page);
-color:var(--text);font:16px system-ui,sans-serif;
+color:var(--text);font:16px system-ui,sans-serif
 }
 body.dark-mode{
 --page:#102A27;--surface:#183B35;--text:#E5F5F1;
 --muted:#A8C9C0;--border:#365E55;
 --primary:#26A69A;--hover:#2BBBAD;
-background:var(--page);color:var(--text);
+background:var(--page);color:var(--text)
 }
 main{max-width:950px;margin:auto}
 a{color:var(--primary);font-weight:bold}
@@ -30,66 +30,58 @@ h1,h2,h3{color:var(--primary)}
 section{
 background:var(--surface);border:1px solid var(--border);
 border-radius:14px;padding:16px;margin:14px 0;
-box-shadow:0 3px 12px #0000000d;
+box-shadow:0 3px 12px #0000000d
 }
 label{display:block;font-weight:600;margin:9px 0}
 input,select,button{
-font:inherit;padding:10px;border-radius:8px;max-width:100%;
+font:inherit;padding:10px;border-radius:8px;max-width:100%
 }
 input,select{
 width:100%;background:var(--surface);
-color:var(--text);border:1px solid var(--border);
+color:var(--text);border:1px solid var(--border)
 }
 button{
 border:0;background:var(--primary);color:white;
-cursor:pointer;margin:4px 2px;font-weight:600;
+cursor:pointer;margin:4px 2px;font-weight:600
 }
 button:hover{background:var(--hover)}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.alt{background:#54736D}
 button.active{outline:3px solid #26A69A}
-.row{
-display:flex;flex-wrap:wrap;align-items:end;gap:10px;
-}
+.row{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
 .row>*{flex:1;min-width:130px}
 .players{
 display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-gap:7px;
+gap:7px
 }
 .muted{color:var(--muted);font-size:14px}
 canvas{
 display:block;width:100%;height:auto;background:#27834b;
 border:2px solid var(--border);border-radius:12px;
-touch-action:none;
+touch-action:none
 }
 #score{font-size:27px;font-weight:bold;color:var(--primary)}
 #comment{
 background:#DDEBE8;color:#004D40;border:1px solid var(--border);
-padding:12px;min-height:48px;border-radius:8px;
+padding:12px;min-height:48px;border-radius:8px
 }
 #balls span{
 display:inline-block;margin:3px;padding:5px 10px;
 border-radius:20px;background:#DDEBE8;color:#004D40;
-font-weight:bold;
+font-weight:bold
 }
 #hit{
 display:block;width:100%;font-size:24px;padding:15px;
-background:#008577;
+background:#008577
 }
 table{width:100%;border-collapse:collapse;margin-top:10px}
-td,th{
-padding:8px 5px;text-align:left;
-border-bottom:1px solid var(--border);
-}
+td,th{padding:8px 5px;text-align:left;border-bottom:1px solid var(--border)}
 th{background:#DDEBE8;color:#004D40}
 #setupMsg{color:#DC2626;font-weight:bold}
 [hidden]{display:none!important}
 .view-buttons{display:flex;gap:8px;flex-wrap:wrap}
 .view-buttons button{flex:1}
-#stadiumInfo{
-padding:10px;border-radius:8px;
-background:var(--page);margin-top:8px;
-}
+#stadiumInfo{padding:10px;border-radius:8px;background:var(--page);margin-top:8px}
 @media(max-width:600px){
 body{padding:7px}
 section{padding:12px}
@@ -103,7 +95,6 @@ td,th{font-size:13px;padding:6px 3px}
 
 <body>
 <main>
-
 <a href="index.html">← EasyTools Home</a>
 <h1>🏏 Cricket Game</h1>
 
@@ -133,7 +124,7 @@ td,th{font-size:13px;padding:6px 3px}
 <option value="20" selected>T20</option>
 <option value="30">30 Overs</option>
 <option value="50">ODI - 50 Overs</option>
-<option value="test">Test Match</option>
+<option value="test">Test Match (90 Overs)</option>
 </select>
 </label>
 
@@ -153,7 +144,6 @@ td,th{font-size:13px;padding:6px 3px}
 </div>
 
 <h2>টিম ও খেলোয়াড়ের নাম</h2>
-
 <label>যে টিমের নাম পরিবর্তন করবে
 <select id="editTeam"></select>
 </label>
@@ -173,13 +163,11 @@ td,th{font-size:13px;padding:6px 3px}
 
 <button id="saveTeam">Save Team</button>
 <p id="saved" class="muted"></p>
-
 <button id="start">Start Match 🏏</button>
 <p id="setupMsg"></p>
 </section>
 
 <section id="game" hidden>
-
 <div class="row">
 <strong id="matchInfo"></strong>
 <button class="alt" id="exit">Match Setup</button>
@@ -187,11 +175,9 @@ td,th{font-size:13px;padding:6px 3px}
 
 <h2 id="stadiumTitle"></h2>
 <canvas id="field" width="720" height="620"></canvas>
-
 <p id="status" class="muted">ম্যাচ শুরু হচ্ছে...</p>
 
 <h2>Game Controls</h2>
-
 <div class="row">
 <label>Batting Mode
 <select id="mode">
@@ -200,7 +186,6 @@ td,th{font-size:13px;padding:6px 3px}
 <option value="att">Attacking</option>
 </select>
 </label>
-
 <label>Shot
 <select id="shot">
 <option value="ground">Grounded</option>
@@ -216,7 +201,6 @@ td,th{font-size:13px;padding:6px 3px}
 <option value="spin">Spin</option>
 </select>
 </label>
-
 <label>Commentary Language
 <select id="commentLanguage">
 <option value="both" selected>বাংলা + English</option>
@@ -239,13 +223,13 @@ td,th{font-size:13px;padding:6px 3px}
 <p id="voiceStatus" class="muted">Voice প্রস্তুত হচ্ছে...</p>
 
 <div class="view-buttons">
-<button id="game2D">2D View</button>
+<button id="game2D" class="active">2D View</button>
 <button id="game3D" class="alt">3D View</button>
 </div>
 
 <div class="row">
 <button id="bowl">BOWL</button>
-<button id="fieldEdit" class="alt">Fielding Setup</button>
+<button class="alt" id="fieldEdit">Fielding Setup</button>
 </div>
 
 <div id="editControls" hidden>
@@ -255,11 +239,7 @@ td,th{font-size:13px;padding:6px 3px}
 </div>
 
 <button id="hit" disabled>HIT</button>
-
-<p class="muted">
-বল ব্যাটারের কাছে এলে HIT চাপবে।
-Difficulty অনুযায়ী সময়ের পরিসর পরিবর্তন হবে।
-</p>
+<p class="muted">বল ব্যাটারের কাছে এলে HIT চাপবে।</p>
 
 <p id="speed">Speed: —</p>
 <p id="comment" aria-live="polite">ম্যাচ শুরু!</p>
@@ -272,10 +252,7 @@ Difficulty অনুযায়ী সময়ের পরিসর পরিবর
 <table>
 <thead>
 <tr>
-<th>ব্যাটার</th>
-<th>রান</th>
-<th>বল</th>
-<th>অবস্থা</th>
+<th>ব্যাটার</th><th>রান</th><th>বল</th><th>অবস্থা</th>
 </tr>
 </thead>
 <tbody id="batters"></tbody>
@@ -283,35 +260,29 @@ Difficulty অনুযায়ী সময়ের পরিসর পরিবর
 
 <h2>ইনিংসের ফল</h2>
 <div id="history"></div>
-
 <button id="next" hidden>Next Innings</button>
 <button id="again" hidden>Play Again</button>
-
 </section>
 </main>
 
 <script>
 "use strict";
 
-/* Helpers */
 const $=id=>document.getElementById(id);
 const random=(min,max)=>Math.random()*(max-min)+min;
-const pick=list=>list[Math.floor(Math.random()*list.length)];
-
-function readStorage(key){
+const readStorage=key=>{
 try{return localStorage.getItem(key)}catch(e){return null}
-}
+};
 
 /* Theme */
 const savedTheme=readStorage("theme");
 const savedDark=readStorage("darkMode");
-
 document.body.classList.toggle(
 "dark-mode",
 savedTheme?savedTheme==="dark":savedDark==="true"
 );
 
-/* Teams */
+/* Teams and stadiums */
 const defaults=[
 "Bangladesh","India","Pakistan","Australia","England",
 "New Zealand","South Africa","Sri Lanka","West Indies",
@@ -368,16 +339,18 @@ let delivery=null;
 let ball=null;
 let marker=null;
 let availableVoices=[];
-let voiceTurn=0;
 
-/* Team Setup */
+/* Team setup */
 function fillTeamOptions(){
 ["teamA","teamB","editTeam"].forEach(id=>{
 const el=$(id);
 const old=el.value;
-el.replaceChildren(...teams.map((t,i)=>new Option(t.name,String(i)));
-if(old!==""&&Number(old)<teams.length)el.value=old;
-else el.value=id==="teamB"?"1":"0";
+el.replaceChildren(...teams.map((t,i)=>new Option(t.name,String(i))));
+if(old!==""&&Number(old)<teams.length){
+el.value=old;
+}else{
+el.value=id==="teamB"?"1":"0";
+}
 });
 }
 
@@ -390,12 +363,14 @@ updateStadiumInfo();
 
 function updateStadiumInfo(){
 const s=stadiums[Number($("stadium").value)];
+if(!s)return;
 $("stadiumInfo").textContent="🏟️ "+s.name+" | "+s.city+" | Home: "+s.team;
 }
 
 function loadEditor(){
 editing=Number($("editTeam").value);
 const team=teams[editing];
+if(!team)return;
 
 $("teamName").value=team.name;
 
@@ -420,7 +395,6 @@ return input;
 
 function saveTeam(){
 const name=$("teamName").value.trim();
-
 if(!name){
 $("saved").textContent="টিমের নাম লিখো।";
 return false;
@@ -429,10 +403,7 @@ return false;
 const players=[...$("names").children].map((el,i)=>
 el.value.trim()||"Player "+(i+1)
 );
-
-const pronunciations=[...$("pronunciations").children].map(el=>
-el.value.trim()
-);
+const pronunciations=[...$("pronunciations").children].map(el=>el.value.trim());
 
 teams[editing]={name,players,pronunciations};
 
@@ -457,7 +428,7 @@ $("editTeam").addEventListener("change",loadEditor);
 $("stadium").addEventListener("change",updateStadiumInfo);
 $("saveTeam").addEventListener("click",saveTeam);
 
-/* Graphics */
+/* Canvas */
 const canvas=$("field");
 const ctx=canvas.getContext("2d");
 
@@ -483,7 +454,6 @@ ctx.fill();
 function person(x,y,color,label){
 circle(x,y,13,color);
 circle(x,y-11,6,"#f5c69e");
-
 ctx.fillStyle="#172033";
 ctx.fillRect(x-9,y+10,18,13);
 
@@ -518,7 +488,6 @@ ctx.stroke();
 
 ctx.fillStyle="#D5B17C";
 ctx.fillRect(322,211,76,198);
-
 ctx.strokeStyle="white";
 ctx.lineWidth=3;
 
@@ -539,7 +508,6 @@ function drawStadium3D(){
 const sky=ctx.createLinearGradient(0,0,0,230);
 sky.addColorStop(0,"#77BCE5");
 sky.addColorStop(1,"#D7F0F7");
-
 ctx.fillStyle=sky;
 ctx.fillRect(0,0,720,620);
 
@@ -553,14 +521,12 @@ ctx.fillRect(i*60,90,58,125);
 
 ctx.fillStyle="#172D3A";
 ctx.fillRect(0,65,720,28);
-
 ctx.fillStyle="#B7D9E7";
 ctx.fillRect(0,215,720,45);
 
 const grass=ctx.createLinearGradient(0,260,0,620);
 grass.addColorStop(0,"#2B9B59");
 grass.addColorStop(1,"#146B3B");
-
 ctx.fillStyle=grass;
 ctx.fillRect(0,260,720,360);
 
@@ -586,7 +552,6 @@ ctx.fillText("3D STADIUM VIEW",360,35);
 
 function draw(){
 ctx.clearRect(0,0,720,620);
-
 if(viewMode==="3d")drawStadium3D();
 else drawStadium2D();
 
@@ -615,7 +580,6 @@ person(p.x,p.y,edit?"#EAB308":"#2563EB",String(i+1))
 }
 
 if(marker)circle(marker.x,marker.y,9,"#FEF08A");
-
 if(ball){
 circle(ball.x,ball.y,7+(ball.h||0),"#fff");
 circle(ball.x,ball.y,5,"#DC2626");
@@ -662,15 +626,12 @@ canvas.addEventListener("lostpointercapture",()=>drag=-1);
 /* View */
 function setView(mode){
 viewMode=mode;
-
 ["setup2D","game2D"].forEach(id=>
 $(id).classList.toggle("active",mode==="2d")
 );
-
 ["setup3D","game3D"].forEach(id=>
 $(id).classList.toggle("active",mode==="3d")
 );
-
 draw();
 }
 
@@ -682,27 +643,22 @@ $("game3D").onclick=()=>setView("3d");
 /* Phase */
 function setPhase(next){
 phase=next;
-
 $("bowl").disabled=next!=="ready";
 $("hit").disabled=next!=="delivery";
 $("fieldEdit").disabled=next!=="ready";
-
 $("mode").disabled=next!=="ready";
 $("shot").disabled=next!=="ready";
 $("bowler").disabled=next!=="ready";
-
 $("next").hidden=next!=="interval";
 $("again").hidden=next!=="finished";
 }
 
-/* Field Editing */
+/* Field editing */
 $("fieldEdit").onclick=()=>{
 if(phase!=="ready")return;
-
 edit=true;
 $("editControls").hidden=false;
 $("fieldEdit").hidden=true;
-
 setPhase("editing");
 $("status").textContent="ফিল্ডার টেনে সরাও।";
 draw();
@@ -713,10 +669,8 @@ $("resetField").onclick=resetField;
 $("doneField").onclick=()=>{
 edit=false;
 drag=-1;
-
 $("editControls").hidden=true;
 $("fieldEdit").hidden=false;
-
 setPhase("ready");
 $("status").textContent="ফিল্ডিং সেট হয়েছে।";
 draw();
@@ -728,68 +682,55 @@ if(!("speechSynthesis" in window)){
 $("voiceStatus").textContent="এই ব্রাউজারে Voice সাপোর্ট নেই।";
 return;
 }
-
-availableVoices=speechSynthesis.getVoices();
-
+availableVoices=window.speechSynthesis.getVoices();
 if(!availableVoices.length){
 $("voiceStatus").textContent="Voice লোড হচ্ছে...";
 return;
 }
-
 const bn=availableVoices.filter(v=>v.lang.toLowerCase().startsWith("bn"));
 const en=availableVoices.filter(v=>v.lang.toLowerCase().startsWith("en"));
-
 $("voiceStatus").textContent=
 "মোট Voice: "+availableVoices.length+
-" | বাংলা: "+bn.length+
-" | English: "+en.length;
+" | বাংলা: "+bn.length+" | English: "+en.length;
 }
 
 if("speechSynthesis" in window){
-speechSynthesis.onvoiceschanged=loadVoices;
+window.speechSynthesis.onvoiceschanged=loadVoices;
 loadVoices();
 }
 
 function findVoice(type){
 if(!availableVoices.length)return null;
-
 const list=availableVoices.filter(v=>
 v.lang.toLowerCase().startsWith("en")
 );
-
 if(!list.length)return availableVoices[0];
 
 if(type==="female"){
 return list.find(v=>/female|zira|samantha|susan|victoria|karen|google us english/i.test(v.name))
 ||list[1]||list[0];
 }
-
 return list.find(v=>/male|david|mark|daniel|alex/i.test(v.name))
 ||list[0];
 }
 
 function speak(text,type){
 if(!("speechSynthesis" in window)||!text)return;
-
 const utterance=new SpeechSynthesisUtterance(text);
 utterance.lang="en-US";
-
 const voice=findVoice(type);
 if(voice){
 utterance.voice=voice;
 utterance.lang=voice.lang;
 }
-
 utterance.rate=1;
 utterance.pitch=type==="female"?1.08:.95;
-
-speechSynthesis.speak(utterance);
+window.speechSynthesis.speak(utterance);
 }
 
 function say(bangla,english){
 const language=$("commentLanguage").value;
 const voice=$("voice").value;
-
 let text="";
 
 if(language==="bn")text=bangla;
@@ -800,11 +741,15 @@ $("comment").textContent=text;
 
 if(voice==="mute"||!("speechSynthesis" in window))return;
 
-speechSynthesis.cancel();
+window.speechSynthesis.cancel();
 
 if(voice==="both"){
-speak(bangla,"female");
-setTimeout(()=>speak(english,"male"),1200);
+speak(language==="en"?english:bangla,"female");
+setTimeout(()=>{
+if($("voice").value==="both"){
+speak(english,"male");
+}
+},1200);
 }else{
 speak(text,voice);
 }
@@ -818,19 +763,16 @@ loadVoices();
 /* Difficulty */
 function difficultySettings(){
 const level=$("difficulty").value;
-
 if(level==="easy"){
 return{speedMin:90,speedMax:115,window:.25,wicket:.07};
 }
-
 if(level==="hard"){
 return{speedMin:135,speedMax:155,window:.10,wicket:.24};
 }
-
 return{speedMin:115,speedMax:135,window:.17,wicket:.14};
-};
+}
 
-/* Match */
+/* Match start */
 function begin(){
 const a=Number($("teamA").value);
 const b=Number($("teamB").value);
@@ -840,11 +782,9 @@ $("setupMsg").textContent="দুটি আলাদা দল নির্ব�
 return;
 }
 
-saveTeam();
+if(!saveTeam())return;
 
 const format=$("format").value;
-const limit=format==="test"?90:Number(format);
-
 match={
 sides:[a,b],
 batting:a,
@@ -853,29 +793,24 @@ innings:0,
 runs:0,
 w:0,
 legal:0,
-limit,
+limit:format==="test"?90:Number(format),
 test:format==="test",
 target:null,
-str:0,
-next:1,
-stats:teams[a].players.map(()=>({
-runs:0,balls:0,out:false,played:false
-})),
+striker:0,
+nonStriker:1,
+nextBatter:2,
+stats:[],
 totals:[null,null],
 history:[],
-recent:[],
-free:0
+recent:[]
 };
 
+$("setupMsg").textContent="";
 $("setup").hidden=true;
 $("game").hidden=false;
 
 const stadium=stadiums[Number($("stadium").value)];
 $("stadiumTitle").textContent="🏟️ "+stadium.name;
-
-$("matchInfo").textContent=
-teams[a].name+" vs "+teams[b].name;
-
 $("history").textContent="";
 $("speed").textContent="Speed: —";
 
@@ -885,34 +820,26 @@ newInnings();
 /* Innings */
 function newInnings(){
 const m=match;
-
 m.runs=0;
 m.w=0;
 m.legal=0;
-m.str=0;
-m.next=1;
-m.free=0;
-
-const teamIndex=m.sides[m.innings];
-m.batting=teamIndex;
-m.bowling=m.sides[1-m.innings];
-
-m.stats=teams[teamIndex].players.map(()=>({
-runs:0,balls:0,out:false,played:false
+m.striker=0;
+m.nonStriker=1;
+m.nextBatter=2;
+m.recent=[];
+m.stats=teams[m.sides[m.innings]].players.map(()=>({
+runs:0,balls:0,out:false,played:false,dismissal:""
 }));
 
 m.stats[0].played=true;
 m.stats[1].played=true;
+m.batting=m.sides[m.innings];
+m.bowling=m.sides[1-m.innings];
 
-if(m.innings===1){
-m.target=m.totals[0]+1;
-}else{
-m.target=null;
-}
+m.target=m.innings===1?m.totals[0]+1:null;
 
 $("matchInfo").textContent=
 teams[m.batting].name+" vs "+teams[m.bowling].name;
-
 $("status").textContent=
 m.innings===0?"প্রথম ইনিংস শুরু!":"দ্বিতীয় ইনিংস শুরু!";
 
@@ -921,28 +848,25 @@ updateScore();
 draw();
 }
 
+/* Strike rotation */
 function swapStrike(){
 const m=match;
-const temp=m.str;
-m.str=m.next;
-m.next=temp;
+const temp=m.striker;
+m.striker=m.nonStriker;
+m.nonStriker=temp;
 }
 
-/* Score */
+/* Scoreboard */
 function updateScore(){
 if(!match)return;
-
 const m=match;
 const team=teams[m.batting];
 
-$("score").textContent=
-team.name+" "+m.runs+"/"+m.w;
-
+$("score").textContent=team.name+" "+m.runs+"/"+m.w;
 $("overs").textContent=
 "Overs: "+Math.floor(m.legal/6)+"."+(m.legal%6);
 
 $("balls").replaceChildren();
-
 m.recent.forEach(item=>{
 const span=document.createElement("span");
 span.textContent=item;
@@ -953,20 +877,19 @@ $("batters").replaceChildren();
 
 m.stats.forEach((p,i)=>{
 if(!p.played)return;
-
 const tr=document.createElement("tr");
-
 const name=document.createElement("td");
-name.textContent=team.players[i]+(i===m.str?" ★":"");
-
+name.textContent=team.players[i]+(i===m.striker?" ★":"");
 const runs=document.createElement("td");
 runs.textContent=p.runs;
-
 const balls=document.createElement("td");
 balls.textContent=p.balls;
-
 const status=document.createElement("td");
-status.textContent=p.out?"OUT":i===m.str?"Batting":"Not out";
+
+if(p.out)status.textContent="OUT ("+p.dismissal+")";
+else if(i===m.striker)status.textContent="Striker";
+else if(i===m.nonStriker)status.textContent="Non-striker";
+else status.textContent="Not out";
 
 tr.append(name,runs,balls,status);
 $("batters").appendChild(tr);
@@ -980,28 +903,25 @@ $("status").textContent=
 }
 }
 
-/* Wicket */
+/* Wicket commentary */
 function getWicketCommentary(player,pronunciation,dismissal){
 const name=pronunciation||player;
-
 return{
 bangla:name+" আউট! "+dismissal+"!",
 english:name+" is OUT! "+dismissal+"!"
 };
 }
 
-/* Ball Result */
+/* Ball result */
 function finishBall(data={}){
 if(!match)return;
-
 const m=match;
-
-const runs=Number(data.runs)||0;
+const runs=Math.max(0,Number(data.runs)||0);
 const legal=data.legal!==false;
 const wicket=Boolean(data.wicket);
-
-const batter=m.stats[m.str];
-const dismissedPlayer=teams[m.batting].players[m.str];
+const batter=m.stats[m.striker];
+const dismissedIndex=m.striker;
+const dismissedPlayer=teams[m.batting].players[dismissedIndex];
 
 if(legal){
 m.legal++;
@@ -1023,24 +943,26 @@ batter.dismissal=data.dismissal||"Wicket";
 
 const wc=getWicketCommentary(
 dismissedPlayer,
-teams[m.batting].pronunciations[m.str],
+teams[m.batting].pronunciations[dismissedIndex],
 batter.dismissal
 );
-
 line=wc.bangla;
 englishLine=wc.english;
 
-if(m.next<11){
-m.str=m.next;
-m.stats[m.str].played=true;
-m.next++;
+if(m.nextBatter<11){
+m.striker=m.nextBatter;
+m.stats[m.striker].played=true;
+m.nextBatter++;
 }
 }
 
 m.recent.push(data.tag||String(runs));
 if(m.recent.length>30)m.recent.shift();
 
-if(legal&&m.legal%6===0)swapStrike();
+/* Over শেষ হলে দুই ব্যাটারের অবস্থান বদলাবে */
+if(legal&&m.legal%6===0&&m.w<10){
+swapStrike();
+}
 
 updateScore();
 say(line,englishLine);
@@ -1056,12 +978,17 @@ endInnings();
 return;
 }
 
+if(m.test&&m.legal>=m.limit*6){
+endInnings();
+return;
+}
+
 setPhase("ready");
 }
 
 /* Bowling */
 function bowl(){
-if(phase!=="ready")return;
+if(phase!=="ready"||!match)return;
 
 const settings=difficultySettings();
 const speed=random(settings.speedMin,settings.speedMax);
@@ -1080,7 +1007,6 @@ marker=null;
 
 $("speed").textContent="Speed: "+Math.round(speed)+" km/h";
 $("status").textContent="বল আসছে! সঠিক সময়ে HIT চাপো।";
-
 setPhase("delivery");
 
 const start=delivery.start;
@@ -1091,10 +1017,9 @@ if(phase!=="delivery"||!delivery)return;
 const progress=Math.min(1,(now-start)/duration);
 const ease=progress*progress*(3-2*progress);
 
-ball.x=360+(360-360)*ease;
+ball.x=360;
 ball.y=225+(390-225)*ease;
 ball.h=Math.sin(progress*Math.PI)*4;
-
 marker={x:ball.x,y:ball.y};
 draw();
 
@@ -1104,12 +1029,12 @@ marker=null;
 draw();
 
 if(phase==="delivery"){
+delivery=null;
 finishBall({
 runs:0,legal:true,tag:"•",
 line:"কোনো রান হয়নি।",
 englishLine:"Dot ball."
 });
-delivery=null;
 }
 return;
 }
@@ -1137,7 +1062,6 @@ const okay=timingError<=settings.window;
 
 const mode=$("mode").value;
 const shot=$("shot").value;
-
 let runs=0;
 let wicket=false;
 let dismissal="";
@@ -1187,8 +1111,7 @@ draw();
 
 if(wicket){
 finishBall({
-wicket:true,runs:0,legal:true,tag:"W",
-dismissal
+wicket:true,runs:0,legal:true,tag:"W",dismissal
 });
 }else{
 finishBall({
@@ -1206,20 +1129,18 @@ runs===6?"SIX!":runs+" runs!"
 $("bowl").addEventListener("click",bowl);
 $("hit").addEventListener("click",hit);
 
-/* End Innings */
+/* End innings */
 function endInnings(){
 if(phase==="interval"||phase==="finished")return;
 
 cancelAnimationFrame(animation);
 animation=0;
-
 delivery=null;
 ball=null;
 marker=null;
 
 const m=match;
 const battingTeam=teams[m.batting].name;
-
 const result=battingTeam+" "+m.runs+"/"+m.w+
 " ("+Math.floor(m.legal/6)+"."+(m.legal%6)+")";
 
@@ -1228,17 +1149,14 @@ m.history.push("Innings "+(m.innings+1)+": "+result);
 
 if(m.innings===0){
 m.innings=1;
-
 setPhase("interval");
 $("status").textContent="প্রথম ইনিংস শেষ। Next Innings চাপো।";
-
 say("প্রথম ইনিংস শেষ!","First innings completed!");
 updateScore();
 return;
 }
 
 let winner="";
-
 if(m.totals[0]>m.totals[1]){
 winner=teams[m.sides[0]].name+" won!";
 }else if(m.totals[1]>m.totals[0]){
@@ -1248,10 +1166,8 @@ winner="Match tied!";
 }
 
 m.history.push("🏆 "+winner);
-
 setPhase("finished");
 $("status").textContent=winner;
-
 say("ম্যাচ শেষ! "+winner,"Match finished! "+winner);
 updateScore();
 }
@@ -1261,10 +1177,11 @@ if(phase!=="interval")return;
 newInnings();
 });
 
+/* Play again */
 $("again").addEventListener("click",()=>{
 if(!match)return;
-
 cancelAnimationFrame(animation);
+animation=0;
 delivery=null;
 ball=null;
 marker=null;
@@ -1276,14 +1193,13 @@ $("setupMsg").textContent="";
 setPhase("setup");
 });
 
-/* Start */
+/* Start match */
 $("start").addEventListener("click",begin);
 
-/* Exit */
+/* Exit match */
 $("exit").addEventListener("click",()=>{
 cancelAnimationFrame(animation);
 animation=0;
-
 delivery=null;
 ball=null;
 marker=null;
@@ -1294,11 +1210,10 @@ $("game").hidden=true;
 $("setup").hidden=false;
 $("editControls").hidden=true;
 $("fieldEdit").hidden=false;
-
 setPhase("setup");
 });
 
-/* Initial */
+/* Initial state */
 setPhase("setup");
 draw();
 
