@@ -103,6 +103,10 @@ body.dark-mode th,body.dark th{
     padding:10px;border-radius:8px;
     background:var(--page);margin-top:8px;
 }
+.wicket-status{
+    color:#DC2626;
+    font-weight:bold;
+}
 @media(max-width:600px){
     body{padding:7px}
     section{padding:12px}
@@ -249,7 +253,14 @@ body.dark-mode th,body.dark th{
 <p id="balls"></p>
 
 <table>
-<thead><tr><th>ব্যাটার</th><th>রান</th><th>বল</th><th>অবস্থা</th></tr></thead>
+<thead>
+<tr>
+<th>ব্যাটার</th>
+<th>রান</th>
+<th>বল</th>
+<th>অবস্থা</th>
+</tr>
+</thead>
 <tbody id="batters"></tbody>
 </table>
 
@@ -476,7 +487,10 @@ function draw(){
             edit?"#EAB308":"#2563EB",String(i+1)));
     }
     if(marker)circle(marker.x,marker.y,9,"#FEF08A");
-    if(ball){circle(ball.x,ball.y,7+(ball.h||0),"#fff");circle(ball.x,ball.y,5,"#DC2626");}
+    if(ball){
+        circle(ball.x,ball.y,7+(ball.h||0),"#fff");
+        circle(ball.x,ball.y,5,"#DC2626");
+    }
 }
 
 function resetField(){
@@ -547,9 +561,7 @@ $("doneField").onclick=()=>{
     setPhase("ready");$("status").textContent="ফিল্ডিং সেট হয়েছে।";draw();
 };
 
-/* =========================
-   VOICE AND COMMENTARY
-========================= */
+/* VOICE AND COMMENTARY */
 let availableVoices=[];
 
 function loadVoices(){
@@ -622,7 +634,6 @@ function makeUtterance(text,language,gender){
     return utterance;
 }
 
-/* Sequential playback: দুই ভাষার কথা একটির পর একটি বলবে */
 function speakCommentary(bangla,english){
     if(!("speechSynthesis" in window))return;
 
@@ -680,7 +691,6 @@ function say(bangla,english){
 }
 
 $("testVoice").addEventListener("click",()=>{
-    const language=$("commentLanguage").value;
     const voice=$("voice").value;
 
     if(voice==="mute"){
@@ -744,7 +754,7 @@ function newInnings(){
     m.str=0;m.non=1;m.next=2;
 
     m.stats=teams[m.batting].players.map(()=>({
-        r:0,b:0,out:false,played:false
+        r:0,b:0,out:false,played:false,dismissal:""
     }));
     m.stats[0].played=true;m.stats[1].played=true;
     m.recent=[];m.free=false;
@@ -786,15 +796,29 @@ function updateScore(){
 
     $("batters").replaceChildren(...m.stats.map((stat,i)=>{
         const tr=document.createElement("tr");
-        const values=[
-            team.players[i]+(i===m.str&&!stat.out?" *":""),
-            stat.r,stat.b,
-            stat.out?"Out":stat.played?"Not out":"Yet to bat"
-        ];
-        values.forEach(value=>{
-            const td=document.createElement("td");
-            td.textContent=value;tr.appendChild(td);
-        });
+
+        const playerCell=document.createElement("td");
+        playerCell.textContent=team.players[i]+(i===m.str&&!stat.out?" *":"");
+
+        const runCell=document.createElement("td");
+        runCell.textContent=stat.r;
+
+        const ballCell=document.createElement("td");
+        ballCell.textContent=stat.b;
+
+        const statusCell=document.createElement("td");
+
+        if(stat.out){
+            statusCell.textContent="Out — "+(stat.dismissal||"Wicket");
+            statusCell.className="wicket-status";
+            statusCell.title=team.players[i]+" আউট হয়েছেন: "+stat.dismissal;
+        }else if(stat.played){
+            statusCell.textContent="Not out";
+        }else{
+            statusCell.textContent="Yet to bat";
+        }
+
+        tr.append(playerCell,runCell,ballCell,statusCell);
         return tr;
     }));
 
@@ -809,23 +833,61 @@ function swapStrike(){
     [m.str,m.non]=[m.non,m.str];
 }
 
+/* Wicket Commentary */
+function getWicketCommentary(playerName,dismissal){
+    const bn={
+        Bowled:"বোল্ড হয়েছেন",
+        Caught:"ক্যাচ আউট হয়েছেন"
+    };
+
+    const en={
+        Bowled:"is bowled",
+        Caught:"is caught"
+    };
+
+    const typeBn=bn[dismissal]||"আউট হয়েছেন";
+    const typeEn=en[dismissal]||"is out";
+
+    return{
+        bangla:"আউট! "+playerName+" "+typeBn+"!",
+        english:"OUT! "+playerName+" "+typeEn+"!"
+    };
+}
+
 /* Ball Completion */
 function finishBall({
     runs=0,extra=0,wicket=false,legal=true,tag="",
-    line="",englishLine="",free=false
+    line="",englishLine="",free=false,dismissal=""
 }){
-    const m=match,batter=m.stats[m.str];
+    const m=match;
+    const batter=m.stats[m.str];
+    const dismissedPlayer=teams[m.batting].players[m.str];
 
     if(legal){m.legal++;batter.b++;}
-    batter.r+=runs;m.runs+=runs+extra;m.extras+=extra;
+    batter.r+=runs;
+    m.runs+=runs+extra;
+    m.extras+=extra;
 
     if(wicket){
-        batter.out=true;m.w++;
+        batter.out=true;
+        batter.dismissal=dismissal||"Wicket";
+        m.w++;
+
+        const wicketComment=getWicketCommentary(
+            dismissedPlayer,
+            batter.dismissal
+        );
+
+        line=wicketComment.bangla;
+        englishLine=wicketComment.english;
+
         if(m.w<10){
             m.str=m.next++;
             m.stats[m.str].played=true;
         }
-    }else if(runs%2===1)swapStrike();
+    }else if(runs%2===1){
+        swapStrike();
+    }
 
     if(legal&&m.legal%6===0&&m.w<10)swapStrike();
 
@@ -834,7 +896,9 @@ function finishBall({
     if(free)m.free=true;
 
     ball=null;marker=null;delivery=null;
-    draw();say(line,englishLine||line);updateScore();
+    draw();
+    say(line,englishLine||line);
+    updateScore();
 
     if(m.w>=10||(!m.test&&m.legal>=m.limit*6)||
        (m.target!==null&&m.runs>=m.target)){
@@ -849,6 +913,7 @@ function finishBall({
 function endInnings(){
     const m=match;
     m.totals[m.side]+=m.runs;
+
     m.history.push(
         teams[m.batting].name+" — "+m.runs+"/"+m.w+
         " ("+Math.floor(m.legal/6)+"."+(m.legal%6)+" overs)"
@@ -866,39 +931,47 @@ function endInnings(){
         let result,englishResult;
 
         if(difference===0){
-            result="ম্যাচ টাই!";englishResult="The match is tied!";
+            result="ম্যাচ টাই!";
+            englishResult="The match is tied!";
         }else{
             const winner=teams[m.sides[difference>0?0:1]].name;
             result=winner+" জিতেছে!";
             englishResult=winner+" have won the match!";
         }
+
         $("status").textContent="ম্যাচ শেষ। "+result;
         say(result,englishResult);
     }else{
         $("status").textContent="ইনিংস শেষ। Next Innings চাপো।";
         say("ইনিংস শেষ!","The innings has ended!");
     }
+
     updateScore();
 }
 
 /* Next / Restart / Exit */
 $("next").onclick=()=>{
     if(phase!=="interval")return;
-    match.innings++;newInnings();
+    match.innings++;
+    newInnings();
 };
 
 function returnToSetup(){
     stopAnimation();
     if("speechSynthesis" in window)speechSynthesis.cancel();
-    $("game").hidden=true;$("setup").hidden=false;
-    match=null;phase="setup";
+    $("game").hidden=true;
+    $("setup").hidden=false;
+    match=null;
+    phase="setup";
 }
 $("again").onclick=returnToSetup;
 $("exit").onclick=returnToSetup;
 
 function stopAnimation(){
     cancelAnimationFrame(animation);
-    animation=0;delivery=null;ball=null;
+    animation=0;
+    delivery=null;
+    ball=null;
 }
 
 /* Bowling */
@@ -924,20 +997,29 @@ $("bowl").onclick=()=>{
     function tick(now){
         if(phase!=="delivery"||!delivery)return;
         const t=(now-delivery.start)/delivery.duration;
-        ball={x:360+(wide?75:0)*Math.min(t,1),y:225+170*Math.min(t,1)};
+
+        ball={
+            x:360+(wide?75:0)*Math.min(t,1),
+            y:225+170*Math.min(t,1)
+        };
+
         draw();
+
         if(t>=1.16)resolve(0);
         else animation=requestAnimationFrame(tick);
     }
+
     animation=requestAnimationFrame(tick);
 };
 
 /* Hit */
 $("hit").onclick=()=>{
     if(phase!=="delivery"||!delivery)return;
+
     const t=(performance.now()-delivery.start)/delivery.duration;
     const settings=difficultySettings();
     const timing=Math.max(0,1-Math.abs(t-.94)/settings.window);
+
     cancelAnimationFrame(animation);
     resolve(timing);
 };
@@ -961,15 +1043,23 @@ function resolve(timing){
     const mode=$("mode").value;
     const loft=$("shot").value==="loft";
     const free=m.free||d.no;
+
     let wicket=false,runs=0,line="",englishLine="",target=null;
+    let dismissal="";
+
     const miss=timing<.18;
 
     if(miss){
         wicket=!free&&Math.random()<settings.wicket;
-        line=wicket?"বোল্ড! স্টাম্পে বল লেগেছে!":"ডট বল! ব্যাটে বল লাগেনি।";
-        englishLine=wicket
-            ?"Bowled! The ball hits the stumps!"
-            :"Dot ball! The batter misses the ball.";
+
+        if(wicket){
+            dismissal="Bowled";
+            line="বোল্ড! স্টাম্পে বল লেগেছে!";
+            englishLine="Bowled! The ball hits the stumps!";
+        }else{
+            line="ডট বল! ব্যাটে বল লাগেনি।";
+            englishLine="Dot ball! The batter misses the ball.";
+        }
     }else{
         const angle=random(0,Math.PI*2);
         const distance=100+timing*150+
@@ -981,19 +1071,24 @@ function resolve(timing){
         };
 
         const boundary=!inside(target);
+
         const nearest=field.map((p,i)=>({
             i,distance:Math.hypot(p.x-target.x,p.y-target.y)
         })).sort((a,b)=>a.distance-b.distance)[0];
+
         const reach=nearest.distance<(loft?110:90);
 
         if(loft&&reach&&!free&&Math.random()<(mode==="att"?.70:.52)){
             wicket=true;
+            dismissal="Caught";
             line="ক্যাচ! ফিল্ডার বলটি ধরে ফেলেছেন!";
             englishLine="Caught! The fielder takes the catch!";
         }else if(boundary){
             runs=loft?6:4;
             line=loft?"ছক্কা! দুর্দান্ত শট!":"চার! বাউন্ডারি!";
-            englishLine=loft?"Six! What a fantastic shot!":"Four! The ball reaches the boundary!";
+            englishLine=loft
+                ?"Six! What a fantastic shot!"
+                :"Four! The ball reaches the boundary!";
         }else if(reach){
             runs=loft?1:Math.random()<.45?0:1;
             line="ফিল্ডার বল আটকে দিয়েছেন।";
@@ -1006,13 +1101,20 @@ function resolve(timing){
     }
 
     let completed=false;
+
     function complete(){
         if(completed)return;
         completed=true;
+
         const extra=d.no?1:0;
 
         finishBall({
-            runs,extra,wicket,legal:!d.no,free:d.no,
+            runs,
+            extra,
+            wicket,
+            dismissal,
+            legal:!d.no,
+            free:d.no,
             tag:d.no?"Nb"+(runs?"+"+runs:""):wicket?"W":String(runs),
             line:(d.no?"নো বল! ফ্রি হিট আসছে। ":"")+line,
             englishLine:(d.no?"No ball! A free hit is coming. ":"")+englishLine
@@ -1020,23 +1122,33 @@ function resolve(timing){
     }
 
     if(target&&!wicket){
-        const start=performance.now(),origin={...bat};
+        const start=performance.now();
+        const origin={...bat};
+
         setPhase("fielding");
 
         function fly(now){
             if(phase!=="fielding")return;
+
             const t=Math.min(1,(now-start)/420);
+
             ball={
                 x:origin.x+(target.x-origin.x)*t,
                 y:origin.y+(target.y-origin.y)*t,
                 h:loft?Math.sin(t*Math.PI)*12:0
             };
-            marker={...target};draw();
+
+            marker={...target};
+            draw();
+
             if(t<1)animation=requestAnimationFrame(fly);
             else complete();
         }
+
         animation=requestAnimationFrame(fly);
-    }else complete();
+    }else{
+        complete();
+    }
 }
 
 /* Initial Draw */
@@ -1044,3 +1156,4 @@ draw();
 </script>
 </body>
 </html>
+
