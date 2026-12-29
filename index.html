@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,9 +64,11 @@
     <!-- Hero Section -->
     <section class="hero">
 
-        <h2>Free Online Tools</h2>
+        <h2 id="heroTitle">Free Online Tools</h2>
 
-        <p>All your daily tools in one place.</p>
+        <p id="heroDescription">
+            All your daily tools in one place.
+        </p>
 
     </section>
 
@@ -75,48 +77,47 @@
     <main class="tools">
 
         <a class="card" href="word-counter.html">
-            📝 Word Counter
+            📝 <span data-en="Word Counter" data-bn="শব্দ গণনা">Word Counter</span>
         </a>
 
         <a class="card" href="text-converter.html">
-            🔄 Text Converter
+            🔄 <span data-en="Text Converter" data-bn="টেক্সট কনভার্টার">Text Converter</span>
         </a>
 
         <a class="card" href="character-counter.html">
-            🔠 Character Counter
+            🔠 <span data-en="Character Counter" data-bn="অক্ষর গণনা">Character Counter</span>
         </a>
 
-
         <a class="card" href="calculator.html">
-            🧮 Calculator
+            🧮 <span data-en="Calculator" data-bn="ক্যালকুলেটর">Calculator</span>
         </a>
 
         <a class="card" href="remove-spaces.html">
-            ✂️ Remove Extra Spaces
+            ✂️ <span data-en="Remove Extra Spaces" data-bn="অতিরিক্ত স্পেস সরাও">Remove Extra Spaces</span>
         </a>
 
         <a class="card" href="qr-generator.html">
-            📱 QR Code Generator
+            📱 <span data-en="QR Code Generator" data-bn="QR কোড জেনারেটর">QR Code Generator</span>
         </a>
 
         <a class="card" href="password-generator.html">
-            🔐 Password Generator
+            🔐 <span data-en="Password Generator" data-bn="পাসওয়ার্ড জেনারেটর">Password Generator</span>
         </a>
 
         <a class="card" href="tic-tac-toe.html">
-            ❌ Tic-Tac-Toe Game
+            ❌ <span data-en="Tic-Tac-Toe Game" data-bn="টিক-ট্যাক-টো গেম">Tic-Tac-Toe Game</span>
         </a>
 
         <a class="card" href="text-to-speech.html">
-            🔊 Text to Speech
+            🔊 <span data-en="Text to Speech" data-bn="টেক্সট টু স্পিচ">Text to Speech</span>
         </a>
 
         <a class="card" href="age-calculator.html">
-            🎂 Age Calculator
+            🎂 <span data-en="Age Calculator" data-bn="বয়স ক্যালকুলেটর">Age Calculator</span>
         </a>
 
         <a class="card" href="cricket-game.html">
-            🏏 Cricket Game
+            🏏 <span data-en="Cricket Game" data-bn="ক্রিকেট গেম">Cricket Game</span>
         </a>
 
     </main>
@@ -125,6 +126,45 @@
     <!-- Main JavaScript -->
     <script src="script.js"></script>
 
+    <!-- Home Page Language -->
+    <script>
+    (function () {
+        const bangla = localStorage.getItem("language") === "bn";
+
+        document.documentElement.lang = bangla ? "bn" : "en";
+
+        const translations = {
+            menuHome: ["Home", "হোম"],
+            menuSettings: ["Settings", "সেটিংস"],
+            menuHistory: ["History", "হিস্টোরি"],
+            shareBtn: ["Share", "শেয়ার"],
+            menuAbout: ["About EasyTools", "EasyTools সম্পর্কে"],
+            heroTitle: ["Free Online Tools", "ফ্রি অনলাইন টুলস"],
+            heroDescription: [
+                "All your daily tools in one place.",
+                "তোমার প্রতিদিনের প্রয়োজনীয় সব টুল এক জায়গায়।"
+            ]
+        };
+
+        Object.keys(translations).forEach(function (id) {
+            const element = document.getElementById(id);
+
+            if (element) {
+                element.textContent = translations[id][bangla ? 1 : 0];
+            }
+        });
+
+        document.querySelectorAll("[data-en][data-bn]").forEach(function (element) {
+            element.textContent = bangla
+                ? element.dataset.bn
+                : element.dataset.en;
+        });
+
+        document.title = bangla
+            ? "EasyTools - ফ্রি অনলাইন টুলস"
+            : "EasyTools - Free Online Tools";
+    })();
+    </script>
+
 </body>
 </html>
-```
