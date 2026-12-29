@@ -1,4 +1,8 @@
 
+/* =========================
+   EasyTools - Deep Teal Theme
+   ========================= */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -6,14 +10,21 @@
 }
 
 :root {
-    --page: #f4f6f8;
-    --surface: #ffffff;
-    --text: #202938;
-    --muted: #64748b;
-    --border: #d5dce5;
-    --primary: #2563eb;
-    --primary-hover: #1d4ed8;
-    --menu: #1e293b;
+    --page: #E0F2F1;
+    --surface: #FFFFFF;
+    --text: #173B36;
+    --muted: #54736D;
+    --border: #B2D5CE;
+
+    --primary: #004D40;
+    --primary-hover: #00695C;
+    --primary-light: #26A69A;
+
+    --menu: #003B32;
+
+    --success: #15803d;
+    --danger: #dc2626;
+    --warning: #b45309;
 }
 
 html {
@@ -26,6 +37,7 @@ body {
     color: var(--text);
     padding: 10px;
     line-height: 1.5;
+    transition: background .3s, color .3s;
 }
 
 /* Header */
@@ -34,6 +46,7 @@ header {
     background: var(--primary);
     color: white;
     padding: 20px;
+    border-radius: 10px;
 }
 
 .main-header {
@@ -55,6 +68,10 @@ header {
     box-shadow: none;
 }
 
+.menu-btn:hover {
+    background: #ffffff20;
+}
+
 /* Side Menu */
 
 .side-menu {
@@ -67,10 +84,9 @@ header {
     padding: 8px;
     min-width: 170px;
     z-index: 9999;
-    box-shadow: 0 4px 15px #0002;
+    box-shadow: 0 4px 15px #0003;
 }
 
-/* Supports both open and active classes */
 .side-menu.open,
 .side-menu.active {
     display: block;
@@ -85,7 +101,7 @@ header {
 }
 
 .side-menu a:hover {
-    background: #334155;
+    background: #00695C;
 }
 
 /* Home Page */
@@ -97,6 +113,7 @@ header {
 
 .hero h2 {
     margin-bottom: 8px;
+    color: var(--primary);
 }
 
 .hero p {
@@ -123,12 +140,14 @@ header {
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
+    transition: .2s;
 }
 
 .card:hover {
     border-color: var(--primary);
     color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px #004d4015;
 }
 
 .card h3 {
@@ -148,6 +167,7 @@ header {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
+    box-shadow: 0 3px 12px #004d4010;
 }
 
 .counter h2,
@@ -155,6 +175,7 @@ header {
 .tool-section h2,
 .history-container h2 {
     margin-bottom: 16px;
+    color: var(--primary);
 }
 
 /* Inputs */
@@ -169,6 +190,7 @@ select {
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 12px;
+    max-width: 100%;
 }
 
 textarea {
@@ -180,7 +202,7 @@ textarea {
 input:focus,
 textarea:focus,
 select:focus {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--primary-light);
     outline-offset: 2px;
 }
 
@@ -201,7 +223,7 @@ button {
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background .2s;
 }
 
 button:hover {
@@ -209,22 +231,18 @@ button:hover {
 }
 
 button:active {
-    background: #1e40af;
+    background: #00382F;
 }
 
 button:focus-visible,
 a:focus-visible {
-    outline: 2px solid #60a5fa;
+    outline: 2px solid var(--primary-light);
     outline-offset: 3px;
 }
 
 button:disabled {
-    opacity: 0.6;
+    opacity: .6;
     cursor: not-allowed;
-}
-
-.menu-btn:hover {
-    background: #ffffff20;
 }
 
 /* Word Counter */
@@ -239,12 +257,12 @@ button:disabled {
 }
 
 #clearBtn {
-    background: #e2e8f0;
-    color: #334155;
+    background: #DDEBE8;
+    color: #004D40;
 }
 
 #clearBtn:hover {
-    background: #cbd5e1;
+    background: #C5DDD7;
 }
 
 /* Text Converter and Speech */
@@ -260,15 +278,15 @@ button:disabled {
 #speechPause,
 #speechStop,
 #resetGame {
-    background: #e2e8f0;
-    color: #334155;
+    background: #DDEBE8;
+    color: #004D40;
 }
 
 #copyBtn:hover,
 #speechPause:hover,
 #speechStop:hover,
 #resetGame:hover {
-    background: #cbd5e1;
+    background: #C5DDD7;
 }
 
 #copyStatus,
@@ -302,6 +320,7 @@ button:disabled {
 #calcResult {
     font-size: 20px;
     font-weight: 600;
+    color: var(--primary);
 }
 
 /* QR Code Generator */
@@ -356,7 +375,7 @@ button:disabled {
 }
 
 #tic-tac-toe .cell:hover {
-    background: #dbeafe;
+    background: #D4EAE4;
 }
 
 #gameStatus {
@@ -368,14 +387,14 @@ button:disabled {
 }
 
 #gameStatus.winner {
-    color: #15803d;
+    color: #15803D;
     padding: 10px;
-    background: #dcfce7;
+    background: #DCFCE7;
     border-radius: 8px;
 }
 
 #gameStatus.draw {
-    color: #b45309;
+    color: var(--warning);
 }
 
 #resetGame {
@@ -386,16 +405,16 @@ button:disabled {
 /* Settings */
 
 #themeToggle {
-    background: #ffffff;
-    color: #1e40af;
-    border: 1px solid #dbeafe;
+    background: #FFFFFF;
+    color: #004D40;
+    border: 1px solid #B2D5CE;
     padding: 8px 14px;
     border-radius: 8px;
     margin-bottom: 12px;
 }
 
 #themeToggle:hover {
-    background: #dbeafe;
+    background: #DDEBE8;
 }
 
 #languageSelect {
@@ -426,52 +445,141 @@ button:disabled {
 }
 
 #clearHistory {
-    background: #dc2626;
+    background: #DC2626;
     color: white;
     margin-top: 15px;
 }
 
 #clearHistory:hover {
-    background: #b91c1c;
+    background: #B91C1C;
 }
 
 /* Dark Mode */
 
-body.dark-mode {
-    --page: #0f172a;
-    --surface: #1e293b;
-    --text: #f1f5f9;
-    --muted: #cbd5e1;
-    --border: #475569;
-    --primary: #2563eb;
-    --primary-hover: #1d4ed8;
-    --menu: #1e293b;
+body.dark-mode,
+body.dark {
+    --page: #102A27;
+    --surface: #183B35;
+    --text: #E5F5F1;
+    --muted: #A8C9C0;
+    --border: #365E55;
+
+    --primary: #26A69A;
+    --primary-hover: #2BBBAD;
+    --primary-light: #80CBC4;
+
+    --menu: #092D27;
 
     background: var(--page);
     color: var(--text);
 }
 
+.dark-mode header,
+.dark header {
+    background: #003B32;
+}
+
+.dark-mode .card,
+.dark .card {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.dark-mode .card h3,
+.dark .card h3,
+.dark-mode .hero h2,
+.dark .hero h2 {
+    color: #80CBC4;
+}
+
 .dark-mode .card:hover,
-.dark-mode .results,
-.dark-mode #gameStatus {
-    color: #93c5fd;
+.dark .card:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select,
+.dark input,
+.dark textarea,
+.dark select {
+    background: #214A42;
+    color: #E5F5F1;
+    border-color: var(--border);
+}
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder,
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: #A8C9C0;
+}
+
+.dark-mode .side-menu,
+.dark .side-menu {
+    background: #092D27;
+}
+
+.dark-mode .side-menu a:hover,
+.dark .side-menu a:hover {
+    background: #00695C;
 }
 
 .dark-mode #clearBtn,
 .dark-mode #copyBtn,
 .dark-mode #speechPause,
 .dark-mode #speechStop,
-.dark-mode #resetGame {
-    background: #334155;
-    color: #f1f5f9;
+.dark-mode #resetGame,
+.dark #clearBtn,
+.dark #copyBtn,
+.dark #speechPause,
+.dark #speechStop,
+.dark #resetGame {
+    background: #28564D;
+    color: #E5F5F1;
 }
 
-.dark-mode #tic-tac-toe .cell {
-    color: #93c5fd;
+.dark-mode #themeToggle,
+.dark #themeToggle {
+    background: #214A42;
+    color: #80CBC4;
+    border-color: #365E55;
 }
 
-.dark-mode #tic-tac-toe .cell:hover {
-    background: #334155;
+.dark-mode #themeToggle:hover,
+.dark #themeToggle:hover {
+    background: #28564D;
+}
+
+.dark-mode #tic-tac-toe .cell,
+.dark #tic-tac-toe .cell {
+    background: var(--surface);
+    color: #80CBC4;
+    border-color: var(--border);
+}
+
+.dark-mode #tic-tac-toe .cell:hover,
+.dark #tic-tac-toe .cell:hover {
+    background: #28564D;
+}
+
+.dark-mode #gameStatus.winner,
+.dark #gameStatus.winner {
+    background: #14532D;
+    color: #BBF7D0;
+}
+
+.dark-mode #historyList li,
+.dark #historyList li {
+    background: var(--surface);
+}
+
+.dark-mode #clearHistory,
+.dark #clearHistory {
+    background: #DC2626;
+    color: white;
 }
 
 /* Mobile Responsive */
