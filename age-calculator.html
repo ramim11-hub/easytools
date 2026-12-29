@@ -1,11 +1,12 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#2563eb">
+    <meta name="theme-color" content="#004D40">
     <meta name="description" content="Calculate your exact age in years, months and days with EasyTools.">
+
     <title>Age Calculator | EasyTools</title>
 
     <link rel="stylesheet" href="style.css">
@@ -40,10 +41,34 @@
         .age-inputs input {
             width: 100%;
             min-width: 0;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--page);
+            color: var(--text);
+            font-size: 16px;
         }
 
         .age-container button {
             margin-top: 18px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .age-container button:hover {
+            background: var(--primary-hover);
+        }
+
+        .age-container .secondary-btn {
+            background: var(--page);
+            color: var(--text);
+            border: 1px solid var(--border);
+            margin-left: 8px;
         }
 
         .age-result {
@@ -97,20 +122,18 @@
             font-weight: 600;
         }
 
-        .age-container .secondary-btn {
-            background: #e2e8f0;
-            color: #334155;
-            margin-left: 8px;
-        }
-
-        .dark-mode .age-container .secondary-btn {
-            background: #334155;
-            color: #f1f5f9;
+        .back-link {
+            display: inline-block;
+            margin: 15px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
         }
 
         @media (max-width: 480px) {
             .age-container {
                 padding: 16px;
+                margin: 15px;
             }
 
             .age-inputs {
@@ -135,418 +158,401 @@
 
 <body>
 
-    <header>
-        <a href="index.html" style="color:white;text-decoration:none;">
-            <h2>EasyTools</h2>
-        </a>
+<header class="main-header">
+    <h2>EasyTools</h2>
+    <button id="menuBtn" class="menu-btn" type="button">☰</button>
+</header>
 
-        <button id="themeToggle" type="button">Dark Mode</button>
+<nav id="sideMenu" class="side-menu">
+    <a id="menuHome" href="index.html">Home</a>
+    <a id="menuSettings" href="settings.html">Settings</a>
+    <a id="menuHistory" href="history.html">History</a>
+    <a href="#" id="shareBtn">Share</a>
+    <a id="menuAbout" href="about.html">About EasyTools</a>
+</nav>
 
-        <h1 id="pageTitle">Age Calculator</h1>
-    </header>
+<header>
+    <button id="themeToggle" type="button">Dark Mode</button>
+    <h1>EasyTools</h1>
+</header>
 
-    <main class="age-container">
+<a href="index.html" class="back-link" id="backLink">
+    ← Back to Home
+</a>
 
-        <h2 id="heading">Calculate Your Age</h2>
+<main class="age-container">
 
-        <p class="age-description" id="description">
-            Enter your date of birth to calculate your exact age.
-        </p>
+    <h2 id="heading">Calculate Your Age</h2>
 
-        <label id="dateLabel" for="birthDate">Date</label>
-        <div class="age-inputs">
+    <p class="age-description" id="description">
+        Enter your date of birth to calculate your exact age.
+    </p>
 
-            <div>
-                <label id="dayLabel" for="birthDay">Day</label>
-                <input
-                    type="number"
-                    id="birthDay"
-                    placeholder="DD"
-                    min="1"
-                    max="31"
-                    inputmode="numeric"
-                >
+    <div class="age-inputs">
+
+        <div>
+            <label id="dayLabel" for="birthDay">Day</label>
+            <input
+                type="number"
+                id="birthDay"
+                placeholder="DD"
+                min="1"
+                max="31"
+                inputmode="numeric"
+            >
+        </div>
+
+        <div>
+            <label id="monthLabel" for="birthMonth">Month</label>
+            <input
+                type="number"
+                id="birthMonth"
+                placeholder="MM"
+                min="1"
+                max="12"
+                inputmode="numeric"
+            >
+        </div>
+
+        <div>
+            <label id="yearLabel" for="birthYear">Year</label>
+            <input
+                type="number"
+                id="birthYear"
+                placeholder="YYYY"
+                min="1"
+                inputmode="numeric"
+            >
+        </div>
+
+    </div>
+
+    <button id="calculateBtn" type="button">
+        Calculate Age
+    </button>
+
+    <button id="resetBtn" class="secondary-btn" type="button">
+        Reset
+    </button>
+
+    <p id="errorMessage" class="age-error" role="alert"></p>
+
+    <section id="ageResult" class="age-result" aria-live="polite">
+
+        <h3 id="resultHeading">Your Age</h3>
+
+        <div class="age-numbers">
+
+            <div class="age-box">
+                <strong id="yearsResult">0</strong>
+                <span id="yearsText">Years</span>
             </div>
 
-            <div>
-                <label id="monthLabel" for="birthMonth">Month</label>
-                <input
-                    type="number"
-                    id="birthMonth"
-                    placeholder="MM"
-                    min="1"
-                    max="12"
-                    inputmode="numeric"
-                >
+            <div class="age-box">
+                <strong id="monthsResult">0</strong>
+                <span id="monthsText">Months</span>
             </div>
 
-            <div>
-                <label id="yearLabel" for="birthYear">Year</label>
-                <input
-                    type="number"
-                    id="birthYear"
-                    placeholder="YYYY"
-                    min="1"
-                    inputmode="numeric"
-                >
+            <div class="age-box">
+                <strong id="daysResult">0</strong>
+                <span id="daysText">Days</span>
             </div>
 
         </div>
 
-        <button id="calculateBtn" type="button">
-            Calculate Age
-        </button>
+        <p id="birthdayMessage" class="age-message"></p>
+        <p id="nextBirthday" class="age-message"></p>
 
-        <button id="resetBtn" class="secondary-btn" type="button">
-            Reset
-        </button>
+    </section>
 
-        <p id="errorMessage" class="age-error" role="alert"></p>
+</main>
 
-        <section id="ageResult" class="age-result" aria-live="polite">
+<script src="script.js"></script>
 
-            <h3 id="resultHeading">Your Age</h3>
+<script>
+(() => {
+    const dayInput = document.getElementById("birthDay");
+    const monthInput = document.getElementById("birthMonth");
+    const yearInput = document.getElementById("birthYear");
 
-            <div class="age-numbers">
+    const calculateBtn = document.getElementById("calculateBtn");
+    const resetBtn = document.getElementById("resetBtn");
 
-                <div class="age-box">
-                    <strong id="yearsResult">0</strong>
-                    <span id="yearsText">Years</span>
-                </div>
+    const ageResult = document.getElementById("ageResult");
+    const errorMessage = document.getElementById("errorMessage");
 
-                <div class="age-box">
-                    <strong id="monthsResult">0</strong>
-                    <span id="monthsText">Months</span>
-                </div>
+    const yearsResult = document.getElementById("yearsResult");
+    const monthsResult = document.getElementById("monthsResult");
+    const daysResult = document.getElementById("daysResult");
 
-                <div class="age-box">
-                    <strong id="daysResult">0</strong>
-                    <span id="daysText">Days</span>
-                </div>
+    const birthdayMessage = document.getElementById("birthdayMessage");
+    const nextBirthday = document.getElementById("nextBirthday");
 
-            </div>
+    const bangla = localStorage.getItem("language") === "bn";
 
-            <p id="birthdayMessage" class="age-message"></p>
+    function ageText(en, bn) {
+        return bangla ? bn : en;
+    }
 
-            <p id="nextBirthday" class="age-message"></p>
+    function updateAgeLanguage() {
+        document.documentElement.lang = bangla ? "bn" : "en";
 
-        </section>
+        document.getElementById("pageTitle").textContent =
+            ageText("Age Calculator", "বয়স ক্যালকুলেটর");
 
-    </main>
+        document.getElementById("backLink").textContent =
+            ageText("← Back to Home", "← হোমে ফিরে যান");
 
-    <script src="script.js"></script>
+        document.getElementById("heading").textContent =
+            ageText("Calculate Your Age", "তোমার বয়স হিসাব করো");
 
-    <script>
-        // =========================
-        // Age Calculator
-        // =========================
-
-        const dayInput = document.getElementById("birthDay");
-        const monthInput = document.getElementById("birthMonth");
-        const yearInput = document.getElementById("birthYear");
-
-        const calculateBtn = document.getElementById("calculateBtn");
-        const resetBtn = document.getElementById("resetBtn");
-
-        const ageResult = document.getElementById("ageResult");
-        const errorMessage = document.getElementById("errorMessage");
-
-        const yearsResult = document.getElementById("yearsResult");
-        const monthsResult = document.getElementById("monthsResult");
-        const daysResult = document.getElementById("daysResult");
-
-        const birthdayMessage = document.getElementById("birthdayMessage");
-        const nextBirthday = document.getElementById("nextBirthday");
-
-        // Language
-
-        function ageText(en, bn) {
-            return localStorage.getItem("language") === "bn" ? bn : en;
-        }
-
-        function updateAgeLanguage() {
-            const bn = localStorage.getItem("language") === "bn";
-
-            document.documentElement.lang = bn ? "bn" : "en";
-
-            document.getElementById("pageTitle").textContent =
-                ageText("Age Calculator", "বয়স ক্যালকুলেটর");
-
-            document.getElementById("heading").textContent =
-                ageText("Calculate Your Age", "তোমার বয়স হিসাব করো");
-
-            document.getElementById("description").textContent =
-                ageText(
-                    "Enter your date of birth to calculate your exact age.",
-                    "তোমার সঠিক বয়স জানতে জন্মতারিখ লিখো।"
-                );
-
-            document.getElementById("dayLabel").textContent =
-                ageText("Day", "দিন");
-
-            document.getElementById("monthLabel").textContent =
-                ageText("Month", "মাস");
-
-            document.getElementById("yearLabel").textContent =
-                ageText("Year", "বছর");
-
-            document.getElementById("calculateBtn").textContent =
-                ageText("Calculate Age", "বয়স হিসাব করো");
-
-            document.getElementById("resetBtn").textContent =
-                ageText("Reset", "রিসেট");
-
-            document.getElementById("resultHeading").textContent =
-                ageText("Your Age", "তোমার বয়স");
-
-            document.getElementById("yearsText").textContent =
-                ageText("Years", "বছর");
-
-            document.getElementById("monthsText").textContent =
-                ageText("Months", "মাস");
-
-            document.getElementById("daysText").textContent =
-                ageText("Days", "দিন");
-        }
-
-        updateAgeLanguage();
-
-        // Get today's date using UTC calendar values
-
-        function getToday() {
-            const now = new Date();
-
-            return {
-                year: now.getFullYear(),
-                month: now.getMonth() + 1,
-                day: now.getDate()
-            };
-        }
-
-        // Number of days in a month
-
-        function daysInMonth(year, month) {
-            return new Date(Date.UTC(year, month, 0)).getUTCDate();
-        }
-
-        // Create birthday date.
-        // February 29 is treated as February 28 in non-leap years.
-
-        function birthdayInYear(year, month, day) {
-            const safeDay = Math.min(
-                day,
-                daysInMonth(year, month)
+        document.getElementById("description").textContent =
+            ageText(
+                "Enter your date of birth to calculate your exact age.",
+                "তোমার সঠিক বয়স জানতে জন্মতারিখ লিখো।"
             );
 
-            return new Date(Date.UTC(year, month - 1, safeDay));
+        document.getElementById("dayLabel").textContent =
+            ageText("Day", "দিন");
+
+        document.getElementById("monthLabel").textContent =
+            ageText("Month", "মাস");
+
+        document.getElementById("yearLabel").textContent =
+            ageText("Year", "বছর");
+
+        calculateBtn.textContent =
+            ageText("Calculate Age", "বয়স হিসাব করো");
+
+        resetBtn.textContent =
+            ageText("Reset", "রিসেট");
+
+        document.getElementById("resultHeading").textContent =
+            ageText("Your Age", "তোমার বয়স");
+
+        document.getElementById("yearsText").textContent =
+            ageText("Years", "বছর");
+
+        document.getElementById("monthsText").textContent =
+            ageText("Months", "মাস");
+
+        document.getElementById("daysText").textContent =
+            ageText("Days", "দিন");
+    }
+
+    function getToday() {
+        const now = new Date();
+
+        return {
+            year: now.getFullYear(),
+            month: now.getMonth() + 1,
+            day: now.getDate()
+        };
+    }
+
+    function daysInMonth(year, month) {
+        return new Date(Date.UTC(year, month, 0)).getUTCDate();
+    }
+
+    function birthdayInYear(year, month, day) {
+        const safeDay = Math.min(
+            day,
+            daysInMonth(year, month)
+        );
+
+        return new Date(Date.UTC(year, month - 1, safeDay));
+    }
+
+    function calculateAge() {
+        errorMessage.textContent = "";
+        ageResult.style.display = "none";
+
+        const dayValue = dayInput.value.trim();
+        const monthValue = monthInput.value.trim();
+        const yearValue = yearInput.value.trim();
+
+        const day = Number(dayValue);
+        const month = Number(monthValue);
+        const year = Number(yearValue);
+
+        const today = getToday();
+
+        if (!dayValue || !monthValue || !yearValue) {
+            errorMessage.textContent = ageText(
+                "Please enter your complete date of birth.",
+                "জন্মতারিখের সব তথ্য লিখো।"
+            );
+            return;
         }
 
-        // Calculate age
-
-        function calculateAge() {
-            errorMessage.textContent = "";
-            ageResult.style.display = "none";
-
-            const day = Number(dayInput.value);
-            const month = Number(monthInput.value);
-            const year = Number(yearInput.value);
-
-            const today = getToday();
-
-            if (
-                dayInput.value.trim() === "" ||
-                monthInput.value.trim() === "" ||
-                yearInput.value.trim() === ""
-            ) {
-                errorMessage.textContent = ageText(
-                    "Please enter your complete date of birth.",
-                    "জন্মতারিখের সব তথ্য লিখো।"
-                );
-                return;
-            }
-
-            if (
-                !Number.isInteger(day) ||
-                !Number.isInteger(month) ||
-                !Number.isInteger(year) ||
-                year < 1 ||
-                month < 1 ||
-                month > 12 ||
-                day < 1 ||
-                day > daysInMonth(year, month)
-            ) {
-                errorMessage.textContent = ageText(
-                    "Please enter a valid date of birth.",
-                    "সঠিক জন্মতারিখ লিখো।"
-                );
-                return;
-            }
-
-            if (
-                year > today.year ||
-                (
-                    year === today.year &&
-                    month > today.month
-                ) ||
-                (
-                    year === today.year &&
-                    month === today.month &&
-                    day > today.day
-                )
-            ) {
-                errorMessage.textContent = ageText(
-                    "Date of birth cannot be in the future.",
-                    "জন্মতারিখ ভবিষ্যতের হতে পারে না।"
-                );
-                return;
-            }
-
-            // Calculate completed years
-
-            let years = today.year - year;
-
-            let anniversary = birthdayInYear(
-                year + years,
-                month,
-                day
+        if (
+            !Number.isSafeInteger(day) ||
+            !Number.isSafeInteger(month) ||
+            !Number.isSafeInteger(year) ||
+            year < 1 ||
+            month < 1 ||
+            month > 12 ||
+            day < 1 ||
+            day > daysInMonth(year, month)
+        ) {
+            errorMessage.textContent = ageText(
+                "Please enter a valid date of birth.",
+                "সঠিক জন্মতারিখ লিখো।"
             );
+            return;
+        }
 
-            const todayDate = new Date(Date.UTC(
-                today.year,
-                today.month - 1,
-                today.day
+        if (
+            year > today.year ||
+            (year === today.year && month > today.month) ||
+            (
+                year === today.year &&
+                month === today.month &&
+                day > today.day
+            )
+        ) {
+            errorMessage.textContent = ageText(
+                "Date of birth cannot be in the future.",
+                "জন্মতারিখ ভবিষ্যতের হতে পারে না।"
+            );
+            return;
+        }
+
+        let years = today.year - year;
+
+        const todayDate = new Date(Date.UTC(
+            today.year,
+            today.month - 1,
+            today.day
+        ));
+
+        const anniversary = birthdayInYear(
+            year + years,
+            month,
+            day
+        );
+
+        if (todayDate < anniversary) {
+            years--;
+        }
+
+        const lastBirthday = birthdayInYear(
+            year + years,
+            month,
+            day
+        );
+
+        // Calculate completed months and remaining days
+        let months =
+            todayDate.getUTCMonth() -
+            lastBirthday.getUTCMonth();
+
+        let days =
+            todayDate.getUTCDate() -
+            lastBirthday.getUTCDate();
+
+        if (days < 0) {
+            months--;
+
+            const previousMonth = new Date(Date.UTC(
+                todayDate.getUTCFullYear(),
+                todayDate.getUTCMonth(),
+                0
             ));
 
-            if (todayDate < anniversary) {
-                years--;
-            }
+            days += previousMonth.getUTCDate();
+        }
 
-            // Last birthday
+        if (months < 0) {
+            months += 12;
+        }
 
-            const lastBirthday = birthdayInYear(
-                year + years,
-                month,
-                day
+        yearsResult.textContent = years;
+        monthsResult.textContent = months;
+        daysResult.textContent = days;
+
+        const isBirthday =
+            today.month === month &&
+            today.day === Math.min(
+                day,
+                daysInMonth(today.year, month)
             );
 
-            // Calculate months and days
+        birthdayMessage.textContent = isBirthday
+            ? ageText(
+                "Happy Birthday! 🎂",
+                "শুভ জন্মদিন! 🎂"
+            )
+            : ageText(
+                "Your age has been calculated successfully.",
+                "তোমার বয়স সফলভাবে হিসাব করা হয়েছে।"
+            );
 
-            let months =
-                todayDate.getUTCMonth() -
-                lastBirthday.getUTCMonth();
+        let nextYear = today.year;
 
-            let days =
-                todayDate.getUTCDate() -
-                lastBirthday.getUTCDate();
+        let upcomingBirthday = birthdayInYear(
+            nextYear,
+            month,
+            day
+        );
 
-            if (days < 0) {
-                months--;
+        if (upcomingBirthday < todayDate) {
+            nextYear++;
 
-                const previousMonth = new Date(Date.UTC(
-                    todayDate.getUTCFullYear(),
-                    todayDate.getUTCMonth(),
-                    0
-                ));
-
-                days += previousMonth.getUTCDate();
-            }
-
-            if (months < 0) {
-                months += 12;
-            }
-
-            yearsResult.textContent = years;
-            monthsResult.textContent = months;
-            daysResult.textContent = days;
-
-            // Birthday message
-
-            const isBirthday =
-                today.month === month &&
-                today.day === Math.min(
-                    day,
-                    daysInMonth(today.year, month)
-                );
-
-            birthdayMessage.textContent = isBirthday
-                ? ageText(
-                    "Happy Birthday! 🎂",
-                    "শুভ জন্মদিন! 🎂"
-                )
-                : ageText(
-                    "Your age has been calculated successfully.",
-                    "তোমার বয়স সফলভাবে হিসাব করা হয়েছে।"
-                );
-
-            // Next birthday countdown
-
-            let nextYear = today.year;
-
-            let upcomingBirthday = birthdayInYear(
+            upcomingBirthday = birthdayInYear(
                 nextYear,
                 month,
                 day
             );
-
-            if (upcomingBirthday < todayDate) {
-                nextYear++;
-
-                upcomingBirthday = birthdayInYear(
-                    nextYear,
-                    month,
-                    day
-                );
-            }
-
-            const difference =
-                upcomingBirthday.getTime() - todayDate.getTime();
-
-            const remainingDays = Math.round(
-                difference / (1000 * 60 * 60 * 24)
-            );
-
-            if (remainingDays === 0) {
-                nextBirthday.textContent = ageText(
-                    "Your birthday is today! 🎉",
-                    "আজ তোমার জন্মদিন! 🎉"
-                );
-            } else {
-                nextBirthday.textContent = ageText(
-                    "Your next birthday is in " +
-                    remainingDays + " days.",
-                    "তোমার পরবর্তী জন্মদিন আসতে বাকি " +
-                    remainingDays + " দিন।"
-                );
-            }
-
-            ageResult.style.display = "block";
         }
 
-        // Calculate button
+        const difference =
+            upcomingBirthday.getTime() - todayDate.getTime();
 
-        calculateBtn.addEventListener("click", calculateAge);
+        const remainingDays = Math.round(
+            difference / 86400000
+        );
 
-        // Reset button
+        nextBirthday.textContent = remainingDays === 0
+            ? ageText(
+                "Your birthday is today! 🎉",
+                "আজ তোমার জন্মদিন! 🎉"
+            )
+            : ageText(
+                "Your next birthday is in " +
+                remainingDays + " days.",
+                "তোমার পরবর্তী জন্মদিন আসতে বাকি " +
+                remainingDays + " দিন।"
+            );
 
-        resetBtn.addEventListener("click", function () {
-            dayInput.value = "";
-            monthInput.value = "";
-            yearInput.value = "";
+        ageResult.style.display = "block";
+    }
 
-            errorMessage.textContent = "";
-            ageResult.style.display = "none";
+    function resetAgeCalculator() {
+        dayInput.value = "";
+        monthInput.value = "";
+        yearInput.value = "";
+
+        errorMessage.textContent = "";
+        ageResult.style.display = "none";
+    }
+
+    calculateBtn.addEventListener("click", calculateAge);
+    resetBtn.addEventListener("click", resetAgeCalculator);
+
+    [dayInput, monthInput, yearInput].forEach(input => {
+        input.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                calculateAge();
+            }
         });
+    });
 
-        // Enter key support
+    updateAgeLanguage();
 
-        [dayInput, monthInput, yearInput].forEach(function (input) {
-            input.addEventListener("keydown", function (event) {
-                if (event.key === "Enter") {
-                    calculateAge();
-                }
-            });
-        });
-    </script>
+})();
+</script>
 
 </body>
 </html>
+```
