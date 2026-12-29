@@ -1,8 +1,9 @@
-
 /* =========================
    EasyTools - Deep Teal Theme
+   Light Mode + Dark Mode
    ========================= */
 
+/* Reset */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -10,6 +11,8 @@
 }
 
 :root {
+    color-scheme: light;
+
     --page: #E0F2F1;
     --surface: #FFFFFF;
     --text: #173B36;
@@ -22,9 +25,11 @@
 
     --menu: #003B32;
 
-    --success: #15803d;
-    --danger: #dc2626;
-    --warning: #b45309;
+    --success: #15803D;
+    --danger: #DC2626;
+    --warning: #B45309;
+
+    --shadow: 0 3px 12px #004D4010;
 }
 
 html {
@@ -32,15 +37,42 @@ html {
 }
 
 body {
+    min-height: 100vh;
     font-family: Arial, sans-serif;
     background: var(--page);
     color: var(--text);
     padding: 10px;
     line-height: 1.5;
-    transition: background .3s, color .3s;
+    transition: background .3s ease, color .3s ease;
 }
 
-/* Header */
+img {
+    max-width: 100%;
+}
+
+a {
+    color: var(--primary);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* =========================
+   Header
+   ========================= */
 
 header {
     background: var(--primary);
@@ -55,6 +87,11 @@ header {
     align-items: center;
     gap: 12px;
     padding: 12px 20px;
+}
+
+.main-header h2 {
+    color: white;
+    font-size: 22px;
 }
 
 .menu-btn {
@@ -72,7 +109,9 @@ header {
     background: #ffffff20;
 }
 
-/* Side Menu */
+/* =========================
+   Side Menu
+   ========================= */
 
 .side-menu {
     display: none;
@@ -83,6 +122,7 @@ header {
     border-radius: 10px;
     padding: 8px;
     min-width: 170px;
+    max-width: calc(100vw - 40px);
     z-index: 9999;
     box-shadow: 0 4px 15px #0003;
 }
@@ -104,7 +144,23 @@ header {
     background: #00695C;
 }
 
-/* Home Page */
+/* =========================
+   Page Header
+   ========================= */
+
+.page-header {
+    text-align: center;
+    padding: 18px 10px;
+}
+
+.page-header h1 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+/* =========================
+   Home Page
+   ========================= */
 
 .hero {
     text-align: center;
@@ -140,14 +196,14 @@ header {
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: .2s;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
 }
 
 .card:hover {
     border-color: var(--primary);
     color: var(--primary);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px #004d4015;
+    box-shadow: 0 4px 12px #004D4015;
 }
 
 .card h3 {
@@ -155,19 +211,22 @@ header {
     margin-bottom: 8px;
 }
 
-/* Tool Pages */
+/* =========================
+   Tool Pages
+   ========================= */
 
 .counter,
 .converter,
 .tool-section,
 .history-container {
+    width: 100%;
     max-width: 700px;
     margin: 24px auto;
     padding: 24px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    box-shadow: 0 3px 12px #004d4010;
+    box-shadow: var(--shadow);
 }
 
 .counter h2,
@@ -178,7 +237,9 @@ header {
     color: var(--primary);
 }
 
-/* Inputs */
+/* =========================
+   Inputs
+   ========================= */
 
 textarea,
 input,
@@ -199,6 +260,11 @@ textarea {
     min-height: 100px;
 }
 
+input,
+select {
+    min-height: 42px;
+}
+
 input:focus,
 textarea:focus,
 select:focus {
@@ -206,12 +272,22 @@ select:focus {
     outline-offset: 2px;
 }
 
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
 label {
     display: block;
     margin: 12px 0 6px;
+    color: var(--text);
+    font-weight: 600;
 }
 
-/* Buttons */
+/* =========================
+   Buttons
+   ========================= */
 
 button {
     background: var(--primary);
@@ -223,7 +299,7 @@ button {
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: background .2s;
+    transition: background .2s, transform .2s;
 }
 
 button:hover {
@@ -245,7 +321,9 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* Word Counter */
+/* =========================
+   Word Counter
+   ========================= */
 
 .results {
     display: flex;
@@ -265,7 +343,9 @@ button:disabled {
     background: #C5DDD7;
 }
 
-/* Text Converter and Speech */
+/* =========================
+   Text Converter
+   ========================= */
 
 .converter-buttons {
     display: flex;
@@ -274,18 +354,12 @@ button:disabled {
     margin-top: 15px;
 }
 
-#copyBtn,
-#speechPause,
-#speechStop,
-#resetGame {
+#copyBtn {
     background: #DDEBE8;
     color: #004D40;
 }
 
-#copyBtn:hover,
-#speechPause:hover,
-#speechStop:hover,
-#resetGame:hover {
+#copyBtn:hover {
     background: #C5DDD7;
 }
 
@@ -296,14 +370,17 @@ button:disabled {
     overflow-wrap: anywhere;
 }
 
-#remove-extra-spaces > button,
-#qr-generator > button,
-#password-generator > button,
-#case-converter .converter-buttons {
+/* =========================
+   Remove Extra Spaces
+   ========================= */
+
+#remove-extra-spaces > button {
     margin-top: 12px;
 }
 
-/* Calculator */
+/* =========================
+   Calculator
+   ========================= */
 
 #calculator {
     max-width: 500px;
@@ -318,22 +395,50 @@ button:disabled {
 }
 
 #calcResult {
+    margin-top: 15px;
     font-size: 20px;
     font-weight: 600;
     color: var(--primary);
+    overflow-wrap: anywhere;
 }
 
-/* QR Code Generator */
+/* =========================
+   QR Code Generator
+   ========================= */
+
+#qr-generator > button {
+    margin-top: 12px;
+}
 
 #qrResult {
     margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#qrResult canvas,
+#qrResult img {
+    max-width: 100%;
+    height: auto;
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
 }
 
 #downloadQR[hidden] {
     display: none !important;
 }
 
-/* Password Generator */
+/* =========================
+   Password Generator
+   ========================= */
+
+#password-generator > button {
+    margin-top: 12px;
+}
 
 #passwordLength {
     display: block;
@@ -347,13 +452,29 @@ button:disabled {
     font-weight: 600;
 }
 
-/* Text to Speech */
+/* =========================
+   Text to Speech
+   ========================= */
 
 #text-to-speech select {
     width: 100%;
+    margin: 8px 0;
 }
 
-/* Tic-Tac-Toe */
+#speechPause,
+#speechStop {
+    background: #DDEBE8;
+    color: #004D40;
+}
+
+#speechPause:hover,
+#speechStop:hover {
+    background: #C5DDD7;
+}
+
+/* =========================
+   Tic-Tac-Toe
+   ========================= */
 
 #gameBoard {
     display: grid;
@@ -400,9 +521,17 @@ button:disabled {
 #resetGame {
     display: block;
     margin: 15px auto;
+    background: #DDEBE8;
+    color: #004D40;
 }
 
-/* Settings */
+#resetGame:hover {
+    background: #C5DDD7;
+}
+
+/* =========================
+   Settings
+   ========================= */
 
 #themeToggle {
     background: #FFFFFF;
@@ -425,7 +554,9 @@ button:disabled {
     cursor: pointer;
 }
 
-/* History */
+/* =========================
+   History
+   ========================= */
 
 .history-container h2 {
     margin-bottom: 20px;
@@ -442,6 +573,7 @@ button:disabled {
     background: var(--page);
     border-radius: 8px;
     border-left: 3px solid var(--primary);
+    overflow-wrap: anywhere;
 }
 
 #clearHistory {
@@ -454,10 +586,42 @@ button:disabled {
     background: #B91C1C;
 }
 
-/* Dark Mode */
+/* =========================
+   General Utility Classes
+   ========================= */
+
+.success,
+.success-message {
+    color: var(--success);
+}
+
+.error,
+.error-message {
+    color: var(--danger);
+}
+
+.warning,
+.warning-message {
+    color: var(--warning);
+}
+
+.muted,
+.description {
+    color: var(--muted);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   Dark Mode
+   ========================= */
 
 body.dark-mode,
 body.dark {
+    color-scheme: dark;
+
     --page: #102A27;
     --surface: #183B35;
     --text: #E5F5F1;
@@ -470,6 +634,12 @@ body.dark {
 
     --menu: #092D27;
 
+    --success: #86EFAC;
+    --danger: #FCA5A5;
+    --warning: #FCD34D;
+
+    --shadow: 0 3px 12px #00000025;
+
     background: var(--page);
     color: var(--text);
 }
@@ -477,6 +647,11 @@ body.dark {
 .dark-mode header,
 .dark header {
     background: #003B32;
+}
+
+.dark-mode .main-header h2,
+.dark .main-header h2 {
+    color: white;
 }
 
 .dark-mode .card,
@@ -489,14 +664,34 @@ body.dark {
 .dark-mode .card h3,
 .dark .card h3,
 .dark-mode .hero h2,
-.dark .hero h2 {
+.dark .hero h2,
+.dark-mode .page-header h1,
+.dark .page-header h1 {
     color: #80CBC4;
+}
+
+.dark-mode .hero p,
+.dark .hero p {
+    color: var(--muted);
 }
 
 .dark-mode .card:hover,
 .dark .card:hover {
     border-color: var(--primary);
     color: var(--primary);
+}
+
+.dark-mode .counter,
+.dark-mode .converter,
+.dark-mode .tool-section,
+.dark-mode .history-container,
+.dark .counter,
+.dark .converter,
+.dark .tool-section,
+.dark .history-container {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
 }
 
 .dark-mode input,
@@ -515,6 +710,11 @@ body.dark {
 .dark input::placeholder,
 .dark textarea::placeholder {
     color: #A8C9C0;
+}
+
+.dark-mode label,
+.dark label {
+    color: var(--text);
 }
 
 .dark-mode .side-menu,
@@ -539,6 +739,19 @@ body.dark {
 .dark #resetGame {
     background: #28564D;
     color: #E5F5F1;
+}
+
+.dark-mode #clearBtn:hover,
+.dark-mode #copyBtn:hover,
+.dark-mode #speechPause:hover,
+.dark-mode #speechStop:hover,
+.dark-mode #resetGame:hover,
+.dark #clearBtn:hover,
+.dark #copyBtn:hover,
+.dark #speechPause:hover,
+.dark #speechStop:hover,
+.dark #resetGame:hover {
+    background: #35685E;
 }
 
 .dark-mode #themeToggle,
@@ -571,9 +784,15 @@ body.dark {
     color: #BBF7D0;
 }
 
+.dark-mode #gameStatus.draw,
+.dark #gameStatus.draw {
+    color: #FCD34D;
+}
+
 .dark-mode #historyList li,
 .dark #historyList li {
-    background: var(--surface);
+    background: #214A42;
+    color: var(--text);
 }
 
 .dark-mode #clearHistory,
@@ -582,15 +801,45 @@ body.dark {
     color: white;
 }
 
-/* Mobile Responsive */
+.dark-mode #clearHistory:hover,
+.dark #clearHistory:hover {
+    background: #B91C1C;
+}
+
+/* =========================
+   Mobile Responsive
+   ========================= */
 
 @media (max-width: 600px) {
     body {
-        padding: 10px;
+        padding: 8px;
     }
 
     h1 {
         font-size: 26px;
+    }
+
+    .main-header {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .main-header h2 {
+        font-size: 20px;
+    }
+
+    .menu-btn {
+        font-size: 22px;
+        padding: 5px 10px;
+    }
+
+    .side-menu {
+        left: 12px;
+        top: 70px;
+    }
+
+    .hero {
+        padding: 24px 15px;
     }
 
     .tools {
@@ -611,15 +860,63 @@ body.dark {
         margin: 20px auto;
     }
 
-    .hero {
-        padding: 24px 15px;
+    .converter-buttons {
+        gap: 8px;
     }
 
-    .main-header {
+    .converter-buttons button {
+        flex: 1 1 auto;
+    }
+
+    button {
+        max-width: 100%;
+    }
+
+    #gameBoard {
+        grid-template-columns: repeat(3, minmax(0, 70px));
+    }
+
+    #tic-tac-toe .cell {
+        font-size: 28px;
+    }
+}
+
+/* =========================
+   Small Screens
+   ========================= */
+
+@media (max-width: 360px) {
+    h1 {
+        font-size: 23px;
+    }
+
+    .counter,
+    .converter,
+    .tool-section,
+    .history-container {
         padding: 12px;
     }
 
-    .side-menu {
-        left: 20px;
+    button {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    #gameBoard {
+        grid-template-columns: repeat(3, minmax(0, 62px));
+    }
+}
+
+/* =========================
+   Reduced Motion
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
     }
 }
