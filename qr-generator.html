@@ -1,18 +1,106 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#004D40">
+
     <title>QR Code Generator | EasyTools</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .qr-container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 25px;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .qr-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #qrText {
+            width: 100%;
+            min-height: 120px;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--page);
+            color: var(--text);
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        .qr-container button {
+            padding: 12px 18px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .qr-container button:hover {
+            background: var(--primary-hover);
+        }
+
+        #qrResult {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 30px;
+            margin: 20px 0;
+        }
+
+        #qrResult canvas,
+        #qrResult img {
+            max-width: 100%;
+            height: auto;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        #qrMessage {
+            text-align: center;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        .qr-actions {
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 15px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
 </head>
+
 <body>
 
-    <a href="index.html">← Back to Home</a>
+    <a href="index.html" class="back-link" id="backLink">
+        ← Back to Home
+    </a>
 
-    <section id="qr-generator" class="tool-section">
-        <h2>QR Code Generator</h2>
+    <main class="qr-container">
+
+        <h2 id="qrTitle">QR Code Generator</h2>
 
         <textarea
             id="qrText"
@@ -20,21 +108,142 @@
             placeholder="Enter text or website link..."
         ></textarea>
 
-        <button onclick="generateQR()">
-            Generate QR Code
-        </button>
+        <div class="qr-actions">
+            <button id="generateQRBtn" type="button">
+                Generate QR Code
+            </button>
+        </div>
 
         <div id="qrResult"></div>
 
-        <button id="downloadQR"
-                onclick="downloadQR()"
-                hidden>
-            Download QR Code
-        </button>
-    </section>
+        <p id="qrMessage" aria-live="polite"></p>
+
+        <div class="qr-actions">
+            <button id="downloadQRBtn" type="button" hidden>
+                Download QR Code
+            </button>
+        </div>
+
+    </main>
 
     <script src="qrcode.min.js"></script>
     <script src="script.js"></script>
 
+    <script>
+    (() => {
+        const qrText = document.getElementById("qrText");
+        const qrResult = document.getElementById("qrResult");
+        const qrMessage = document.getElementById("qrMessage");
+        const generateBtn = document.getElementById("generateQRBtn");
+        const downloadBtn = document.getElementById("downloadQRBtn");
+
+        const isBangla = localStorage.getItem("language") === "bn";
+
+        document.getElementById("qrTitle").textContent =
+            isBangla ? "কিউআর কোড জেনারেটর" : "QR Code Generator";
+
+        document.getElementById("backLink").textContent =
+            isBangla ? "← হোমে ফিরে যান" : "← Back to Home";
+
+        qrText.placeholder = isBangla
+            ? "লেখা অথবা ওয়েবসাইটের লিংক লিখুন..."
+            : "Enter text or website link...";
+
+        generateBtn.textContent = isBangla
+            ? "কিউআর কোড তৈরি করুন"
+            : "Generate QR Code";
+
+        downloadBtn.textContent = isBangla
+            ? "কিউআর কোড ডাউনলোড করুন"
+            : "Download QR Code";
+
+        function showMessage(en, bn) {
+            qrMessage.textContent = isBangla ? bn : en;
+        }
+
+        function generateQR() {
+            const text = qrText.value.trim();
+
+            qrResult.innerHTML = "";
+            downloadBtn.hidden = true;
+
+            if (!text) {
+                showMessage(
+                    "Please enter text or a website link.",
+                    "অনুগ্রহ করে লেখা অথবা ওয়েবসাইটের লিংক লিখুন।"
+                );
+                return;
+            }
+
+            if (typeof QRCode === "undefined") {
+                showMessage(
+                    "QR Code library could not be loaded. Check qrcode.min.js.",
+                    "QR Code লাইব্রেরি লোড হয়নি। qrcode.min.js ফাইলটি পরীক্ষা করুন।"
+                );
+                return;
+            }
+
+            try {
+                new QRCode(qrResult, {
+                    text: text,
+                    width: 220,
+                    height: 220,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+
+                downloadBtn.hidden = false;
+                showMessage(
+                    "QR Code generated successfully!",
+                    "QR Code সফলভাবে তৈরি হয়েছে!"
+                );
+
+            } catch (error) {
+                console.error("QR generation error:", error);
+
+                showMessage(
+                    "Could not generate QR Code. Please try again.",
+                    "QR Code তৈরি করা যায়নি। আবার চেষ্টা করুন।"
+                );
+            }
+        }
+
+        function downloadQR() {
+            const canvas = qrResult.querySelector("canvas");
+            const image = qrResult.querySelector("img");
+
+            let imageURL = "";
+
+            if (canvas) {
+                imageURL = canvas.toDataURL("image/png");
+            } else if (image && image.src) {
+                imageURL = image.src;
+            }
+
+            if (!imageURL) {
+                showMessage(
+                    "Generate a QR Code first.",
+                    "প্রথমে একটি QR Code তৈরি করুন।"
+                );
+                return;
+            }
+
+            const link = document.createElement("a");
+            link.href = imageURL;
+            link.download = "EasyTools-QRCode.png";
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        }
+
+        generateBtn.addEventListener("click", generateQR);
+        downloadBtn.addEventListener("click", downloadQR);
+
+    })();
+    </script>
+
 </body>
 </html>
+```
