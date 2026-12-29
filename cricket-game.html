@@ -1,210 +1,34 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2D Cricket | EasyTools</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004D40">
+<title>Cricket Game | EasyTools</title>
 
 <style>
 *{box-sizing:border-box}
 
 :root{
     --page:#E0F2F1;
-    --surface:#FFFFFF;
+    --surface:#fff;
     --text:#173B36;
     --muted:#54736D;
     --border:#B2D5CE;
     --primary:#004D40;
     --hover:#00695C;
-    --menu:#003B32;
 }
 
 body{
     margin:0;
+    padding:12px;
     background:var(--page);
     color:var(--text);
     font:16px system-ui,sans-serif;
-    transition:background .3s,color .3s;
+    transition:.3s;
 }
 
-main{
-    max-width:850px;
-    margin:auto;
-    padding:12px;
-}
-
-a{
-    color:var(--primary);
-    font-weight:600;
-}
-
-h1,h2{
-    margin:10px 0;
-    color:var(--primary);
-}
-
-section{
-    background:var(--surface);
-    color:var(--text);
-    padding:14px;
-    border-radius:14px;
-    margin:12px 0;
-    border:1px solid var(--border);
-    box-shadow:0 2px 8px #004d4015;
-}
-
-label{
-    display:block;
-    margin:8px 0;
-    font-weight:600;
-}
-
-input,select,button{
-    font:inherit;
-    padding:9px;
-    border:1px solid var(--border);
-    border-radius:8px;
-    max-width:100%;
-}
-
-input,select{
-    background:var(--surface);
-    color:var(--text);
-}
-
-input:focus,select:focus{
-    outline:2px solid #26A69A;
-    outline-offset:2px;
-}
-
-button{
-    background:var(--primary);
-    color:white;
-    border:0;
-    cursor:pointer;
-    margin:4px 2px;
-    transition:background .2s;
-}
-
-button:hover{
-    background:var(--hover);
-}
-
-button:disabled{
-    opacity:.5;
-    cursor:default;
-}
-
-button.alt{
-    background:#54736D;
-}
-
-button.alt:hover{
-    background:#365E55;
-}
-
-button.active{
-    outline:3px solid #26A69A;
-}
-
-canvas{
-    width:100%;
-    display:block;
-    touch-action:none;
-    border-radius:12px;
-    background:#21834c;
-    border:2px solid var(--border);
-}
-
-.row{
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-    align-items:center;
-}
-
-.row>*{
-    flex:1;
-    min-width:100px;
-}
-
-.players{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-    gap:6px;
-}
-
-.players input{
-    width:100%;
-}
-
-.muted{
-    color:var(--muted);
-    font-size:14px;
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-td,th{
-    padding:7px;
-    text-align:left;
-    border-bottom:1px solid var(--border);
-}
-
-th{
-    background:#DDEBE8;
-    color:var(--primary);
-}
-
-#score{
-    font-size:26px;
-    font-weight:bold;
-    color:var(--primary);
-}
-
-#comment{
-    min-height:48px;
-    background:#DDEBE8;
-    color:#004D40;
-    padding:10px;
-    border-radius:8px;
-    border:1px solid var(--border);
-}
-
-#balls span{
-    display:inline-block;
-    padding:5px 9px;
-    margin:2px;
-    background:#DDEBE8;
-    color:#004D40;
-    border-radius:50%;
-    font-weight:bold;
-}
-
-#hit{
-    font-size:23px;
-    background:#00695C;
-    width:100%;
-    padding:14px;
-}
-
-#hit:hover{
-    background:#004D40;
-}
-
-#setupMsg{
-    color:#DC2626;
-    font-weight:600;
-}
-
-/* Dark Mode */
-
-body.dark-mode,
-body.dark{
+body.dark-mode,body.dark{
     --page:#102A27;
     --surface:#183B35;
     --text:#E5F5F1;
@@ -212,132 +36,188 @@ body.dark{
     --border:#365E55;
     --primary:#26A69A;
     --hover:#2BBBAD;
-    --menu:#092D27;
-
     background:var(--page);
     color:var(--text);
 }
 
-body.dark-mode a,
-body.dark a{
-    color:#80CBC4;
+main{
+    max-width:950px;
+    margin:auto;
 }
 
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark h1,
-body.dark h2{
-    color:#80CBC4;
+a{color:var(--primary);font-weight:bold}
+
+h1,h2,h3{color:var(--primary)}
+
+section{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px;
+    margin:14px 0;
+    box-shadow:0 3px 12px #0000000d;
 }
 
-body.dark-mode section,
-body.dark section{
+label{
+    display:block;
+    font-weight:600;
+    margin:9px 0;
+}
+
+input,select,button{
+    font:inherit;
+    padding:10px;
+    border-radius:8px;
+    max-width:100%;
+}
+
+input,select{
+    width:100%;
     background:var(--surface);
     color:var(--text);
-    border-color:var(--border);
-    box-shadow:0 2px 8px #0005;
+    border:1px solid var(--border);
 }
 
-body.dark-mode input,
-body.dark-mode select,
-body.dark input,
-body.dark select{
-    background:#214A42;
-    color:#E5F5F1;
-    border-color:var(--border);
+button{
+    border:0;
+    background:var(--primary);
+    color:white;
+    cursor:pointer;
+    margin:4px 2px;
+    font-weight:600;
 }
 
-body.dark-mode input::placeholder,
-body.dark input::placeholder{
-    color:#A8C9C0;
+button:hover{background:var(--hover)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.alt{background:#54736D}
+button.alt:hover{background:#365E55}
+button.active{outline:3px solid #26A69A}
+
+.row{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:end;
+    gap:10px;
 }
 
-body.dark-mode .muted,
-body.dark .muted{
-    color:#A8C9C0;
+.row>*{flex:1;min-width:130px}
+
+.players{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:7px;
 }
 
-body.dark-mode td,
-body.dark-mode th,
-body.dark td,
-body.dark th{
-    border-bottom-color:#365E55;
+.players input{width:100%}
+
+.muted{color:var(--muted);font-size:14px}
+
+canvas{
+    display:block;
+    width:100%;
+    height:auto;
+    background:#27834b;
+    border:2px solid var(--border);
+    border-radius:12px;
+    touch-action:none;
 }
 
-body.dark-mode th,
-body.dark th{
-    background:#214A42;
-    color:#80CBC4;
+#score{
+    font-size:27px;
+    font-weight:bold;
+    color:var(--primary);
 }
 
-body.dark-mode #score,
-body.dark #score{
-    color:#80CBC4;
+#comment{
+    background:#DDEBE8;
+    color:#004D40;
+    border:1px solid var(--border);
+    padding:12px;
+    min-height:48px;
+    border-radius:8px;
 }
 
 body.dark-mode #comment,
 body.dark #comment{
     background:#214A42;
     color:#E5F5F1;
-    border-color:#365E55;
+}
+
+#balls span{
+    display:inline-block;
+    margin:3px;
+    padding:5px 10px;
+    border-radius:20px;
+    background:#DDEBE8;
+    color:#004D40;
+    font-weight:bold;
 }
 
 body.dark-mode #balls span,
 body.dark #balls span{
     background:#28564D;
-    color:#E5F5F1;
+    color:white;
 }
 
-body.dark-mode button.alt,
-body.dark button.alt{
-    background:#365E55;
-    color:#E5F5F1;
-}
-
-body.dark-mode button.alt:hover,
-body.dark button.alt:hover{
-    background:#54736D;
-}
-
-body.dark-mode #hit,
-body.dark #hit{
+#hit{
+    display:block;
+    width:100%;
+    font-size:24px;
+    padding:15px;
     background:#008577;
 }
 
-body.dark-mode #hit:hover,
-body.dark #hit:hover{
-    background:#26A69A;
+#hit:hover{background:#00695C}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
 }
 
-[hidden]{
-    display:none!important;
+td,th{
+    padding:8px 5px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+}
+
+th{
+    background:#DDEBE8;
+    color:#004D40;
+}
+
+body.dark-mode th,
+body.dark th{
+    background:#214A42;
+    color:#80CBC4;
+}
+
+#setupMsg{color:#DC2626;font-weight:bold}
+
+[hidden]{display:none!important}
+
+.view-buttons{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.view-buttons button{flex:1}
+
+#stadiumInfo{
+    padding:10px;
+    border-radius:8px;
+    background:var(--page);
+    margin-top:8px;
 }
 
 @media(max-width:600px){
-    main{
-        padding:8px;
-    }
-
-    h1{
-        font-size:24px;
-    }
-
-    section{
-        padding:12px;
-    }
-
-    .row{
-        gap:5px;
-    }
-
-    td,th{
-        padding:6px 4px;
-        font-size:13px;
-    }
-
-    #score{
-        font-size:23px;
-    }
+    body{padding:7px}
+    section{padding:12px}
+    h1{font-size:24px}
+    td,th{font-size:13px;padding:6px 3px}
+    #score{font-size:23px}
+    .row>*{min-width:110px}
 }
 </style>
 </head>
@@ -346,7 +226,8 @@ body.dark #hit:hover{
 <main>
 
 <a href="index.html">← EasyTools Home</a>
-<h1>🏏 2D Cricket Game</h1>
+
+<h1>🏏 Cricket Game</h1>
 
 <section id="setup">
 <h2>ম্যাচ সেটআপ</h2>
@@ -361,21 +242,42 @@ body.dark #hit:hover{
 </label>
 </div>
 
-<label>ম্যাচ ফরম্যাট
+<label>Stadium
+<select id="stadium"></select>
+</label>
+<div id="stadiumInfo" class="muted"></div>
+
+<div class="row">
+<label>Match Format
 <select id="format">
 <option value="2">2 Overs</option>
 <option value="5">5 Overs</option>
 <option value="10">10 Overs</option>
 <option value="20" selected>T20</option>
 <option value="30">30 Overs</option>
-<option value="50">ODI</option>
-<option value="test">Test</option>
+<option value="50">ODI - 50 Overs</option>
+<option value="test">Test Match</option>
 </select>
 </label>
 
+<label>Difficulty
+<select id="difficulty">
+<option value="easy">Easy</option>
+<option value="medium" selected>Medium</option>
+<option value="hard">Hard</option>
+</select>
+</label>
+</div>
+
+<h2>Graphics Mode</h2>
+<div class="view-buttons">
+<button type="button" id="setup2D" class="active">2D View</button>
+<button type="button" id="setup3D" class="alt">3D View</button>
+</div>
+
 <h2>টিম ও খেলোয়াড়ের নাম</h2>
 
-<label>যে টিমের নাম বদলাবে
+<label>যে টিমের নাম পরিবর্তন করবে
 <select id="editTeam"></select>
 </label>
 
@@ -385,10 +287,10 @@ body.dark #hit:hover{
 
 <div class="players" id="names"></div>
 
-<button id="saveTeam">নাম সেভ</button>
-<p class="muted" id="saved"></p>
+<button id="saveTeam">Save Team</button>
+<p id="saved" class="muted"></p>
 
-<button id="start">Start Match</button>
+<button id="start">Start Match 🏏</button>
 <p id="setupMsg"></p>
 </section>
 
@@ -396,15 +298,18 @@ body.dark #hit:hover{
 
 <div class="row">
 <strong id="matchInfo"></strong>
-<button class="alt" id="exit">ম্যাচ সেটআপ</button>
+<button class="alt" id="exit">Match Setup</button>
 </div>
 
+<h2 id="stadiumTitle"></h2>
 <canvas id="field" width="720" height="620"></canvas>
 
-<p class="muted" id="status">শট বেছে বল করো।</p>
+<p id="status" class="muted">ম্যাচ শুরু হচ্ছে...</p>
+
+<h2>Game Controls</h2>
 
 <div class="row">
-<label>ব্যাটিং মোড
+<label>Batting Mode
 <select id="mode">
 <option value="def">Defensive</option>
 <option value="bal" selected>Balanced</option>
@@ -412,7 +317,7 @@ body.dark #hit:hover{
 </select>
 </label>
 
-<label>শট
+<label>Shot
 <select id="shot">
 <option value="ground">Grounded</option>
 <option value="loft">Lofted</option>
@@ -421,14 +326,14 @@ body.dark #hit:hover{
 </div>
 
 <div class="row">
-<label>বোলার
+<label>Bowling
 <select id="bowler">
 <option value="pace">Pace</option>
 <option value="spin">Spin</option>
 </select>
 </label>
 
-<label>কমেন্ট্রি ভয়েস
+<label>Commentary Voice
 <select id="voice">
 <option value="mute">Mute</option>
 <option value="male">Male</option>
@@ -438,13 +343,18 @@ body.dark #hit:hover{
 </label>
 </div>
 
+<div class="view-buttons">
+<button id="game2D">2D View</button>
+<button id="game3D" class="alt">3D View</button>
+</div>
+
 <div class="row">
-<button id="bowl">Bowl</button>
-<button class="alt" id="fieldEdit">Fielding Setup</button>
+<button id="bowl">BOWL</button>
+<button id="fieldEdit" class="alt">Fielding Setup</button>
 </div>
 
 <div id="editControls" hidden>
-<p>ফিল্ডার টেনে সরাও।</p>
+<p>ফিল্ডার টেনে নিজের পছন্দমতো জায়গায় রাখো।</p>
 <button id="resetField">Reset Field</button>
 <button id="doneField">Done</button>
 </div>
@@ -452,8 +362,7 @@ body.dark #hit:hover{
 <button id="hit" disabled>HIT</button>
 
 <p class="muted">
-বল ব্যাটারের কাছে এলে HIT চাপো।
-বল ছেড়ে দেওয়ার পর ফিল্ডিং বদলানো যাবে না।
+বল ব্যাটারের কাছে এলে HIT চাপবে। Difficulty অনুযায়ী সঠিক সময়ের পরিসর পরিবর্তন হবে।
 </p>
 
 <p id="speed">Speed: —</p>
@@ -486,41 +395,77 @@ body.dark #hit:hover{
 </main>
 
 <script>
-// Dark Mode
-const savedTheme=localStorage.getItem('theme');
+"use strict";
 
-const savedDarkMode=localStorage.getItem('darkMode');
+/* =========================
+   Theme
+========================= */
 
-const darkEnabled=savedTheme?
-    savedTheme==='dark':
-    savedDarkMode==='true';
+const savedTheme=localStorage.getItem("theme");
+const savedDark=localStorage.getItem("darkMode");
 
-document.body.classList.toggle('dark-mode',darkEnabled);
+const darkEnabled=savedTheme
+    ? savedTheme==="dark"
+    : savedDark==="true";
 
-// Main Helper
+document.body.classList.toggle("dark-mode",darkEnabled);
+
+/* =========================
+   Helpers
+========================= */
+
 const $=id=>document.getElementById(id);
+const random=(min,max)=>Math.random()*(max-min)+min;
+const pick=list=>list[Math.floor(Math.random()*list.length)];
 
-// Teams
+/* =========================
+   Teams and Stadiums
+========================= */
+
 const defaults=[
-'Bangladesh','India','Pakistan','Australia','England',
-'New Zealand','South Africa','Sri Lanka','West Indies',
-'Afghanistan','Nepal','Ireland','Zimbabwe','USA',
-'Canada','Scotland','Netherlands','UAE','Oman','Namibia'
+"Bangladesh","India","Pakistan","Australia","England",
+"New Zealand","South Africa","Sri Lanka","West Indies",
+"Afghanistan","Nepal","Ireland","Zimbabwe","USA",
+"Canada","Scotland","Netherlands","UAE","Oman","Namibia"
 ];
 
-let teams=defaults.map((name,i)=>({
+const stadiums=[
+{team:"Bangladesh",name:"Sher-e-Bangla National Cricket Stadium",city:"Mirpur"},
+{team:"India",name:"Narendra Modi Stadium",city:"Ahmedabad"},
+{team:"Pakistan",name:"Gaddafi Stadium",city:"Lahore"},
+{team:"Australia",name:"Melbourne Cricket Ground",city:"Melbourne"},
+{team:"England",name:"Lord's Cricket Ground",city:"London"},
+{team:"New Zealand",name:"Eden Park",city:"Auckland"},
+{team:"South Africa",name:"Newlands Cricket Ground",city:"Cape Town"},
+{team:"Sri Lanka",name:"R. Premadasa Stadium",city:"Colombo"},
+{team:"West Indies",name:"Kensington Oval",city:"Barbados"},
+{team:"Afghanistan",name:"Kabul International Cricket Stadium",city:"Kabul"},
+{team:"Nepal",name:"Tribhuvan University International Cricket Ground",city:"Kirtipur"},
+{team:"Ireland",name:"Malahide Cricket Ground",city:"Dublin"},
+{team:"Zimbabwe",name:"Harare Sports Club",city:"Harare"},
+{team:"USA",name:"Grand Prairie Stadium",city:"Texas"},
+{team:"Canada",name:"Maple Leaf Cricket Club",city:"Toronto"},
+{team:"Scotland",name:"The Grange Club",city:"Edinburgh"},
+{team:"Netherlands",name:"VRA Cricket Ground",city:"Amstelveen"},
+{team:"UAE",name:"Dubai International Cricket Stadium",city:"Dubai"},
+{team:"Oman",name:"Al Amerat Cricket Ground",city:"Muscat"},
+{team:"Namibia",name:"Wanderers Cricket Ground",city:"Windhoek"}
+];
+
+let teams=defaults.map(name=>({
     name,
-    players:Array.from({length:11},(_,j)=>`${name} ${j+1}`)
+    players:Array.from({length:11},(_,i)=>name+" "+(i+1))
 }));
 
 try{
-    let saved=JSON.parse(localStorage.getItem('easyCricketTeams'));
+    const saved=JSON.parse(localStorage.getItem("easyCricketTeams"));
 
     if(
         Array.isArray(saved)&&
         saved.length===20&&
         saved.every(t=>
-            typeof t.name==='string'&&
+            t&&
+            typeof t.name==="string"&&
             Array.isArray(t.players)&&
             t.players.length===11
         )
@@ -530,78 +475,99 @@ try{
 }catch(e){}
 
 let editing=0;
+let viewMode="2d";
 
-function options(){
-    for(const id of ['teamA','teamB','editTeam']){
-        let el=$(id),v=el.value;
+function fillTeamOptions(){
+    for(const id of ["teamA","teamB","editTeam"]){
+        const el=$(id);
+        const old=el.value;
 
         el.replaceChildren(
-            ...teams.map((t,i)=>new Option(t.name,i))
+            ...teams.map((team,i)=>new Option(team.name,String(i)))
         );
 
-        el.value=v||(id==='teamB'?'1':'0');
+        if(old!==""&&Number(old)<teams.length){
+            el.value=old;
+        }else{
+            el.value=id==="teamB"?"1":"0";
+        }
     }
 }
 
-function loadEditor(){
-    editing=+$('editTeam').value;
-    $('teamName').value=teams[editing].name;
+function fillStadiums(){
+    $("stadium").replaceChildren(
+        ...stadiums.map((s,i)=>
+            new Option(s.name+" — "+s.city,String(i))
+        )
+    );
+    updateStadiumInfo();
+}
 
-    $('names').replaceChildren(
-        ...teams[editing].players.map((p,i)=>{
-            let a=document.createElement('input');
-            a.value=p;
-            a.maxLength=30;
-            a.placeholder='Player '+(i+1);
-            a.setAttribute('aria-label',a.placeholder);
-            return a;
+function updateStadiumInfo(){
+    const s=stadiums[Number($("stadium").value)];
+    $("stadiumInfo").textContent=
+        "🏟️ "+s.name+" | "+s.city+" | Home: "+s.team;
+}
+
+function loadEditor(){
+    editing=Number($("editTeam").value);
+    $("teamName").value=teams[editing].name;
+
+    $("names").replaceChildren(
+        ...teams[editing].players.map((name,i)=>{
+            const input=document.createElement("input");
+            input.value=name;
+            input.maxLength=30;
+            input.placeholder="Player "+(i+1);
+            input.setAttribute("aria-label",input.placeholder);
+            return input;
         })
     );
 }
 
-options();
+fillTeamOptions();
+fillStadiums();
 loadEditor();
 
-$('editTeam').onchange=loadEditor;
+$("editTeam").addEventListener("change",loadEditor);
+$("stadium").addEventListener("change",updateStadiumInfo);
 
 function saveTeam(){
-    let name=$('teamName').value.trim();
+    const name=$("teamName").value.trim();
 
     if(!name){
-        $('saved').textContent='টিমের নাম লিখো।';
+        $("saved").textContent="টিমের নাম লিখো।";
         return false;
     }
 
-    let players=[...$('names').children].map(
-        (a,i)=>a.value.trim()||'Player '+(i+1)
+    const players=[...$("names").children].map(
+        (input,i)=>input.value.trim()||"Player "+(i+1)
     );
 
     teams[editing]={name,players};
 
     try{
-        localStorage.setItem(
-            'easyCricketTeams',
-            JSON.stringify(teams)
-        );
-
-        $('saved').textContent='নাম সেভ হয়েছে।';
+        localStorage.setItem("easyCricketTeams",JSON.stringify(teams));
+        $("saved").textContent="টিম ও খেলোয়াড়ের নাম সেভ হয়েছে।";
     }catch(e){
-        $('saved').textContent='এই ব্রাউজারে স্থায়ীভাবে সেভ করা যাচ্ছে না।';
+        $("saved").textContent="নাম সেভ করা যায়নি। Browser storage পরীক্ষা করো।";
     }
 
-    options();
+    fillTeamOptions();
+    $("editTeam").value=String(editing);
+    loadEditor();
+
     return true;
 }
 
-$('saveTeam').onclick=saveTeam;
+$("saveTeam").addEventListener("click",saveTeam);
 
-// Cricket Ground
-const c=$('field');
-const ctx=c.getContext('2d');
+/* =========================
+   Graphics
+========================= */
 
-const pitch={x:360,y:310};
-const bat={x:360,y:395};
-const bowl={x:360,y:225};
+const canvas=$("field");
+const ctx=canvas.getContext("2d");
 
 const defaultField=[
 [.26,.65],[.18,.46],[.29,.25],
@@ -609,26 +575,22 @@ const defaultField=[
 [.75,.65],[.64,.78],[.43,.76]
 ];
 
-let field=defaultField.map(
-    ([x,y])=>({x:x*720,y:y*620})
-);
+let field=defaultField.map(([x,y])=>({
+    x:x*720,y:y*620
+}));
 
 let edit=false;
 let drag=-1;
-let phase='setup';
-let anim=0;
-let match=null;
+let phase="setup";
+let animation=0;
+let delivery=null;
 let ball=null;
 let marker=null;
-let trail=null;
+let match=null;
 let voiceTurn=0;
 
-function resetField(){
-    field=defaultField.map(
-        ([x,y])=>({x:x*720,y:y*620})
-    );
-    draw();
-}
+const bat={x:360,y:395};
+const bowlerPos={x:360,y:225};
 
 function circle(x,y,r,color){
     ctx.beginPath();
@@ -639,20 +601,82 @@ function circle(x,y,r,color){
 
 function person(x,y,color,label){
     circle(x,y,13,color);
-    circle(x,y-11,6,'#f5c69e');
+    circle(x,y-11,6,"#f5c69e");
+
+    ctx.fillStyle="#172033";
+    ctx.fillRect(x-9,y+10,18,13);
 
     if(label){
-        ctx.font='bold 15px system-ui';
-        ctx.textAlign='center';
-        ctx.fillStyle='white';
-        ctx.fillText(label,x,y+30);
+        ctx.font="bold 14px system-ui";
+        ctx.textAlign="center";
+        ctx.fillStyle="white";
+        ctx.fillText(label,x,y+34);
     }
 }
 
-function draw(){
-    ctx.clearRect(0,0,720,620);
+function drawStadium3D(){
+    /* Perspective-style stadium rendering */
 
-    ctx.fillStyle='#26834b';
+    const sky=ctx.createLinearGradient(0,0,0,230);
+    sky.addColorStop(0,"#77BCE5");
+    sky.addColorStop(1,"#D7F0F7");
+
+    ctx.fillStyle=sky;
+    ctx.fillRect(0,0,720,620);
+
+    ctx.fillStyle="#40566C";
+    ctx.fillRect(0,90,720,125);
+
+    for(let i=0;i<12;i++){
+        ctx.fillStyle=i%2?"#64788B":"#53697D";
+        ctx.fillRect(i*60,90,58,125);
+    }
+
+    ctx.fillStyle="#172D3A";
+    ctx.fillRect(0,65,720,28);
+
+    ctx.fillStyle="#B7D9E7";
+    ctx.fillRect(0,215,720,45);
+
+    ctx.beginPath();
+    ctx.moveTo(0,260);
+    ctx.lineTo(720,260);
+    ctx.lineTo(720,620);
+    ctx.lineTo(0,620);
+    ctx.closePath();
+
+    const grass=ctx.createLinearGradient(0,260,0,620);
+    grass.addColorStop(0,"#2B9B59");
+    grass.addColorStop(1,"#146B3B");
+
+    ctx.fillStyle=grass;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(360,270);
+    ctx.lineTo(460,580);
+    ctx.lineTo(260,580);
+    ctx.closePath();
+    ctx.fillStyle="#D5B17C";
+    ctx.fill();
+
+    ctx.strokeStyle="#FFFFFF";
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.ellipse(360,450,300,180,0,0,Math.PI*2);
+    ctx.stroke();
+
+    ctx.fillStyle="#E8C998";
+    ctx.fillRect(326,340,68,205);
+
+    ctx.fillStyle="#FFFFFF";
+    ctx.font="bold 16px system-ui";
+    ctx.textAlign="center";
+    ctx.fillText("3D STADIUM VIEW",360,35);
+}
+
+function drawStadium2D(){
+    ctx.fillStyle="#21834C";
     ctx.fillRect(0,0,720,620);
 
     ctx.save();
@@ -661,60 +685,92 @@ function draw(){
     ctx.clip();
 
     for(let i=0;i<8;i++){
-        ctx.fillStyle=i%2?'#278d50':'#309957';
+        ctx.fillStyle=i%2?"#278D50":"#309957";
         ctx.fillRect(0,i*80,720,80);
     }
 
     ctx.restore();
 
-    ctx.strokeStyle='#fff';
+    ctx.strokeStyle="#FFFFFF";
     ctx.lineWidth=5;
     ctx.beginPath();
     ctx.ellipse(360,310,328,278,0,0,Math.PI*2);
     ctx.stroke();
 
-    ctx.fillStyle='#d5b17c';
+    ctx.fillStyle="#D5B17C";
     ctx.fillRect(322,211,76,198);
 
-    ctx.strokeStyle='white';
+    ctx.strokeStyle="white";
     ctx.lineWidth=3;
 
-    for(let y of [230,390]){
+    for(const y of [230,390]){
         ctx.beginPath();
         ctx.moveTo(322,y);
         ctx.lineTo(398,y);
         ctx.stroke();
 
-        for(let x of [350,360,370]){
-            ctx.fillStyle='#fff';
+        for(const x of [350,360,370]){
+            ctx.fillStyle="#fff";
             ctx.fillRect(x-2,y-8,4,13);
         }
     }
+}
 
-    person(bat.x-19,bat.y,'#f59e0b','BAT');
-    person(bowl.x,bowl.y,'#2563eb','BOWL');
-    person(360,427,'#2563eb','WK');
+function draw(){
+    ctx.clearRect(0,0,720,620);
 
-    field.forEach((p,i)=>
-        person(p.x,p.y,edit?'#eab308':'#2563eb',String(i+1))
-    );
+    if(viewMode==="3d"){
+        drawStadium3D();
+    }else{
+        drawStadium2D();
+    }
+
+    if(viewMode==="3d"){
+        person(341,480,"#F59E0B","BAT");
+        person(360,325,"#2563EB","BOWL");
+        person(360,530,"#2563EB","WK");
+
+        field.forEach((p,i)=>{
+            const scale=.65+(p.y/620)*.4;
+            person(
+                360+(p.x-360)*scale,
+                280+(p.y-280)*.8,
+                edit?"#EAB308":"#2563EB",
+                String(i+1)
+            );
+        });
+    }else{
+        person(bat.x-19,bat.y,"#F59E0B","BAT");
+        person(bowlerPos.x,bowlerPos.y,"#2563EB","BOWL");
+        person(360,427,"#2563EB","WK");
+
+        field.forEach((p,i)=>
+            person(p.x,p.y,edit?"#EAB308":"#2563EB",String(i+1))
+        );
+    }
 
     if(marker){
-        circle(marker.x,marker.y,9,'#fef08a');
+        circle(marker.x,marker.y,9,"#FEF08A");
     }
 
     if(ball){
-        circle(ball.x,ball.y,7+(ball.h||0),'#fff');
-        circle(ball.x,ball.y,5,'#dc2626');
+        circle(ball.x,ball.y,7+(ball.h||0),"#fff");
+        circle(ball.x,ball.y,5,"#DC2626");
     }
 }
 
-function pos(e){
-    let r=c.getBoundingClientRect();
+function resetField(){
+    field=defaultField.map(([x,y])=>({
+        x:x*720,y:y*620
+    }));
+    draw();
+}
 
+function canvasPosition(e){
+    const rect=canvas.getBoundingClientRect();
     return{
-        x:(e.clientX-r.left)*720/r.width,
-        y:(e.clientY-r.top)*620/r.height
+        x:(e.clientX-rect.left)*720/rect.width,
+        y:(e.clientY-rect.top)*620/rect.height
     };
 }
 
@@ -723,157 +779,218 @@ function inside(p){
            ((p.y-310)/265)**2<1;
 }
 
-c.onpointerdown=e=>{
+canvas.addEventListener("pointerdown",e=>{
     if(!edit)return;
 
-    let p=pos(e);
+    const p=canvasPosition(e);
 
     drag=field.findIndex(
         f=>Math.hypot(f.x-p.x,f.y-p.y)<35
     );
 
-    if(drag>=0)c.setPointerCapture(e.pointerId);
-};
+    if(drag>=0)canvas.setPointerCapture(e.pointerId);
+});
 
-c.onpointermove=e=>{
+canvas.addEventListener("pointermove",e=>{
     if(drag<0||!edit)return;
 
-    let p=pos(e);
+    const p=canvasPosition(e);
 
-    if(
-        inside(p)&&
-        Math.hypot(p.x-360,p.y-310)>75
-    ){
+    if(inside(p)&&Math.hypot(p.x-360,p.y-310)>75){
         field[drag]=p;
         draw();
     }
-};
+});
 
-c.onpointerup=c.onpointercancel=()=>drag=-1;
+canvas.addEventListener("pointerup",()=>drag=-1);
+canvas.addEventListener("pointercancel",()=>drag=-1);
 
-function setPhase(p){
-    phase=p;
+/* =========================
+   View Selection
+========================= */
 
-    $('bowl').disabled=p!=='ready';
-    $('hit').disabled=p!=='delivery';
-    $('fieldEdit').disabled=p!=='ready';
+function setView(mode){
+    viewMode=mode;
 
-    $('mode').disabled=
-    $('shot').disabled=
-    $('bowler').disabled=p!=='ready';
+    $("setup2D").classList.toggle("active",mode==="2d");
+    $("setup3D").classList.toggle("active",mode==="3d");
 
-    $('next').hidden=p!=='interval';
-    $('again').hidden=p!=='finished';
+    $("game2D").classList.toggle("active",mode==="2d");
+    $("game3D").classList.toggle("active",mode==="3d");
+
+    draw();
 }
 
-$('fieldEdit').onclick=()=>{
-    if(phase!=='ready')return;
+$("setup2D").onclick=()=>setView("2d");
+$("setup3D").onclick=()=>setView("3d");
+$("game2D").onclick=()=>setView("2d");
+$("game3D").onclick=()=>setView("3d");
+
+/* =========================
+   Phase Management
+========================= */
+
+function setPhase(next){
+    phase=next;
+
+    $("bowl").disabled=next!=="ready";
+    $("hit").disabled=next!=="delivery";
+    $("fieldEdit").disabled=next!=="ready";
+
+    $("mode").disabled=next!=="ready";
+    $("shot").disabled=next!=="ready";
+    $("bowler").disabled=next!=="ready";
+
+    $("next").hidden=next!=="interval";
+    $("again").hidden=next!=="finished";
+}
+
+/* =========================
+   Field Editing
+========================= */
+
+$("fieldEdit").onclick=()=>{
+    if(phase!=="ready")return;
 
     edit=true;
-    $('editControls').hidden=false;
-    $('fieldEdit').hidden=true;
+    $("editControls").hidden=false;
+    $("fieldEdit").hidden=true;
 
-    setPhase('editing');
-
-    $('status').textContent='ফিল্ডার টেনে সরাও।';
-};
-
-$('resetField').onclick=resetField;
-
-$('doneField').onclick=()=>{
-    edit=false;
-    drag=-1;
-
-    $('editControls').hidden=true;
-    $('fieldEdit').hidden=false;
-
-    setPhase('ready');
-
-    $('status').textContent='ফিল্ডিং সেট হয়েছে।';
-
+    setPhase("editing");
+    $("status").textContent="ফিল্ডার টেনে সরাও।";
     draw();
 };
 
-// Commentary
-function say(s){
-    $('comment').textContent=s;
+$("resetField").onclick=resetField;
 
-    let v=$('voice').value;
+$("doneField").onclick=()=>{
+    edit=false;
+    drag=-1;
 
-    if(v==='mute'||!('speechSynthesis'in window))return;
+    $("editControls").hidden=true;
+    $("fieldEdit").hidden=false;
 
-    let voices=speechSynthesis.getVoices().filter(
-        x=>x.lang.startsWith('bn')
+    setPhase("ready");
+    $("status").textContent="ফিল্ডিং সেট হয়েছে।";
+    draw();
+};
+
+/* =========================
+   Commentary
+========================= */
+
+function say(message){
+    $("comment").textContent=message;
+
+    if(!("speechSynthesis" in window))return;
+
+    const setting=$("voice").value;
+    if(setting==="mute")return;
+
+    const voices=speechSynthesis.getVoices();
+
+    let bangla=voices.filter(v=>v.lang.toLowerCase().startsWith("bn"));
+    let english=voices.filter(v=>v.lang.toLowerCase().startsWith("en"));
+    let available=bangla.length?bangla:english;
+
+    if(!available.length)return;
+
+    const male=available.find(v=>
+        /male|david|guy|ravi/i.test(v.name)&&
+        !/female/i.test(v.name)
     );
 
-    if(!voices.length){
-        voices=speechSynthesis.getVoices().filter(
-            x=>x.lang.startsWith('en')
-        );
+    const female=available.find(v=>
+        /female|zira|samantha|susan/i.test(v.name)
+    );
+
+    let selected=setting;
+
+    if(setting==="both"){
+        selected=voiceTurn++%2===0?"male":"female";
     }
 
-    if(!voices.length)return;
+    const utterance=new SpeechSynthesisUtterance(message);
 
-    let male=voices.find(
-        x=>/male|david|guy|ravi/i.test(x.name)&&
-        !/female/i.test(x.name)
-    );
+    utterance.voice=(
+        selected==="male"?male:female
+    )||available[0];
 
-    let female=voices.find(
-        x=>/female|zira|samantha|susan/i.test(x.name)
-    );
-
-    let use=v==='both'?
-        (voiceTurn++%2?'female':'male'):v;
-
-    let u=new SpeechSynthesisUtterance(s);
-
-    u.voice=(use==='male'?male:female)||voices[0];
-    u.lang=u.voice.lang;
-    u.pitch=use==='male'?.85:1.15;
+    utterance.lang=utterance.voice.lang;
+    utterance.pitch=selected==="male"?.85:1.12;
+    utterance.rate=1;
 
     speechSynthesis.cancel();
-    speechSynthesis.speak(u);
+    speechSynthesis.speak(utterance);
 }
 
-const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* =========================
+   Difficulty
+========================= */
 
-// Match Start
+function difficultySettings(){
+    const difficulty=$("difficulty").value;
+
+    if(difficulty==="easy"){
+        return{speedMin:75,speedMax:115,window:.45,wicket:.13};
+    }
+
+    if(difficulty==="hard"){
+        return{speedMin:135,speedMax:155,window:.20,wicket:.38};
+    }
+
+    return{speedMin:110,speedMax:140,window:.32,wicket:.25};
+}
+
+/* =========================
+   Match Setup
+========================= */
+
 function begin(){
     if(!saveTeam())return;
 
-    let a=+$('teamA').value;
-    let b=+$('teamB').value;
+    const a=Number($("teamA").value);
+    const b=Number($("teamB").value);
 
     if(a===b){
-        $('setupMsg').textContent='দুটি আলাদা টিম বেছে নাও।';
+        $("setupMsg").textContent="দুটি আলাদা দল বেছে নাও।";
         return;
     }
 
-    let f=$('format').value;
+    const format=$("format").value;
+    const selectedStadium=stadiums[Number($("stadium").value)];
 
     match={
         sides:[a,b],
-        limit:f==='test'?Infinity:+f,
-        test:f==='test',
+        stadium:selectedStadium,
+        limit:format==="test"?Infinity:Number(format),
+        test:format==="test",
         innings:0,
         history:[],
         totals:[0,0],
-        counts:[0,0],
         target:null
     };
 
-    $('setup').hidden=true;
-    $('game').hidden=false;
-    $('again').hidden=true;
+    $("setupMsg").textContent="";
+    $("setup").hidden=true;
+    $("game").hidden=false;
+    $("again").hidden=true;
+
+    $("stadiumTitle").textContent=
+        "🏟️ "+selectedStadium.name+" — "+selectedStadium.city;
 
     resetField();
     newInnings();
 }
 
-// New Innings
+$("start").onclick=begin;
+
+/* =========================
+   New Innings
+========================= */
+
 function newInnings(){
-    let m=match;
+    const m=match;
 
     m.side=m.innings%2;
     m.batting=m.sides[m.side];
@@ -891,27 +1008,35 @@ function newInnings(){
         ()=>({r:0,b:0,out:false,played:false})
     );
 
-    m.stats[0].played=m.stats[1].played=true;
+    m.stats[0].played=true;
+    m.stats[1].played=true;
+
     m.recent=[];
     m.free=false;
 
-    m.target=(!m.test&&m.innings===1)?
-        m.totals[0]+1:
-        (m.test&&m.innings===3?
-        m.totals[0]-m.totals[1]+1:null);
+    if(!m.test&&m.innings===1){
+        m.target=m.totals[0]+1;
+    }else if(m.test&&m.innings>=2){
+        m.target=m.totals[0]-m.totals[1]+1;
+    }else{
+        m.target=null;
+    }
 
     ball=null;
     marker=null;
     edit=false;
 
-    setPhase('ready');
+    $("editControls").hidden=true;
+    $("fieldEdit").hidden=false;
 
-    $('speed').textContent='Speed: —';
-    $('status').textContent='Bowl চাপো, তারপর সঠিক সময়ে HIT।';
+    setPhase("ready");
 
-    say('নতুন ইনিংস শুরু!');
+    $("speed").textContent="Speed: —";
+    $("status").textContent="BOWL চাপো, তারপর সঠিক সময়ে HIT চাপো।";
 
-    update();
+    say("নতুন ইনিংস শুরু!");
+
+    updateScore();
     draw();
 
     if(m.target!==null&&m.target<=0){
@@ -919,53 +1044,53 @@ function newInnings(){
     }
 }
 
-// Scoreboard
-function update(){
-    let m=match;
+/* =========================
+   Scoreboard
+========================= */
 
-    if(!m)return;
+function updateScore(){
+    if(!match)return;
 
-    let t=teams[m.batting];
+    const m=match;
+    const team=teams[m.batting];
+    const over=Math.floor(m.legal/6)+"."+(m.legal%6);
 
-    let over=Math.floor(m.legal/6)+'.'+m.legal%6;
+    $("matchInfo").textContent=
+        teams[m.sides[0]].name+" vs "+
+        teams[m.sides[1]].name+
+        " | "+(m.test?"Test":m.limit+" Overs")+
+        " | Innings "+(m.innings+1);
 
-    $('matchInfo').textContent=
-        teams[m.sides[0]].name+' vs '+
-        teams[m.sides[1]].name+' · '+
-        (m.test?'Test':m.limit+' overs')+
-        ' · Innings '+(m.innings+1);
+    $("score").textContent=team.name+" "+m.runs+"/"+m.w;
 
-    $('score').textContent=
-        t.name+' '+m.runs+'/'+m.w;
+    $("overs").textContent=
+        "Overs: "+over+
+        (m.test?"":" / "+m.limit)+
+        " | Extras: "+m.extras+
+        (m.target!==null?" | Target: "+m.target:"");
 
-    $('overs').textContent=
-        'Overs: '+over+
-        (m.test?'':' / '+m.limit)+
-        ' · Extras: '+m.extras+
-        (m.target!==null?' · Target: '+m.target:'');
-
-    $('balls').replaceChildren(
-        ...m.recent.slice(-6).map(v=>{
-            let s=document.createElement('span');
-            s.textContent=v;
-            return s;
+    $("balls").replaceChildren(
+        ...m.recent.slice(-6).map(value=>{
+            const span=document.createElement("span");
+            span.textContent=value;
+            return span;
         })
     );
 
-    $('batters').replaceChildren(
-        ...m.stats.map((s,i)=>{
-            let tr=document.createElement('tr');
+    $("batters").replaceChildren(
+        ...m.stats.map((stat,i)=>{
+            const tr=document.createElement("tr");
 
-            [
-                t.players[i]+
-                (i===m.str&&!s.out?' *':''),
-                s.r,
-                s.b,
-                s.out?'Out':
-                s.played?'Not out':'Yet to bat'
-            ].forEach(v=>{
-                let td=document.createElement('td');
-                td.textContent=v;
+            const values=[
+                team.players[i]+(i===m.str&&!stat.out?" *":""),
+                stat.r,
+                stat.b,
+                stat.out?"Out":stat.played?"Not out":"Yet to bat"
+            ];
+
+            values.forEach(value=>{
+                const td=document.createElement("td");
+                td.textContent=value;
                 tr.appendChild(td);
             });
 
@@ -973,56 +1098,59 @@ function update(){
         })
     );
 
-    $('history').replaceChildren(
-        ...m.history.map(h=>{
-            let p=document.createElement('p');
-            p.textContent=h;
+    $("history").replaceChildren(
+        ...m.history.map(value=>{
+            const p=document.createElement("p");
+            p.textContent=value;
             return p;
         })
     );
 }
 
-function swap(){
-    let m=match;
+function swapStrike(){
+    const m=match;
     [m.str,m.non]=[m.non,m.str];
 }
 
-// Finish Ball
-function finish({
+/* =========================
+   Ball Completion
+========================= */
+
+function finishBall({
     runs=0,
     extra=0,
     wicket=false,
     legal=true,
-    tag='',
-    line='',
+    tag="",
+    line="",
     free=false
 }){
-    let m=match;
-    let s=m.stats[m.str];
+    const m=match;
+    const batter=m.stats[m.str];
 
     if(legal){
         m.legal++;
-        s.b++;
+        batter.b++;
     }
 
-    s.r+=runs;
+    batter.r+=runs;
     m.runs+=runs+extra;
     m.extras+=extra;
 
     if(wicket){
-        s.out=true;
+        batter.out=true;
         m.w++;
 
         if(m.w<10){
             m.str=m.next++;
             m.stats[m.str].played=true;
         }
-    }else if(runs%2){
-        swap();
+    }else if(runs%2===1){
+        swapStrike();
     }
 
     if(legal&&m.legal%6===0&&m.w<10){
-        swap();
+        swapStrike();
     }
 
     m.recent.push(tag||String(runs));
@@ -1032,137 +1160,153 @@ function finish({
 
     ball=null;
     marker=null;
+    delivery=null;
 
     draw();
     say(line);
-    update();
+    updateScore();
 
     if(
         m.w>=10||
-        m.legal>=m.limit*6||
+        (!m.test&&m.legal>=m.limit*6)||
         (m.target!==null&&m.runs>=m.target)
     ){
         endInnings();
     }else{
-        setPhase('ready');
-
-        $('status').textContent=
-            'পরের বলের জন্য প্রস্তুত।'+
-            (m.free?' Free Hit!':'');
+        setPhase("ready");
+        $("status").textContent=
+            "পরের বলের জন্য প্রস্তুত।"+
+            (m.free?" Free Hit!":"");
     }
 }
 
-// End Innings
+/* =========================
+   End Innings
+========================= */
+
 function endInnings(){
-    let m=match;
+    const m=match;
 
     m.totals[m.side]+=m.runs;
-    m.counts[m.side]++;
 
     m.history.push(
-        teams[m.batting].name+' — '+
-        m.runs+'/'+m.w+' ('+
-        Math.floor(m.legal/6)+'.'+
-        m.legal%6+' ov)'
+        teams[m.batting].name+" — "+
+        m.runs+"/"+m.w+" ("+
+        Math.floor(m.legal/6)+"."+
+        m.legal%6+" overs)"
     );
 
-    let won=m.target!==null&&m.runs>=m.target;
-    let max=m.test?4:2;
+    const chased=m.target!==null&&m.runs>=m.target;
+    const maxInnings=m.test?4:2;
+    const completed=m.innings+1>=maxInnings;
 
-    let done=won||m.innings+1>=max;
+    const done=chased||completed;
 
-    if(
-        m.test&&
-        m.innings===2&&
-        m.w===10&&
-        m.totals[0]<m.totals[1]
-    ){
-        done=true;
-    }
-
-    setPhase(done?'finished':'interval');
+    setPhase(done?"finished":"interval");
 
     if(done){
-        let diff=m.totals[0]-m.totals[1];
+        const difference=m.totals[0]-m.totals[1];
 
-        let result=diff===0?
-            'ম্যাচ টাই!':
-            teams[m.sides[diff>0?0:1]].name+' জিতেছে!';
+        let result;
 
-        $('status').textContent='ম্যাচ শেষ। '+result;
+        if(difference===0){
+            result="ম্যাচ টাই!";
+        }else{
+            result=teams[m.sides[difference>0?0:1]].name+" জিতেছে!";
+        }
+
+        $("status").textContent="ম্যাচ শেষ। "+result;
         say(result);
     }else{
-        $('status').textContent='ইনিংস শেষ। Next Innings চাপো।';
-        say('ইনিংস শেষ!');
+        $("status").textContent="ইনিংস শেষ। Next Innings চাপো।";
+        say("ইনিংস শেষ!");
     }
 
-    update();
+    updateScore();
 }
 
-// Match Buttons
-$('next').onclick=()=>{
-    if(phase==='interval'){
-        match.innings++;
-        newInnings();
-    }
+/* =========================
+   Next / Restart / Exit
+========================= */
+
+$("next").onclick=()=>{
+    if(phase!=="interval")return;
+
+    match.innings++;
+    newInnings();
 };
 
-$('again').onclick=()=>{
-    $('game').hidden=true;
-    $('setup').hidden=false;
-    phase='setup';
-};
+$("again").onclick=()=>{
+    stopAnimation();
 
-$('exit').onclick=()=>{
-    cancelAnimationFrame(anim);
-
-    if('speechSynthesis'in window){
+    if("speechSynthesis" in window){
         speechSynthesis.cancel();
     }
 
-    $('game').hidden=true;
-    $('setup').hidden=false;
+    $("game").hidden=true;
+    $("setup").hidden=false;
 
-    phase='setup';
+    match=null;
+    phase="setup";
 };
 
-$('start').onclick=begin;
+$("exit").onclick=()=>{
+    stopAnimation();
 
-// Bowling
-let delivery=null;
+    if("speechSynthesis" in window){
+        speechSynthesis.cancel();
+    }
 
-$('bowl').onclick=()=>{
-    if(phase!=='ready')return;
+    $("game").hidden=true;
+    $("setup").hidden=false;
 
-    let spin=$('bowler').value==='spin';
+    match=null;
+    phase="setup";
+};
 
-    let speed=spin?
-        Math.round(70+Math.random()*25):
-        Math.round(115+Math.random()*40);
+function stopAnimation(){
+    cancelAnimationFrame(animation);
+    animation=0;
+    delivery=null;
+    ball=null;
+}
 
-    let r=Math.random();
-    let wide=r<.025;
-    let no=r>=.025&&r<.045;
+/* =========================
+   Bowling
+========================= */
+
+$("bowl").onclick=()=>{
+    if(phase!=="ready")return;
+
+    const settings=difficultySettings();
+    const spin=$("bowler").value==="spin";
+
+    const speed=Math.round(
+        random(settings.speedMin,settings.speedMax)*
+        (spin?.78:1)
+    );
+
+    const wide=Math.random()<.025;
+    const no=!wide&&Math.random()<.025;
 
     delivery={
         start:performance.now(),
-        duration:spin?1250:950-(speed-115)*5,
+        duration:spin?1250:950-(speed-100)*3,
         speed,
         wide,
         no,
-        hit:false
+        timing:0
     };
 
-    $('speed').textContent='Speed: '+speed+' km/h';
+    $("speed").textContent="Speed: "+speed+" km/h";
+    $("status").textContent="বল আসছে! সঠিক সময়ে HIT চাপো।";
 
-    setPhase('delivery');
-
-    $('status').textContent='বল ব্যাটারের কাছে এলে HIT চাপো!';
+    setPhase("delivery");
 
     function tick(now){
-        if(phase!=='delivery')return;
+        if(phase!=="delivery"||!delivery)return;
 
-        let t=(now-delivery.start)/delivery.duration;
+        const t=(now-delivery.start)/delivery.duration;
 
         ball={
             x:360+(wide?75:0)*Math.min(t,1),
@@ -1174,178 +1318,148 @@ $('bowl').onclick=()=>{
         if(t>=1.16){
             resolve(0);
         }else{
-            anim=requestAnimationFrame(tick);
+            animation=requestAnimationFrame(tick);
         }
     }
 
-    anim=requestAnimationFrame(tick);
+    animation=requestAnimationFrame(tick);
 };
 
-$('hit').onclick=()=>{
-    if(phase!=='delivery')return;
+/* =========================
+   Hit
+========================= */
 
-    let t=(performance.now()-delivery.start)/delivery.duration;
+$("hit").onclick=()=>{
+    if(phase!=="delivery"||!delivery)return;
 
-    cancelAnimationFrame(anim);
+    const t=(performance.now()-delivery.start)/delivery.duration;
+    const settings=difficultySettings();
 
-    let timing=Math.max(
+    const timing=Math.max(
         0,
-        1-Math.abs(t-.94)/.36
+        1-Math.abs(t-.94)/settings.window
     );
 
+    cancelAnimationFrame(animation);
     resolve(timing);
 };
 
-// Ball Result
+/* =========================
+   Resolve Ball
+========================= */
+
 function resolve(timing){
-    if(phase!=='delivery')return;
+    if(phase!=="delivery"||!delivery)return;
 
-    cancelAnimationFrame(anim);
+    cancelAnimationFrame(animation);
 
-    let d=delivery;
-    let m=match;
+    const d=delivery;
+    const m=match;
+    const settings=difficultySettings();
 
     if(d.wide){
-        finish({
+        finishBall({
             extra:1,
             legal:false,
-            tag:'Wd',
-            line:'ওয়াইড! বলটা স্টাম্পের রাস্তা ভুলে গেছে!'
+            tag:"Wd",
+            line:"Wide! ব্যাটার বলটি খেলতে পারলেন না।"
         });
         return;
     }
 
-    let mode=$('mode').value;
-    let loft=$('shot').value==='loft';
-    let free=m.free||d.no;
+    const mode=$("mode").value;
+    const loft=$("shot").value==="loft";
+    const free=m.free||d.no;
 
     let wicket=false;
     let runs=0;
-    let line='';
+    let line="";
     let target=null;
 
-    let miss=timing<.18;
+    const miss=timing<.18;
 
     if(miss){
-        wicket=!free&&Math.random()<.32;
+        wicket=!free&&Math.random()<settings.wicket;
 
-        line=wicket?
-            'বোল্ড! স্টাম্প উড়ে গেল!':
-            pick([
-                'ব্যাটার বলটাকে শুধু দেখেই বিদায় দিলেন!',
-                'ডট বল, ব্যাটে লাগল না।'
-            ]);
+        line=wicket
+            ?"বোল্ড! স্টাম্পে বল লেগেছে!"
+            :"ডট বল! ব্যাটে বল লাগেনি।";
     }else{
-        let angle=Math.random()*Math.PI*2;
+        const angle=random(0,Math.PI*2);
 
-        let dist=
+        const distance=
             100+
             timing*150+
-            (mode==='att'?65:mode==='def'?-55:0)+
+            (mode==="att"?65:mode==="def"?-55:0)+
             (loft?55:0);
 
         target={
-            x:360+Math.cos(angle)*dist,
-            y:350+Math.sin(angle)*dist*.8
+            x:360+Math.cos(angle)*distance,
+            y:350+Math.sin(angle)*distance*.8
         };
 
-        let boundary=!inside(target);
+        const boundary=!inside(target);
 
-        let near=field.map((p,i)=>({
-            i,
-            d:Math.hypot(p.x-target.x,p.y-target.y)
-        })).sort((a,b)=>a.d-b.d)[0];
+        const nearest=field
+            .map((p,i)=>({
+                i,
+                distance:Math.hypot(p.x-target.x,p.y-target.y)
+            }))
+            .sort((a,b)=>a.distance-b.distance)[0];
 
-        let f=field[near.i];
-
-        let reach=near.d<(loft?110:90);
+        const reach=nearest.distance<(loft?110:90);
 
         if(
             loft&&
             reach&&
             !free&&
-            Math.random()<(mode==='att'?.70:.52)
+            Math.random()<(mode==="att"?.70:.52)
         ){
             wicket=true;
-
-            line=pick([
-                'কী ক্যাচ! হাতে যেন আঠা লাগানো!',
-                'ফিল্ডার ছুটে এসে ক্যাচ ধরলেন!'
-            ]);
+            line="ক্যাচ! ফিল্ডার বলটি ধরে ফেলেছেন!";
         }else if(boundary){
             runs=loft?6:4;
-
-            line=loft?
-                'লফটেড শট! বলটা মাঠের বাইরে ঘুরতে গেল!':
-                'চার! বলের সঙ্গে ফিল্ডারের বন্ধুত্ব হলো না!';
+            line=loft?"ছক্কা! দুর্দান্ত শট!":"চার! বাউন্ডারি!";
         }else if(reach){
             runs=loft?1:Math.random()<.45?0:1;
-
-            line=loft?
-                'ক্যাচ মিস! হাত দুটো ছিল, ক্যাচটা ছিল না!':
-                'ফিল্ডার বল আটকালেন।';
+            line="ফিল্ডার বল আটকে দিয়েছেন।";
         }else{
             runs=pick([1,2,2,3]);
-            line='ফাঁকা জায়গায় শট! '+runs+' রান।';
-        }
-
-        if(reach){
-            let from={...f};
-            let start=performance.now();
-
-            setPhase('fielding');
-
-            function move(now){
-                if(phase!=='fielding')return;
-
-                let t=Math.min(1,(now-start)/450);
-
-                f.x=from.x+(target.x-from.x)*t;
-                f.y=from.y+(target.y-from.y)*t;
-
-                ball={...target};
-
-                draw();
-
-                if(t<1){
-                    anim=requestAnimationFrame(move);
-                }else{
-                    field[near.i]=from;
-                    complete();
-                }
-            }
-
-            anim=requestAnimationFrame(move);
-            return;
+            line=runs+" রান! সুন্দর শট!";
         }
     }
 
-    function complete(){
-        let extra=d.no?1:0;
+    let completed=false;
 
-        finish({
+    function complete(){
+        if(completed)return;
+        completed=true;
+
+        const extra=d.no?1:0;
+
+        finishBall({
             runs,
             extra,
             wicket,
             legal:!d.no,
             free:d.no,
-            tag:d.no?
-                'Nb'+(runs?'+'+runs:''):
-                wicket?'W':String(runs),
-            line:(d.no?'নো বল! Free Hit আসছে। ':'')+line
+            tag:d.no
+                ?"Nb"+(runs?"+"+runs:"")
+                :wicket?"W":String(runs),
+            line:(d.no?"No Ball! Free Hit আসছে। ":"")+line
         });
     }
 
-    if(target){
-        setPhase('fielding');
+    if(target&&!wicket){
+        const start=performance.now();
+        const origin={...bat};
 
-        let start=performance.now();
-        let origin={...bat};
+        setPhase("fielding");
 
         function fly(now){
-            if(phase!=='fielding')return;
+            if(phase!=="fielding")return;
 
-            let t=Math.min(1,(now-start)/420);
+            const t=Math.min(1,(now-start)/420);
 
             ball={
                 x:origin.x+(target.x-origin.x)*t,
@@ -1353,22 +1467,28 @@ function resolve(timing){
                 h:loft?Math.sin(t*Math.PI)*12:0
             };
 
+            marker={...target};
             draw();
 
             if(t<1){
-                anim=requestAnimationFrame(fly);
+                animation=requestAnimationFrame(fly);
             }else{
                 complete();
             }
         }
 
-        anim=requestAnimationFrame(fly);
+        animation=requestAnimationFrame(fly);
     }else{
         complete();
     }
 }
 
+/* =========================
+   Initial Draw
+========================= */
+
 draw();
+
 </script>
 </body>
 </html>
