@@ -9,6 +9,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@chalidade/protect-pdf@0/dist/element.js"></script>
 <style>
 *{box-sizing:border-box}
@@ -71,6 +72,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <button class="tool" data-tool="info"><span>ℹ️</span>PDF Information</button>
 <button class="tool" data-tool="compress"><span>🗜️</span>Compress PDF</button>
 <button class="tool" data-tool="protect"><span>🔐</span>Protect PDF</button>
+<button class="tool" data-tool="pdfimage"><span>🖼️</span>PDF to JPG / PNG</button>
 </div></section>
 <section class="card">
 <h2 id="toolTitle">🖼️ Image to PDF</h2>
@@ -98,6 +100,19 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <div class="progress" id="compressProgress"><div id="compressProgressBar"></div></div>
 <div id="compressDetails" class="status"></div>
 </div>
+<div class="panel" id="panel-pdfimage">
+<p class="note">PDF-এর প্রতিটি পৃষ্ঠা JPG অথবা PNG ছবিতে রূপান্তর করুন। একাধিক পৃষ্ঠা হলে সব ছবি ZIP ফাইলে ডাউনলোড হবে।</p>
+<label class="field">Image Format</label>
+<select id="pdfImageFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
+<label class="field">Image Quality (শুধু JPG)</label>
+<select id="pdfImageQuality"><option value="0.7">Low — ছোট ফাইল</option><option value="0.85" selected>Medium — ভারসাম্যপূর্ণ</option><option value="0.95">High — ভালো মান</option></select>
+<label class="field">Render Resolution</label>
+<select id="pdfImageScale"><option value="1">Standard (1×)</option><option value="1.5" selected>High (1.5×)</option><option value="2">Very High (2×)</option></select>
+<p class="note">বেশি Resolution নিলে ছবির মান ও ফাইলের সাইজ—দুটিই বাড়তে পারে। বড় PDF-এ রূপান্তর হতে সময় লাগবে।</p>
+<div class="actions"><button class="action" id="pdfImageBtn" onclick="pdfToImages()">Convert PDF to Images</button></div>
+<div class="progress" id="pdfImageProgress"><div id="pdfImageProgressBar"></div></div>
+<div id="pdfImageDetails" class="status"></div>
+</div>
 <div class="panel" id="panel-protect">
 <p class="note">PDF-এ পাসওয়ার্ড যোগ করে AES-256 encryption দিয়ে সুরক্ষিত করুন। ফাইলটি ব্রাউজারেই প্রসেস হবে; সার্ভারে আপলোড করার কথা নয়।</p>
 <div class="info" style="margin:12px 0">নিচের Protect PDF টুলে PDF নির্বাচন করুন, একটি শক্তিশালী পাসওয়ার্ড দিন এবং Encrypt/Protect বাটনে চাপুন। পাসওয়ার্ড নিরাপদে সংরক্ষণ করুন—হারালে PDF খোলা কঠিন বা অসম্ভব হতে পারে।</div>
@@ -113,7 +128,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 const {PDFDocument,StandardFonts,rgb,degrees}=PDFLib,$=id=>document.getElementById(id);
 let selectedTool="image",outputUrl=null;
-const titles={image:"🖼️ Image to PDF",text:"📝 TXT to PDF",html:"🌐 HTML to PDF",merge:"📚 Merge PDF",split:"✂️ Split PDF",rotate:"🔄 Rotate PDF",delete:"🗑️ Delete PDF Pages",reorder:"🔀 Reorder Pages",extract:"📑 Extract Pages",preview:"👁️ PDF Preview",watermark:"💧 PDF Watermark",number:"🔢 PDF Page Number",info:"ℹ️ PDF Information",compress:"🗜️ Compress PDF",protect:"🔐 Protect PDF"};
+const titles={image:"🖼️ Image to PDF",text:"📝 TXT to PDF",html:"🌐 HTML to PDF",merge:"📚 Merge PDF",split:"✂️ Split PDF",rotate:"🔄 Rotate PDF",delete:"🗑️ Delete PDF Pages",reorder:"🔀 Reorder Pages",extract:"📑 Extract Pages",preview:"👁️ PDF Preview",watermark:"💧 PDF Watermark",number:"🔢 PDF Page Number",info:"ℹ️ PDF Information",compress:"🗜️ Compress PDF",protect:"🔐 Protect PDF",pdfimage:"🖼️ PDF to JPG / PNG"};
 function toggleTheme(){document.body.classList.toggle("dark");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙"}
 document.querySelectorAll(".tool").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tool").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));btn.classList.add("active");selectedTool=btn.dataset.tool;$("panel-"+selectedTool).classList.add("active");$("toolTitle").textContent=titles[selectedTool];$("status").textContent=""}));
 function getFiles(){return Array.from($("fileInput").files||[])}
@@ -139,6 +154,57 @@ async function addWatermark(){try{const t=$("watermarkText").value.trim(),z=Numb
 async function addPageNumbers(){try{const n=Number($("startNumber").value);if(!Number.isInteger(n)||n<1)throw Error("Starting Number সঠিক নয়।");const d=await loadPdf(needPdf()[0]),f=await d.embedFont(StandardFonts.Helvetica);d.getPages().forEach((p,i)=>{const {width:w}=p.getSize(),t=String(n+i),z=11,tw=f.widthOfTextAtSize(t,z);p.drawText(t,{x:(w-tw)/2,y:18,size:z,font:f,color:rgb(.25,.25,.25)})});savePdf(await d.save(),"numbered.pdf")}catch(e){setStatus(e.message)}}
 async function pdfInformation(){try{const d=await loadPdf(needPdf()[0]),p=d.getPages(),m={"পৃষ্ঠা সংখ্যা":p.length,"PDF Version":d.getVersion(),"Title":d.getTitle()||"নেই","Author":d.getAuthor()||"নেই","Subject":d.getSubject()||"নেই","Creator":d.getCreator()||"নেই","Producer":d.getProducer()||"নেই","Creation Date":d.getCreationDate()?.toLocaleString()||"নেই","Modification Date":d.getModificationDate()?.toLocaleString()||"নেই"};$("pdfInfo").innerHTML=Object.entries(m).map(([k,v])=>"<div><b>"+escapeHtml(k)+":</b> "+escapeHtml(v)+"</div>").join("");setStatus("PDF Information দেখানো হয়েছে।")}catch(e){setStatus(e.message)}}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function pdfToImages(){
+ const btn=$("pdfImageBtn"),wrap=$("pdfImageProgress"),bar=$("pdfImageProgressBar"),details=$("pdfImageDetails");
+ let pdf=null;
+ try{
+  const file=needPdf()[0];
+  if(typeof JSZip==="undefined")throw Error("ZIP লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।");
+  const format=$("pdfImageFormat").value;
+  const quality=Number($("pdfImageQuality").value);
+  const scale=Number($("pdfImageScale").value);
+  btn.disabled=true;wrap.style.display="block";bar.style.width="0%";
+  details.textContent="PDF খোলা হচ্ছে...";
+  pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  const zip=new JSZip(),total=pdf.numPages;
+  if(total>250)throw Error("একবারে সর্বোচ্চ ২৫০ পৃষ্ঠা রূপান্তর করা যাবে।");
+  const ext=format==="image/png"?"png":"jpg";
+  for(let i=1;i<=total;i++){
+   details.textContent=`পৃষ্ঠা ${i}/${total} রূপান্তর হচ্ছে...`;
+   const page=await pdf.getPage(i);
+   const viewport=page.getViewport({scale});
+   const width=Math.ceil(viewport.width),height=Math.ceil(viewport.height);
+   if(width>12000||height>12000||width*height>40000000){
+    page.cleanup();
+    throw Error(`পৃষ্ঠা ${i} খুব বড়। কম Resolution নির্বাচন করে আবার চেষ্টা করুন।`);
+   }
+   const canvas=document.createElement("canvas");
+   canvas.width=width;canvas.height=height;
+   const ctx=canvas.getContext("2d",{alpha:format==="image/png"});
+   if(format==="image/jpeg"){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,width,height);}
+   await page.render({canvasContext:ctx,viewport}).promise;
+   const blob=await new Promise((resolve,reject)=>{
+    canvas.toBlob(result=>result?resolve(result):reject(Error(`পৃষ্ঠা ${i}-এর ছবি তৈরি করা যায়নি।`)),format,quality);
+   });
+   zip.file(`page-${String(i).padStart(3,"0")}.${ext}`,blob);
+   canvas.width=1;canvas.height=1;
+   page.cleanup();
+   bar.style.width=Math.round(i/total*85)+"%";
+  }
+  details.textContent="সব পৃষ্ঠা তৈরি হয়েছে। ZIP ফাইল প্রস্তুত হচ্ছে...";
+  const zipped=await zip.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:5}},meta=>{
+   bar.style.width=(85+Math.round(meta.percent*.15))+"%";
+  });
+  downloadBlob(zipped,`pdf-pages-${ext}.zip`);
+  details.textContent=`সম্পন্ন! ${total}টি ${ext.toUpperCase()} ছবি ZIP ফাইলে রাখা হয়েছে।`;
+  bar.style.width="100%";
+ }catch(e){
+  setStatus(e.message||"PDF থেকে ছবি তৈরি করা যায়নি।");
+ }finally{
+  if(pdf)try{await pdf.destroy()}catch(_){}
+  btn.disabled=false;
+ }
+}
 async function compressPdf(){
  const btn=$("compressBtn"),bar=$("compressProgressBar"),wrap=$("compressProgress"),details=$("compressDetails");
  try{
