@@ -1,0 +1,851 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f5b">
+<title>Flappy Bird Tournament | EasyTools</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef7f4;
+ color:#18332c;
+}
+header{
+ background:#087f5b;
+ color:white;
+ padding:17px;
+ text-align:center;
+}
+header h2{margin:0}
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ border-radius:14px;
+ padding:16px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #00000012;
+}
+h3{margin-top:0}
+input,select,button{
+ padding:11px;
+ border-radius:8px;
+ border:1px solid #ccd8d3;
+ font-size:15px;
+}
+input{width:100%;margin-bottom:9px}
+button{
+ border:0;
+ background:#087f5b;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:3px;
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#536b63}
+.danger{background:#d94848}
+.gold{background:#e5a400;color:#222}
+.player-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ border-bottom:1px solid #eee;
+ padding:9px 0;
+}
+.player-row span{overflow-wrap:anywhere}
+#gameCanvas{
+ display:block;
+ width:100%;
+ max-width:360px;
+ height:auto;
+ margin:12px auto;
+ border:3px solid #246b51;
+ border-radius:12px;
+ background:#83d9f4;
+ touch-action:manipulation;
+}
+.game-info{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ text-align:center;
+}
+.stat{
+ background:#e9f6f0;
+ border-radius:9px;
+ padding:10px 4px;
+}
+.stat strong{display:block;font-size:20px}
+.controls{text-align:center}
+.controls button{min-width:105px}
+#message{
+ text-align:center;
+ font-weight:bold;
+ min-height:25px;
+ color:#087f5b;
+}
+.hidden{display:none!important}
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:14px;
+}
+th,td{
+ border-bottom:1px solid #e5e5e5;
+ padding:9px 5px;
+ text-align:center;
+}
+th{background:#e9f6f0}
+.winner{
+ background:#fff4c2;
+ border:2px solid #e5a400;
+ text-align:center;
+ padding:16px;
+ border-radius:12px;
+}
+.small{font-size:13px;color:#687a72}
+@media(max-width:480px){
+ .container{padding:9px}
+ .card{padding:12px}
+ .game-info{gap:4px}
+ .stat{font-size:12px}
+ .stat strong{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h2>🐦 Flappy Bird</h2>
+ <p>EasyTools Multiplayer Tournament</p>
+</header>
+
+<div class="container">
+
+<!-- PLAYER SETUP -->
+<section class="card" id="setupSection">
+ <h3>👥 Add Players</h3>
+ <p class="small">প্রত্যেক Player-এর নাম লিখে Add Player চাপো।</p>
+
+ <input id="playerName" type="text"
+ maxlength="25" placeholder="Enter Player Name">
+
+ <button id="addPlayerBtn">+ Add Player</button>
+
+ <div id="playerList"></div>
+
+ <hr>
+
+ <label><b>Game Difficulty</b></label>
+ <select id="difficulty" style="width:100%;margin-top:8px">
+  <option value="easy">Easy</option>
+  <option value="medium" selected>Medium</option>
+  <option value="hard">Hard</option>
+ </select>
+
+ <p class="small">প্রত্যেক Player ১০টি Round খেলবে। একজনের সব Round শেষ হলে পরের Player শুরু করবে।</p>
+
+ <button id="startTournament" style="width:100%">
+ Start Tournament 🏆
+ </button>
+</section>
+
+<!-- GAME -->
+<section class="card hidden" id="gameSection">
+
+ <div class="game-info">
+  <div class="stat">
+   <span>Player</span>
+   <strong id="currentPlayer">-</strong>
+  </div>
+  <div class="stat">
+   <span>Round</span>
+   <strong id="roundNumber">1/10</strong>
+  </div>
+  <div class="stat">
+   <span>Score</span>
+   <strong id="score">0</strong>
+  </div>
+ </div>
+
+ <canvas id="gameCanvas" width="360" height="520"></canvas>
+
+ <div class="game-info">
+  <div class="stat">
+   <span>Coins</span>
+   <strong id="coins">0</strong>
+  </div>
+  <div class="stat">
+   <span>Bonus</span>
+   <strong id="bonus">0</strong>
+  </div>
+  <div class="stat">
+   <span>Best</span>
+   <strong id="best">0</strong>
+  </div>
+ </div>
+
+ <p id="message">Start Game চাপো অথবা Screen-এ Tap করো।</p>
+
+ <div class="controls">
+  <button id="startGameBtn">Start Game</button>
+  <button id="pauseBtn" class="secondary" disabled>Pause</button>
+  <button id="restartBtn" class="gold" disabled>Restart</button>
+ </div>
+
+ <p class="small" style="text-align:center">
+ Keyboard: SPACE / ↑ &nbsp; | &nbsp; Mobile: Tap
+ </p>
+
+ <button id="nextRoundBtn" class="hidden" style="width:100%">
+ Next Round →
+ </button>
+
+</section>
+
+<!-- PLAYER RESULTS -->
+<section class="card hidden" id="resultsSection">
+ <h3>📊 Player Round Results</h3>
+ <div id="roundResults"></div>
+ <div id="playerSummary"></div>
+</section>
+
+<!-- FINAL -->
+<section class="card hidden" id="finalSection">
+ <h2 style="text-align:center">🏆 Tournament Results</h2>
+ <div id="winnerBox"></div>
+ <h3>Final Leaderboard</h3>
+ <div id="leaderboard"></div>
+ <button id="newTournamentBtn" style="width:100%">
+ New Tournament
+ </button>
+</section>
+
+</div>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const canvas = $("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+let players = [];
+let playerIndex = 0;
+let roundIndex = 0;
+let currentScore = 0;
+let currentCoins = 0;
+let currentBonus = 0;
+let bestScore = 0;
+
+let bird = {x:85,y:240,vy:0,r:13};
+let pipes = [];
+let particles = [];
+
+let running = false;
+let paused = false;
+let gameOver = false;
+let frame = 0;
+let pipeCount = 0;
+let raf = null;
+let lastTime = 0;
+let pipeSpeed = 2.5;
+let gapSize = 155;
+let spawnInterval = 95;
+
+const GRAVITY = 0.34;
+const FLAP = -6.2;
+const GROUND = 490;
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[ch]);
+}
+
+function addPlayer(){
+ const input = $("playerName");
+ const name = input.value.trim();
+
+ if(!name){
+  alert("Player name লিখো।");
+  return;
+ }
+
+ if(players.some(p=>p.name.toLowerCase()===name.toLowerCase())){
+  alert("এই নামটি আগে থেকেই আছে।");
+  return;
+ }
+
+ players.push({
+  name,
+  scores:[],
+  coins:[],
+  bonuses:[],
+  total:0
+ });
+
+ input.value="";
+ renderPlayers();
+}
+
+function renderPlayers(){
+ $("playerList").innerHTML="";
+
+ players.forEach((p,i)=>{
+  const row=document.createElement("div");
+  row.className="player-row";
+
+  const span=document.createElement("span");
+  span.textContent=(i+1)+". "+p.name;
+
+  const btn=document.createElement("button");
+  btn.className="danger";
+  btn.textContent="Remove";
+  btn.onclick=()=>{
+   players.splice(i,1);
+   renderPlayers();
+  };
+
+  row.append(span,btn);
+  $("playerList").appendChild(row);
+ });
+}
+
+function startTournament(){
+ if(players.length<1){
+  alert("কমপক্ষে একজন Player যোগ করো।");
+  return;
+ }
+
+ players.forEach(p=>{
+  p.scores=[];
+  p.coins=[];
+  p.bonuses=[];
+  p.total=0;
+ });
+
+ playerIndex=0;
+ roundIndex=0;
+
+ $("setupSection").classList.add("hidden");
+ $("finalSection").classList.add("hidden");
+ $("resultsSection").classList.remove("hidden");
+ $("gameSection").classList.remove("hidden");
+
+ startRound();
+}
+
+function getDifficulty(){
+ const mode=$("difficulty").value;
+
+ if(mode==="easy"){
+  return {speed:2,gap:180,interval:110};
+ }
+
+ if(mode==="hard"){
+  return {speed:3.5,gap:135,interval:85};
+ }
+
+ return {speed:2.7,gap:155,interval:95};
+}
+
+function startRound(){
+ const player=players[playerIndex];
+
+ $("currentPlayer").textContent=player.name;
+ $("roundNumber").textContent=(roundIndex+1)+"/10";
+
+ currentScore=0;
+ currentCoins=0;
+ currentBonus=0;
+ pipeCount=0;
+
+ const d=getDifficulty();
+ pipeSpeed=d.speed;
+ gapSize=d.gap;
+ spawnInterval=d.interval;
+
+ bird={x:85,y:240,vy:0,r:13};
+ pipes=[];
+ particles=[];
+ frame=0;
+
+ running=false;
+ paused=false;
+ gameOver=false;
+
+ cancelAnimationFrame(raf);
+
+ $("score").textContent="0";
+ $("coins").textContent="0";
+ $("bonus").textContent="0";
+ $("best").textContent=bestScore;
+ $("message").textContent="Start Game চাপো অথবা Screen-এ Tap করো।";
+
+ $("startGameBtn").disabled=false;
+ $("pauseBtn").disabled=true;
+ $("restartBtn").disabled=true;
+ $("pauseBtn").textContent="Pause";
+ $("nextRoundBtn").classList.add("hidden");
+
+ drawScene();
+}
+
+function flap(){
+ if(!running || paused || gameOver)return;
+ bird.vy=FLAP;
+}
+
+function startGame(){
+ if(running || gameOver)return;
+
+ running=true;
+ paused=false;
+ bird.vy=FLAP;
+
+ $("startGameBtn").disabled=true;
+ $("pauseBtn").disabled=false;
+ $("restartBtn").disabled=false;
+ $("message").textContent="Fly! 🐦";
+
+ lastTime=0;
+ raf=requestAnimationFrame(loop);
+}
+
+function togglePause(){
+ if(!running || gameOver)return;
+
+ paused=!paused;
+
+ if(paused){
+  cancelAnimationFrame(raf);
+  $("pauseBtn").textContent="Resume";
+  $("message").textContent="Game Paused";
+  drawScene();
+ }else{
+  $("pauseBtn").textContent="Pause";
+  $("message").textContent="Keep Flying!";
+  lastTime=0;
+  raf=requestAnimationFrame(loop);
+ }
+}
+
+function restartRound(){
+ cancelAnimationFrame(raf);
+ startRound();
+ startGame();
+}
+
+function spawnPipe(){
+ const margin=65;
+ const gapY=margin+Math.random()*(GROUND-2*margin-gapSize);
+
+ pipeCount++;
+
+ const hasCoin=pipeCount%5===0;
+
+ pipes.push({
+  x:canvas.width,
+  top:gapY,
+  bottom:gapY+gapSize,
+  passed:false,
+  coin:hasCoin,
+  coinTaken:false,
+  coinValue:hasCoin ? pipeCount/5 : 0
+ });
+}
+
+function collectCoin(pipe){
+ pipe.coinTaken=true;
+
+ const value=pipe.coinValue;
+ currentCoins++;
+ currentBonus+=value;
+ currentScore+=value;
+
+ particles.push({
+  x=pipe.x+30,
+  y=pipe.top+gapSize/2,
+  life:30,
+  value
+ });
+
+ $("coins").textContent=currentCoins;
+ $("bonus").textContent=currentBonus;
+ $("score").textContent=currentScore;
+
+ bestScore=Math.max(bestScore,currentScore);
+ $("best").textContent=bestScore;
+}
+
+function endGame(){
+ if(gameOver)return;
+
+ gameOver=true;
+ running=false;
+ paused=false;
+
+ cancelAnimationFrame(raf);
+
+ const player=players[playerIndex];
+
+ player.scores[roundIndex]=currentScore;
+ player.coins[roundIndex]=currentCoins;
+ player.bonuses[roundIndex]=currentBonus;
+ player.total=player.scores.reduce((a,b)=>a+(b||0),0);
+
+ $("message").textContent=
+  "Game Over! Score: "+currentScore+
+  " | Coin Bonus: "+currentBonus;
+
+ $("startGameBtn").disabled=true;
+ $("pauseBtn").disabled=true;
+ $("restartBtn").disabled=false;
+
+ $("nextRoundBtn").classList.remove("hidden");
+
+ renderRoundResults();
+}
+
+function nextRound(){
+ if(!gameOver)return;
+
+ if(roundIndex<9){
+  roundIndex++;
+  startRound();
+  return;
+ }
+
+ renderPlayerSummary();
+
+ if(playerIndex<players.length-1){
+  playerIndex++;
+  roundIndex=0;
+  startRound();
+ }else{
+  showFinalResults();
+ }
+}
+
+function renderRoundResults(){
+ const p=players[playerIndex];
+
+ let html="<table><tr><th>Game</th><th>Score</th><th>Coins</th><th>Bonus</th></tr>";
+
+ p.scores.forEach((score,i)=>{
+  html+=`<tr>
+   <td>${i+1}</td>
+   <td>${score??"-"}</td>
+   <td>${p.coins[i]??"-"}</td>
+   <td>${p.bonuses[i]??"-"}</td>
+  </tr>`;
+ });
+
+ html+="</table>";
+
+ $("roundResults").innerHTML=
+  "<h3>"+escapeHTML(p.name)+"</h3>"+html;
+}
+
+function renderPlayerSummary(){
+ const p=players[playerIndex];
+
+ $("playerSummary").innerHTML=`
+  <div class="stat" style="margin-top:10px">
+   <strong>${p.total}</strong>
+   Total Score - ${escapeHTML(p.name)}
+  </div>`;
+}
+
+function showFinalResults(){
+ $("gameSection").classList.add("hidden");
+ $("resultsSection").classList.add("hidden");
+ $("finalSection").classList.remove("hidden");
+
+ const sorted=[...players].sort((a,b)=>b.total-a.total);
+ const highest=sorted[0].total;
+ const winners=sorted.filter(p=>p.total===highest);
+
+ $("winnerBox").innerHTML=`
+  <div class="winner">
+   <div style="font-size:38px">🏆</div>
+   <h2>${winners.map(p=>escapeHTML(p.name)).join(" & ")}</h2>
+   <h3>${highest} Points</h3>
+   <p>Congratulations!</p>
+  </div>`;
+
+ let html="<table><tr><th>Rank</th><th>Player</th><th>Total</th><th>Average</th><th>Best</th></tr>";
+
+ sorted.forEach((p,i)=>{
+  const avg=(p.total/10).toFixed(1);
+  const best=Math.max(...p.scores);
+
+  html+=`<tr>
+   <td>${i+1}</td>
+   <td>${escapeHTML(p.name)}</td>
+   <td><b>${p.total}</b></td>
+   <td>${avg}</td>
+   <td>${best}</td>
+  </tr>`;
+ });
+
+ html+="</table>";
+ $("leaderboard").innerHTML=html;
+}
+
+function newTournament(){
+ players=[];
+ playerIndex=0;
+ roundIndex=0;
+
+ $("playerList").innerHTML="";
+ $("finalSection").classList.add("hidden");
+ $("setupSection").classList.remove("hidden");
+ $("resultsSection").classList.add("hidden");
+ $("gameSection").classList.add("hidden");
+ $("playerName").value="";
+}
+
+function circle(x,y,r,color){
+ ctx.beginPath();
+ ctx.arc(x,y,r,0,Math.PI*2);
+ ctx.fillStyle=color;
+ ctx.fill();
+}
+
+function drawBackground(){
+ const gradient=ctx.createLinearGradient(0,0,0,GROUND);
+ gradient.addColorStop(0,"#70d5f5");
+ gradient.addColorStop(1,"#d5f5ff");
+
+ ctx.fillStyle=gradient;
+ ctx.fillRect(0,0,360,GROUND);
+
+ // Clouds
+ ctx.fillStyle="#ffffffaa";
+ for(let i=0;i<3;i++){
+  let x=((i*145-frame*0.3)%430+430)%430-40;
+  circle(x,75+i*55,18,"#ffffffaa");
+  circle(x+20,70+i*55,23,"#ffffffaa");
+  circle(x+42,76+i*55,17,"#ffffffaa");
+ }
+}
+
+function drawPipes(){
+ pipes.forEach(p=>{
+  ctx.fillStyle="#169b43";
+  ctx.fillRect(p.x,0,48,p.top-12);
+  ctx.fillRect(p.x-5,p.top-12,58,12);
+
+  ctx.fillRect(p.x,p.bottom+12,48,GROUND-p.bottom);
+  ctx.fillRect(p.x-5,p.bottom,58,12);
+
+  if(p.coin&&!p.coinTaken){
+   const cx=p.x+24;
+   const cy=p.top+gapSize/2;
+
+   circle(cx,cy,15,"#e7a900");
+   circle(cx,cy,11,"#ffd84a");
+
+   ctx.fillStyle="#9b6500";
+   ctx.font="bold 12px Arial";
+   ctx.textAlign="center";
+   ctx.fillText("★",cx,cy+4);
+  }
+ });
+}
+
+function drawBird(){
+ ctx.save();
+ ctx.translate(bird.x,bird.y);
+ ctx.rotate(Math.max(-0.5,Math.min(0.7,bird.vy*0.06)));
+
+ circle(0,0,bird.r,"#ffdc36");
+ circle(4,-5,3,"white");
+ circle(5,-5,1.5,"#222");
+
+ ctx.fillStyle="#ff7b22";
+ ctx.beginPath();
+ ctx.moveTo(10,0);
+ ctx.lineTo(23,4);
+ ctx.lineTo(10,8);
+ ctx.fill();
+
+ ctx.restore();
+}
+
+function drawGround(){
+ ctx.fillStyle="#75bf43";
+ ctx.fillRect(0,GROUND,360,30);
+
+ ctx.fillStyle="#d5b36a";
+ ctx.fillRect(0,GROUND+12,360,18);
+
+ ctx.strokeStyle="#53952e";
+ ctx.lineWidth=2;
+
+ for(let x=0;x<360;x+=18){
+  ctx.beginPath();
+  ctx.moveTo(x,GROUND);
+  ctx.lineTo(x+10,GROUND+9);
+  ctx.stroke();
+ }
+}
+
+function drawScene(){
+ drawBackground();
+ drawPipes();
+ drawBird();
+ drawGround();
+
+ if(!running&&!gameOver){
+  ctx.fillStyle="#174c38";
+  ctx.textAlign="center";
+  ctx.font="bold 19px Arial";
+  ctx.fillText("READY?",180,180);
+ }
+
+ if(paused){
+  ctx.fillStyle="#0008";
+  ctx.fillRect(0,0,360,520);
+  ctx.fillStyle="white";
+  ctx.textAlign="center";
+  ctx.font="bold 28px Arial";
+  ctx.fillText("PAUSED",180,250);
+ }
+}
+
+function checkCollision(p){
+ const bx=bird.x,by=bird.y,r=bird.r;
+
+ if(by-r<0 || by+r>GROUND)return true;
+
+ const horizontal=bx+r>p.x && bx-r<p.x+48;
+
+ if(horizontal && (by-r<p.top || by+r>p.bottom)){
+  return true;
+ }
+
+ return false;
+}
+
+function loop(time){
+ if(!running||paused||gameOver)return;
+
+ if(!lastTime)lastTime=time;
+ const delta=Math.min((time-lastTime)/16.67,2);
+ lastTime=time;
+
+ frame+=delta;
+
+ bird.vy+=GRAVITY*delta;
+ bird.y+=bird.vy*delta;
+
+ if(frame%spawnInterval<delta){
+  spawnPipe();
+ }
+
+ pipes.forEach(p=>{
+  p.x-=pipeSpeed*delta;
+
+  if(!p.passed && p.x+48<bird.x){
+   p.passed=true;
+   currentScore++;
+   $("score").textContent=currentScore;
+
+   bestScore=Math.max(bestScore,currentScore);
+   $("best").textContent=bestScore;
+  }
+
+  if(p.coin&&!p.coinTaken){
+   const cx=p.x+24;
+   const cy=p.top+gapSize/2;
+
+   const dx=bird.x-cx;
+   const dy=bird.y-cy;
+
+   if(Math.sqrt(dx*dx+dy*dy)<bird.r+13){
+    collectCoin(p);
+   }
+  }
+ });
+
+ pipes=pipes.filter(p=>p.x>-65);
+
+ for(const p of pipes){
+  if(checkCollision(p)){
+   endGame();
+   break;
+  }
+ }
+
+ if(bird.y-bird.r>GROUND){
+  endGame();
+ }
+
+ drawScene();
+
+ if(running&&!gameOver){
+  raf=requestAnimationFrame(loop);
+ }
+}
+
+function handleInput(e){
+ if(e.type==="keydown"){
+  if(e.code!=="Space"&&e.code!=="ArrowUp")return;
+  e.preventDefault();
+ }
+
+ if(!running){
+  if(!gameOver && !$("startGameBtn").disabled){
+   startGame();
+  }
+  return;
+ }
+
+ flap();
+}
+
+$("addPlayerBtn").addEventListener("click",addPlayer);
+
+$("playerName").addEventListener("keydown",e=>{
+ if(e.key==="Enter")addPlayer();
+});
+
+$("startTournament").addEventListener("click",startTournament);
+$("startGameBtn").addEventListener("click",startGame);
+$("pauseBtn").addEventListener("click",togglePause);
+$("restartBtn").addEventListener("click",restartRound);
+$("nextRoundBtn").addEventListener("click",nextRound);
+$("newTournamentBtn").addEventListener("click",newTournament);
+
+canvas.addEventListener("pointerdown",e=>{
+ e.preventDefault();
+ handleInput(e);
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.code==="Space"||e.code==="ArrowUp"){
+  handleInput(e);
+ }
+});
+
+drawScene();
+
+</script>
+</body>
+</html>
