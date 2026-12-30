@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -359,7 +358,7 @@ footer {
 
         <p class="note">
             Auto Capture ON: চাল নির্বাচন করলেই চাল কার্যকর হবে।
-            OFF: চাল নির্বাচন করার পর Confirm Move চাপতে হবে।
+            OFF: প্রথম চালটি Confirm করার পর ওই গেমে পরবর্তী চালগুলো স্বয়ংক্রিয়ভাবে কার্যকর হবে।
             Mandatory Capture নির্বাচিত ভার্সনের নিয়ম অনুযায়ী কার্যকর হবে।
             Turkish Checkers-এ সব ঘর ব্যবহারযোগ্য।
         </p>
@@ -436,6 +435,13 @@ let aiThinking = false;
 let gameOver = false;
 let aiTimer = null;
 
+/*
+   Auto Capture OFF থাকলে প্রথম Confirm-এর পর
+   confirmUnlocked true হবে।
+   এরপর একই গেমে আর Confirm লাগবে না।
+*/
+let confirmUnlocked = false;
+
 /* RULES */
 
 function rules() {
@@ -504,7 +510,6 @@ function createInitialState() {
 
     if (cfg.turkish) {
 
-        // Turkish: দুই সারিতে ৮টি করে গুটি
         for (let r=0; r<2; r++) {
             for (let c=0; c<n; c++) {
                 board[r][c] = {color:"b",king:false};
@@ -574,8 +579,6 @@ function getCapturesFrom(s,startR,startC) {
 
                     if (p) {
 
-                        // Turkish-এ আগে ধরা গুটি একই চালের
-                        // বাকি অংশে বাধা হিসেবে থাকবে।
                         if (p.captured) break;
 
                         if (!enemyPos && p.color !== currentPiece.color) {
@@ -652,8 +655,6 @@ function getCapturesFrom(s,startR,startC) {
             nextBoard[r][c] = null;
 
             if (cfg.turkish) {
-                // Turkish capture sequence শেষ না হওয়া পর্যন্ত
-                // ধরা গুটির ঘর ব্লক থাকবে।
                 nextBoard[option.cap.r][option.cap.c] = {
                     color:"x",
                     king:false,
@@ -1017,15 +1018,27 @@ function handleSquare(r,c) {
     renderBoard();
 }
 
+/* MOVE SELECTION & CONFIRM */
+
 function chooseMove(move) {
-    if (autoCaptureEl.checked) {
+
+    /*
+       Auto Capture ON অথবা আগে একবার Confirm করা হয়ে থাকলে
+       চাল সরাসরি কার্যকর হবে।
+    */
+    if (autoCaptureEl.checked || confirmUnlocked) {
         executeMove(move);
-    } else {
-        pendingMove = move;
-        confirmBtn.style.display = "inline-block";
-        setStatus("চালটি নিশ্চিত করতে Confirm Move চাপুন।");
-        renderBoard();
+        return;
     }
+
+    /*
+       প্রথমবার Auto Capture OFF থাকলে Confirm প্রয়োজন।
+    */
+    pendingMove = move;
+    confirmBtn.style.display = "inline-block";
+
+    setStatus("চালটি নিশ্চিত করতে Confirm Move চাপুন।");
+    renderBoard();
 }
 
 confirmBtn.addEventListener("click",() => {
@@ -1036,7 +1049,14 @@ confirmBtn.addEventListener("click",() => {
     pendingMove = null;
     confirmBtn.style.display = "none";
 
+    /*
+       প্রথম Confirm-এর পর এই গেমে আর Confirm লাগবে না।
+       executeMove-এর আগে flag পরিবর্তন করা হচ্ছে না,
+       যাতে Undo করলে আগের locked অবস্থাটি সংরক্ষিত থাকে।
+    */
     executeMove(move);
+
+    confirmUnlocked = true;
 });
 
 /* MOVE HISTORY & UNDO */
@@ -1059,7 +1079,8 @@ function executeMove(move) {
 
     undoStack.push({
         state:cloneState(state),
-        history:[...history]
+        history:[...history],
+        confirmUnlocked:confirmUnlocked
     });
 
     const color = state.turn === "r" ? "Red" : "Black";
@@ -1086,6 +1107,7 @@ function executeMove(move) {
 }
 
 document.getElementById("undoBtn").addEventListener("click",() => {
+
     if (aiTimer) {
         clearTimeout(aiTimer);
         aiTimer = null;
@@ -1093,10 +1115,28 @@ document.getElementById("undoBtn").addEventListener("click",() => {
 
     aiThinking = false;
 
+    /*
+       Pending চাল থাকলে শুধু সেটি বাতিল হবে।
+       আগের সম্পন্ন চাল Undo হবে না।
+    */
+    if (pendingMove) {
+        pendingMove = null;
+        selected = null;
+        selectedMoves = [];
+
+        confirmBtn.style.display = "none";
+
+        setStatus("Pending চাল বাতিল করা হয়েছে।");
+        renderBoard();
+        return;
+    }
+
     if (!undoStack.length) {
         setStatus("Undo করার মতো কোনো চাল নেই।");
         return;
     }
+
+    let previous;
 
     if (
         modeEl.value === "computer" &&
@@ -1104,18 +1144,19 @@ document.getElementById("undoBtn").addEventListener("click",() => {
         state.turn === playerSideEl.value
     ) {
         undoStack.pop();
-
-        const previous = undoStack.pop();
-
-        state = previous.state;
-        history = previous.history;
+        previous = undoStack.pop();
 
     } else {
-        const previous = undoStack.pop();
-
-        state = previous.state;
-        history = previous.history;
+        previous = undoStack.pop();
     }
+
+    state = previous.state;
+    history = previous.history;
+
+    /*
+       Undo করলে Confirm-এর আগের অবস্থাও ফিরে আসবে।
+    */
+    confirmUnlocked = previous.confirmUnlocked ?? false;
 
     gameOver = false;
     selected = null;
@@ -1358,6 +1399,12 @@ function restartGame() {
     history = [];
     undoStack = [];
 
+    /*
+       নতুন গেমে আবার প্রথম Confirm প্রয়োজন হবে,
+       যদি Auto Capture OFF থাকে।
+    */
+    confirmUnlocked = false;
+
     confirmBtn.style.display = "none";
 
     state = createInitialState();
@@ -1397,17 +1444,20 @@ difficultyEl.addEventListener("change",() => {
 showMovesEl.addEventListener("change",renderBoard);
 
 autoCaptureEl.addEventListener("change",() => {
+
     if (pendingMove) {
         autoCaptureEl.checked = false;
         setStatus("আগের চালটি Confirm করুন অথবা Undo করুন।");
         return;
     }
 
-    setStatus(
-        autoCaptureEl.checked
-            ? "Auto Capture is ON"
-            : "Auto Capture is OFF"
-    );
+    if (autoCaptureEl.checked) {
+        setStatus("Auto Capture is ON — চাল সরাসরি কার্যকর হবে।");
+    } else if (confirmUnlocked) {
+        setStatus("Auto Capture OFF — এই গেমে আর Confirm লাগবে না।");
+    } else {
+        setStatus("Auto Capture OFF — প্রথম চালটি Confirm করতে হবে।");
+    }
 });
 
 /* THEME */
