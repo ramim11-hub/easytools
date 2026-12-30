@@ -1,1 +1,639 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004D40">
+<title>Electricity Bill Calculator & Analyzer | EasyTools</title>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#E0F2F1;
+ --card:#FFFFFF;
+ --text:#18332F;
+ --muted:#647A75;
+ --primary:#00796B;
+ --primary-dark:#004D40;
+ --border:#C8DED9;
+ --input:#F7FBFA;
+ --danger:#D32F2F;
+ --shadow:0 5px 20px rgba(0,77,64,.09);
+}
+body.dark{
+ --bg:#101C1A;
+ --card:#1B2B28;
+ --text:#E5F3EF;
+ --muted:#A7BDB6;
+ --primary:#26A69A;
+ --primary-dark:#80CBC4;
+ --border:#36514A;
+ --input:#243833;
+ --shadow:0 5px 20px rgba(0,0,0,.2);
+}
+*{transition:background .2s,color .2s}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+header{
+ background:var(--primary-dark);
+ color:white;
+ padding:17px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+}
+.logo{font-size:21px;font-weight:bold}
+.header-actions{display:flex;gap:8px}
+.header-actions button{
+ background:rgba(255,255,255,.15);
+ color:white;border:1px solid rgba(255,255,255,.3);
+ padding:9px 12px;border-radius:9px;cursor:pointer;
+}
+.back{color:white;text-decoration:none;font-size:14px}
+.container{max-width:1050px;margin:25px auto;padding:0 15px}
+.hero{text-align:center;margin-bottom:25px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{color:var(--muted);margin:0}
+.card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:20px;
+ margin-bottom:18px;
+ box-shadow:var(--shadow);
+}
+h2{font-size:19px;margin:0 0 16px}
+h3{font-size:16px;margin:18px 0 10px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+.field{min-width:0}
+.field label{
+ display:block;font-size:13px;font-weight:bold;
+ margin-bottom:7px;
+}
+input,textarea,select{
+ width:100%;padding:11px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ background:var(--input);
+ color:var(--text);
+ font-size:14px;outline:none;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:var(--primary);
+}
+textarea{min-height:100px;resize:vertical}
+.upload-box{
+ border:2px dashed var(--primary);
+ border-radius:13px;
+ padding:25px 15px;
+ text-align:center;
+ background:var(--input);
+ cursor:pointer;
+}
+.upload-box strong{display:block;margin-bottom:7px}
+.upload-box p{font-size:13px;color:var(--muted)}
+#billImage{display:none}
+.preview{
+ max-width:100%;max-height:280px;
+ display:none;margin:15px auto 0;
+ border-radius:10px;
+}
+button{
+ border:0;border-radius:9px;
+ padding:11px 16px;
+ cursor:pointer;font-weight:bold;
+ font-size:14px;
+}
+.primary{background:var(--primary);color:white}
+.secondary{background:var(--input);color:var(--text);border:1px solid var(--border)}
+.danger{background:var(--danger);color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.status{
+ font-size:13px;color:var(--muted);
+ margin-top:10px;min-height:18px;
+}
+.result-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;margin-top:15px;
+}
+.result-box{
+ background:var(--input);
+ border:1px solid var(--border);
+ padding:15px;border-radius:11px;
+}
+.result-box small{display:block;color:var(--muted);margin-bottom:7px}
+.result-box strong{font-size:20px;overflow-wrap:anywhere}
+.total{
+ background:var(--primary-dark);
+ color:white;
+ padding:20px;border-radius:12px;
+ margin-top:15px;text-align:center;
+}
+.total small{opacity:.8}
+.total strong{display:block;font-size:30px;margin-top:7px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:11px;border-bottom:1px solid var(--border);text-align:left}
+th{background:var(--input)}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:650px){
+ .grid{grid-template-columns:1fr}
+ .result-grid{grid-template-columns:1fr 1fr}
+ .hero h1{font-size:22px}
+ .card{padding:15px}
+}
+@media(max-width:390px){
+ .result-grid{grid-template-columns:1fr}
+ header{padding:13px}
+ .logo{font-size:17px}
+}
+@media print{
+ body{background:white;color:black}
+ header,.hero,.upload-card,.form-card,.actions,.no-print,footer{display:none!important}
+ .container{margin:0;padding:0}
+ .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+ .result-box{background:white;color:black}
+ .total{background:#eee;color:black}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">⚡ EasyTools</div>
+ <div class="header-actions">
+  <a class="back" href="index.html">← Home</a>
+  <button onclick="toggleTheme()" id="themeBtn">🌙</button>
+ </div>
+</header>
+
+<main class="container">
+
+ <section class="hero">
+  <h1>⚡ Electricity Bill Calculator & Analyzer</h1>
+  <p>বিদ্যুৎ বিলের তথ্য পড়ুন, হিসাব করুন এবং বিশ্লেষণ করুন।</p>
+ </section>
+
+ <section class="card upload-card">
+  <h2>📷 Upload Electricity Bill</h2>
+  <label class="upload-box" for="billImage">
+   <strong>📁 বিলের ছবি নির্বাচন করুন</strong>
+   <span>Click here অথবা ছবি এখানে নির্বাচন করুন</span>
+   <p>JPG, PNG, JPEG অথবা WebP</p>
+  </label>
+  <input type="file" id="billImage" accept="image/*">
+  <img id="preview" class="preview" alt="Bill preview">
+
+  <div class="actions">
+   <button class="primary" id="ocrBtn" onclick="readBill()">🔍 ছবি থেকে তথ্য পড়ুন (OCR)</button>
+  </div>
+  <div class="status" id="ocrStatus"></div>
+
+  <h3>OCR থেকে পাওয়া লেখা</h3>
+  <textarea id="ocrText" placeholder="ছবি থেকে পড়া লেখা এখানে দেখা যাবে..."></textarea>
+  <p class="note">OCR সব লেখা সঠিকভাবে পড়তে নাও পারে। নিচের ফর্মে তথ্য যাচাই করে প্রয়োজনে সংশোধন করুন।</p>
+ </section>
+
+ <section class="card form-card">
+  <h2>👤 Customer Information</h2>
+  <div class="grid">
+   <div class="field">
+    <label>গ্রাহকের নাম</label>
+    <input id="customer" placeholder="গ্রাহকের নাম">
+   </div>
+   <div class="field">
+    <label>Customer / Account Number</label>
+    <input id="account" placeholder="অ্যাকাউন্ট নম্বর">
+   </div>
+   <div class="field">
+    <label>Meter Number</label>
+    <input id="meter" placeholder="মিটার নম্বর">
+   </div>
+   <div class="field">
+    <label>বিলের মাস</label>
+    <input id="billMonth" type="month">
+   </div>
+   <div class="field">
+    <label>বিল পরিশোধের শেষ তারিখ</label>
+    <input id="dueDate" type="date">
+   </div>
+  </div>
+ </section>
+
+ <section class="card form-card">
+  <h2>📊 Meter Reading</h2>
+  <div class="grid">
+   <div class="field">
+    <label>Previous Reading (আগের রিডিং)</label>
+    <input id="previous" type="number" min="0" step="any" placeholder="যেমন: 1250">
+   </div>
+   <div class="field">
+    <label>Present Reading (বর্তমান রিডিং)</label>
+    <input id="present" type="number" min="0" step="any" placeholder="যেমন: 1450">
+   </div>
+   <div class="field">
+    <label>আগের মাসের বিল (৳)</label>
+    <input id="oldBill" type="number" min="0" step="any" placeholder="ঐচ্ছিক">
+   </div>
+  </div>
+  <div class="result-grid">
+   <div class="result-box">
+    <small>ব্যবহৃত ইউনিট</small>
+    <strong id="unitsDisplay">0</strong>
+   </div>
+   <div class="result-box">
+    <small>আগের বিল</small>
+    <strong id="oldBillDisplay">৳0.00</strong>
+   </div>
+   <div class="result-box">
+    <small>বিলের পরিবর্তন</small>
+    <strong id="differenceDisplay">৳0.00</strong>
+   </div>
+  </div>
+ </section>
+
+ <section class="card form-card">
+  <h2>💰 Bill Rate & Charges</h2>
+  <p class="note">সহজ হিসাবের জন্য প্রতি ইউনিটের একটি রেট ব্যবহার করা হচ্ছে। প্রকৃত স্ল্যাবভিত্তিক বিলের জন্য প্রতিটি স্ল্যাব আলাদাভাবে হিসাব করতে হবে।</p>
+
+  <div class="grid">
+   <div class="field">
+    <label>প্রতি ইউনিটের মূল্য (৳)</label>
+    <input id="rate" type="number" min="0" step="any" value="7">
+   </div>
+   <div class="field">
+    <label>Demand Charge (৳)</label>
+    <input id="demand" type="number" min="0" step="any" value="0">
+   </div>
+   <div class="field">
+    <label>Meter Rent (৳)</label>
+    <input id="rent" type="number" min="0" step="any" value="0">
+   </div>
+   <div class="field">
+    <label>অন্যান্য চার্জ (৳)</label>
+    <input id="other" type="number" min="0" step="any" value="0">
+   </div>
+   <div class="field">
+    <label>VAT (%)</label>
+    <input id="vat" type="number" min="0" step="any" value="5">
+   </div>
+   <div class="field">
+    <label>আগের বকেয়া (৳)</label>
+    <input id="arrears" type="number" min="0" step="any" value="0">
+   </div>
+   <div class="field">
+    <label>Late Fee / জরিমানা (৳)</label>
+    <input id="lateFee" type="number" min="0" step="any" value="0">
+   </div>
+   <div class="field">
+    <label>Discount (৳)</label>
+    <input id="discount" type="number" min="0" step="any" value="0">
+   </div>
+  </div>
+
+  <div class="actions">
+   <button class="primary" onclick="calculateBill()">🧮 Calculate Bill</button>
+   <button class="secondary" onclick="resetResults()">Reset Calculation</button>
+  </div>
+ </section>
+
+ <section class="card" id="resultSection">
+  <h2>📋 Bill Analysis & Result</h2>
+
+  <div class="result-grid">
+   <div class="result-box">
+    <small>Energy Charge</small>
+    <strong id="energyResult">৳0.00</strong>
+   </div>
+   <div class="result-box">
+    <small>VAT Amount</small>
+    <strong id="vatResult">৳0.00</strong>
+   </div>
+   <div class="result-box">
+    <small>Other Charges</small>
+    <strong id="otherResult">৳0.00</strong>
+   </div>
+  </div>
+
+  <div class="table-wrap" style="margin-top:20px">
+   <table>
+    <tbody>
+     <tr><td>Energy Charge</td><td id="tEnergy">৳0.00</td></tr>
+     <tr><td>Demand Charge</td><td id="tDemand">৳0.00</td></tr>
+     <tr><td>Meter Rent</td><td id="tRent">৳0.00</td></tr>
+     <tr><td>Other Charges</td><td id="tOther">৳0.00</td></tr>
+     <tr><td>VAT</td><td id="tVat">৳0.00</td></tr>
+     <tr><td>Previous Arrears</td><td id="tArrears">৳0.00</td></tr>
+     <tr><td>Late Fee</td><td id="tLate">৳0.00</td></tr>
+     <tr><td>Discount</td><td id="tDiscount">-৳0.00</td></tr>
+    </tbody>
+   </table>
+  </div>
+
+  <div class="total">
+   <small>সর্বমোট পরিশোধযোগ্য বিল</small>
+   <strong id="grandTotal">৳0.00</strong>
+  </div>
+
+  <div class="actions no-print">
+   <button class="primary" onclick="window.print()">🖨️ Print Bill</button>
+   <button class="secondary" onclick="downloadReport()">⬇️ Download Report</button>
+  </div>
+  <p class="note">এই ফলাফল একটি আনুমানিক হিসাব। প্রকৃত বিদ্যুৎ বিলের সঙ্গে মিলিয়ে নিন।</p>
+ </section>
+
+</main>
+
+<footer>© 2026 EasyTools | Electricity Bill Calculator & Analyzer</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let calculated = false;
+let lastTotal = 0;
+
+function money(value){
+ return "৳" + Number(value || 0).toLocaleString("en-BD",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+}
+
+function numberValue(id){
+ const value = Number($(id).value);
+ return Number.isFinite(value) ? value : 0;
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ $("themeBtn").textContent =
+  document.body.classList.contains("dark") ? "☀️" : "🌙";
+}
+
+$("billImage").addEventListener("change",function(){
+ const file = this.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("দয়া করে একটি ছবি নির্বাচন করুন।");
+  this.value="";
+  return;
+ }
+
+ const reader = new FileReader();
+ reader.onload = e=>{
+  $("preview").src=e.target.result;
+  $("preview").style.display="block";
+ };
+ reader.readAsDataURL(file);
+ $("ocrStatus").textContent="ছবি নির্বাচন করা হয়েছে। OCR বাটনে চাপ দিন।";
+});
+
+async function readBill(){
+ const file=$("billImage").files[0];
+
+ if(!file){
+  alert("প্রথমে বিদ্যুৎ বিলের ছবি নির্বাচন করুন।");
+  return;
+ }
+
+ if(typeof Tesseract==="undefined"){
+  $("ocrStatus").textContent="OCR লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";
+  return;
+ }
+
+ const btn=$("ocrBtn");
+ btn.disabled=true;
+ btn.textContent="⏳ Reading...";
+ $("ocrStatus").textContent="ছবি থেকে লেখা পড়া হচ্ছে। অপেক্ষা করুন...";
+
+ try{
+  const result=await Tesseract.recognize(file,"eng+ben",{
+   logger:m=>{
+    if(m.status==="recognizing text"){
+     $("ocrStatus").textContent=
+      "Reading: "+Math.round(m.progress*100)+"%";
+    }else{
+     $("ocrStatus").textContent=m.status;
+    }
+   }
+  });
+
+  const text=result.data.text || "";
+  $("ocrText").value=text;
+  $("ocrStatus").textContent=
+   "পড়া সম্পন্ন হয়েছে। পাওয়া তথ্য যাচাই করে ফর্ম পূরণ করুন।";
+
+  autoFill(text);
+
+ }catch(error){
+  console.error(error);
+  $("ocrStatus").textContent=
+   "OCR করা যায়নি। পরিষ্কার ছবি দিয়ে আবার চেষ্টা করুন।";
+ }finally{
+  btn.disabled=false;
+  btn.textContent="🔍 ছবি থেকে তথ্য পড়ুন (OCR)";
+ }
+}
+
+function autoFill(text){
+ // OCR-এর ফলাফল থেকে সম্ভাব্য রিডিং খোঁজা।
+ // ভুল তথ্য স্বয়ংক্রিয়ভাবে বসানো এড়াতে শুধু স্পষ্ট লেবেলযুক্ত মান নেওয়া হয়।
+ const lines=text.split(/\r?\n/);
+
+ function findNumber(pattern){
+  for(const line of lines){
+   if(pattern.test(line)){
+    const match=line.match(/(\d[\d,]*(?:\.\d+)?)/);
+    if(match)return Number(match[1].replace(/,/g,""));
+   }
+  }
+  return null;
+ }
+
+ const previous=findNumber(/previous\s*(reading|meter)|পূর্ববর্তী\s*রিডিং/i);
+ const present=findNumber(/present\s*(reading|meter)|বর্তমান\s*রিডিং/i);
+
+ if(previous!==null)$("previous").value=previous;
+ if(present!==null)$("present").value=present;
+
+ updateUnits();
+}
+
+function updateUnits(){
+ const previous=numberValue("previous");
+ const present=numberValue("present");
+
+ if($("previous").value==="" || $("present").value===""){
+  $("unitsDisplay").textContent="0";
+  return;
+ }
+
+ const units=present-previous;
+ $("unitsDisplay").textContent=
+  units>=0 ? units.toLocaleString("en-BD") : "রিডিং ভুল";
+}
+
+["previous","present"].forEach(id=>{
+ $(id).addEventListener("input",updateUnits);
+});
+
+function calculateBill(){
+ const previous=numberValue("previous");
+ const present=numberValue("present");
+ const rate=numberValue("rate");
+ const demand=numberValue("demand");
+ const rent=numberValue("rent");
+ const other=numberValue("other");
+ const vatRate=numberValue("vat");
+ const arrears=numberValue("arrears");
+ const lateFee=numberValue("lateFee");
+ const discount=numberValue("discount");
+
+ const required=["previous","present","rate"];
+
+ for(const id of required){
+  if($(id).value===""){
+   alert("আগের রিডিং, বর্তমান রিডিং এবং ইউনিট রেট পূরণ করুন।");
+   $(id).focus();
+   return;
+  }
+ }
+
+ if([previous,present,rate,demand,rent,other,vatRate,arrears,lateFee,discount]
+   .some(v=>!Number.isFinite(v)||v<0)){
+  alert("সব হিসাবের মান শূন্য বা তার বেশি হতে হবে।");
+  return;
+ }
+
+ if(present<previous){
+  alert("বর্তমান রিডিং আগের রিডিংয়ের চেয়ে কম হতে পারে না।");
+  return;
+ }
+
+ const units=present-previous;
+ const energy=units*rate;
+ const vatAmount=(energy+demand+rent+other)*vatRate/100;
+ const total=energy+demand+rent+other+vatAmount+
+  arrears+lateFee-discount;
+
+ if(total<0){
+  alert("Discount মোট বিলের চেয়ে বেশি হতে পারবে না।");
+  return;
+ }
+
+ $("unitsDisplay").textContent=units.toLocaleString("en-BD");
+ $("energyResult").textContent=money(energy);
+ $("vatResult").textContent=money(vatAmount);
+ $("otherResult").textContent=money(demand+rent+other);
+
+ $("tEnergy").textContent=money(energy);
+ $("tDemand").textContent=money(demand);
+ $("tRent").textContent=money(rent);
+ $("tOther").textContent=money(other);
+ $("tVat").textContent=money(vatAmount);
+ $("tArrears").textContent=money(arrears);
+ $("tLate").textContent=money(lateFee);
+ $("tDiscount").textContent="-"+money(discount);
+ $("grandTotal").textContent=money(total);
+
+ const old=numberValue("oldBill");
+ $("oldBillDisplay").textContent=money(old);
+
+ if($("oldBill").value===""){
+  $("differenceDisplay").textContent="তথ্য নেই";
+ }else{
+  const difference=total-old;
+  $("differenceDisplay").textContent=
+   (difference>0?"+":difference<0?"-":"")+money(Math.abs(difference));
+ }
+
+ lastTotal=total;
+ calculated=true;
+ $("resultSection").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function resetResults(){
+ calculated=false;
+ lastTotal=0;
+ $("unitsDisplay").textContent="0";
+ $("oldBillDisplay").textContent="৳0.00";
+ $("differenceDisplay").textContent="৳0.00";
+
+ [
+  "energyResult","vatResult","otherResult",
+  "tEnergy","tDemand","tRent","tOther",
+  "tVat","tArrears","tLate"
+ ].forEach(id=>$(id).textContent="৳0.00");
+
+ $("tDiscount").textContent="-৳0.00";
+ $("grandTotal").textContent="৳0.00";
+}
+
+function downloadReport(){
+ if(!calculated){
+  alert("প্রথমে Calculate Bill বাটনে চাপ দিন।");
+  return;
+ }
+
+ const rows=[
+  ["Electricity Bill Report",""],
+  ["Customer Name",$("customer").value],
+  ["Account Number",$("account").value],
+  ["Meter Number",$("meter").value],
+  ["Bill Month",$("billMonth").value],
+  ["Due Date",$("dueDate").value],
+  ["Previous Reading",$("previous").value],
+  ["Present Reading",$("present").value],
+  ["Units Used",numberValue("present")-numberValue("previous")],
+  ["Unit Rate",numberValue("rate")],
+  ["Energy Charge", $("energyResult").textContent],
+  ["Demand Charge",money(numberValue("demand"))],
+  ["Meter Rent",money(numberValue("rent"))],
+  ["Other Charges",money(numberValue("other"))],
+  ["VAT", $("vatResult").textContent],
+  ["Previous Arrears",money(numberValue("arrears"))],
+  ["Late Fee",money(numberValue("lateFee"))],
+  ["Discount",money(numberValue("discount"))],
+  ["Total Payable",money(lastTotal)]
+ ];
+
+ const csv=rows.map(row=>row.map(v=>
+  '"'+String(v??"").replace(/"/g,'""')+'"'
+ ).join(",")).join("\n");
+
+ const blob=new Blob(["\uFEFF"+csv],{
+  type:"text/csv;charset=utf-8;"
+ });
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="electricity-bill-report.csv";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+$("oldBill").addEventListener("input",()=>{
+ if(calculated)calculateBill();
+});
+</script>
+
+</body>
+</html>
+
