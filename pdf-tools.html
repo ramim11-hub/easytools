@@ -44,10 +44,20 @@ protect-pdf{display:block;--sr-brand-1:#00796B;--sr-brand-2:#004D40;--radius:12p
 footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 @media(max-width:650px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.hero h1{font-size:22px}.card{padding:15px}}
 @media print{header,.hero,.no-print,footer{display:none!important}body{background:white;color:black}.card{border:0}}
+
+.header-actions{display:flex;gap:10px;align-items:center}
+#pdfHelpBtn{font-size:23px;line-height:1;padding:7px 11px}
+.help-overlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.68);padding:16px;overflow-y:auto}
+.help-overlay.show{display:flex;justify-content:center;align-items:flex-start}
+.help-box{width:100%;max-width:760px;margin:16px auto;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 12px 45px rgba(0,0,0,.25)}
+.help-header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-18px;background:var(--card);padding:8px 0 12px;border-bottom:1px solid var(--border);z-index:1}
+.help-header h2{margin:0;font-size:19px}.help-close{background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:18px;cursor:pointer}
+.help-item{padding:13px 0;border-bottom:1px solid var(--border);line-height:1.75}.help-item h3{color:var(--primary);font-size:15px;margin:0 0 6px}.help-item ol{padding-left:22px;margin:5px 0}.help-item p{font-size:12px;color:var(--muted);margin:6px 0}.help-footer{display:flex;justify-content:flex-end;padding-top:14px}
+@media(max-width:500px){.header-actions{gap:7px}.help-overlay{padding:7px}.help-box{padding:13px;margin:7px auto}.help-header h2{font-size:16px}}
 </style>
 </head>
 <body>
-<header><div class="logo">⚡ EasyTools</div><div style="display:flex;gap:14px;align-items:center"><a href="index.html">← Home</a><button onclick="toggleTheme()" id="themeBtn">🌙</button></div></header>
+<header><div class="logo">⚡ EasyTools</div><div class="header-actions"><a href="index.html">← Home</a><button type="button" onclick="toggleTheme()" id="themeBtn">🌙</button><button type="button" id="pdfHelpBtn" aria-label="PDF Tools Help" aria-expanded="false" aria-controls="pdfHelpModal">⋮</button></div></header>
 <main class="container">
 <section class="hero"><h1>📄 PDF Tools</h1><p>PDF তৈরি, এডিট, সাজানো ও কনভার্ট করুন বিনামূল্যে।</p></section>
 <section class="card no-print">
@@ -167,6 +177,29 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 </section>
 <section class="card no-print"><h2>📥 Download</h2><p class="note">কোনো কাজ সফল হলে এখানে Download বাটন দেখা যাবে।</p><div id="downloadArea"></div></section>
 </main>
+
+<!-- One Three Dot help menu for all PDF tools -->
+<div class="help-overlay" id="pdfHelpModal" role="dialog" aria-modal="true" aria-labelledby="pdfHelpTitle" aria-hidden="true"><div class="help-box"><div class="help-header"><h2 id="pdfHelpTitle">📖 PDF Tools ব্যবহারের নিয়ম</h2><button type="button" class="help-close" id="closePdfHelp" aria-label="বন্ধ করুন">✕</button></div><p class="note">প্রথমে প্রয়োজনীয় ফাইল নির্বাচন করুন। এরপর যে PDF Tool ব্যবহার করবেন সেটি বেছে নিয়ে নিচের নির্দেশনা অনুসরণ করুন।</p>
+<section class="help-item"><h3>1. 🖼️ Image to PDF</h3><ol><li>এক বা একাধিক JPG, PNG অথবা WebP ছবি নির্বাচন করুন।</li><li>Page Size থেকে A4, Letter অথবা ছবির নিজস্ব মাপ বেছে নিন।</li><li>Image Fit থেকে সম্পূর্ণ ছবি (Contain) অথবা পৃষ্ঠা ভরাট (Cover) নির্বাচন করুন।</li><li>Create PDF চাপুন; Download অংশ থেকে PDF সংরক্ষণ করুন।</ol><p>Cover দিলে ছবির কিছু অংশ কেটে যেতে পারে।</p></section>
+<section class="help-item"><h3>2. 📝 TXT to PDF</h3><ol><li>TXT ফাইল নির্বাচন করুন অথবা Text Content বক্সে লেখা লিখুন।</li><li>Convert TXT to PDF চাপুন।</li><li>Download থেকে PDF সংরক্ষণ করুন।</ol><p>ডিফল্ট ফন্টে বাংলা অক্ষর ঠিকমতো নাও আসতে পারে; বাংলা ফন্ট এমবেড করা প্রয়োজন।</p></section>
+<section class="help-item"><h3>3. 🌐 HTML to PDF</h3><ol><li>HTML ফাইল নির্বাচন করুন অথবা HTML Code বক্সে কোড লিখুন।</li><li>Convert HTML to PDF চাপুন।</li><li>Download থেকে PDF নিন।</ol><p>এটি HTML-এর দৃশ্যমান অংশ ছবি হিসেবে PDF-এ বসায়; লেখা সিলেক্ট করা যায় না। বাইরের ছবি CORS-এর কারণে বাদ পড়তে পারে।</p></section>
+<section class="help-item"><h3>4. 📚 Merge PDF</h3><ol><li>একসঙ্গে অন্তত দুটি PDF ফাইল নির্বাচন করুন।</li><li>নির্বাচনের ক্রম অনুযায়ী PDF যুক্ত হবে।</li><li>Merge PDF চাপুন এবং Download করুন।</ol></section>
+<section class="help-item"><h3>5. ✂️ Split PDF</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>Page Range-এ যেমন 1-3 অথবা 1,3,5 লিখুন।</li><li>Split PDF চাপুন এবং নতুন PDF ডাউনলোড করুন।</ol><p>এটি নির্বাচিত পৃষ্ঠাগুলো একটিমাত্র PDF-এ রাখে; প্রতিটি পৃষ্ঠা আলাদা ফাইলে করে না।</p></section>
+<section class="help-item"><h3>6. 🔄 Rotate PDF</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>Rotation থেকে 90°, 180° অথবা 270° বেছে নিন।</li><li>Rotate PDF চাপুন এবং নতুন PDF ডাউনলোড করুন।</ol><p>সব পৃষ্ঠা ঘোরানো হবে।</p></section>
+<section class="help-item"><h3>7. 🗑️ Delete Pages</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>Pages to Delete-এ যেমন 2,4 অথবা 3-5 লিখুন।</li><li>Delete Pages চাপুন এবং নতুন PDF ডাউনলোড করুন।</ol><p>সব পৃষ্ঠা একসঙ্গে মুছে ফেলা যাবে না।</p></section>
+<section class="help-item"><h3>8. 🔀 Reorder Pages</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>New Page Order-এ সব পৃষ্ঠার নতুন ক্রম লিখুন; যেমন 3,1,2।</li><li>প্রতিটি পৃষ্ঠা একবার করে লিখুন।</li><li>Reorder Pages চাপুন এবং Download করুন।</ol></section>
+<section class="help-item"><h3>9. 📑 Extract Pages</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>Pages to Extract-এ যেমন 1,3-5 লিখুন।</li><li>Extract Pages চাপুন এবং নতুন PDF ডাউনলোড করুন।</ol></section>
+<section class="help-item"><h3>10. 👁️ PDF Preview</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>Show Preview চাপুন।</li><li>Preview বক্সে প্রথম পৃষ্ঠা দেখুন।</ol><p>বর্তমানে শুধু প্রথম পৃষ্ঠার Preview দেখানো হয়।</p></section>
+<section class="help-item"><h3>11. 💧 Watermark</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>Watermark Text লিখুন এবং Font Size বেছে নিন।</li><li>Add Watermark চাপুন এবং নতুন PDF ডাউনলোড করুন।</ol><p>ডিফল্ট ফন্টে বাংলা বা বিশেষ অক্ষর সমর্থিত নাও হতে পারে।</p></section>
+<section class="help-item"><h3>12. 🔢 Page Number</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>Starting Number-এ শুরুর নম্বর লিখুন।</li><li>Add Page Numbers চাপুন এবং নম্বরযুক্ত PDF ডাউনলোড করুন।</ol><p>প্রতিটি পৃষ্ঠার নিচে নম্বর যুক্ত হয়।</p></section>
+<section class="help-item"><h3>13. ℹ️ PDF Information</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>Show PDF Information চাপুন।</li><li>পৃষ্ঠা সংখ্যা, PDF Version, Title, Author, Subject, Creator, Producer এবং তারিখ দেখুন।</ol><p>PDF-এ তথ্য না থাকলে “নেই” দেখাবে।</p></section>
+<section class="help-item"><h3>14. 🗜️ Compress PDF</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>Image Quality থেকে Low/Medium/High বেছে নিন।</li><li>Render Resolution থেকে 1×, 1.4× অথবা 1.8× বেছে নিন।</li><li>Compress PDF চাপুন; কাজ শেষে Download করুন।</ol><p>প্রতিটি পৃষ্ঠা ছবিতে রূপান্তর হয়। Text Selection/Search, links ও vector quality নষ্ট হয়। ফাইল ছোট হবেই এমন নিশ্চয়তা নেই; বড়ও হতে পারে।</p></section>
+<section class="help-item"><h3>15. 🔐 Protect PDF</h3><ol><li>Protect PDF টুল নির্বাচন করুন।</li><li>প্যানেলের Protect PDF কম্পোনেন্টের ভেতরে PDF নির্বাচন করুন।</li><li>কম্পোনেন্টের নির্দেশনা অনুযায়ী পাসওয়ার্ড ও encryption অপশন দিন।</li><li>Encrypt/Protect চাপুন এবং তৈরি ফাইল সংরক্ষণ করুন।</ol><p>এটি তৃতীয়-পক্ষের কম্পোনেন্ট; ইন্টারনেট প্রয়োজন। গুরুত্বপূর্ণ ফাইলে আগে কপি দিয়ে পরীক্ষা করুন এবং পাসওয়ার্ড নিরাপদে রাখুন।</p></section>
+<section class="help-item"><h3>16. 🖼️ PDF to JPG / PNG</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>Image Format থেকে JPG অথবা PNG বেছে নিন।</li><li>JPG হলে Image Quality নির্বাচন করুন; PNG-তে এই সেটিং প্রযোজ্য নয়।</li><li>Render Resolution বেছে Convert PDF to Images চাপুন।</li><li>সব পৃষ্ঠার ছবি ZIP ফাইলে ডাউনলোড হবে।</ol><p>বেশি Resolution নিলে ছবির মান ও ফাইলের সাইজ—দুটিই বাড়তে পারে।</p></section>
+<section class="help-item"><h3>17. 📝 PDF to TXT</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>Page Range খালি রাখলে সব পৃষ্ঠা নেওয়া হবে; নির্দিষ্ট পৃষ্ঠার জন্য 1-3,5 লিখুন।</li><li>Convert PDF to TXT চাপুন এবং TXT ডাউনলোড করুন।</ol><p>শুধু selectable text বের হয়। স্ক্যান করা PDF-এর জন্য OCR প্রয়োজন।</p></section>
+<section class="help-item"><h3>18. 🌐 PDF to HTML</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>Page Range খালি রাখুন অথবা 1-3,5-এর মতো নির্দিষ্ট রেঞ্জ লিখুন।</li><li>Convert PDF to HTML চাপুন এবং HTML ডাউনলোড করুন।</li><li>HTML ফাইল ব্রাউজারে খুলুন।</ol><p>মূল ডিজাইন, ছবি, টেবিল বা বিন্যাস হুবহু কপি হয় না; selectable text নেওয়া হয়। স্ক্যান করা PDF-এর জন্য OCR প্রয়োজন।</p></section>
+<section class="help-item"><h3>19. 📃 Header &amp; Footer</h3><ol><li>একটি PDF নির্বাচন করুন।</li><li>Header Text ও Footer Text লিখুন (দুটিই ঐচ্ছিক)।</li><li>দুটির Alignment ও Position বেছে নিন।</li><li>Font Size ও Margin নির্ধারণ করুন।</li><li>{page} দিলে বর্তমান পৃষ্ঠা এবং {total} দিলে মোট পৃষ্ঠা বসবে।</li><li>Add Header &amp; Footer চাপুন এবং নতুন PDF ডাউনলোড করুন।</ol><p>ডিফল্ট ফন্টে ইংরেজি/ASCII অক্ষর সবচেয়ে ভালো সমর্থিত; বাংলার জন্য বাংলা-সমর্থিত ফন্ট এমবেড করতে হবে।</p></section>
+<section class="help-item"><h3>💡 সাধারণ পরামর্শ</h3><ol><li>মূল PDF-এর ব্যাকআপ কপি রাখুন।</li><li>Page Range-এ PDF-এর আসল পৃষ্ঠা নম্বর ব্যবহার করুন।</li><li>বড় PDF প্রসেস হতে সময় লাগতে পারে।</li><li>লাইব্রেরিগুলো CDN থেকে লোড হয়, তাই ইন্টারনেট চালু রাখুন।</li><li>কাজ শেষ হলে Download বাটনে চাপ দিয়ে ফাইল সংরক্ষণ করুন।</li></ol></section><div class="help-footer"><button type="button" class="action" id="closePdfHelpBottom">বন্ধ করুন</button></div></div></div>
 <footer>© 2026 EasyTools | PDF Tools</footer>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -466,6 +499,18 @@ async function compressPdf(){
  }catch(e){setStatus(e.message||"PDF Compress করা যায়নি। পাসওয়ার্ড-সুরক্ষিত PDF সমর্থিত নয়।")}
  finally{btn.disabled=false}
 }
+
+// PDF Tools Help Menu
+(function(){
+ const openBtn=$('pdfHelpBtn'),modal=$('pdfHelpModal'),closeBtn=$('closePdfHelp'),closeBottom=$('closePdfHelpBottom');
+ if(!openBtn||!modal||!closeBtn||!closeBottom)return;
+ let previousFocus=null;
+ function openHelp(){previousFocus=document.activeElement;modal.classList.add('show');modal.setAttribute('aria-hidden','false');openBtn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';closeBtn.focus()}
+ function closeHelp(){modal.classList.remove('show');modal.setAttribute('aria-hidden','true');openBtn.setAttribute('aria-expanded','false');document.body.style.overflow='';if(previousFocus&&typeof previousFocus.focus==='function')previousFocus.focus();else openBtn.focus()}
+ openBtn.addEventListener('click',openHelp);closeBtn.addEventListener('click',closeHelp);closeBottom.addEventListener('click',closeHelp);
+ modal.addEventListener('click',event=>{if(event.target===modal)closeHelp()});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('show'))closeHelp()});
+})();
 </script>
 </body>
 </html>
