@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -131,6 +132,7 @@ select {
     max-width:620px;
     margin:auto;
     min-width:0;
+    position:relative;
 }
 .board {
     display:grid;
@@ -234,6 +236,72 @@ select {
     text-shadow:0 1px 2px #4b2600;
     pointer-events:none;
 }
+
+/* WINNER POPUP */
+
+.winner-overlay {
+    position:absolute;
+    inset:0;
+    z-index:10;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    background:rgba(0,0,0,.76);
+    border-radius:3px;
+}
+.winner-overlay.show {
+    display:flex;
+}
+.winner-card {
+    width:100%;
+    max-width:340px;
+    padding:28px 18px;
+    text-align:center;
+    color:#fff;
+    background:linear-gradient(145deg,#183b32,#09251e);
+    border:2px solid #e8c75a;
+    border-radius:18px;
+    box-shadow:0 12px 35px #0009;
+    animation:winnerPop .35s ease-out;
+}
+@keyframes winnerPop {
+    from {transform:scale(.75);opacity:0;}
+    to {transform:scale(1);opacity:1;}
+}
+.winner-trophy {
+    font-size:clamp(42px,9vw,65px);
+    margin-bottom:8px;
+}
+.winner-title {
+    margin:0;
+    font-size:clamp(24px,5vw,36px);
+    font-weight:900;
+    letter-spacing:1px;
+    text-shadow:0 2px 8px #0008;
+}
+.winner-title.red-win {color:#ff7777;}
+.winner-title.black-win {color:#e6e6e6;}
+.winner-subtitle {
+    margin:10px 0 22px;
+    font-size:16px;
+    color:#d8e8df;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+.play-again-btn {
+    width:100%;
+    padding:13px 18px;
+    border-radius:10px;
+    background:#e8c75a;
+    color:#18352b;
+    font-weight:bold;
+    font-size:16px;
+}
+.play-again-btn:active {
+    transform:scale(.97);
+}
+
 .side-panel h3 {margin:0 0 12px;}
 .score {
     display:flex;
@@ -370,6 +438,18 @@ footer {
 
         <div class="board-wrap">
             <div class="board" id="board"></div>
+
+            <!-- WINNER POPUP -->
+            <div class="winner-overlay" id="winnerOverlay">
+                <div class="winner-card">
+                    <div class="winner-trophy">🏆</div>
+                    <h2 class="winner-title" id="winnerTitle">RED WINS!</h2>
+                    <p class="winner-subtitle">GAME OVER</p>
+                    <button class="play-again-btn" id="playAgainBtn">
+                        ↻ Play Again
+                    </button>
+                </div>
+            </div>
         </div>
 
         <aside class="panel side-panel">
@@ -425,6 +505,10 @@ const autoCaptureEl = document.getElementById("autoCapture");
 const showMovesEl = document.getElementById("showMoves");
 const confirmBtn = document.getElementById("confirmBtn");
 
+const winnerOverlay = document.getElementById("winnerOverlay");
+const winnerTitle = document.getElementById("winnerTitle");
+const playAgainBtn = document.getElementById("playAgainBtn");
+
 let state = null;
 let selected = null;
 let selectedMoves = [];
@@ -434,12 +518,6 @@ let undoStack = [];
 let aiThinking = false;
 let gameOver = false;
 let aiTimer = null;
-
-/*
-   Auto Capture OFF থাকলে প্রথম Confirm-এর পর
-   confirmUnlocked true হবে।
-   এরপর একই গেমে আর Confirm লাগবে না।
-*/
 let confirmUnlocked = false;
 
 /* RULES */
@@ -879,6 +957,22 @@ function updateInfo() {
     }
 }
 
+/* WINNER POPUP FUNCTIONS */
+
+function showWinner(winner) {
+    winnerTitle.textContent = winner.toUpperCase() + " WINS!";
+    winnerTitle.className = "winner-title " +
+        (winner === "Red" ? "red-win" : "black-win");
+
+    winnerOverlay.classList.add("show");
+}
+
+function hideWinner() {
+    winnerOverlay.classList.remove("show");
+}
+
+playAgainBtn.addEventListener("click",restartGame);
+
 /* RENDER BOARD */
 
 function renderBoard() {
@@ -1021,19 +1115,11 @@ function handleSquare(r,c) {
 /* MOVE SELECTION & CONFIRM */
 
 function chooseMove(move) {
-
-    /*
-       Auto Capture ON অথবা আগে একবার Confirm করা হয়ে থাকলে
-       চাল সরাসরি কার্যকর হবে।
-    */
     if (autoCaptureEl.checked || confirmUnlocked) {
         executeMove(move);
         return;
     }
 
-    /*
-       প্রথমবার Auto Capture OFF থাকলে Confirm প্রয়োজন।
-    */
     pendingMove = move;
     confirmBtn.style.display = "inline-block";
 
@@ -1049,11 +1135,6 @@ confirmBtn.addEventListener("click",() => {
     pendingMove = null;
     confirmBtn.style.display = "none";
 
-    /*
-       প্রথম Confirm-এর পর এই গেমে আর Confirm লাগবে না।
-       executeMove-এর আগে flag পরিবর্তন করা হচ্ছে না,
-       যাতে Undo করলে আগের locked অবস্থাটি সংরক্ষিত থাকে।
-    */
     executeMove(move);
 
     confirmUnlocked = true;
@@ -1115,10 +1196,6 @@ document.getElementById("undoBtn").addEventListener("click",() => {
 
     aiThinking = false;
 
-    /*
-       Pending চাল থাকলে শুধু সেটি বাতিল হবে।
-       আগের সম্পন্ন চাল Undo হবে না।
-    */
     if (pendingMove) {
         pendingMove = null;
         selected = null;
@@ -1153,12 +1230,11 @@ document.getElementById("undoBtn").addEventListener("click",() => {
     state = previous.state;
     history = previous.history;
 
-    /*
-       Undo করলে Confirm-এর আগের অবস্থাও ফিরে আসবে।
-    */
     confirmUnlocked = previous.confirmUnlocked ?? false;
 
     gameOver = false;
+    hideWinner();
+
     selected = null;
     selectedMoves = [];
     pendingMove = null;
@@ -1200,6 +1276,10 @@ function checkGameEnd() {
         else winner = state.turn === "r" ? "Black" : "Red";
 
         setStatus(`🏆 ${winner} Wins! Game Over.`);
+
+        // বোর্ডের ওপর Winner Popup দেখাবে
+        showWinner(winner);
+
         return true;
     }
 
@@ -1393,16 +1473,15 @@ function restartGame() {
 
     aiThinking = false;
     gameOver = false;
+
+    // নতুন গেম শুরু হলে Winner Popup বন্ধ হবে
+    hideWinner();
+
     selected = null;
     selectedMoves = [];
     pendingMove = null;
     history = [];
     undoStack = [];
-
-    /*
-       নতুন গেমে আবার প্রথম Confirm প্রয়োজন হবে,
-       যদি Auto Capture OFF থাকে।
-    */
     confirmUnlocked = false;
 
     confirmBtn.style.display = "none";
