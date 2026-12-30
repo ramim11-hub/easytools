@@ -45,6 +45,7 @@ input[type="checkbox"],input[type="range"]{width:auto;accent-color:var(--primary
 .status{margin-top:12px;font-weight:600;min-height:24px}
 .success{color:#16803D}
 .error{color:#DC2626}
+.warning{color:#B7791F}
 [hidden]{display:none!important}
 @media(max-width:600px){
 body{padding:7px}
@@ -117,7 +118,7 @@ Maintain Aspect Ratio
 <option value="800x600">Large Photo — 800 × 600</option>
 <option value="1920x1080">Full HD — 1920 × 1080</option>
 </select>
-<p class="muted">Preset নির্বাচন করলে Width ও Height বসে যাবে। প্রয়োজন হলে Maintain Aspect Ratio বন্ধ করে দাও।</p>
+<p class="muted">Preset নির্বাচন করলে Width ও Height বসে যাবে। প্রয়োজন হলে Maintain Aspect Ratio বন্ধ করো।</p>
 </div>
 
 <div>
@@ -130,9 +131,9 @@ Maintain Aspect Ratio
 </div>
 </div>
 
-<label for="quality">Image Quality: <span id="qualityValue">90%</span></label>
-<input type="range" id="quality" min="10" max="100" value="90">
-<p class="muted">Quality মূলত JPEG ও WebP ছবির ক্ষেত্রে প্রযোজ্য।</p>
+<label for="quality">Image Quality: <span id="qualityValue">95%</span></label>
+<input type="range" id="quality" min="10" max="100" value="95">
+<p class="muted">Quality মূলত JPEG ও WebP ছবির ক্ষেত্রে প্রযোজ্য। PNG-তে এই সেটিং কাজ করে না।</p>
 
 <button type="button" id="resizeBtn" disabled>Resize Image</button>
 <button type="button" id="resetBtn" class="alt">Reset</button>
@@ -215,11 +216,15 @@ statusBox.className="status "+type;
 
 function clearResizedImage(){
 resizeVersion++;
+
 if(resizedURL)URL.revokeObjectURL(resizedURL);
+
 resizedURL=null;
 resizedBlob=null;
+
 resizedPreview.textContent="Not resized yet";
 resizedPreview.className="preview-empty";
+
 resultInfo.hidden=true;
 downloadBtn.disabled=true;
 resizeBtn.disabled=!originalImage;
@@ -233,20 +238,119 @@ heightInput.value=originalHeight;
 function validateDimensions(){
 const width=Number(widthInput.value);
 const height=Number(heightInput.value);
-if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width>12000||height>12000)return null;
+
+if(!Number.isInteger(width)||!Number.isInteger(height)||
+width<1||height<1||width>12000||height>12000){
+return null;
+}
+
 if(width*height>40000000)return null;
+
 return{width,height};
+}
+
+/* High quality resizing */
+function drawHighQuality(source,targetWidth,targetHeight){
+
+let currentCanvas=document.createElement("canvas");
+currentCanvas.width=source.naturalWidth||source.width;
+currentCanvas.height=source.naturalHeight||source.height;
+
+let currentContext=currentCanvas.getContext("2d");
+
+currentContext.imageSmoothingEnabled=true;
+currentContext.imageSmoothingQuality="high";
+currentContext.drawImage(source,0,0);
+
+const isDownscaling=
+targetWidth<=currentCanvas.width &&
+targetHeight<=currentCanvas.height;
+
+if(isDownscaling){
+
+while(
+currentCanvas.width/2>=targetWidth &&
+currentCanvas.height/2>=targetHeight
+){
+
+const nextCanvas=document.createElement("canvas");
+
+nextCanvas.width=Math.max(
+targetWidth,
+Math.floor(currentCanvas.width/2)
+);
+
+nextCanvas.height=Math.max(
+targetHeight,
+Math.floor(currentCanvas.height/2)
+);
+
+const nextContext=nextCanvas.getContext("2d");
+
+nextContext.imageSmoothingEnabled=true;
+nextContext.imageSmoothingQuality="high";
+
+nextContext.drawImage(
+currentCanvas,
+0,0,
+currentCanvas.width,currentCanvas.height,
+0,0,
+nextCanvas.width,nextCanvas.height
+);
+
+currentCanvas.width=nextCanvas.width;
+currentCanvas.height=nextCanvas.height;
+
+const copyContext=currentCanvas.getContext("2d");
+copyContext.imageSmoothingEnabled=true;
+copyContext.imageSmoothingQuality="high";
+copyContext.drawImage(nextCanvas,0,0);
+
+}
+
+}
+
+const finalCanvas=document.createElement("canvas");
+finalCanvas.width=targetWidth;
+finalCanvas.height=targetHeight;
+
+const finalContext=finalCanvas.getContext("2d");
+
+finalContext.imageSmoothingEnabled=true;
+finalContext.imageSmoothingQuality="high";
+
+if(format.value==="image/jpeg"){
+finalContext.fillStyle="#FFFFFF";
+finalContext.fillRect(0,0,targetWidth,targetHeight);
+}
+
+finalContext.drawImage(
+currentCanvas,
+0,0,
+currentCanvas.width,currentCanvas.height,
+0,0,
+targetWidth,targetHeight
+);
+
+return finalCanvas;
 }
 
 function loadImage(file){
 if(!file)return;
 
-const allowedTypes=["image/jpeg","image/png","image/webp","image/gif","image/bmp"];
+const allowedTypes=[
+"image/jpeg",
+"image/png",
+"image/webp",
+"image/gif",
+"image/bmp"
+];
 
 if(!allowedTypes.includes(file.type)){
 showStatus("সমর্থিত Image ফাইল নির্বাচন করো।","error");
 return;
 }
+
 if(file.size>30*1024*1024){
 showStatus("ছবির Size 30 MB-এর বেশি হতে পারবে না।","error");
 return;
@@ -256,8 +360,11 @@ const temporaryURL=URL.createObjectURL(file);
 const img=new Image();
 
 img.onload=function(){
+
 if(originalURL)URL.revokeObjectURL(originalURL);
+
 originalURL=temporaryURL;
+
 clearResizedImage();
 
 originalImage=img;
@@ -268,27 +375,31 @@ aspect=originalWidth/originalHeight;
 updateDimensionInputs();
 
 originalPreview.replaceChildren();
+
 const preview=document.createElement("img");
 preview.src=originalURL;
 preview.alt="Original image preview";
+
 originalPreview.className="";
 originalPreview.appendChild(preview);
 
 fileInfo.hidden=false;
-fileInfo.textContent="File: "+file.name+
+fileInfo.textContent=
+"File: "+file.name+
 " | Original: "+originalWidth+" × "+originalHeight+
 " px | Size: "+formatBytes(file.size);
 
 resizeBtn.disabled=false;
-showStatus("ছবি সফলভাবে Upload হয়েছে।","success");
 preset.value="";
-imageInput.value="";
+
+showStatus("ছবি সফলভাবে Upload হয়েছে।","success");
 };
 
 img.onerror=function(){
 URL.revokeObjectURL(temporaryURL);
 showStatus("ছবিটি Load করা যায়নি। অন্য ছবি চেষ্টা করো।","error");
 };
+
 img.src=temporaryURL;
 }
 
@@ -309,37 +420,59 @@ uploadBox.classList.remove("dragging");
 uploadBox.addEventListener("drop",function(event){
 event.preventDefault();
 uploadBox.classList.remove("dragging");
+
 const file=event.dataTransfer.files[0];
 if(file)loadImage(file);
 });
 
 widthInput.addEventListener("input",function(){
+
 preset.value="";
+
 if(!originalImage)return;
+
 clearResizedImage();
+
 if(aspectRatio.checked){
 const width=Number(widthInput.value);
-if(width>0)heightInput.value=Math.round(width/aspect);
+
+if(width>0){
+heightInput.value=Math.round(width/aspect);
+}
 }
 });
 
 heightInput.addEventListener("input",function(){
+
 preset.value="";
+
 if(!originalImage)return;
+
 clearResizedImage();
+
 if(aspectRatio.checked){
 const height=Number(heightInput.value);
-if(height>0)widthInput.value=Math.round(height*aspect);
+
+if(height>0){
+widthInput.value=Math.round(height*aspect);
+}
 }
 });
 
 preset.addEventListener("change",function(){
+
 if(!preset.value)return;
+
 const parts=preset.value.split("x");
+
 widthInput.value=parts[0];
 heightInput.value=parts[1];
+
 clearResizedImage();
-showStatus("Preset dimensions বসানো হয়েছে। সঠিক মাপ রাখতে Maintain Aspect Ratio বন্ধ রাখো।");
+
+showStatus(
+"Preset dimensions বসানো হয়েছে। সঠিক মাপ রাখতে Maintain Aspect Ratio বন্ধ রাখো।"
+);
 });
 
 quality.addEventListener("input",function(){
@@ -350,48 +483,52 @@ clearResizedImage();
 format.addEventListener("change",clearResizedImage);
 
 resizeBtn.addEventListener("click",function(){
+
 if(!originalImage){
 showStatus("প্রথমে একটি ছবি Upload করো।","error");
 return;
 }
 
 const dimensions=validateDimensions();
+
 if(!dimensions){
-showStatus("সঠিক Width ও Height দাও। সর্বোচ্চ 12000 px এবং মোট 40 megapixel।","error");
+showStatus(
+"সঠিক Width ও Height দাও। সর্বোচ্চ 12000 px এবং মোট 40 megapixel।",
+"error"
+);
 return;
 }
 
 clearResizedImage();
+
 const currentVersion=resizeVersion;
 const width=dimensions.width;
 const height=dimensions.height;
 
-const canvas=document.createElement("canvas");
-canvas.width=width;
-canvas.height=height;
+const isUpscaling=
+width>originalWidth || height>originalHeight;
 
-const ctx=canvas.getContext("2d");
-if(!ctx){
-showStatus("Canvas চালু করা যায়নি।","error");
-return;
-}
-
-ctx.imageSmoothingEnabled=true;
-ctx.imageSmoothingQuality="high";
-
-const selectedFormat=format.value;
-if(selectedFormat==="image/jpeg"){
-ctx.fillStyle="#FFFFFF";
-ctx.fillRect(0,0,width,height);
-}
-
-ctx.drawImage(originalImage,0,0,width,height);
-const selectedQuality=Number(quality.value)/100;
+const ratioChanged=
+Math.abs((width/height)-aspect)/aspect>0.01;
 
 resizeBtn.disabled=true;
 showStatus("ছবি Resize হচ্ছে...");
 
+let canvas;
+
+try{
+canvas=drawHighQuality(originalImage,width,height);
+}catch(error){
+resizeBtn.disabled=false;
+showStatus("ছবি Resize করা যায়নি। অন্য মাপ চেষ্টা করো।","error");
+return;
+}
+
+const selectedFormat=format.value;
+const selectedQuality=Number(quality.value)/100;
+
 canvas.toBlob(function(blob){
+
 if(currentVersion!==resizeVersion)return;
 
 resizeBtn.disabled=false;
@@ -412,16 +549,34 @@ resizedPreview.replaceChildren(preview);
 resizedPreview.className="";
 
 resultInfo.hidden=false;
-resultInfo.textContent="New Dimensions: "+width+" × "+height+
+
+resultInfo.textContent=
+"New Dimensions: "+width+" × "+height+
 " px | New Size: "+formatBytes(blob.size);
 
 downloadBtn.disabled=false;
-showStatus("ছবি সফলভাবে Resize হয়েছে!","success");
+
+let message="ছবি সফলভাবে Resize হয়েছে!";
+
+if(isUpscaling){
+message+=" সতর্কতা: মূল ছবির চেয়ে বড় করায় কিছুটা ঝাপসা হতে পারে।";
+}
+
+if(ratioChanged){
+message+=" Width ও Height-এর অনুপাত পরিবর্তন হয়েছে।";
+}
+
+showStatus(
+message,
+isUpscaling||ratioChanged?"warning":"success"
+);
 
 },selectedFormat,selectedQuality);
+
 });
 
 downloadBtn.addEventListener("click",function(){
+
 if(!resizedBlob||!resizedURL){
 showStatus("প্রথমে ছবিটি Resize করো।","error");
 return;
@@ -434,8 +589,10 @@ const extension={
 }[format.value];
 
 const link=document.createElement("a");
+
 link.href=resizedURL;
 link.download="EasyTools-Resized-Image."+extension;
+
 document.body.appendChild(link);
 link.click();
 link.remove();
@@ -444,6 +601,7 @@ showStatus("Download শুরু হয়েছে।","success");
 });
 
 resetBtn.addEventListener("click",function(){
+
 resizeVersion++;
 
 if(originalURL)URL.revokeObjectURL(originalURL);
@@ -453,34 +611,40 @@ originalURL=null;
 resizedURL=null;
 originalImage=null;
 resizedBlob=null;
+
 originalWidth=0;
 originalHeight=0;
 
 widthInput.value="";
 heightInput.value="";
 imageInput.value="";
+
 aspectRatio.checked=true;
 preset.value="";
 format.value="image/png";
-quality.value=90;
-qualityValue.textContent="90%";
+
+quality.value=95;
+qualityValue.textContent="95%";
 
 originalPreview.textContent="No image selected";
 originalPreview.className="preview-empty";
+
 resizedPreview.textContent="Not resized yet";
 resizedPreview.className="preview-empty";
 
 fileInfo.hidden=true;
 resultInfo.hidden=true;
+
 resizeBtn.disabled=true;
 downloadBtn.disabled=true;
 
 showStatus("সবকিছু Reset হয়েছে।","success");
+
 });
 
 resizeBtn.disabled=true;
 downloadBtn.disabled=true;
-</script>
 
+</script>
 </body>
 </html>
