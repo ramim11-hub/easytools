@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -6,734 +5,371 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#004D40">
 <title>Image Enhancer | EasyTools</title>
-
 <style>
 *{box-sizing:border-box}
-
-:root{
---page:#E0F2F1;
---surface:#FFFFFF;
---text:#173B36;
---muted:#54736D;
---border:#B2D5CE;
---primary:#004D40;
---hover:#00695C;
-}
-
-body.dark{
---page:#102A27;
---surface:#183B35;
---text:#E5F5F1;
---muted:#A8C9C0;
---border:#365E55;
---primary:#26A69A;
---hover:#2BBBAD;
-}
-
-body{
-margin:0;
-padding:12px;
-background:var(--page);
-color:var(--text);
-font:16px system-ui,sans-serif;
-transition:.2s;
-}
-
-main{max-width:900px;margin:auto}
-
-a{
-color:var(--primary);
-font-weight:bold;
-text-decoration:none;
-}
-
+:root{--page:#E0F2F1;--surface:#fff;--text:#173B36;--muted:#54736D;--border:#B2D5CE;--primary:#004D40;--hover:#00695C}
+body.dark{--page:#102A27;--surface:#183B35;--text:#E5F5F1;--muted:#A8C9C0;--border:#365E55;--primary:#26A69A;--hover:#2BBBAD}
+body{margin:0;padding:12px;background:var(--page);color:var(--text);font:16px system-ui,sans-serif}
+main{max-width:950px;margin:auto}
+a{color:var(--primary);font-weight:bold;text-decoration:none}
 h1,h2,h3{color:var(--primary)}
-
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-flex-wrap:wrap;
-}
-
-section{
-background:var(--surface);
-border:1px solid var(--border);
-border-radius:14px;
-padding:16px;
-margin:14px 0;
-box-shadow:0 3px 12px #0000000d;
-}
-
-button,input{
-font:inherit;
-border-radius:8px;
-}
-
-button{
-border:0;
-background:var(--primary);
-color:white;
-padding:11px 16px;
-cursor:pointer;
-font-weight:600;
-margin:4px 2px;
-}
-
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 3px 12px #0000000d}
+button,input,select{font:inherit;border-radius:8px}
+button{border:0;background:var(--primary);color:white;padding:10px 15px;cursor:pointer;font-weight:600;margin:4px 2px}
 button:hover{background:var(--hover)}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.alt{background:#54736D}
-
-label{
-display:block;
-font-weight:600;
-margin:12px 0 6px;
-}
-
-input[type="range"]{
-width:100%;
-accent-color:var(--primary);
-}
-
-input[type="file"]{display:none}
-
-.upload-box{
-border:2px dashed var(--primary);
-border-radius:12px;
-padding:30px 15px;
-text-align:center;
-cursor:pointer;
-background:var(--page);
-}
-
-.upload-box.dragging{
-background:#B2DFDB;
-border-style:solid;
-}
-
-.preview-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
-}
-
-.preview-card{
-min-width:0;
-border:1px solid var(--border);
-border-radius:10px;
-padding:10px;
-text-align:center;
-}
-
-.preview-card img,
-.preview-card canvas{
-max-width:100%;
-max-height:350px;
-object-fit:contain;
-border-radius:8px;
-}
-
-.preview-empty{
-min-height:150px;
-display:grid;
-place-items:center;
-color:var(--muted);
-}
-
-.info{
-padding:12px;
-border-radius:8px;
-background:var(--page);
-margin-top:12px;
-overflow-wrap:anywhere;
-}
-
+button.selected{outline:3px solid #80CBC4;outline-offset:2px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input[type=range]{width:100%;accent-color:var(--primary)}
+input[type=file]{display:none}
+select{padding:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);width:100%}
+.upload-box{border:2px dashed var(--primary);border-radius:12px;padding:28px 15px;text-align:center;cursor:pointer;background:var(--page)}
+.upload-box.dragging{background:#B2DFDB;border-style:solid}
 .muted{color:var(--muted);font-size:14px}
-
-.status{
-margin-top:12px;
-font-weight:600;
-min-height:24px;
-}
-
-.success{color:#16803D}
-.error{color:#DC2626}
-.warning{color:#B7791F}
-
-.control{
-padding:12px;
-border:1px solid var(--border);
-border-radius:10px;
-margin:12px 0;
-}
-
-.control-header{
-display:flex;
-justify-content:space-between;
-gap:10px;
-}
-
-.control-header span:last-child{
-color:var(--primary);
-font-weight:bold;
-}
-
-.actions{
-display:flex;
-flex-wrap:wrap;
-gap:5px;
-}
-
+.info{padding:12px;border-radius:8px;background:var(--page);margin-top:12px;overflow-wrap:anywhere}
+.status{margin-top:12px;font-weight:600;min-height:24px}
+.success{color:#16803D}.error{color:#DC2626}.warning{color:#B7791F}
+.control{padding:12px;border:1px solid var(--border);border-radius:10px;margin:12px 0}
+.control-header{display:flex;justify-content:space-between;gap:10px}
+.control-header span:last-child{color:var(--primary);font-weight:bold}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+.brush-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.brush-tools>div{min-width:0}
+.canvas-wrap{position:relative;width:100%;max-height:70vh;overflow:auto;background:#e8eeee;border:1px solid var(--border);border-radius:10px;text-align:center;touch-action:pan-y}
+#workCanvas,#maskCanvas{display:block;width:auto;height:auto;max-width:100%;max-height:68vh;margin:auto}
+#maskCanvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:none;cursor:crosshair}
+.preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.preview-card{min-width:0;border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
+.preview-card img{max-width:100%;max-height:350px;object-fit:contain;border-radius:8px}
+.preview-empty{min-height:150px;display:grid;place-items:center;color:var(--muted)}
 [hidden]{display:none!important}
-
-@media(max-width:600px){
-body{padding:7px}
-section{padding:12px}
-h1{font-size:24px}
-.preview-grid{grid-template-columns:1fr}
-button{padding:10px 12px}
-}
+@media(max-width:600px){body{padding:7px}section{padding:12px}h1{font-size:24px}.preview-grid,.brush-tools{grid-template-columns:1fr}button{padding:10px 12px}}
 </style>
 </head>
-
 <body>
-
 <main>
-
 <header>
 <a href="index.html">← EasyTools Home</a>
 <button type="button" id="themeToggle">Dark Mode</button>
 </header>
 
 <h1>✨ Image Enhancer</h1>
-
-<p class="muted">
-ছবির Sharpness, Clarity, Brightness ও Contrast পরিবর্তন করে ছবির মান উন্নত করার চেষ্টা করো।
-</p>
+<p class="muted">ছবির পুরো অংশ অথবা ব্রাশ দিয়ে নির্দিষ্ট জায়গা আলাদাভাবে Enhance করো।</p>
 
 <section>
-
 <h2>১. ছবি Upload</h2>
-
 <label class="upload-box" id="uploadBox">
 <div style="font-size:42px">📁</div>
 <strong>ছবি নির্বাচন করো</strong>
 <p class="muted">অথবা এখানে Drag & Drop করো</p>
-<p class="muted">PNG, JPG, JPEG, WebP, BMP</p>
+<p class="muted">PNG, JPG, JPEG, WebP, BMP · সর্বোচ্চ 30 MB</p>
 <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,image/bmp">
 </label>
-
 <div id="fileInfo" class="info" hidden></div>
-
 </section>
 
 <section>
-
-<h2>২. Image Enhancement</h2>
-
-<div class="control">
-<div class="control-header">
-<label for="sharpness">Sharpen</label>
-<span id="sharpnessValue">0</span>
+<h2>২. Brush দিয়ে নির্দিষ্ট জায়গা ঠিক করো</h2>
+<p class="muted">ছবির ওপর মাউস বা আঙুল টেনে ব্রাশ করো। লাল রঙে Sharpen, নীল রঙে Smooth করা হবে।</p>
+<div class="actions">
+<button type="button" id="sharpenMode" class="selected">🔴 Sharpen Brush</button>
+<button type="button" id="smoothMode" class="alt">🔵 Smooth Brush</button>
+<button type="button" id="eraseMode" class="alt">🧽 Eraser</button>
+<button type="button" id="undoBtn" class="alt" disabled>↶ Undo</button>
+<button type="button" id="redoBtn" class="alt" disabled>↷ Redo</button>
+<button type="button" id="clearBrushBtn" class="alt" disabled>Clear Brush</button>
 </div>
+<div class="brush-tools">
+<div class="control">
+<div class="control-header"><label for="brushSize">Brush Size</label><span id="brushSizeValue">30 px</span></div>
+<input type="range" id="brushSize" min="5" max="150" value="30">
+</div>
+<div class="control">
+<div class="control-header"><label for="brushStrength">Brush Strength</label><span id="brushStrengthValue">60%</span></div>
+<input type="range" id="brushStrength" min="10" max="100" value="60">
+</div>
+</div>
+<div class="canvas-wrap" id="canvasWrap">
+<canvas id="workCanvas" hidden></canvas>
+<canvas id="maskCanvas" hidden></canvas>
+<div id="canvasPlaceholder" class="preview-empty">আগে একটি ছবি Upload করো</div>
+</div>
+<p class="muted">নোট: Brush কাজ করার সময় রঙিন দাগ শুধু কোন জায়গায় এডিট হবে তা দেখায়। Enhance চাপলে আসল পরিবর্তন তৈরি হবে।</p>
+</section>
+
+<section>
+<h2>৩. পুরো ছবির Enhancement</h2>
+<div class="control">
+<div class="control-header"><label for="sharpness">Global Sharpen</label><span id="sharpnessValue">0</span></div>
 <input type="range" id="sharpness" min="0" max="100" value="0">
-<p class="muted">ছবির কিনারা ও ডিটেইল আরও স্পষ্ট করার চেষ্টা করে।</p>
 </div>
-
 <div class="control">
-<div class="control-header">
-<label for="clarity">Clarity</label>
-<span id="clarityValue">100%</span>
-</div>
+<div class="control-header"><label for="clarity">Clarity</label><span id="clarityValue">100%</span></div>
 <input type="range" id="clarity" min="50" max="200" value="100">
-<p class="muted">ছবির Contrast ও দৃশ্যমান স্পষ্টতা পরিবর্তন করে।</p>
 </div>
-
 <div class="control">
-<div class="control-header">
-<label for="denoise">Denoise</label>
-<span id="denoiseValue">0</span>
-</div>
+<div class="control-header"><label for="denoise">Denoise</label><span id="denoiseValue">0</span></div>
 <input type="range" id="denoise" min="0" max="5" value="0">
 <p class="muted">হালকা Blur Filter ব্যবহার করে দানাদার ভাব কমানোর চেষ্টা করে। বেশি দিলে ডিটেইল নরম হতে পারে।</p>
 </div>
-
 <div class="control">
-<div class="control-header">
-<label for="brightness">Brightness</label>
-<span id="brightnessValue">100%</span>
-</div>
+<div class="control-header"><label for="brightness">Brightness</label><span id="brightnessValue">100%</span></div>
 <input type="range" id="brightness" min="50" max="150" value="100">
 </div>
-
 <div class="control">
-<div class="control-header">
-<label for="contrast">Contrast</label>
-<span id="contrastValue">100%</span>
-</div>
+<div class="control-header"><label for="contrast">Contrast</label><span id="contrastValue">100%</span></div>
 <input type="range" id="contrast" min="50" max="200" value="100">
 </div>
-
 <div class="control">
-<div class="control-header">
-<label for="saturation">Saturation</label>
-<span id="saturationValue">100%</span>
-</div>
+<div class="control-header"><label for="saturation">Saturation</label><span id="saturationValue">100%</span></div>
 <input type="range" id="saturation" min="0" max="200" value="100">
 </div>
-
 <div class="actions">
 <button type="button" id="enhanceBtn" disabled>✨ Enhance Image</button>
 <button type="button" id="resetBtn" class="alt">Reset Settings</button>
 </div>
-
 <div id="status" class="status"></div>
-
 </section>
 
 <section>
-
-<h2>৩. Before & After Preview</h2>
-
+<h2>৪. Before & After Preview</h2>
 <div class="preview-grid">
-
-<div class="preview-card">
-<h3>Original Image</h3>
-<div id="originalPreview" class="preview-empty">
-No image selected
+<div class="preview-card"><h3>Original Image</h3><div id="originalPreview" class="preview-empty">No image selected</div></div>
+<div class="preview-card"><h3>Enhanced Image</h3><div id="enhancedPreview" class="preview-empty">Not enhanced yet</div></div>
 </div>
-</div>
-
-<div class="preview-card">
-<h3>Enhanced Image</h3>
-<div id="enhancedPreview" class="preview-empty">
-Not enhanced yet
-</div>
-</div>
-
-</div>
-
 <div id="resultInfo" class="info" hidden></div>
-
-<button type="button" id="downloadBtn" disabled>
-⬇ Download Enhanced Image
-</button>
-
+<button type="button" id="downloadBtn" disabled>⬇ Download Enhanced Image</button>
 </section>
-
 </main>
 
 <script>
 "use strict";
 
-const imageInput=document.getElementById("imageInput");
-const uploadBox=document.getElementById("uploadBox");
+const $=id=>document.getElementById(id);
+const imageInput=$("imageInput"),uploadBox=$("uploadBox");
+const workCanvas=$("workCanvas"),maskCanvas=$("maskCanvas");
+const workCtx=workCanvas.getContext("2d");
+const maskCtx=maskCanvas.getContext("2d");
+const controls=["sharpness","clarity","denoise","brightness","contrast","saturation"];
+let originalImage=null,originalURL=null,enhancedURL=null,enhancedBlob=null;
+let brushMode="sharpen",drawing=false,lastPoint=null;
+let undoStack=[],redoStack=[];
+const MAX_HISTORY=8;
 
-const sharpness=document.getElementById("sharpness");
-const clarity=document.getElementById("clarity");
-const denoise=document.getElementById("denoise");
-const brightness=document.getElementById("brightness");
-const contrast=document.getElementById("contrast");
-const saturation=document.getElementById("saturation");
+function showStatus(message,type=""){$("status").textContent=message;$("status").className="status "+type}
+function formatBytes(bytes){if(bytes<1024)return bytes+" B";if(bytes<1048576)return(bytes/1024).toFixed(2)+" KB";return(bytes/1048576).toFixed(2)+" MB"}
+function applyTheme(){const dark=localStorage.getItem("theme")==="dark";document.body.classList.toggle("dark",dark);$("themeToggle").textContent=dark?"Light Mode":"Dark Mode"}
+applyTheme();
+$("themeToggle").addEventListener("click",()=>{const dark=!document.body.classList.contains("dark");localStorage.setItem("theme",dark?"dark":"light");applyTheme()});
 
-const enhanceBtn=document.getElementById("enhanceBtn");
-const resetBtn=document.getElementById("resetBtn");
-const downloadBtn=document.getElementById("downloadBtn");
-
-const originalPreview=document.getElementById("originalPreview");
-const enhancedPreview=document.getElementById("enhancedPreview");
-
-const fileInfo=document.getElementById("fileInfo");
-const resultInfo=document.getElementById("resultInfo");
-const statusBox=document.getElementById("status");
-const themeToggle=document.getElementById("themeToggle");
-
-let originalImage=null;
-let originalURL=null;
-let enhancedURL=null;
-let enhancedBlob=null;
-let renderVersion=0;
-
-const controls=[
-{input:sharpness,output:"sharpnessValue",suffix:""},
-{input:clarity,output:"clarityValue",suffix:"%"},
-{input:denoise,output:"denoiseValue",suffix:""},
-{input:brightness,output:"brightnessValue",suffix:"%"},
-{input:contrast,output:"contrastValue",suffix:"%"},
-{input:saturation,output:"saturationValue",suffix:"%"}
-];
-
-function applyTheme(){
-const dark=localStorage.getItem("theme")==="dark";
-document.body.classList.toggle("dark",dark);
-themeToggle.textContent=dark?"Light Mode":"Dark Mode";
+function clearResult(){
+ if(enhancedURL)URL.revokeObjectURL(enhancedURL);
+ enhancedURL=null;enhancedBlob=null;
+ $("enhancedPreview").textContent="Not enhanced yet";
+ $("enhancedPreview").className="preview-empty";
+ $("resultInfo").hidden=true;$("downloadBtn").disabled=true;
 }
-
-applyTheme();
-
-themeToggle.addEventListener("click",function(){
-const dark=!document.body.classList.contains("dark");
-localStorage.setItem("theme",dark?"dark":"light");
-applyTheme();
+function updateHistoryButtons(){
+ $("undoBtn").disabled=undoStack.length===0;
+ $("redoBtn").disabled=redoStack.length===0;
+ $("clearBrushBtn").disabled=!originalImage;
+}
+function saveHistory(){
+ try{
+  undoStack.push(maskCtx.getImageData(0,0,maskCanvas.width,maskCanvas.height));
+  if(undoStack.length>MAX_HISTORY)undoStack.shift();
+  redoStack=[];
+  updateHistoryButtons();
+ }catch(e){showStatus("Undo History তৈরি করা যায়নি।","error")}
+}
+function restoreMask(data){
+ maskCtx.putImageData(data,0,0);
+ clearResult();updateHistoryButtons();
+}
+function undo(){
+ if(!undoStack.length)return;
+ redoStack.push(maskCtx.getImageData(0,0,maskCanvas.width,maskCanvas.height));
+ restoreMask(undoStack.pop());
+}
+function redo(){
+ if(!redoStack.length)return;
+ undoStack.push(maskCtx.getImageData(0,0,maskCanvas.width,maskCanvas.height));
+ restoreMask(redoStack.pop());
+}
+$("undoBtn").addEventListener("click",undo);
+$("redoBtn").addEventListener("click",redo);
+$("clearBrushBtn").addEventListener("click",()=>{
+ if(!originalImage)return;
+ saveHistory();maskCtx.clearRect(0,0,maskCanvas.width,maskCanvas.height);
+ clearResult();updateHistoryButtons();showStatus("সব Brush Mark মুছে ফেলা হয়েছে।","success");
 });
 
-function showStatus(message,type=""){
-statusBox.textContent=message;
-statusBox.className="status "+type;
+function setBrushMode(mode){
+ brushMode=mode;
+ $("sharpenMode").classList.toggle("selected",mode==="sharpen");
+ $("smoothMode").classList.toggle("selected",mode==="smooth");
+ $("eraseMode").classList.toggle("selected",mode==="erase");
+ $("sharpenMode").classList.toggle("alt",mode!=="sharpen");
+ $("smoothMode").classList.toggle("alt",mode!=="smooth");
+ $("eraseMode").classList.toggle("alt",mode!=="erase");
 }
-
-function formatBytes(bytes){
-if(bytes<1024)return bytes+" B";
-if(bytes<1024*1024)return(bytes/1024).toFixed(2)+" KB";
-return(bytes/(1024*1024)).toFixed(2)+" MB";
-}
-
-function clearEnhanced(){
-renderVersion++;
-
-if(enhancedURL){
-URL.revokeObjectURL(enhancedURL);
-}
-
-enhancedURL=null;
-enhancedBlob=null;
-
-enhancedPreview.textContent="Not enhanced yet";
-enhancedPreview.className="preview-empty";
-
-resultInfo.hidden=true;
-downloadBtn.disabled=true;
-}
-
-function updateValues(){
-controls.forEach(function(item){
-item.outputElement=document.getElementById(item.output);
-item.outputElement.textContent=item.input.value+item.suffix;
-});
-}
+$("sharpenMode").addEventListener("click",()=>setBrushMode("sharpen"));
+$("smoothMode").addEventListener("click",()=>setBrushMode("smooth"));
+$("eraseMode").addEventListener("click",()=>setBrushMode("erase"));
+$("brushSize").addEventListener("input",()=>{$("brushSizeValue").textContent=$("brushSize").value+" px"});
+$("brushStrength").addEventListener("input",()=>{$("brushStrengthValue").textContent=$("brushStrength").value+"%"});
 
 function loadImage(file){
-
-if(!file)return;
-
-const allowed=[
-"image/jpeg",
-"image/png",
-"image/webp",
-"image/bmp"
-];
-
-if(!allowed.includes(file.type)){
-showStatus("সঠিক Image ফাইল নির্বাচন করো।","error");
-return;
+ if(!file)return;
+ if(!["image/jpeg","image/png","image/webp","image/bmp"].includes(file.type)){showStatus("সঠিক Image ফাইল নির্বাচন করো।","error");return}
+ if(file.size>30*1024*1024){showStatus("ছবির Size 30 MB-এর বেশি হতে পারবে না।","error");return}
+ const tempURL=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{
+  if(img.naturalWidth*img.naturalHeight>12000000){URL.revokeObjectURL(tempURL);showStatus("ছবিটি অনেক বড়। সর্বোচ্চ 12 Megapixel ছবি ব্যবহার করো।","error");return}
+  if(originalURL)URL.revokeObjectURL(originalURL);
+  originalURL=tempURL;originalImage=img;clearResult();
+  $("originalPreview").replaceChildren();
+  const preview=document.createElement("img");preview.src=originalURL;preview.alt="Original image";
+  $("originalPreview").className="";$("originalPreview").appendChild(preview);
+  $("fileInfo").hidden=false;
+  $("fileInfo").textContent="File: "+file.name+" | Dimensions: "+img.naturalWidth+" × "+img.naturalHeight+" px | Size: "+formatBytes(file.size);
+  workCanvas.width=maskCanvas.width=img.naturalWidth;
+  workCanvas.height=maskCanvas.height=img.naturalHeight;
+  workCtx.clearRect(0,0,workCanvas.width,workCanvas.height);
+  workCtx.drawImage(img,0,0);
+  maskCtx.clearRect(0,0,maskCanvas.width,maskCanvas.height);
+  workCanvas.hidden=false;maskCanvas.hidden=false;$("canvasPlaceholder").hidden=true;
+  undoStack=[];redoStack=[];updateHistoryButtons();
+  $("enhanceBtn").disabled=false;
+  showStatus("ছবি Upload হয়েছে। এবার ছবির নির্দিষ্ট জায়গায় Brush করো।","success");
+ };
+ img.onerror=()=>{URL.revokeObjectURL(tempURL);showStatus("ছবিটি Load করা যায়নি।","error")};
+ img.src=tempURL;
 }
+imageInput.addEventListener("change",()=>{if(imageInput.files[0])loadImage(imageInput.files[0]);imageInput.value=""});
+uploadBox.addEventListener("dragover",e=>{e.preventDefault();uploadBox.classList.add("dragging")});
+uploadBox.addEventListener("dragleave",()=>uploadBox.classList.remove("dragging"));
+uploadBox.addEventListener("drop",e=>{e.preventDefault();uploadBox.classList.remove("dragging");if(e.dataTransfer.files[0])loadImage(e.dataTransfer.files[0])});
 
-if(file.size>30*1024*1024){
-showStatus("ছবির Size 30 MB-এর বেশি হতে পারবে না।","error");
-return;
+function getPoint(e){
+ const r=maskCanvas.getBoundingClientRect();
+ return {x:(e.clientX-r.left)*(maskCanvas.width/r.width),y:(e.clientY-r.top)*(maskCanvas.height/r.height)};
 }
-
-const tempURL=URL.createObjectURL(file);
-const img=new Image();
-
-img.onload=function(){
-
-if(img.naturalWidth*img.naturalHeight>20000000){
-URL.revokeObjectURL(tempURL);
-showStatus("ছবিটি অনেক বড়। সর্বোচ্চ 20 Megapixel ছবি ব্যবহার করো।","error");
-return;
+function paintSegment(a,b){
+ const scale=maskCanvas.width/maskCanvas.getBoundingClientRect().width;
+ const radius=(Number($("brushSize").value)*scale)/2;
+ maskCtx.lineCap="round";maskCtx.lineJoin="round";maskCtx.lineWidth=Math.max(1,radius*2);
+ if(brushMode==="erase"){
+  maskCtx.globalCompositeOperation="destination-out";
+  maskCtx.strokeStyle="rgba(0,0,0,1)";
+ }else{
+  maskCtx.globalCompositeOperation="source-over";
+  const alpha=Number($("brushStrength").value)/100;
+  maskCtx.strokeStyle=brushMode==="sharpen"?"rgba(255,0,0,"+alpha+")":"rgba(0,120,255,"+alpha+")";
+ }
+ maskCtx.beginPath();maskCtx.moveTo(a.x,a.y);maskCtx.lineTo(b.x,b.y);maskCtx.stroke();
+ maskCtx.globalCompositeOperation="source-over";
 }
+maskCanvas.addEventListener("pointerdown",e=>{
+ if(!originalImage)return;
+ e.preventDefault();saveHistory();drawing=true;lastPoint=getPoint(e);
+ paintSegment(lastPoint,{x:lastPoint.x+0.01,y:lastPoint.y+0.01});
+ maskCanvas.setPointerCapture(e.pointerId);clearResult();
+});
+maskCanvas.addEventListener("pointermove",e=>{
+ if(!drawing)return;e.preventDefault();
+ const p=getPoint(e);paintSegment(lastPoint,p);lastPoint=p;
+});
+function stopDrawing(){if(drawing){drawing=false;lastPoint=null;updateHistoryButtons();showStatus("Brush edit করা হয়েছে। ফলাফল দেখতে Enhance Image চাপো।","success")}}
+maskCanvas.addEventListener("pointerup",stopDrawing);
+maskCanvas.addEventListener("pointercancel",stopDrawing);
+maskCanvas.addEventListener("lostpointercapture",stopDrawing);
 
-if(originalURL)URL.revokeObjectURL(originalURL);
-
-clearEnhanced();
-
-originalURL=tempURL;
-originalImage=img;
-
-originalPreview.replaceChildren();
-
-const preview=document.createElement("img");
-preview.src=originalURL;
-preview.alt="Original image";
-
-originalPreview.className="";
-originalPreview.appendChild(preview);
-
-fileInfo.hidden=false;
-
-fileInfo.textContent=
-"File: "+file.name+
-" | Dimensions: "+img.naturalWidth+" × "+img.naturalHeight+
-" px | Size: "+formatBytes(file.size);
-
-enhanceBtn.disabled=false;
-imageInput.value="";
-
-showStatus("ছবি Upload সফল হয়েছে।","success");
-};
-
-img.onerror=function(){
-URL.revokeObjectURL(tempURL);
-showStatus("ছবিটি Load করা যায়নি।","error");
-};
-
-img.src=tempURL;
+function updateValues(){
+ controls.forEach(id=>$(id+"Value").textContent=$(id).value+(["clarity","brightness","contrast","saturation"].includes(id)?"%":""));
 }
-
-imageInput.addEventListener("change",function(){
-if(imageInput.files[0]){
-loadImage(imageInput.files[0]);
-}
-});
-
-uploadBox.addEventListener("dragover",function(event){
-event.preventDefault();
-uploadBox.classList.add("dragging");
-});
-
-uploadBox.addEventListener("dragleave",function(){
-uploadBox.classList.remove("dragging");
-});
-
-uploadBox.addEventListener("drop",function(event){
-event.preventDefault();
-uploadBox.classList.remove("dragging");
-
-const file=event.dataTransfer.files[0];
-
-if(file)loadImage(file);
-});
-
-controls.forEach(function(item){
-
-item.outputElement=document.getElementById(item.output);
-
-item.input.addEventListener("input",function(){
-
-updateValues();
-
-clearEnhanced();
-
-if(originalImage){
-showStatus("Settings পরিবর্তন হয়েছে। আবার Enhance করো।");
-}
-
-});
-
-});
+controls.forEach(id=>$(id).addEventListener("input",()=>{updateValues();clearResult()}));
 
 function sharpenImage(imageData,amount){
-
-if(amount<=0)return imageData;
-
-const width=imageData.width;
-const height=imageData.height;
-const source=imageData.data;
-const output=new Uint8ClampedArray(source);
-
-const strength=amount/100;
-
-const kernel=[
-0,-1,0,
--1,5,-1,
-0,-1,0
-];
-
-for(let y=1;y<height-1;y++){
-
-for(let x=1;x<width-1;x++){
-
-const index=(y*width+x)*4;
-
-for(let channel=0;channel<3;channel++){
-
-let sum=0;
-let position=0;
-
-for(let ky=-1;ky<=1;ky++){
-
-for(let kx=-1;kx<=1;kx++){
-
-const neighbor=
-((y+ky)*width+(x+kx))*4+channel;
-
-sum+=source[neighbor]*kernel[position];
-position++;
-
+ if(amount<=0)return imageData;
+ const w=imageData.width,h=imageData.height,src=imageData.data,out=new Uint8ClampedArray(src),strength=amount/100;
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+  const i=(y*w+x)*4;
+  for(let c=0;c<3;c++){
+   const center=src[i+c];
+   const sum=5*center-src[((y-1)*w+x)*4+c]-src[((y+1)*w+x)*4+c]-src[(y*w+x-1)*4+c]-src[(y*w+x+1)*4+c];
+   out[i+c]=center+(sum-center)*strength;
+  }
+ }
+ return new ImageData(out,w,h);
 }
-
-}
-
-const original=source[index+channel];
-
-const sharpened=
-original+(sum-original)*strength;
-
-output[index+channel]=sharpened;
-
-}
-
-output[index+3]=source[index+3];
-
-}
-
-}
-
-return new ImageData(output,width,height);
+function applyBrush(imageData){
+ const w=imageData.width,h=imageData.height,src=imageData.data,mask=maskCtx.getImageData(0,0,w,h).data;
+ const out=new Uint8ClampedArray(src);
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+  const i=(y*w+x)*4,mi=i,alpha=mask[mi+3]/255;
+  if(alpha<=0.001)continue;
+  const isSharp=mask[mi]>mask[mi+2];
+  for(let c=0;c<3;c++){
+   const original=src[i+c];let changed=original;
+   if(isSharp){
+    const sum=5*original-src[((y-1)*w+x)*4+c]-src[((y+1)*w+x)*4+c]-src[(y*w+x-1)*4+c]-src[(y*w+x+1)*4+c];
+    changed=original+(sum-original);
+   }else{
+    changed=(src[((y-1)*w+x)*4+c]+src[((y+1)*w+x)*4+c]+src[(y*w+x-1)*4+c]+src[(y*w+x+1)*4+c]+original)/5;
+   }
+   out[i+c]=original+(changed-original)*alpha;
+  }
+ }
+ return new ImageData(out,w,h);
 }
 
 function renderEnhanced(){
-
-if(!originalImage)return;
-
-clearEnhanced();
-
-const version=renderVersion;
-
-enhanceBtn.disabled=true;
-
-showStatus("ছবি Enhance হচ্ছে...");
-
-try{
-
-const width=originalImage.naturalWidth;
-const height=originalImage.naturalHeight;
-
-const canvas=document.createElement("canvas");
-
-canvas.width=width;
-canvas.height=height;
-
-const ctx=canvas.getContext("2d");
-
-if(!ctx){
-throw new Error("Canvas unavailable");
+ if(!originalImage)return;
+ clearResult();$("enhanceBtn").disabled=true;showStatus("ছবি Enhance হচ্ছে...");
+ setTimeout(()=>{
+  try{
+   const w=originalImage.naturalWidth,h=originalImage.naturalHeight;
+   const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+   const ctx=canvas.getContext("2d",{willReadFrequently:true});
+   if(!ctx)throw new Error("Canvas unavailable");
+   const blur=Number($("denoise").value)*0.2;
+   ctx.filter="brightness("+$("brightness").value+"%) contrast("+$("clarity").value+"%) contrast("+$("contrast").value+"%) saturate("+$("saturation").value+"%) blur("+blur+"px)";
+   ctx.drawImage(originalImage,0,0,w,h);ctx.filter="none";
+   let data=ctx.getImageData(0,0,w,h);
+   data=sharpenImage(data,Number($("sharpness").value));
+   data=applyBrush(data);
+   ctx.putImageData(data,0,0);
+   canvas.toBlob(blob=>{
+    $("enhanceBtn").disabled=false;
+    if(!blob){showStatus("Enhanced Image তৈরি করা যায়নি।","error");return}
+    enhancedBlob=blob;enhancedURL=URL.createObjectURL(blob);
+    const img=document.createElement("img");img.src=enhancedURL;img.alt="Enhanced image preview";
+    $("enhancedPreview").replaceChildren(img);$("enhancedPreview").className="";
+    $("resultInfo").hidden=false;
+    $("resultInfo").textContent="Dimensions: "+w+" × "+h+" px | Output Size: "+formatBytes(blob.size);
+    $("downloadBtn").disabled=false;showStatus("ছবি সফলভাবে Enhance হয়েছে!","success");
+   },"image/png");
+  }catch(err){$("enhanceBtn").disabled=false;showStatus("Enhancement করা যায়নি। অন্য ছবি চেষ্টা করো।","error");console.error(err)}
+ },20);
 }
+$("enhanceBtn").addEventListener("click",renderEnhanced);
 
-const blurAmount=Number(denoise.value)*0.2;
-
-ctx.filter=
-"brightness("+brightness.value+"%) "+
-"contrast("+clarity.value+"%) "+
-"contrast("+contrast.value+"%) "+
-"saturate("+saturation.value+"%) "+
-"blur("+blurAmount+"px)";
-
-ctx.drawImage(originalImage,0,0,width,height);
-
-ctx.filter="none";
-
-let imageData=ctx.getImageData(0,0,width,height);
-
-if(Number(sharpness.value)>0){
-imageData=sharpenImage(imageData,Number(sharpness.value));
-}
-
-ctx.putImageData(imageData,0,0);
-
-canvas.toBlob(function(blob){
-
-if(version!==renderVersion)return;
-
-enhanceBtn.disabled=false;
-
-if(!blob){
-showStatus("Enhanced Image তৈরি করা যায়নি।","error");
-return;
-}
-
-enhancedBlob=blob;
-enhancedURL=URL.createObjectURL(blob);
-
-const preview=document.createElement("img");
-
-preview.src=enhancedURL;
-preview.alt="Enhanced image preview";
-
-enhancedPreview.replaceChildren(preview);
-enhancedPreview.className="";
-
-resultInfo.hidden=false;
-
-resultInfo.textContent=
-"Dimensions: "+width+" × "+height+
-" px | Output Size: "+formatBytes(blob.size);
-
-downloadBtn.disabled=false;
-
-showStatus(
-"ছবি সফলভাবে Enhance হয়েছে!",
-"success"
-);
-
-},"image/png");
-
-}catch(error){
-
-enhanceBtn.disabled=false;
-
-showStatus(
-"Enhancement করা যায়নি। অন্য ছবি চেষ্টা করো।",
-"error"
-);
-
-console.error(error);
-
-}
-
-}
-
-enhanceBtn.addEventListener("click",renderEnhanced);
-
-resetBtn.addEventListener("click",function(){
-
-clearEnhanced();
-
-sharpness.value=0;
-clarity.value=100;
-denoise.value=0;
-brightness.value=100;
-contrast.value=100;
-saturation.value=100;
-
-updateValues();
-
-if(originalImage){
-showStatus("সব Settings Reset হয়েছে।","success");
-}else{
-showStatus("Settings Reset হয়েছে।");
-}
-
+$("resetBtn").addEventListener("click",()=>{
+ controls.forEach(id=>$(id).value=({sharpness:0,clarity:100,denoise:0,brightness:100,contrast:100,saturation:100})[id]);
+ $("brushSize").value=30;$("brushStrength").value=60;
+ updateValues();$("brushSizeValue").textContent="30 px";$("brushStrengthValue").textContent="60%";
+ if(originalImage){maskCtx.clearRect(0,0,maskCanvas.width,maskCanvas.height);undoStack=[];redoStack=[];updateHistoryButtons()}
+ clearResult();showStatus("সব Settings ও Brush Reset হয়েছে।","success");
 });
-
-downloadBtn.addEventListener("click",function(){
-
-if(!enhancedBlob||!enhancedURL){
-showStatus("প্রথমে ছবিটি Enhance করো।","error");
-return;
-}
-
-const link=document.createElement("a");
-
-link.href=enhancedURL;
-link.download="EasyTools-Enhanced-Image.png";
-
-document.body.appendChild(link);
-link.click();
-link.remove();
-
-showStatus("Download শুরু হয়েছে।","success");
-
+$("downloadBtn").addEventListener("click",()=>{
+ if(!enhancedBlob||!enhancedURL){showStatus("প্রথমে ছবিটি Enhance করো।","error");return}
+ const a=document.createElement("a");a.href=enhancedURL;a.download="EasyTools-Enhanced-Image.png";
+ document.body.appendChild(a);a.click();a.remove();showStatus("Download শুরু হয়েছে।","success");
 });
-
-updateValues();
-
-enhanceBtn.disabled=true;
-downloadBtn.disabled=true;
-
+updateValues();$("enhanceBtn").disabled=true;$("downloadBtn").disabled=true;updateHistoryButtons();
 </script>
-
 </body>
 </html>
