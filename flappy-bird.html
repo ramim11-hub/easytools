@@ -4,65 +4,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#087f5b">
+<meta name="theme-color" content="#087f5b" id="themeColor">
 <title>Flappy Bird Tournament | EasyTools</title>
 
 <style>
 *{box-sizing:border-box}
+
+:root{
+ --bg:#eef7f4;
+ --card:#ffffff;
+ --text:#18332c;
+ --muted:#687a72;
+ --border:#dce7e2;
+ --input:#ffffff;
+ --stat:#e9f6f0;
+ --table-head:#e9f6f0;
+ --header:#087f5b;
+ --shadow:#00000012;
+ --line:#e5e5e5;
+ --message:#087f5b;
+}
+
+body.dark{
+ --bg:#101b18;
+ --card:#1b2924;
+ --text:#e5f3ec;
+ --muted:#a2b5aa;
+ --border:#34483e;
+ --input:#26372f;
+ --stat:#263b31;
+ --table-head:#263b31;
+ --header:#064e3b;
+ --shadow:#00000040;
+ --line:#34483e;
+ --message:#65d6a7;
+}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#eef7f4;
- color:#18332c;
+ background:var(--bg);
+ color:var(--text);
+ transition:background .25s,color .25s;
 }
+
 header{
- background:#087f5b;
+ background:var(--header);
  color:white;
- padding:17px;
+ padding:15px;
  text-align:center;
+ position:relative;
 }
+
 header h2{margin:0}
+
+header p{margin:7px 0 0}
+
+.theme-btn{
+ position:absolute;
+ right:12px;
+ top:15px;
+ background:#ffffff20;
+ color:white;
+ border:1px solid #ffffff55;
+ border-radius:50px;
+ padding:9px 12px;
+ font-size:17px;
+}
+
 .container{
  max-width:850px;
  margin:auto;
  padding:15px;
 }
+
 .card{
- background:white;
+ background:var(--card);
  border-radius:14px;
  padding:16px;
  margin-bottom:15px;
- box-shadow:0 3px 12px #00000012;
+ box-shadow:0 3px 12px var(--shadow);
+ transition:background .25s;
 }
+
 h3{margin-top:0}
-input,select,button{
+
+input,select{
  padding:11px;
  border-radius:8px;
- border:1px solid #ccd8d3;
+ border:1px solid var(--border);
  font-size:15px;
+ background:var(--input);
+ color:var(--text);
 }
-input{width:100%;margin-bottom:9px}
+
+input{
+ width:100%;
+ margin-bottom:9px;
+}
+
 button{
+ padding:11px;
+ border-radius:8px;
  border:0;
  background:#087f5b;
  color:white;
  font-weight:bold;
+ font-size:15px;
  cursor:pointer;
  margin:3px;
 }
+
 button:disabled{opacity:.45;cursor:not-allowed}
+
 .secondary{background:#536b63}
 .danger{background:#d94848}
 .gold{background:#e5a400;color:#222}
+
 .player-row{
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:8px;
- border-bottom:1px solid #eee;
+ border-bottom:1px solid var(--line);
  padding:9px 0;
 }
+
 .player-row span{overflow-wrap:anywhere}
+
 #gameCanvas{
  display:block;
  width:100%;
@@ -74,52 +143,86 @@ button:disabled{opacity:.45;cursor:not-allowed}
  background:#83d9f4;
  touch-action:manipulation;
 }
+
 .game-info{
  display:grid;
  grid-template-columns:repeat(3,1fr);
  gap:8px;
  text-align:center;
 }
+
 .stat{
- background:#e9f6f0;
+ background:var(--stat);
  border-radius:9px;
  padding:10px 4px;
+ color:var(--text);
 }
-.stat strong{display:block;font-size:20px}
+
+.stat strong{
+ display:block;
+ font-size:20px;
+}
+
 .controls{text-align:center}
 .controls button{min-width:105px}
+
 #message{
  text-align:center;
  font-weight:bold;
  min-height:25px;
- color:#087f5b;
+ color:var(--message);
 }
+
 .hidden{display:none!important}
+
 table{
  width:100%;
  border-collapse:collapse;
  font-size:14px;
+ color:var(--text);
 }
+
 th,td{
- border-bottom:1px solid #e5e5e5;
+ border-bottom:1px solid var(--line);
  padding:9px 5px;
  text-align:center;
 }
-th{background:#e9f6f0}
+
+th{background:var(--table-head)}
+
 .winner{
  background:#fff4c2;
  border:2px solid #e5a400;
+ color:#333;
  text-align:center;
  padding:16px;
  border-radius:12px;
 }
-.small{font-size:13px;color:#687a72}
+
+.small{
+ font-size:13px;
+ color:var(--muted);
+}
+
+hr{
+ border:0;
+ border-top:1px solid var(--line);
+ margin:18px 0;
+}
+
 @media(max-width:480px){
  .container{padding:9px}
  .card{padding:12px}
  .game-info{gap:4px}
  .stat{font-size:12px}
  .stat strong{font-size:17px}
+ header h2{font-size:21px}
+ header p{font-size:13px}
+ .theme-btn{
+  top:10px;
+  right:8px;
+  padding:7px 9px;
+ }
 }
 </style>
 </head>
@@ -127,13 +230,13 @@ th{background:#e9f6f0}
 <body>
 
 <header>
+ <button class="theme-btn" id="themeToggle" title="Change Theme">🌙</button>
  <h2>🐦 Flappy Bird</h2>
  <p>EasyTools Multiplayer Tournament</p>
 </header>
 
 <div class="container">
 
-<!-- PLAYER SETUP -->
 <section class="card" id="setupSection">
  <h3>👥 Add Players</h3>
  <p class="small">প্রত্যেক Player-এর নাম লিখে Add Player চাপো।</p>
@@ -154,14 +257,15 @@ th{background:#e9f6f0}
   <option value="hard">Hard</option>
  </select>
 
- <p class="small">প্রত্যেক Player ১০টি Round খেলবে। একজনের সব Round শেষ হলে পরের Player শুরু করবে।</p>
+ <p class="small">
+ প্রত্যেক Player ১০টি Round খেলবে। একজনের সব Round শেষ হলে পরের Player শুরু করবে।
+ </p>
 
  <button id="startTournament" style="width:100%">
  Start Tournament 🏆
  </button>
 </section>
 
-<!-- GAME -->
 <section class="card hidden" id="gameSection">
 
  <div class="game-info">
@@ -214,14 +318,12 @@ th{background:#e9f6f0}
 
 </section>
 
-<!-- PLAYER RESULTS -->
 <section class="card hidden" id="resultsSection">
  <h3>📊 Player Round Results</h3>
  <div id="roundResults"></div>
  <div id="playerSummary"></div>
 </section>
 
-<!-- FINAL -->
 <section class="card hidden" id="finalSection">
  <h2 style="text-align:center">🏆 Tournament Results</h2>
  <div id="winnerBox"></div>
@@ -242,6 +344,44 @@ const $ = id => document.getElementById(id);
 const canvas = $("gameCanvas");
 const ctx = canvas.getContext("2d");
 
+// THEME SYSTEM
+function applyTheme(theme){
+ const isDark=theme==="dark";
+
+ document.body.classList.toggle("dark",isDark);
+
+ $("themeToggle").textContent=isDark?"☀️":"🌙";
+
+ $("themeToggle").title=isDark?"Switch to Light Mode":"Switch to Dark Mode";
+
+ $("themeColor").setAttribute(
+  "content",isDark?"#064e3b":"#087f5b"
+ );
+
+ try{
+  localStorage.setItem("easytools-flappy-theme",theme);
+ }catch(error){
+  console.warn("Theme could not be saved.");
+ }
+}
+
+function loadTheme(){
+ let saved="light";
+
+ try{
+  saved=localStorage.getItem("easytools-flappy-theme")||"light";
+ }catch(error){}
+
+ applyTheme(saved);
+}
+
+$("themeToggle").addEventListener("click",()=>{
+ const next=document.body.classList.contains("dark")?"light":"dark";
+ applyTheme(next);
+});
+
+loadTheme();
+
 let players = [];
 let playerIndex = 0;
 let roundIndex = 0;
@@ -252,7 +392,6 @@ let bestScore = 0;
 
 let bird = {x:85,y:240,vy:0,r:13};
 let pipes = [];
-let particles = [];
 
 let running = false;
 let paused = false;
@@ -315,6 +454,7 @@ function renderPlayers(){
   const btn=document.createElement("button");
   btn.className="danger";
   btn.textContent="Remove";
+
   btn.onclick=()=>{
    players.splice(i,1);
    renderPlayers();
@@ -340,6 +480,7 @@ function startTournament(){
 
  playerIndex=0;
  roundIndex=0;
+ bestScore=0;
 
  $("setupSection").classList.add("hidden");
  $("finalSection").classList.add("hidden");
@@ -381,7 +522,6 @@ function startRound(){
 
  bird={x:85,y:240,vy:0,r:13};
  pipes=[];
- particles=[];
  frame=0;
 
  running=false;
@@ -473,16 +613,10 @@ function collectCoin(pipe){
  pipe.coinTaken=true;
 
  const value=pipe.coinValue;
+
  currentCoins++;
  currentBonus+=value;
  currentScore+=value;
-
- particles.push({
-  x=pipe.x+30,
-  y=pipe.top+gapSize/2,
-  life:30,
-  value
- });
 
  $("coins").textContent=currentCoins;
  $("bonus").textContent=currentBonus;
@@ -611,6 +745,9 @@ function newTournament(){
  players=[];
  playerIndex=0;
  roundIndex=0;
+ bestScore=0;
+
+ cancelAnimationFrame(raf);
 
  $("playerList").innerHTML="";
  $("finalSection").classList.add("hidden");
@@ -635,8 +772,8 @@ function drawBackground(){
  ctx.fillStyle=gradient;
  ctx.fillRect(0,0,360,GROUND);
 
- // Clouds
  ctx.fillStyle="#ffffffaa";
+
  for(let i=0;i<3;i++){
   let x=((i*145-frame*0.3)%430+430)%430-40;
   circle(x,75+i*55,18,"#ffffffaa");
@@ -831,7 +968,7 @@ $("startGameBtn").addEventListener("click",startGame);
 $("pauseBtn").addEventListener("click",togglePause);
 $("restartBtn").addEventListener("click",restartRound);
 $("nextRoundBtn").addEventListener("click",nextRound);
-$("newTournamentBtn").addEventListener("click",newTournament);
+$("newTournamentBtn").addEventtabListener("click",newTournament);
 
 canvas.addEventListener("pointerdown",e=>{
  e.preventDefault();
