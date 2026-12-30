@@ -289,16 +289,33 @@ select {
     font-weight:bold;
     letter-spacing:2px;
 }
-.play-again-btn {
+.winner-actions {
+    display:none;
+    flex-direction:column;
+    gap:10px;
+}
+.winner-actions.show {
+    display:flex;
+}
+.play-again-btn,
+.back-home-btn {
     width:100%;
     padding:13px 18px;
     border-radius:10px;
-    background:#e8c75a;
-    color:#18352b;
     font-weight:bold;
     font-size:16px;
+    transition:transform .15s,background .15s;
 }
-.play-again-btn:active {
+.play-again-btn {
+    background:#e8c75a;
+    color:#18352b;
+}
+.back-home-btn {
+    background:#ffffff;
+    color:#18352b;
+}
+.play-again-btn:active,
+.back-home-btn:active {
     transform:scale(.97);
 }
 
@@ -439,15 +456,20 @@ footer {
         <div class="board-wrap">
             <div class="board" id="board"></div>
 
-            <!-- WINNER POPUP -->
             <div class="winner-overlay" id="winnerOverlay">
                 <div class="winner-card">
                     <div class="winner-trophy">🏆</div>
                     <h2 class="winner-title" id="winnerTitle">RED WINS!</h2>
                     <p class="winner-subtitle">GAME OVER</p>
-                    <button class="play-again-btn" id="playAgainBtn">
-                        ↻ Play Again
-                    </button>
+
+                    <div class="winner-actions" id="winnerActions">
+                        <button class="play-again-btn" id="playAgainBtn">
+                            ↻ Play Again
+                        </button>
+                        <button class="back-home-btn" id="backHomeBtn">
+                            ⌂ Back to Home
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -507,7 +529,9 @@ const confirmBtn = document.getElementById("confirmBtn");
 
 const winnerOverlay = document.getElementById("winnerOverlay");
 const winnerTitle = document.getElementById("winnerTitle");
+const winnerActions = document.getElementById("winnerActions");
 const playAgainBtn = document.getElementById("playAgainBtn");
+const backHomeBtn = document.getElementById("backHomeBtn");
 
 let state = null;
 let selected = null;
@@ -518,6 +542,7 @@ let undoStack = [];
 let aiThinking = false;
 let gameOver = false;
 let aiTimer = null;
+let winnerTimer = null;
 let confirmUnlocked = false;
 
 /* RULES */
@@ -960,18 +985,47 @@ function updateInfo() {
 /* WINNER POPUP FUNCTIONS */
 
 function showWinner(winner) {
+    // আগের টাইমার থাকলে বন্ধ করবে
+    if (winnerTimer !== null) {
+        clearTimeout(winnerTimer);
+        winnerTimer = null;
+    }
+
+    // প্রথমে বাটন লুকানো থাকবে
+    winnerActions.classList.remove("show");
+
     winnerTitle.textContent = winner.toUpperCase() + " WINS!";
     winnerTitle.className = "winner-title " +
         (winner === "Red" ? "red-win" : "black-win");
 
     winnerOverlay.classList.add("show");
+
+    // ৫ সেকেন্ড পরে বাটন দেখাবে
+    winnerTimer = setTimeout(() => {
+        winnerTimer = null;
+
+        if (gameOver) {
+            winnerActions.classList.add("show");
+        }
+    },5000);
 }
 
 function hideWinner() {
+    // Popup বন্ধ করার সময় টাইমারও বন্ধ করবে
+    if (winnerTimer !== null) {
+        clearTimeout(winnerTimer);
+        winnerTimer = null;
+    }
+
     winnerOverlay.classList.remove("show");
+    winnerActions.classList.remove("show");
 }
 
 playAgainBtn.addEventListener("click",restartGame);
+
+backHomeBtn.addEventListener("click",() => {
+    window.location.href = "index.html";
+});
 
 /* RENDER BOARD */
 
@@ -1277,7 +1331,6 @@ function checkGameEnd() {
 
         setStatus(`🏆 ${winner} Wins! Game Over.`);
 
-        // বোর্ডের ওপর Winner Popup দেখাবে
         showWinner(winner);
 
         return true;
@@ -1474,7 +1527,7 @@ function restartGame() {
     aiThinking = false;
     gameOver = false;
 
-    // নতুন গেম শুরু হলে Winner Popup বন্ধ হবে
+    // Popup এবং ৫ সেকেন্ডের টাইমার বন্ধ
     hideWinner();
 
     selected = null;
