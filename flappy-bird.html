@@ -5,24 +5,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087f5b" id="themeColor">
-<title>Flappy Bird Tournament | EasyTools</title>
+<title>Flappy Bird | EasyTools</title>
 
 <style>
 *{box-sizing:border-box}
 
 :root{
  --bg:#eef7f4;
- --card:#ffffff;
+ --card:#fff;
  --text:#18332c;
  --muted:#687a72;
  --border:#dce7e2;
- --input:#ffffff;
+ --input:#fff;
  --stat:#e9f6f0;
- --table-head:#e9f6f0;
  --header:#087f5b;
- --shadow:#00000012;
- --line:#e5e5e5;
- --message:#087f5b;
 }
 
 body.dark{
@@ -33,11 +29,7 @@ body.dark{
  --border:#34483e;
  --input:#26372f;
  --stat:#263b31;
- --table-head:#263b31;
  --header:#064e3b;
- --shadow:#00000040;
- --line:#34483e;
- --message:#65d6a7;
 }
 
 body{
@@ -45,13 +37,12 @@ body{
  font-family:Arial,sans-serif;
  background:var(--bg);
  color:var(--text);
- transition:background .25s,color .25s;
 }
 
 header{
  background:var(--header);
  color:white;
- padding:15px;
+ padding:17px;
  text-align:center;
  position:relative;
 }
@@ -62,8 +53,8 @@ header p{margin:7px 0 0}
 .theme-btn{
  position:absolute;
  right:12px;
- top:15px;
- background:#ffffff20;
+ top:13px;
+ background:#ffffff25;
  color:white;
  border:1px solid #ffffff55;
  border-radius:50px;
@@ -74,68 +65,83 @@ header p{margin:7px 0 0}
 .container{
  max-width:850px;
  margin:auto;
- padding:15px;
+ padding:12px;
 }
 
 .card{
  background:var(--card);
  border-radius:14px;
- padding:16px;
+ padding:15px;
  margin-bottom:15px;
- box-shadow:0 3px 12px var(--shadow);
+ box-shadow:0 3px 12px #00000012;
 }
 
 h3{margin-top:0}
 
 input,select{
- padding:11px;
+ width:100%;
+ padding:12px;
  border-radius:8px;
  border:1px solid var(--border);
- font-size:15px;
+ font-size:16px;
  background:var(--input);
  color:var(--text);
-}
-
-input{
- width:100%;
- margin-bottom:9px;
+ margin:7px 0;
 }
 
 button{
- padding:11px;
- border-radius:8px;
+ padding:12px 15px;
  border:0;
+ border-radius:9px;
  background:#087f5b;
  color:white;
- font-weight:bold;
  font-size:15px;
+ font-weight:bold;
  cursor:pointer;
- margin:3px;
  touch-action:manipulation;
 }
 
-button:disabled{opacity:.45;cursor:not-allowed}
+button:disabled{
+ opacity:.45;
+ cursor:not-allowed;
+}
+
 .secondary{background:#536b63}
 .danger{background:#d94848}
 .gold{background:#e5a400;color:#222}
+
+.mode-buttons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:15px;
+}
+
+.mode-buttons button{
+ min-height:55px;
+}
 
 .player-row{
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:8px;
- border-bottom:1px solid var(--line);
  padding:9px 0;
+ border-bottom:1px solid var(--border);
 }
 
-.player-row span{overflow-wrap:anywhere}
+.small{
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.5;
+}
 
 #gameCanvas{
  display:block;
  width:100%;
  max-width:360px;
  height:auto;
- margin:12px auto;
+ margin:14px auto;
  border:3px solid #246b51;
  border-radius:12px;
  background:#83d9f4;
@@ -147,30 +153,63 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .game-info{
  display:grid;
  grid-template-columns:repeat(3,1fr);
- gap:8px;
+ gap:7px;
  text-align:center;
 }
 
 .stat{
  background:var(--stat);
  border-radius:9px;
- padding:10px 4px;
- color:var(--text);
+ padding:10px 3px;
+ font-size:13px;
 }
 
 .stat strong{
  display:block;
  font-size:20px;
+ margin-top:4px;
+ overflow-wrap:anywhere;
 }
-
-.controls{text-align:center}
-.controls button{min-width:105px}
 
 #message{
  text-align:center;
  font-weight:bold;
- min-height:25px;
- color:var(--message);
+ min-height:24px;
+ margin:12px 0;
+}
+
+.controls{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:5px;
+}
+
+.controls button{
+ flex:1;
+ min-width:90px;
+}
+
+#flapBtn{
+ display:block;
+ width:100%;
+ max-width:360px;
+ margin:12px auto;
+ padding:19px 12px;
+ font-size:22px;
+ background:#e5a400;
+ color:#222;
+ border:3px solid #bd8500;
+ border-radius:12px;
+ box-shadow:0 4px 0 #986b00;
+ touch-action:manipulation;
+ user-select:none;
+ -webkit-user-select:none;
+}
+
+#flapBtn:active{
+ transform:translateY(3px);
+ box-shadow:0 1px 0 #986b00;
 }
 
 .hidden{display:none!important}
@@ -179,50 +218,35 @@ table{
  width:100%;
  border-collapse:collapse;
  font-size:14px;
- color:var(--text);
 }
 
 th,td{
- border-bottom:1px solid var(--line);
- padding:9px 5px;
+ border-bottom:1px solid var(--border);
+ padding:9px 4px;
  text-align:center;
 }
 
-th{background:var(--table-head)}
+th{background:var(--stat)}
 
 .winner{
  background:#fff4c2;
- border:2px solid #e5a400;
  color:#333;
- text-align:center;
- padding:16px;
+ border:2px solid #e5a400;
  border-radius:12px;
-}
-
-.small{
- font-size:13px;
- color:var(--muted);
+ padding:15px;
+ text-align:center;
 }
 
 hr{
  border:0;
- border-top:1px solid var(--line);
- margin:18px 0;
+ border-top:1px solid var(--border);
+ margin:17px 0;
 }
 
-@media(max-width:480px){
- .container{padding:9px}
- .card{padding:12px}
- .game-info{gap:4px}
- .stat{font-size:12px}
+@media(max-width:400px){
+ .container{padding:8px}
+ .card{padding:11px}
  .stat strong{font-size:17px}
- header h2{font-size:21px}
- header p{font-size:13px}
- .theme-btn{
-  top:10px;
-  right:8px;
-  padding:7px 9px;
- }
 }
 </style>
 </head>
@@ -232,105 +256,126 @@ hr{
 <header>
  <button class="theme-btn" id="themeToggle" type="button">🌙</button>
  <h2>🐦 Flappy Bird</h2>
- <p>EasyTools Multiplayer Tournament</p>
+ <p>EasyTools Game Zone</p>
 </header>
 
 <div class="container">
 
+<!-- SETUP -->
 <section class="card" id="setupSection">
- <h3>👥 Add Players</h3>
- <p class="small">প্রত্যেক Player-এর নাম লিখে Add Player চাপো।</p>
 
- <input id="playerName" type="text" maxlength="25"
- placeholder="Enter Player Name">
+<h3>🎮 Choose Game Mode</h3>
+
+<label>Player Name</label>
+<input id="playerName" maxlength="25" placeholder="Enter your name (optional)">
+
+<label>Difficulty</label>
+<select id="difficulty">
+ <option value="easy">Easy</option>
+ <option value="medium" selected>Medium</option>
+ <option value="hard">Hard</option>
+</select>
+
+<div class="mode-buttons">
+ <button id="soloBtn" type="button">👤 Play Solo</button>
+ <button id="tournamentBtn" type="button">🏆 Tournament</button>
+</div>
+
+<hr>
+
+<div id="tournamentSetup" class="hidden">
+ <h3>👥 Add Tournament Players</h3>
+
+ <input id="extraPlayerName" maxlength="25" placeholder="Enter player name">
 
  <button id="addPlayerBtn" type="button">+ Add Player</button>
 
  <div id="playerList"></div>
 
- <hr>
-
- <label><b>Game Difficulty</b></label>
- <select id="difficulty" style="width:100%;margin-top:8px">
-  <option value="easy">Easy</option>
-  <option value="medium" selected>Medium</option>
-  <option value="hard">Hard</option>
- </select>
-
  <p class="small">
- প্রত্যেক Player ১০টি Round খেলবে। একজনের সব Round শেষ হলে পরের Player শুরু করবে।
+ প্রত্যেক Player ১০টি করে Round খেলবে।
  </p>
 
- <button id="startTournament" type="button" style="width:100%">
- Start Tournament 🏆
+ <button id="startTournamentBtn" type="button" style="width:100%">
+ Start Tournament
  </button>
+</div>
+
 </section>
 
+<!-- GAME -->
 <section class="card hidden" id="gameSection">
 
- <div class="game-info">
-  <div class="stat">
-   <span>Player</span>
-   <strong id="currentPlayer">-</strong>
-  </div>
-  <div class="stat">
-   <span>Round</span>
-   <strong id="roundNumber">1/10</strong>
-  </div>
-  <div class="stat">
-   <span>Score</span>
-   <strong id="score">0</strong>
-  </div>
+<div class="game-info">
+ <div class="stat">
+  Player
+  <strong id="currentPlayer">Player 1</strong>
  </div>
 
- <canvas id="gameCanvas" width="360" height="520"></canvas>
-
- <div class="game-info">
-  <div class="stat">
-   <span>Coins</span>
-   <strong id="coins">0</strong>
-  </div>
-  <div class="stat">
-   <span>Bonus</span>
-   <strong id="bonus">0</strong>
-  </div>
-  <div class="stat">
-   <span>Best</span>
-   <strong id="best">0</strong>
-  </div>
+ <div class="stat">
+  Round
+  <strong id="roundNumber">1/1</strong>
  </div>
 
- <p id="message">Start Game চাপো অথবা Screen-এ Tap করো।</p>
+ <div class="stat">
+  Score
+  <strong id="score">0</strong>
+ </div>
+</div>
 
- <div class="controls">
-  <button id="startGameBtn" type="button">Start Game</button>
-  <button id="pauseBtn" class="secondary" type="button" disabled>Pause</button>
-  <button id="restartBtn" class="gold" type="button" disabled>Restart</button>
+<canvas id="gameCanvas" width="360" height="520"></canvas>
+
+<div class="game-info">
+ <div class="stat">
+  Coins
+  <strong id="coins">0</strong>
  </div>
 
- <p class="small" style="text-align:center">
- Keyboard: SPACE / ↑ &nbsp; | &nbsp; Mobile: Tap
- </p>
+ <div class="stat">
+  Bonus
+  <strong id="bonus">0</strong>
+ </div>
 
- <button id="nextRoundBtn" class="hidden" type="button" style="width:100%">
+ <div class="stat">
+  Best
+  <strong id="best">0</strong>
+ </div>
+</div>
+
+<p id="message">Start Game চাপো অথবা নিচের বাটনে চাপো।</p>
+
+<button id="flapBtn" type="button">🐦 TAP TO FLY</button>
+
+<div class="controls">
+ <button id="startGameBtn">Start Game</button>
+ <button id="pauseBtn" class="secondary" disabled>Pause</button>
+ <button id="restartBtn" class="gold" disabled>Restart</button>
+</div>
+
+<button id="nextRoundBtn" class="hidden" style="width:100%;margin-top:12px">
  Next Round →
- </button>
+</button>
+
+<p class="small" style="text-align:center">
+ Mobile: TAP TO FLY / Screen Tap<br>
+ Computer: SPACE / UP Arrow / Mouse Click
+</p>
 
 </section>
 
+<!-- RESULTS -->
 <section class="card hidden" id="resultsSection">
- <h3>📊 Player Round Results</h3>
+ <h3>📊 Round Results</h3>
  <div id="roundResults"></div>
- <div id="playerSummary"></div>
 </section>
 
+<!-- FINAL -->
 <section class="card hidden" id="finalSection">
- <h2 style="text-align:center">🏆 Tournament Results</h2>
+ <h2 style="text-align:center">🏆 Final Results</h2>
  <div id="winnerBox"></div>
- <h3>Final Leaderboard</h3>
  <div id="leaderboard"></div>
- <button id="newTournamentBtn" type="button" style="width:100%">
- New Tournament
+ <button id="newGameBtn" style="width:100%;margin-top:15px">
+ New Game
  </button>
 </section>
 
@@ -339,56 +384,18 @@ hr{
 <script>
 "use strict";
 
-const $ = id => document.getElementById(id);
-
-const canvas = $("gameCanvas");
-const ctx = canvas.getContext("2d");
-
-// ================= THEME =================
-
-function applyTheme(theme){
- const isDark=theme==="dark";
-
- document.body.classList.toggle("dark",isDark);
-
- $("themeToggle").textContent=isDark?"☀️":"🌙";
- $("themeToggle").title=isDark?"Switch to Light Mode":"Switch to Dark Mode";
-
- $("themeColor").setAttribute(
-  "content",isDark?"#064e3b":"#087f5b"
- );
-
- try{
-  localStorage.setItem("easytools-flappy-theme",theme);
- }catch(error){}
-}
-
-function loadTheme(){
- let saved="light";
-
- try{
-  saved=localStorage.getItem("easytools-flappy-theme")||"light";
- }catch(error){}
-
- applyTheme(saved);
-}
-
-$("themeToggle").addEventListener("click",()=>{
- const next=document.body.classList.contains("dark")?"light":"dark";
- applyTheme(next);
-});
-
-loadTheme();
-
-// ================= GAME VARIABLES =================
+const $=id=>document.getElementById(id);
+const canvas=$("gameCanvas");
+const ctx=canvas.getContext("2d");
 
 let players=[];
 let playerIndex=0;
 let roundIndex=0;
+let mode="solo";
 
-let currentScore=0;
-let currentCoins=0;
-let currentBonus=0;
+let score=0;
+let coins=0;
+let bonus=0;
 let bestScore=0;
 
 let bird={x:85,y:240,vy:0,r:13};
@@ -400,34 +407,105 @@ let gameOver=false;
 
 let frame=0;
 let pipeCount=0;
+let spawnTimer=0;
 let raf=null;
 let lastTime=0;
 
-let pipeSpeed=2.5;
+let pipeSpeed=2.7;
 let gapSize=155;
 let spawnInterval=95;
 
-const GRAVITY=0.34;
+const GRAVITY=.34;
 const FLAP=-6.2;
 const GROUND=490;
 
+// ================= THEME =================
+
+function applyTheme(theme){
+ document.body.classList.toggle("dark",theme==="dark");
+ $("themeToggle").textContent=theme==="dark"?"☀️":"🌙";
+
+ $("themeColor").content=
+  theme==="dark"?"#064e3b":"#087f5b";
+
+ try{
+  localStorage.setItem("easytools-flappy-theme",theme);
+ }catch(e){}
+}
+
+try{
+ applyTheme(localStorage.getItem("easytools-flappy-theme")||"light");
+}catch(e){
+ applyTheme("light");
+}
+
+$("themeToggle").onclick=()=>{
+ applyTheme(
+  document.body.classList.contains("dark")?"light":"dark"
+ );
+};
+
 // ================= HELPERS =================
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,ch=>({
+function safeName(name){
+ return String(name).replace(/[&<>"']/g,c=>({
   "&":"&amp;",
   "<":"&lt;",
   ">":"&gt;",
   '"':"&quot;",
   "'":"&#39;"
- })[ch]);
+ })[c]);
 }
 
-// ================= PLAYERS =================
+function updateStats(){
+ $("score").textContent=score;
+ $("coins").textContent=coins;
+ $("bonus").textContent=bonus;
+ $("best").textContent=bestScore;
+}
+
+// ================= SETUP =================
+
+function resetGameUI(){
+ $("setupSection").classList.add("hidden");
+ $("gameSection").classList.remove("hidden");
+ $("resultsSection").classList.add("hidden");
+ $("finalSection").classList.add("hidden");
+}
+
+function createPlayer(name){
+ return{
+  name:name,
+  scores:[],
+  coins:[],
+  bonuses:[],
+  total:0
+ };
+}
+
+function getPlayerName(){
+ return $("playerName").value.trim()||"Player 1";
+}
+
+function startSolo(){
+ mode="solo";
+
+ players=[createPlayer(getPlayerName())];
+ playerIndex=0;
+ roundIndex=0;
+
+ bestScore=0;
+
+ resetGameUI();
+ startRound();
+}
+
+function openTournamentSetup(){
+ $("tournamentSetup").classList.remove("hidden");
+}
 
 function addPlayer(){
- const input=$("playerName");
- const name=input.value.trim();
+ const name=$("extraPlayerName").value.trim();
 
  if(!name){
   alert("Player name লিখো।");
@@ -435,19 +513,12 @@ function addPlayer(){
  }
 
  if(players.some(p=>p.name.toLowerCase()===name.toLowerCase())){
-  alert("এই নামটি আগে থেকেই আছে।");
+  alert("এই নাম আগে থেকেই আছে।");
   return;
  }
 
- players.push({
-  name,
-  scores:[],
-  coins:[],
-  bonuses:[],
-  total:0
- });
-
- input.value="";
+ players.push(createPlayer(name));
+ $("extraPlayerName").value="";
  renderPlayers();
 }
 
@@ -458,29 +529,30 @@ function renderPlayers(){
   const row=document.createElement("div");
   row.className="player-row";
 
-  const span=document.createElement("span");
-  span.textContent=(i+1)+". "+p.name;
+  const name=document.createElement("span");
+  name.textContent=(i+1)+". "+p.name;
 
-  const btn=document.createElement("button");
-  btn.className="danger";
-  btn.type="button";
-  btn.textContent="Remove";
+  const remove=document.createElement("button");
+  remove.className="danger";
+  remove.textContent="Remove";
 
-  btn.onclick=()=>{
+  remove.onclick=()=>{
    players.splice(i,1);
    renderPlayers();
   };
 
-  row.append(span,btn);
+  row.append(name,remove);
   $("playerList").appendChild(row);
  });
 }
 
 function startTournament(){
- if(players.length<1){
+ if(players.length===0){
   alert("কমপক্ষে একজন Player যোগ করো।");
   return;
  }
+
+ mode="tournament";
 
  players.forEach(p=>{
   p.scores=[];
@@ -493,111 +565,113 @@ function startTournament(){
  roundIndex=0;
  bestScore=0;
 
- $("setupSection").classList.add("hidden");
- $("finalSection").classList.add("hidden");
- $("resultsSection").classList.remove("hidden");
- $("gameSection").classList.remove("hidden");
-
+ resetGameUI();
  startRound();
 }
 
 // ================= DIFFICULTY =================
 
-function getDifficulty(){
- const mode=$("difficulty").value;
+function setDifficulty(){
+ const d=$("difficulty").value;
 
- if(mode==="easy"){
-  return {speed:2,gap:180,interval:110};
+ if(d==="easy"){
+  pipeSpeed=2;
+  gapSize=180;
+  spawnInterval=110;
+ }else if(d==="hard"){
+  pipeSpeed=3.5;
+  gapSize=135;
+  spawnInterval=85;
+ }else{
+  pipeSpeed=2.7;
+  gapSize=155;
+  spawnInterval=95;
  }
-
- if(mode==="hard"){
-  return {speed:3.5,gap:135,interval:85};
- }
-
- return {speed:2.7,gap:155,interval:95};
 }
 
 // ================= ROUND =================
 
 function startRound(){
- const player=players[playerIndex];
+ cancelAnimationFrame(raf);
+ raf=null;
 
- $("currentPlayer").textContent=player.name;
- $("roundNumber").textContent=(roundIndex+1)+"/10";
+ const p=players[playerIndex];
 
- currentScore=0;
- currentCoins=0;
- currentBonus=0;
- pipeCount=0;
+ score=0;
+ coins=0;
+ bonus=0;
 
- const d=getDifficulty();
-
- pipeSpeed=d.speed;
- gapSize=d.gap;
- spawnInterval=d.interval;
-
- bird={x:85,y:240,vy:0,r:13};
  pipes=[];
  frame=0;
+ pipeCount=0;
+ spawnTimer=0;
+
+ bird={x:85,y:240,vy:0,r:13};
 
  running=false;
  paused=false;
  gameOver=false;
 
- cancelAnimationFrame(raf);
- raf=null;
+ setDifficulty();
 
- $("score").textContent="0";
- $("coins").textContent="0";
- $("bonus").textContent="0";
- $("best").textContent=bestScore;
+ $("currentPlayer").textContent=p.name;
 
- $("message").textContent="Start Game চাপো অথবা Screen-এ Tap করো।";
+ $("roundNumber").textContent=
+  mode==="solo"?"Solo":(roundIndex+1)+"/10";
+
+ $("message").textContent="Start Game অথবা TAP TO FLY চাপো।";
 
  $("startGameBtn").disabled=false;
  $("pauseBtn").disabled=true;
- $("restartBtn").disabled=true;
+ $("restartBtn").disabled=false;
  $("pauseBtn").textContent="Pause";
 
  $("nextRoundBtn").classList.add("hidden");
 
+ updateStats();
  drawScene();
 }
 
-// ================= GAME CONTROL =================
+// ================= CONTROL =================
 
 function flap(){
- if(!running || paused || gameOver)return;
-
+ if(!running||paused||gameOver)return;
  bird.vy=FLAP;
 }
 
 function startGame(){
- if(running || gameOver || paused)return;
+ if(running||paused||gameOver)return;
 
  running=true;
- paused=false;
-
  bird.vy=FLAP;
 
  $("startGameBtn").disabled=true;
  $("pauseBtn").disabled=false;
- $("restartBtn").disabled=false;
- $("message").textContent="Fly! 🐦";
+ $("message").textContent="Keep Flying!";
 
  lastTime=0;
-
- cancelAnimationFrame(raf);
  raf=requestAnimationFrame(loop);
 }
 
-function togglePause(){
- if(!running || gameOver)return;
+function handleFlap(){
+ if(gameOver||paused)return;
+
+ if(!running){
+  startGame();
+  return;
+ }
+
+ flap();
+}
+
+function pauseGame(){
+ if(!running||gameOver)return;
 
  paused=!paused;
 
  if(paused){
   cancelAnimationFrame(raf);
+  raf=null;
 
   $("pauseBtn").textContent="Resume";
   $("message").textContent="Game Paused";
@@ -613,16 +687,16 @@ function togglePause(){
 }
 
 function restartRound(){
- cancelAnimationFrame(raf);
  startRound();
  startGame();
 }
 
-// ================= PIPES & COINS =================
+// ================= PIPES =================
 
 function spawnPipe(){
  const margin=65;
- const gapY=margin+Math.random()*(GROUND-2*margin-gapSize);
+ const gapY=margin+
+  Math.random()*(GROUND-2*margin-gapSize);
 
  pipeCount++;
 
@@ -639,23 +713,18 @@ function spawnPipe(){
  });
 }
 
-function collectCoin(pipe){
- if(pipe.coinTaken)return;
+function collectCoin(p){
+ if(p.coinTaken)return;
 
- pipe.coinTaken=true;
+ p.coinTaken=true;
 
- const value=pipe.coinValue;
+ coins++;
+ bonus+=p.coinValue;
+ score+=p.coinValue;
 
- currentCoins++;
- currentBonus+=value;
- currentScore+=value;
+ bestScore=Math.max(bestScore,score);
 
- $("coins").textContent=currentCoins;
- $("bonus").textContent=currentBonus;
- $("score").textContent=currentScore;
-
- bestScore=Math.max(bestScore,currentScore);
- $("best").textContent=bestScore;
+ updateStats();
 }
 
 // ================= GAME OVER =================
@@ -670,23 +739,30 @@ function endGame(){
  cancelAnimationFrame(raf);
  raf=null;
 
- const player=players[playerIndex];
+ const p=players[playerIndex];
 
- player.scores[roundIndex]=currentScore;
- player.coins[roundIndex]=currentCoins;
- player.bonuses[roundIndex]=currentBonus;
+ p.scores[roundIndex]=score;
+ p.coins[roundIndex]=coins;
+ p.bonuses[roundIndex]=bonus;
 
- player.total=player.scores.reduce((a,b)=>a+(b||0),0);
+ p.total=p.scores.reduce((a,b)=>a+(b||0),0);
 
  $("message").textContent=
-  "Game Over! Score: "+currentScore+
-  " | Coin Bonus: "+currentBonus;
+  "Game Over! Score: "+score+" | Bonus: "+bonus;
 
  $("startGameBtn").disabled=true;
  $("pauseBtn").disabled=true;
  $("restartBtn").disabled=false;
 
- $("nextRoundBtn").classList.remove("hidden");
+ if(mode==="solo"){
+  $("nextRoundBtn").classList.remove("hidden");
+  $("nextRoundBtn").textContent="Play Again 🔄";
+ }else{
+  $("nextRoundBtn").classList.remove("hidden");
+  $("nextRoundBtn").textContent=
+   roundIndex===9&&playerIndex===players.length-1
+   ?"Show Final Results 🏆":"Next Round →";
+ }
 
  renderRoundResults();
 }
@@ -694,21 +770,26 @@ function endGame(){
 function nextRound(){
  if(!gameOver)return;
 
+ if(mode==="solo"){
+  roundIndex=0;
+  startRound();
+  return;
+ }
+
  if(roundIndex<9){
   roundIndex++;
   startRound();
   return;
  }
 
- renderPlayerSummary();
-
  if(playerIndex<players.length-1){
   playerIndex++;
   roundIndex=0;
   startRound();
- }else{
-  showFinalResults();
+  return;
  }
+
+ showFinalResults();
 }
 
 // ================= RESULTS =================
@@ -716,12 +797,27 @@ function nextRound(){
 function renderRoundResults(){
  const p=players[playerIndex];
 
- let html="<table><tr><th>Game</th><th>Score</th><th>Coins</th><th>Bonus</th></tr>";
+ if(mode==="solo"){
+  $("resultsSection").classList.remove("hidden");
 
- p.scores.forEach((score,i)=>{
+  $("roundResults").innerHTML=`
+   <p><b>Player:</b> ${safeName(p.name)}</p>
+   <p><b>Score:</b> ${score}</p>
+   <p><b>Coins:</b> ${coins}</p>
+   <p><b>Coin Bonus:</b> ${bonus}</p>
+  `;
+
+  return;
+ }
+
+ $("resultsSection").classList.remove("hidden");
+
+ let html="<table><tr><th>Round</th><th>Score</th><th>Coins</th><th>Bonus</th></tr>";
+
+ p.scores.forEach((s,i)=>{
   html+=`<tr>
    <td>${i+1}</td>
-   <td>${score??"-"}</td>
+   <td>${s??"-"}</td>
    <td>${p.coins[i]??"-"}</td>
    <td>${p.bonuses[i]??"-"}</td>
   </tr>`;
@@ -730,17 +826,7 @@ function renderRoundResults(){
  html+="</table>";
 
  $("roundResults").innerHTML=
-  "<h3>"+escapeHTML(p.name)+"</h3>"+html;
-}
-
-function renderPlayerSummary(){
- const p=players[playerIndex];
-
- $("playerSummary").innerHTML=`
-  <div class="stat" style="margin-top:10px">
-   <strong>${p.total}</strong>
-   Total Score - ${escapeHTML(p.name)}
-  </div>`;
+  "<h3>"+safeName(p.name)+"</h3>"+html;
 }
 
 function showFinalResults(){
@@ -750,28 +836,24 @@ function showFinalResults(){
 
  const sorted=[...players].sort((a,b)=>b.total-a.total);
  const highest=sorted[0].total;
+
  const winners=sorted.filter(p=>p.total===highest);
 
  $("winnerBox").innerHTML=`
   <div class="winner">
-   <div style="font-size:38px">🏆</div>
-   <h2>${winners.map(p=>escapeHTML(p.name)).join(" & ")}</h2>
+   <div style="font-size:40px">🏆</div>
+   <h2>${winners.map(p=>safeName(p.name)).join(" & ")}</h2>
    <h3>${highest} Points</h3>
-   <p>Congratulations!</p>
+   <p>${winners.length>1?"Joint Winners!":"Tournament Winner!"}</p>
   </div>`;
 
- let html="<table><tr><th>Rank</th><th>Player</th><th>Total</th><th>Average</th><th>Best</th></tr>";
+ let html="<table><tr><th>Rank</th><th>Player</th><th>Total</th></tr>";
 
  sorted.forEach((p,i)=>{
-  const avg=(p.total/10).toFixed(1);
-  const best=Math.max(...p.scores);
-
   html+=`<tr>
    <td>${i+1}</td>
-   <td>${escapeHTML(p.name)}</td>
+   <td>${safeName(p.name)}</td>
    <td><b>${p.total}</b></td>
-   <td>${avg}</td>
-   <td>${best}</td>
   </tr>`;
  });
 
@@ -780,49 +862,26 @@ function showFinalResults(){
  $("leaderboard").innerHTML=html;
 }
 
-function newTournament(){
- cancelAnimationFrame(raf);
- raf=null;
-
- players=[];
- playerIndex=0;
- roundIndex=0;
- bestScore=0;
-
- $("playerList").innerHTML="";
-
- $("finalSection").classList.add("hidden");
- $("setupSection").classList.remove("hidden");
- $("resultsSection").classList.add("hidden");
- $("gameSection").classList.add("hidden");
-
- $("playerName").value="";
-}
-
 // ================= DRAWING =================
 
-function circle(x,y,r,color){
- ctx.beginPath();
- ctx.arc(x,y,r,0,Math.PI*2);
- ctx.fillStyle=color;
- ctx.fill();
-}
-
 function drawBackground(){
- const gradient=ctx.createLinearGradient(0,0,0,GROUND);
+ const g=ctx.createLinearGradient(0,0,0,GROUND);
 
- gradient.addColorStop(0,"#70d5f5");
- gradient.addColorStop(1,"#d5f5ff");
+ g.addColorStop(0,"#70d5f5");
+ g.addColorStop(1,"#d5f5ff");
 
- ctx.fillStyle=gradient;
+ ctx.fillStyle=g;
  ctx.fillRect(0,0,360,GROUND);
 
  for(let i=0;i<3;i++){
-  let x=((i*145-frame*0.3)%430+430)%430-40;
+  const x=((i*145-frame*.3)%430+430)%430-40;
+  ctx.fillStyle="#ffffffaa";
 
-  circle(x,75+i*55,18,"#ffffffaa");
-  circle(x+20,70+i*55,23,"#ffffffaa");
-  circle(x+42,76+i*55,17,"#ffffffaa");
+  ctx.beginPath();
+  ctx.arc(x,75+i*55,20,0,Math.PI*2);
+  ctx.arc(x+20,70+i*55,23,0,Math.PI*2);
+  ctx.arc(x+42,76+i*55,17,0,Math.PI*2);
+  ctx.fill();
  }
 }
 
@@ -840,13 +899,15 @@ function drawPipes(){
    const cx=p.x+24;
    const cy=p.top+gapSize/2;
 
-   circle(cx,cy,15,"#e7a900");
-   circle(cx,cy,11,"#ffd84a");
+   ctx.fillStyle="#e7a900";
+   ctx.beginPath();
+   ctx.arc(cx,cy,15,0,Math.PI*2);
+   ctx.fill();
 
    ctx.fillStyle="#9b6500";
-   ctx.font="bold 12px Arial";
+   ctx.font="bold 13px Arial";
    ctx.textAlign="center";
-   ctx.fillText("★",cx,cy+4);
+   ctx.fillText("★",cx,cy+5);
   }
  });
 }
@@ -855,11 +916,22 @@ function drawBird(){
  ctx.save();
 
  ctx.translate(bird.x,bird.y);
- ctx.rotate(Math.max(-0.5,Math.min(0.7,bird.vy*0.06)));
+ ctx.rotate(Math.max(-.5,Math.min(.7,bird.vy*.06)));
 
- circle(0,0,bird.r,"#ffdc36");
- circle(4,-5,3,"white");
- circle(5,-5,1.5,"#222");
+ ctx.fillStyle="#ffdc36";
+ ctx.beginPath();
+ ctx.arc(0,0,bird.r,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="white";
+ ctx.beginPath();
+ ctx.arc(4,-5,3,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#222";
+ ctx.beginPath();
+ ctx.arc(5,-5,1.5,0,Math.PI*2);
+ ctx.fill();
 
  ctx.fillStyle="#ff7b22";
  ctx.beginPath();
@@ -877,16 +949,6 @@ function drawGround(){
 
  ctx.fillStyle="#d5b36a";
  ctx.fillRect(0,GROUND+12,360,18);
-
- ctx.strokeStyle="#53952e";
- ctx.lineWidth=2;
-
- for(let x=0;x<360;x+=18){
-  ctx.beginPath();
-  ctx.moveTo(x,GROUND);
-  ctx.lineTo(x+10,GROUND+9);
-  ctx.stroke();
- }
 }
 
 function drawScene(){
@@ -895,10 +957,10 @@ function drawScene(){
  drawBird();
  drawGround();
 
- if(!running&&!gameOver){
+ if(!running&&!gameOver&&!paused){
   ctx.fillStyle="#174c38";
+  ctx.font="bold 20px Arial";
   ctx.textAlign="center";
-  ctx.font="bold 19px Arial";
   ctx.fillText("READY?",180,180);
  }
 
@@ -907,8 +969,8 @@ function drawScene(){
   ctx.fillRect(0,0,360,520);
 
   ctx.fillStyle="white";
-  ctx.textAlign="center";
   ctx.font="bold 28px Arial";
+  ctx.textAlign="center";
   ctx.fillText("PAUSED",180,250);
  }
 }
@@ -920,11 +982,11 @@ function checkCollision(p){
  const by=bird.y;
  const r=bird.r;
 
- if(by-r<0 || by+r>GROUND)return true;
+ if(by-r<0||by+r>GROUND)return true;
 
- const horizontal=bx+r>p.x && bx-r<p.x+48;
+ const horizontal=bx+r>p.x&&bx-r<p.x+48;
 
- if(horizontal && (by-r<p.top || by+r>p.bottom)){
+ if(horizontal&&(by-r<p.top||by+r>p.bottom)){
   return true;
  }
 
@@ -942,26 +1004,25 @@ function loop(time){
  lastTime=time;
 
  frame+=delta;
+ spawnTimer+=delta;
 
  bird.vy+=GRAVITY*delta;
  bird.y+=bird.vy*delta;
 
- if(frame%spawnInterval<delta){
+ if(spawnTimer>=spawnInterval){
+  spawnTimer=0;
   spawnPipe();
  }
 
  for(const p of pipes){
   p.x-=pipeSpeed*delta;
 
-  if(!p.passed && p.x+48<bird.x){
+  if(!p.passed&&p.x+48<bird.x){
    p.passed=true;
+   score++;
 
-   currentScore++;
-
-   $("score").textContent=currentScore;
-
-   bestScore=Math.max(bestScore,currentScore);
-   $("best").textContent=bestScore;
+   bestScore=Math.max(bestScore,score);
+   updateStats();
   }
 
   if(p.coin&&!p.coinTaken){
@@ -986,7 +1047,7 @@ function loop(time){
   }
  }
 
- if(!gameOver && bird.y+bird.r>GROUND){
+ if(!gameOver&&(bird.y+bird.r>GROUND||bird.y-bird.r<0)){
   endGame();
  }
 
@@ -997,54 +1058,74 @@ function loop(time){
  }
 }
 
-// ================= INPUT FIX =================
+// ================= INPUT =================
 
-// First tap starts the game and makes the bird fly.
-// Every following tap makes the bird fly again.
+// Dedicated button: Mobile-এ এই বাটন দিয়ে Bird ওড়ানো যাবে।
+$("flapBtn").addEventListener("click",e=>{
+ e.preventDefault();
+ handleFlap();
+});
 
-function handleInput(e){
- if(e.type==="keydown"){
-  if(e.code!=="Space"&&e.code!=="ArrowUp")return;
-  e.preventDefault();
- }
+// Canvas touch and mouse.
+canvas.addEventListener("pointerdown",e=>{
+ e.preventDefault();
 
- if(gameOver||paused)return;
+ if(e.pointerType==="mouse"&&e.button!==0)return;
 
- if(!running){
-  startGame();
-  return;
- }
+ handleFlap();
+},{passive:false});
 
- flap();
-}
+// Keyboard.
+document.addEventListener("keydown",e=>{
+ if(e.code!=="Space"&&e.code!=="ArrowUp")return;
 
-// ================= EVENTS =================
+ if(e.repeat)return;
 
-$("addPlayerBtn").addEventListener("click",addPlayer);
+ e.preventDefault();
+ handleFlap();
+});
 
-$("playerName").addEventListener("keydown",e=>{
+// ================= BUTTON EVENTS =================
+
+$("soloBtn").onclick=startSolo;
+
+$("tournamentBtn").onclick=()=>{
+ players=[];
+ $("playerList").innerHTML="";
+ $("tournamentSetup").classList.remove("hidden");
+};
+
+$("addPlayerBtn").onclick=addPlayer;
+
+$("extraPlayerName").addEventListener("keydown",e=>{
  if(e.key==="Enter")addPlayer();
 });
 
-$("startTournament").addEventListener("click",startTournament);
-$("startGameBtn").addEventListener("click",startGame);
-$("pauseBtn").addEventListener("click",togglePause);
-$("restartBtn").addEventListener("click",restartRound);
-$("nextRoundBtn").addEventListener("click",nextRound);
-$("newTournamentBtn").addEventListener("click",newTournament);
+$("startTournamentBtn").onclick=startTournament;
 
-// Pointer handles mobile touch and mouse click.
-canvas.addEventListener("pointerdown",e=>{
- e.preventDefault();
- handleInput(e);
-},{passive:false});
+$("startGameBtn").onclick=startGame;
+$("pauseBtn").onclick=pauseGame;
+$("restartBtn").onclick=restartRound;
+$("nextRoundBtn").onclick=nextRound;
 
-// Keyboard controls.
-document.addEventListener("keydown",e=>{
- if(e.code==="Space"||e.code==="ArrowUp"){
-  handleInput(e);
- }
-});
+$("newGameBtn").onclick=()=>{
+ cancelAnimationFrame(raf);
+ raf=null;
+
+ players=[];
+ playerIndex=0;
+ roundIndex=0;
+ bestScore=0;
+
+ $("gameSection").classList.add("hidden");
+ $("resultsSection").classList.add("hidden");
+ $("finalSection").classList.add("hidden");
+ $("setupSection").classList.remove("hidden");
+
+ $("tournamentSetup").classList.add("hidden");
+ $("playerList").innerHTML="";
+ $("playerName").value="";
+};
 
 drawScene();
 
