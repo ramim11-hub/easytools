@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004D40">
+<title>Image Enhancer | EasyTools</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+--page:#E0F2F1;
+--surface:#FFFFFF;
+--text:#173B36;
+--muted:#54736D;
+--border:#B2D5CE;
+--primary:#004D40;
+--hover:#00695C;
+}
+
+body.dark{
+--page:#102A27;
+--surface:#183B35;
+--text:#E5F5F1;
+--muted:#A8C9C0;
+--border:#365E55;
+--primary:#26A69A;
+--hover:#2BBBAD;
+}
+
+body{
+margin:0;
+padding:12px;
+background:var(--page);
+color:var(--text);
+font:16px system-ui,sans-serif;
+transition:.2s;
+}
+
+main{max-width:900px;margin:auto}
+
+a{
+color:var(--primary);
+font-weight:bold;
+text-decoration:none;
+}
+
+h1,h2,h3{color:var(--primary)}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+}
+
+section{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:14px;
+padding:16px;
+margin:14px 0;
+box-shadow:0 3px 12px #0000000d;
+}
+
+button,input{
+font:inherit;
+border-radius:8px;
+}
+
+button{
+border:0;
+background:var(--primary);
+color:white;
+padding:11px 16px;
+cursor:pointer;
+font-weight:600;
+margin:4px 2px;
+}
+
+button:hover{background:var(--hover)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.alt{background:#54736D}
+
+label{
+display:block;
+font-weight:600;
+margin:12px 0 6px;
+}
+
+input[type="range"]{
+width:100%;
+accent-color:var(--primary);
+}
+
+input[type="file"]{display:none}
+
+.upload-box{
+border:2px dashed var(--primary);
+border-radius:12px;
+padding:30px 15px;
+text-align:center;
+cursor:pointer;
+background:var(--page);
+}
+
+.upload-box.dragging{
+background:#B2DFDB;
+border-style:solid;
+}
+
+.preview-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+.preview-card{
+min-width:0;
+border:1px solid var(--border);
+border-radius:10px;
+padding:10px;
+text-align:center;
+}
+
+.preview-card img,
+.preview-card canvas{
+max-width:100%;
+max-height:350px;
+object-fit:contain;
+border-radius:8px;
+}
+
+.preview-empty{
+min-height:150px;
+display:grid;
+place-items:center;
+color:var(--muted);
+}
+
+.info{
+padding:12px;
+border-radius:8px;
+background:var(--page);
+margin-top:12px;
+overflow-wrap:anywhere;
+}
+
+.muted{color:var(--muted);font-size:14px}
+
+.status{
+margin-top:12px;
+font-weight:600;
+min-height:24px;
+}
+
+.success{color:#16803D}
+.error{color:#DC2626}
+.warning{color:#B7791F}
+
+.control{
+padding:12px;
+border:1px solid var(--border);
+border-radius:10px;
+margin:12px 0;
+}
+
+.control-header{
+display:flex;
+justify-content:space-between;
+gap:10px;
+}
+
+.control-header span:last-child{
+color:var(--primary);
+font-weight:bold;
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:5px;
+}
+
+[hidden]{display:none!important}
+
+@media(max-width:600px){
+body{padding:7px}
+section{padding:12px}
+h1{font-size:24px}
+.preview-grid{grid-template-columns:1fr}
+button{padding:10px 12px}
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<header>
+<a href="index.html">← EasyTools Home</a>
+<button type="button" id="themeToggle">Dark Mode</button>
+</header>
+
+<h1>✨ Image Enhancer</h1>
+
+<p class="muted">
+ছবির Sharpness, Clarity, Brightness ও Contrast পরিবর্তন করে ছবির মান উন্নত করার চেষ্টা করো।
+</p>
+
+<section>
+
+<h2>১. ছবি Upload</h2>
+
+<label class="upload-box" id="uploadBox">
+<div style="font-size:42px">📁</div>
+<strong>ছবি নির্বাচন করো</strong>
+<p class="muted">অথবা এখানে Drag & Drop করো</p>
+<p class="muted">PNG, JPG, JPEG, WebP, BMP</p>
+<input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,image/bmp">
+</label>
+
+<div id="fileInfo" class="info" hidden></div>
+
+</section>
+
+<section>
+
+<h2>২. Image Enhancement</h2>
+
+<div class="control">
+<div class="control-header">
+<label for="sharpness">Sharpen</label>
+<span id="sharpnessValue">0</span>
+</div>
+<input type="range" id="sharpness" min="0" max="100" value="0">
+<p class="muted">ছবির কিনারা ও ডিটেইল আরও স্পষ্ট করার চেষ্টা করে।</p>
+</div>
+
+<div class="control">
+<div class="control-header">
+<label for="clarity">Clarity</label>
+<span id="clarityValue">100%</span>
+</div>
+<input type="range" id="clarity" min="50" max="200" value="100">
+<p class="muted">ছবির Contrast ও দৃশ্যমান স্পষ্টতা পরিবর্তন করে।</p>
+</div>
+
+<div class="control">
+<div class="control-header">
+<label for="denoise">Denoise</label>
+<span id="denoiseValue">0</span>
+</div>
+<input type="range" id="denoise" min="0" max="5" value="0">
+<p class="muted">হালকা Blur Filter ব্যবহার করে দানাদার ভাব কমানোর চেষ্টা করে। বেশি দিলে ডিটেইল নরম হতে পারে।</p>
+</div>
+
+<div class="control">
+<div class="control-header">
+<label for="brightness">Brightness</label>
+<span id="brightnessValue">100%</span>
+</div>
+<input type="range" id="brightness" min="50" max="150" value="100">
+</div>
+
+<div class="control">
+<div class="control-header">
+<label for="contrast">Contrast</label>
+<span id="contrastValue">100%</span>
+</div>
+<input type="range" id="contrast" min="50" max="200" value="100">
+</div>
+
+<div class="control">
+<div class="control-header">
+<label for="saturation">Saturation</label>
+<span id="saturationValue">100%</span>
+</div>
+<input type="range" id="saturation" min="0" max="200" value="100">
+</div>
+
+<div class="actions">
+<button type="button" id="enhanceBtn" disabled>✨ Enhance Image</button>
+<button type="button" id="resetBtn" class="alt">Reset Settings</button>
+</div>
+
+<div id="status" class="status"></div>
+
+</section>
+
+<section>
+
+<h2>৩. Before & After Preview</h2>
+
+<div class="preview-grid">
+
+<div class="preview-card">
+<h3>Original Image</h3>
+<div id="originalPreview" class="preview-empty">
+No image selected
+</div>
+</div>
+
+<div class="preview-card">
+<h3>Enhanced Image</h3>
+<div id="enhancedPreview" class="preview-empty">
+Not enhanced yet
+</div>
+</div>
+
+</div>
+
+<div id="resultInfo" class="info" hidden></div>
+
+<button type="button" id="downloadBtn" disabled>
+⬇ Download Enhanced Image
+</button>
+
+</section>
+
+</main>
+
+<script>
+"use strict";
+
+const imageInput=document.getElementById("imageInput");
+const uploadBox=document.getElementById("uploadBox");
+
+const sharpness=document.getElementById("sharpness");
+const clarity=document.getElementById("clarity");
+const denoise=document.getElementById("denoise");
+const brightness=document.getElementById("brightness");
+const contrast=document.getElementById("contrast");
+const saturation=document.getElementById("saturation");
+
+const enhanceBtn=document.getElementById("enhanceBtn");
+const resetBtn=document.getElementById("resetBtn");
+const downloadBtn=document.getElementById("downloadBtn");
+
+const originalPreview=document.getElementById("originalPreview");
+const enhancedPreview=document.getElementById("enhancedPreview");
+
+const fileInfo=document.getElementById("fileInfo");
+const resultInfo=document.getElementById("resultInfo");
+const statusBox=document.getElementById("status");
+const themeToggle=document.getElementById("themeToggle");
+
+let originalImage=null;
+let originalURL=null;
+let enhancedURL=null;
+let enhancedBlob=null;
+let renderVersion=0;
+
+const controls=[
+{input:sharpness,output:"sharpnessValue",suffix:""},
+{input:clarity,output:"clarityValue",suffix:"%"},
+{input:denoise,output:"denoiseValue",suffix:""},
+{input:brightness,output:"brightnessValue",suffix:"%"},
+{input:contrast,output:"contrastValue",suffix:"%"},
+{input:saturation,output:"saturationValue",suffix:"%"}
+];
+
+function applyTheme(){
+const dark=localStorage.getItem("theme")==="dark";
+document.body.classList.toggle("dark",dark);
+themeToggle.textContent=dark?"Light Mode":"Dark Mode";
+}
+
+applyTheme();
+
+themeToggle.addEventListener("click",function(){
+const dark=!document.body.classList.contains("dark");
+localStorage.setItem("theme",dark?"dark":"light");
+applyTheme();
+});
+
+function showStatus(message,type=""){
+statusBox.textContent=message;
+statusBox.className="status "+type;
+}
+
+function formatBytes(bytes){
+if(bytes<1024)return bytes+" B";
+if(bytes<1024*1024)return(bytes/1024).toFixed(2)+" KB";
+return(bytes/(1024*1024)).toFixed(2)+" MB";
+}
+
+function clearEnhanced(){
+renderVersion++;
+
+if(enhancedURL){
+URL.revokeObjectURL(enhancedURL);
+}
+
+enhancedURL=null;
+enhancedBlob=null;
+
+enhancedPreview.textContent="Not enhanced yet";
+enhancedPreview.className="preview-empty";
+
+resultInfo.hidden=true;
+downloadBtn.disabled=true;
+}
+
+function updateValues(){
+controls.forEach(function(item){
+item.outputElement=document.getElementById(item.output);
+item.outputElement.textContent=item.input.value+item.suffix;
+});
+}
+
+function loadImage(file){
+
+if(!file)return;
+
+const allowed=[
+"image/jpeg",
+"image/png",
+"image/webp",
+"image/bmp"
+];
+
+if(!allowed.includes(file.type)){
+showStatus("সঠিক Image ফাইল নির্বাচন করো।","error");
+return;
+}
+
+if(file.size>30*1024*1024){
+showStatus("ছবির Size 30 MB-এর বেশি হতে পারবে না।","error");
+return;
+}
+
+const tempURL=URL.createObjectURL(file);
+const img=new Image();
+
+img.onload=function(){
+
+if(img.naturalWidth*img.naturalHeight>20000000){
+URL.revokeObjectURL(tempURL);
+showStatus("ছবিটি অনেক বড়। সর্বোচ্চ 20 Megapixel ছবি ব্যবহার করো।","error");
+return;
+}
+
+if(originalURL)URL.revokeObjectURL(originalURL);
+
+clearEnhanced();
+
+originalURL=tempURL;
+originalImage=img;
+
+originalPreview.replaceChildren();
+
+const preview=document.createElement("img");
+preview.src=originalURL;
+preview.alt="Original image";
+
+originalPreview.className="";
+originalPreview.appendChild(preview);
+
+fileInfo.hidden=false;
+
+fileInfo.textContent=
+"File: "+file.name+
+" | Dimensions: "+img.naturalWidth+" × "+img.naturalHeight+
+" px | Size: "+formatBytes(file.size);
+
+enhanceBtn.disabled=false;
+imageInput.value="";
+
+showStatus("ছবি Upload সফল হয়েছে।","success");
+};
+
+img.onerror=function(){
+URL.revokeObjectURL(tempURL);
+showStatus("ছবিটি Load করা যায়নি।","error");
+};
+
+img.src=tempURL;
+}
+
+imageInput.addEventListener("change",function(){
+if(imageInput.files[0]){
+loadImage(imageInput.files[0]);
+}
+});
+
+uploadBox.addEventListener("dragover",function(event){
+event.preventDefault();
+uploadBox.classList.add("dragging");
+});
+
+uploadBox.addEventListener("dragleave",function(){
+uploadBox.classList.remove("dragging");
+});
+
+uploadBox.addEventListener("drop",function(event){
+event.preventDefault();
+uploadBox.classList.remove("dragging");
+
+const file=event.dataTransfer.files[0];
+
+if(file)loadImage(file);
+});
+
+controls.forEach(function(item){
+
+item.outputElement=document.getElementById(item.output);
+
+item.input.addEventListener("input",function(){
+
+updateValues();
+
+clearEnhanced();
+
+if(originalImage){
+showStatus("Settings পরিবর্তন হয়েছে। আবার Enhance করো।");
+}
+
+});
+
+});
+
+function sharpenImage(imageData,amount){
+
+if(amount<=0)return imageData;
+
+const width=imageData.width;
+const height=imageData.height;
+const source=imageData.data;
+const output=new Uint8ClampedArray(source);
+
+const strength=amount/100;
+
+const kernel=[
+0,-1,0,
+-1,5,-1,
+0,-1,0
+];
+
+for(let y=1;y<height-1;y++){
+
+for(let x=1;x<width-1;x++){
+
+const index=(y*width+x)*4;
+
+for(let channel=0;channel<3;channel++){
+
+let sum=0;
+let position=0;
+
+for(let ky=-1;ky<=1;ky++){
+
+for(let kx=-1;kx<=1;kx++){
+
+const neighbor=
+((y+ky)*width+(x+kx))*4+channel;
+
+sum+=source[neighbor]*kernel[position];
+position++;
+
+}
+
+}
+
+const original=source[index+channel];
+
+const sharpened=
+original+(sum-original)*strength;
+
+output[index+channel]=sharpened;
+
+}
+
+output[index+3]=source[index+3];
+
+}
+
+}
+
+return new ImageData(output,width,height);
+}
+
+function renderEnhanced(){
+
+if(!originalImage)return;
+
+clearEnhanced();
+
+const version=renderVersion;
+
+enhanceBtn.disabled=true;
+
+showStatus("ছবি Enhance হচ্ছে...");
+
+try{
+
+const width=originalImage.naturalWidth;
+const height=originalImage.naturalHeight;
+
+const canvas=document.createElement("canvas");
+
+canvas.width=width;
+canvas.height=height;
+
+const ctx=canvas.getContext("2d");
+
+if(!ctx){
+throw new Error("Canvas unavailable");
+}
+
+const blurAmount=Number(denoise.value)*0.2;
+
+ctx.filter=
+"brightness("+brightness.value+"%) "+
+"contrast("+clarity.value+"%) "+
+"contrast("+contrast.value+"%) "+
+"saturate("+saturation.value+"%) "+
+"blur("+blurAmount+"px)";
+
+ctx.drawImage(originalImage,0,0,width,height);
+
+ctx.filter="none";
+
+let imageData=ctx.getImageData(0,0,width,height);
+
+if(Number(sharpness.value)>0){
+imageData=sharpenImage(imageData,Number(sharpness.value));
+}
+
+ctx.putImageData(imageData,0,0);
+
+canvas.toBlob(function(blob){
+
+if(version!==renderVersion)return;
+
+enhanceBtn.disabled=false;
+
+if(!blob){
+showStatus("Enhanced Image তৈরি করা যায়নি।","error");
+return;
+}
+
+enhancedBlob=blob;
+enhancedURL=URL.createObjectURL(blob);
+
+const preview=document.createElement("img");
+
+preview.src=enhancedURL;
+preview.alt="Enhanced image preview";
+
+enhancedPreview.replaceChildren(preview);
+enhancedPreview.className="";
+
+resultInfo.hidden=false;
+
+resultInfo.textContent=
+"Dimensions: "+width+" × "+height+
+" px | Output Size: "+formatBytes(blob.size);
+
+downloadBtn.disabled=false;
+
+showStatus(
+"ছবি সফলভাবে Enhance হয়েছে!",
+"success"
+);
+
+},"image/png");
+
+}catch(error){
+
+enhanceBtn.disabled=false;
+
+showStatus(
+"Enhancement করা যায়নি। অন্য ছবি চেষ্টা করো।",
+"error"
+);
+
+console.error(error);
+
+}
+
+}
+
+enhanceBtn.addEventListener("click",renderEnhanced);
+
+resetBtn.addEventListener("click",function(){
+
+clearEnhanced();
+
+sharpness.value=0;
+clarity.value=100;
+denoise.value=0;
+brightness.value=100;
+contrast.value=100;
+saturation.value=100;
+
+updateValues();
+
+if(originalImage){
+showStatus("সব Settings Reset হয়েছে।","success");
+}else{
+showStatus("Settings Reset হয়েছে।");
+}
+
+});
+
+downloadBtn.addEventListener("click",function(){
+
+if(!enhancedBlob||!enhancedURL){
+showStatus("প্রথমে ছবিটি Enhance করো।","error");
+return;
+}
+
+const link=document.createElement("a");
+
+link.href=enhancedURL;
+link.download="EasyTools-Enhanced-Image.png";
+
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+showStatus("Download শুরু হয়েছে।","success");
+
+});
+
+updateValues();
+
+enhanceBtn.disabled=true;
+downloadBtn.disabled=true;
+
+</script>
+
+</body>
+</html>
