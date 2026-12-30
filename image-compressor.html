@@ -1,0 +1,772 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004D40">
+<title>Image Compressor | EasyTools</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+    --page:#E0F2F1;
+    --surface:#FFFFFF;
+    --text:#173B36;
+    --muted:#54736D;
+    --border:#B2D5CE;
+    --primary:#004D40;
+    --hover:#00695C;
+}
+
+body.dark,body.dark-mode{
+    --page:#102A27;
+    --surface:#183B35;
+    --text:#E5F5F1;
+    --muted:#A8C9C0;
+    --border:#365E55;
+    --primary:#26A69A;
+    --hover:#2BBBAD;
+}
+
+body{
+    margin:0;
+    padding:12px;
+    background:var(--page);
+    color:var(--text);
+    font:16px system-ui,sans-serif;
+    transition:.2s;
+}
+
+main{
+    max-width:900px;
+    margin:auto;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+a{
+    color:var(--primary);
+    font-weight:bold;
+    text-decoration:none;
+}
+
+h1,h2,h3{color:var(--primary)}
+
+section{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px;
+    margin:14px 0;
+    box-shadow:0 3px 12px #0000000d;
+}
+
+button,input,select{font:inherit;border-radius:8px}
+
+button{
+    border:0;
+    background:var(--primary);
+    color:white;
+    padding:11px 16px;
+    cursor:pointer;
+    font-weight:600;
+    margin:4px 2px;
+}
+
+button:hover{background:var(--hover)}
+
+button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+button.alt{background:#54736D}
+
+label{
+    display:block;
+    font-weight:600;
+    margin:12px 0 6px;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    background:var(--surface);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+
+input[type=range],input[type=checkbox]{
+    width:auto;
+    accent-color:var(--primary);
+}
+
+.row{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.row>*{
+    flex:1;
+    min-width:140px;
+}
+
+.upload-box{
+    display:block;
+    border:2px dashed var(--primary);
+    border-radius:12px;
+    padding:30px 15px;
+    text-align:center;
+    cursor:pointer;
+    background:var(--page);
+}
+
+.upload-box.dragging{
+    background:#B2DFDB;
+    border-style:solid;
+}
+
+.upload-box input{display:none}
+
+.preview-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+
+.preview-card{
+    min-width:0;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px;
+    text-align:center;
+}
+
+.preview-card img{
+    max-width:100%;
+    max-height:280px;
+    object-fit:contain;
+    border-radius:8px;
+}
+
+.preview-empty{
+    min-height:140px;
+    display:grid;
+    place-items:center;
+    color:var(--muted);
+}
+
+.info{
+    padding:12px;
+    border-radius:8px;
+    background:var(--page);
+    margin-top:12px;
+    overflow-wrap:anywhere;
+}
+
+.muted{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.status{
+    margin-top:12px;
+    font-weight:600;
+    min-height:24px;
+}
+
+.success{color:#16803D}
+.error{color:#DC2626}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:12px;
+}
+
+.stat{
+    background:var(--page);
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.stat strong{
+    display:block;
+    font-size:20px;
+    color:var(--primary);
+    overflow-wrap:anywhere;
+}
+
+[hidden]{display:none!important}
+
+@media(max-width:600px){
+    body{padding:7px}
+    section{padding:12px}
+    h1{font-size:24px}
+    .preview-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    button{padding:10px 12px}
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+    <a href="index.html">← EasyTools Home</a>
+    <button type="button" id="themeToggle">Dark Mode</button>
+</header>
+
+<h1>🗜️ Image Compressor</h1>
+<p class="muted">
+    ছবির Quality নিয়ন্ত্রণ করে File Size কমাও।
+</p>
+
+<section>
+    <h2>১. ছবি Upload</h2>
+
+    <label class="upload-box" id="uploadBox">
+        <div style="font-size:42px">📁</div>
+        <strong>ছবি নির্বাচন করো</strong>
+        <p class="muted">অথবা এখানে Drag & Drop করো</p>
+        <p class="muted">JPG, PNG, WebP, BMP</p>
+        <input
+            type="file"
+            id="imageInput"
+            accept="image/jpeg,image/png,image/webp,image/bmp"
+        >
+    </label>
+
+    <div id="fileInfo" class="info" hidden></div>
+</section>
+
+<section>
+    <h2>২. Compression Settings</h2>
+
+    <label for="quality">
+        Compression Quality:
+        <span id="qualityValue">70%</span>
+    </label>
+
+    <input
+        type="range"
+        id="quality"
+        min="10"
+        max="100"
+        value="70"
+    >
+
+    <p class="muted">
+        কম Quality দিলে সাধারণত File Size কমে।
+        বেশি Quality দিলে ছবির মান ভালো থাকে।
+    </p>
+
+    <label for="format">Output Format</label>
+    <select id="format">
+        <option value="image/jpeg">JPEG</option>
+        <option value="image/webp">WebP</option>
+        <option value="image/png">PNG</option>
+    </select>
+
+    <p class="muted">
+        PNG-এর ক্ষেত্রে Quality Slider কাজ করে না।
+    </p>
+
+    <button type="button" id="compressBtn" disabled>
+        Compress Image
+    </button>
+
+    <button type="button" id="resetBtn" class="alt">
+        Reset
+    </button>
+
+    <div id="status" class="status"></div>
+</section>
+
+<section>
+    <h2>৩. Image Preview</h2>
+
+    <div class="preview-grid">
+
+        <div class="preview-card">
+            <h3>Original Image</h3>
+            <div id="originalPreview" class="preview-empty">
+                No image selected
+            </div>
+        </div>
+
+        <div class="preview-card">
+            <h3>Compressed Image</h3>
+            <div id="compressedPreview" class="preview-empty">
+                Not compressed yet
+            </div>
+        </div>
+
+    </div>
+
+    <div id="resultInfo" hidden>
+
+        <div class="stats">
+
+            <div class="stat">
+                <span class="muted">Original Size</span>
+                <strong id="originalSize">-</strong>
+            </div>
+
+            <div class="stat">
+                <span class="muted">New Size</span>
+                <strong id="newSize">-</strong>
+            </div>
+
+            <div class="stat">
+                <span class="muted">Reduced</span>
+                <strong id="reducedSize">-</strong>
+            </div>
+
+        </div>
+
+        <div class="info" id="dimensionInfo"></div>
+    </div>
+
+    <button type="button" id="downloadBtn" disabled>
+        ⬇ Download Compressed Image
+    </button>
+
+</section>
+
+</main>
+
+<script>
+"use strict";
+
+const imageInput = document.getElementById("imageInput");
+const uploadBox = document.getElementById("uploadBox");
+
+const quality = document.getElementById("quality");
+const qualityValue = document.getElementById("qualityValue");
+const format = document.getElementById("format");
+
+const compressBtn = document.getElementById("compressBtn");
+const resetBtn = document.getElementById("resetBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+
+const originalPreview = document.getElementById("originalPreview");
+const compressedPreview = document.getElementById("compressedPreview");
+
+const fileInfo = document.getElementById("fileInfo");
+const resultInfo = document.getElementById("resultInfo");
+const statusBox = document.getElementById("status");
+
+const themeToggle = document.getElementById("themeToggle");
+
+const originalSize = document.getElementById("originalSize");
+const newSize = document.getElementById("newSize");
+const reducedSize = document.getElementById("reducedSize");
+const dimensionInfo = document.getElementById("dimensionInfo");
+
+let originalImage = null;
+let originalFile = null;
+let originalURL = null;
+let compressedURL = null;
+let compressedBlob = null;
+
+let imageWidth = 0;
+let imageHeight = 0;
+let processVersion = 0;
+
+
+// Theme
+
+function applyTheme(){
+    const dark = localStorage.getItem("theme") === "dark";
+
+    document.body.classList.toggle("dark",dark);
+    document.body.classList.toggle("dark-mode",dark);
+
+    themeToggle.textContent = dark ? "Light Mode" : "Dark Mode";
+}
+
+applyTheme();
+
+themeToggle.addEventListener("click",function(){
+    const dark = !document.body.classList.contains("dark");
+
+    localStorage.setItem("theme",dark ? "dark" : "light");
+
+    applyTheme();
+});
+
+
+// Helpers
+
+function formatBytes(bytes){
+
+    if(bytes < 1024){
+        return bytes + " B";
+    }
+
+    if(bytes < 1024 * 1024){
+        return (bytes / 1024).toFixed(2) + " KB";
+    }
+
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+function showStatus(message,type=""){
+    statusBox.textContent = message;
+    statusBox.className = "status " + type;
+}
+
+function clearCompressed(){
+
+    processVersion++;
+
+    if(compressedURL){
+        URL.revokeObjectURL(compressedURL);
+    }
+
+    compressedURL = null;
+    compressedBlob = null;
+
+    compressedPreview.textContent = "Not compressed yet";
+    compressedPreview.className = "preview-empty";
+
+    resultInfo.hidden = true;
+    downloadBtn.disabled = true;
+}
+
+
+// Load Image
+
+function loadImage(file){
+
+    if(!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/bmp"
+    ];
+
+    if(!allowedTypes.includes(file.type)){
+        showStatus("সমর্থিত Image ফাইল নির্বাচন করো।","error");
+        return;
+    }
+
+    if(file.size > 30 * 1024 * 1024){
+        showStatus("ছবির Size 30 MB-এর বেশি হতে পারবে না।","error");
+        return;
+    }
+
+    const temporaryURL = URL.createObjectURL(file);
+    const img = new Image();
+
+    img.onload = function(){
+
+        if(originalURL){
+            URL.revokeObjectURL(originalURL);
+        }
+
+        clearCompressed();
+
+        originalURL = temporaryURL;
+        originalImage = img;
+        originalFile = file;
+
+        imageWidth = img.naturalWidth;
+        imageHeight = img.naturalHeight;
+
+        const preview = document.createElement("img");
+        preview.src = originalURL;
+        preview.alt = "Original image preview";
+
+        originalPreview.replaceChildren(preview);
+        originalPreview.className = "";
+
+        fileInfo.hidden = false;
+
+        fileInfo.textContent =
+            "File: " + file.name +
+            " | Dimensions: " +
+            imageWidth + " × " + imageHeight +
+            " px | Size: " + formatBytes(file.size);
+
+        compressBtn.disabled = false;
+
+        showStatus("ছবি সফলভাবে Upload হয়েছে।","success");
+    };
+
+    img.onerror = function(){
+
+        URL.revokeObjectURL(temporaryURL);
+
+        showStatus("ছবিটি Load করা যায়নি।","error");
+    };
+
+    img.src = temporaryURL;
+}
+
+
+// Upload
+
+imageInput.addEventListener("change",function(){
+
+    const file = imageInput.files[0];
+
+    if(file){
+        loadImage(file);
+    }
+
+});
+
+uploadBox.addEventListener("dragover",function(event){
+    event.preventDefault();
+    uploadBox.classList.add("dragging");
+});
+
+uploadBox.addEventListener("dragleave",function(){
+    uploadBox.classList.remove("dragging");
+});
+
+uploadBox.addEventListener("drop",function(event){
+
+    event.preventDefault();
+    uploadBox.classList.remove("dragging");
+
+    const file = event.dataTransfer.files[0];
+
+    if(file){
+        loadImage(file);
+    }
+
+});
+
+
+// Settings
+
+quality.addEventListener("input",function(){
+
+    qualityValue.textContent = quality.value + "%";
+
+    clearCompressed();
+
+});
+
+format.addEventListener("change",function(){
+    clearCompressed();
+});
+
+
+// Compress Image
+
+compressBtn.addEventListener("click",function(){
+
+    if(!originalImage || !originalFile){
+        showStatus("প্রথমে একটি ছবি Upload করো।","error");
+        return;
+    }
+
+    clearCompressed();
+
+    const currentVersion = processVersion;
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = imageWidth;
+    canvas.height = imageHeight;
+
+    const ctx = canvas.getContext("2d");
+
+    if(!ctx){
+        showStatus("Canvas চালু করা যায়নি।","error");
+        return;
+    }
+
+    const selectedFormat = format.value;
+    const selectedQuality = Number(quality.value) / 100;
+
+    if(selectedFormat === "image/jpeg"){
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0,0,imageWidth,imageHeight);
+    }
+
+    ctx.drawImage(
+        originalImage,
+        0,
+        0,
+        imageWidth,
+        imageHeight
+    );
+
+    compressBtn.disabled = true;
+    showStatus("ছবি Compress হচ্ছে...");
+
+    canvas.toBlob(function(blob){
+
+        if(currentVersion !== processVersion){
+            return;
+        }
+
+        compressBtn.disabled = false;
+
+        if(!blob){
+            showStatus("ছবি Compress করা যায়নি।","error");
+            return;
+        }
+
+        compressedBlob = blob;
+        compressedURL = URL.createObjectURL(blob);
+
+        const preview = document.createElement("img");
+
+        preview.src = compressedURL;
+        preview.alt = "Compressed image preview";
+
+        compressedPreview.replaceChildren(preview);
+        compressedPreview.className = "";
+
+        const before = originalFile.size;
+        const after = blob.size;
+
+        const difference = before - after;
+
+        const percentage = before > 0
+            ? (difference / before) * 100
+            : 0;
+
+        originalSize.textContent = formatBytes(before);
+        newSize.textContent = formatBytes(after);
+
+        if(difference > 0){
+            reducedSize.textContent = percentage.toFixed(1) + "%";
+        }else{
+            reducedSize.textContent = "0%";
+        }
+
+        dimensionInfo.textContent =
+            "Dimensions: " +
+            imageWidth + " × " + imageHeight +
+            " px | Output: " +
+            formatBytes(after);
+
+        resultInfo.hidden = false;
+        downloadBtn.disabled = false;
+
+        if(after < before){
+            showStatus(
+                "ছবি সফলভাবে Compress হয়েছে!",
+                "success"
+            );
+        }else{
+            showStatus(
+                "এই Format-এ Size কমেনি। অন্য Format বা Quality চেষ্টা করো।",
+                "error"
+            );
+        }
+
+    },selectedFormat,selectedFormat === "image/png" ? undefined : selectedQuality);
+
+});
+
+
+// Download
+
+downloadBtn.addEventListener("click",function(){
+
+    if(!compressedBlob || !compressedURL){
+        showStatus("প্রথমে ছবিটি Compress করো।","error");
+        return;
+    }
+
+    const extensions = {
+        "image/jpeg":"jpg",
+        "image/png":"png",
+        "image/webp":"webp"
+    };
+
+    const extension = extensions[format.value];
+
+    const link = document.createElement("a");
+
+    link.href = compressedURL;
+    link.download = "EasyTools-Compressed-Image." + extension;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    showStatus("Download শুরু হয়েছে।","success");
+
+});
+
+
+// Reset
+
+resetBtn.addEventListener("click",function(){
+
+    processVersion++;
+
+    if(originalURL){
+        URL.revokeObjectURL(originalURL);
+    }
+
+    if(compressedURL){
+        URL.revokeObjectURL(compressedURL);
+    }
+
+    originalURL = null;
+    compressedURL = null;
+
+    originalImage = null;
+    originalFile = null;
+    compressedBlob = null;
+
+    imageWidth = 0;
+    imageHeight = 0;
+
+    imageInput.value = "";
+
+    quality.value = 70;
+    qualityValue.textContent = "70%";
+
+    format.value = "image/jpeg";
+
+    originalPreview.textContent = "No image selected";
+    originalPreview.className = "preview-empty";
+
+    compressedPreview.textContent = "Not compressed yet";
+    compressedPreview.className = "preview-empty";
+
+    fileInfo.hidden = true;
+    resultInfo.hidden = true;
+
+    compressBtn.disabled = true;
+    downloadBtn.disabled = true;
+
+    showStatus("সবকিছু Reset হয়েছে।","success");
+
+});
+
+
+// Initial State
+
+compressBtn.disabled = true;
+downloadBtn.disabled = true;
+
+</script>
+
+</body>
+</html>
