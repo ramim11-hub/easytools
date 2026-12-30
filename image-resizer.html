@@ -688,42 +688,32 @@ uploadBox.addEventListener("drop", function(event) {
 // ========================
 
 widthInput.addEventListener("input", function() {
-
     preset.value = "";
-
     if (!originalImage) return;
 
     clearResizedImage();
 
     if (aspectRatio.checked) {
-
         const width = Number(widthInput.value);
-
         if (width > 0) {
             heightInput.value = Math.round(width / aspect);
         }
     }
-
 });
 
 
 heightInput.addEventListener("input", function() {
-
     preset.value = "";
-
     if (!originalImage) return;
 
     clearResizedImage();
 
     if (aspectRatio.checked) {
-
         const height = Number(heightInput.value);
-
         if (height > 0) {
             widthInput.value = Math.round(height * aspect);
         }
     }
-
 });
 
 
