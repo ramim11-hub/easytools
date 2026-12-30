@@ -1,1 +1,652 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004D40">
+<title>PDF Tools | EasyTools</title>
+
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#E0F2F1;--card:#fff;--text:#173B35;
+ --muted:#607873;--primary:#00796B;--dark:#004D40;
+ --border:#C8DED9;--input:#F5FAF8;
+}
+body.dark{
+ --bg:#101C1A;--card:#1B2B28;--text:#E5F3EF;
+ --muted:#A7BDB6;--primary:#26A69A;--dark:#80CBC4;
+ --border:#36514A;--input:#243833;
+}
+body{
+ margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:var(--bg);color:var(--text);
+}
+header{
+ background:var(--dark);color:white;padding:16px 5%;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:21px;font-weight:bold}
+header a{color:white;text-decoration:none;font-size:14px}
+header button{
+ background:#ffffff22;color:white;border:1px solid #ffffff55;
+ padding:9px 12px;border-radius:8px;cursor:pointer;
+}
+.container{max-width:1050px;margin:25px auto;padding:0 15px}
+.hero{text-align:center;margin-bottom:25px}
+.hero h1{font-size:27px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.card{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:14px;padding:20px;margin-bottom:18px;
+}
+h2{font-size:19px;margin:0 0 15px}
+h3{font-size:15px;margin:0 0 10px}
+.upload{
+ border:2px dashed var(--primary);border-radius:12px;
+ padding:25px;text-align:center;background:var(--input);
+ cursor:pointer;
+}
+.upload input{display:none}
+.upload strong{display:block;margin-bottom:8px}
+.upload small{color:var(--muted)}
+input,textarea,select{
+ width:100%;padding:11px;border:1px solid var(--border);
+ border-radius:8px;background:var(--input);color:var(--text);
+ font-size:14px;outline:none;
+}
+textarea{min-height:85px;resize:vertical}
+label.field{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+button.action{
+ background:var(--primary);color:white;border:0;
+ border-radius:8px;padding:11px 15px;font-weight:bold;
+ cursor:pointer;font-size:14px;
+}
+button.secondary{
+ background:var(--input);color:var(--text);
+ border:1px solid var(--border);
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.tools{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:10px;
+}
+.tool{
+ padding:14px 9px;background:var(--input);
+ border:1px solid var(--border);border-radius:10px;
+ cursor:pointer;color:var(--text);font-weight:bold;
+ text-align:center;font-size:13px;
+}
+.tool.active{border:2px solid var(--primary);background:var(--bg)}
+.tool span{display:block;font-size:23px;margin-bottom:7px}
+.panel{display:none}
+.panel.active{display:block}
+.status{font-size:13px;color:var(--muted);margin-top:12px;min-height:18px}
+.preview{
+ width:100%;max-height:550px;overflow:auto;
+ background:var(--input);border:1px solid var(--border);
+ border-radius:9px;padding:10px;margin-top:12px;text-align:center;
+}
+.preview canvas{max-width:100%;height:auto}
+.info{
+ background:var(--input);padding:12px;border-radius:9px;
+ font-size:14px;line-height:1.9;overflow-wrap:anywhere;
+}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:650px){
+ .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{grid-template-columns:1fr}
+ .hero h1{font-size:22px}
+ .card{padding:15px}
+}
+@media print{
+ header,.hero,.no-print,footer{display:none!important}
+ body{background:white;color:black}
+ .card{border:0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">⚡ EasyTools</div>
+ <div style="display:flex;gap:14px;align-items:center">
+  <a href="index.html">← Home</a>
+  <button onclick="toggleTheme()" id="themeBtn">🌙</button>
+ </div>
+</header>
+
+<main class="container">
+
+ <section class="hero">
+  <h1>📄 PDF Tools</h1>
+  <p>PDF তৈরি, এডিট, সাজানো ও কনভার্ট করুন বিনামূল্যে।</p>
+ </section>
+
+ <section class="card no-print">
+  <h2>📁 ফাইল নির্বাচন করুন</h2>
+  <label class="upload" for="fileInput">
+   <strong>📂 Click করে ফাইল নির্বাচন করুন</strong>
+   <small>PDF, JPG, PNG, WebP, TXT, HTML</small>
+   <input id="fileInput" type="file" multiple
+    accept=".pdf,.jpg,.jpeg,.png,.webp,.txt,.html,.htm,application/pdf,image/*,text/plain,text/html">
+  </label>
+  <div id="fileStatus" class="status">এখনো কোনো ফাইল নির্বাচন করা হয়নি।</div>
+ </section>
+
+ <section class="card no-print">
+  <h2>🧰 PDF Tools নির্বাচন করুন</h2>
+  <div class="tools">
+   <button class="tool active" data-tool="image"><span>🖼️</span>Image to PDF</button>
+   <button class="tool" data-tool="text"><span>📝</span>TXT to PDF</button>
+   <button class="tool" data-tool="html"><span>🌐</span>HTML to PDF</button>
+   <button class="tool" data-tool="merge"><span>📚</span>Merge PDF</button>
+   <button class="tool" data-tool="split"><span>✂️</span>Split PDF</button>
+   <button class="tool" data-tool="rotate"><span>🔄</span>Rotate PDF</button>
+   <button class="tool" data-tool="delete"><span>🗑️</span>Delete Pages</button>
+   <button class="tool" data-tool="reorder"><span>🔀</span>Reorder Pages</button>
+   <button class="tool" data-tool="extract"><span>📑</span>Extract Pages</button>
+   <button class="tool" data-tool="preview"><span>👁️</span>PDF Preview</button>
+   <button class="tool" data-tool="watermark"><span>💧</span>Watermark</button>
+   <button class="tool" data-tool="number"><span>🔢</span>Page Number</button>
+   <button class="tool" data-tool="info"><span>ℹ️</span>PDF Information</button>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2 id="toolTitle">🖼️ Image to PDF</h2>
+
+  <div class="panel active" id="panel-image">
+   <p class="note">এক বা একাধিক JPG, PNG অথবা WebP ছবি দিয়ে একটি PDF তৈরি করুন।</p>
+   <label class="field">Page Size</label>
+   <select id="imageSize">
+    <option value="a4">A4</option>
+    <option value="letter">Letter</option>
+    <option value="fit">ছবির আকার অনুযায়ী</option>
+   </select>
+   <label class="field">Image Fit</label>
+   <select id="imageFit">
+    <option value="contain">সম্পূর্ণ ছবি দেখান</option>
+    <option value="cover">পৃষ্ঠা পূর্ণ করুন</option>
+   </select>
+   <div class="actions"><button class="action" onclick="imageToPdf()">Create PDF</button></div>
+  </div>
+
+  <div class="panel" id="panel-text">
+   <p class="note">TXT ফাইল নির্বাচন করুন অথবা নিচে লেখা লিখুন।</p>
+   <label class="field">Text Content</label>
+   <textarea id="textContent" placeholder="এখানে লেখা লিখুন..."></textarea>
+   <div class="actions"><button class="action" onclick="textToPdf()">Convert TXT to PDF</button></div>
+  </div>
+
+  <div class="panel" id="panel-html">
+   <p class="note">HTML কোড লিখুন। এটি PDF হিসেবে তৈরি হবে।</p>
+   <label class="field">HTML Code</label>
+   <textarea id="htmlContent" placeholder="<h1>Hello World</h1><p>My PDF document</p>"></textarea>
+   <div class="actions"><button class="action" onclick="htmlToPdf()">Convert HTML to PDF</button></div>
+  </div>
+
+  <div class="panel" id="panel-merge">
+   <p class="note">কমপক্ষে দুটি PDF ফাইল নির্বাচন করুন। ফাইলের নির্বাচিত ক্রম অনুযায়ী যুক্ত হবে।</p>
+   <div class="actions"><button class="action" onclick="mergePdf()">Merge PDF</button></div>
+  </div>
+
+  <div class="panel" id="panel-split">
+   <p class="note">একটি PDF-এর নির্দিষ্ট পৃষ্ঠা আলাদা PDF হিসেবে তৈরি করুন।</p>
+   <label class="field">Page Range</label>
+   <input id="splitRange" placeholder="যেমন: 1-3 অথবা 1,3,5">
+   <div class="actions"><button class="action" onclick="splitPdf()">Split PDF</button></div>
+  </div>
+
+  <div class="panel" id="panel-rotate">
+   <p class="note">PDF-এর সব পৃষ্ঠা ঘোরানো হবে।</p>
+   <label class="field">Rotation</label>
+   <select id="rotation">
+    <option value="90">90°</option>
+    <option value="180">180°</option>
+    <option value="270">270°</option>
+   </select>
+   <div class="actions"><button class="action" onclick="rotatePdf()">Rotate PDF</button></div>
+  </div>
+
+  <div class="panel" id="panel-delete">
+   <p class="note">যেসব পৃষ্ঠা বাদ দিতে চাও, সেগুলোর নম্বর লিখো। যেমন 2,4 অথবা 3-5।</p>
+   <label class="field">Pages to Delete</label>
+   <input id="deleteRange" placeholder="যেমন: 2,4,6-8">
+   <div class="actions"><button class="action" onclick="deletePages()">Delete Pages</button></div>
+  </div>
+
+  <div class="panel" id="panel-reorder">
+   <p class="note">সব পৃষ্ঠার নতুন ক্রম লিখো। যেমন 3,1,2। প্রতিটি পৃষ্ঠা একবার করে দিতে হবে।</p>
+   <label class="field">New Page Order</label>
+   <input id="pageOrder" placeholder="যেমন: 3,1,2">
+   <div class="actions"><button class="action" onclick="reorderPages()">Reorder Pages</button></div>
+  </div>
+
+  <div class="panel" id="panel-extract">
+   <p class="note">নির্বাচিত পৃষ্ঠাগুলো দিয়ে নতুন PDF তৈরি হবে।</p>
+   <label class="field">Pages to Extract</label>
+   <input id="extractRange" placeholder="যেমন: 1,3-5">
+   <div class="actions"><button class="action" onclick="extractPages()">Extract Pages</button></div>
+  </div>
+
+  <div class="panel" id="panel-preview">
+   <p class="note">নির্বাচিত PDF-এর প্রথম পৃষ্ঠা Preview দেখুন।</p>
+   <div class="actions"><button class="action" onclick="previewPdf()">Show Preview</button></div>
+   <div id="pdfPreview" class="preview">Preview এখানে দেখা যাবে।</div>
+  </div>
+
+  <div class="panel" id="panel-watermark">
+   <label class="field">Watermark Text</label>
+   <input id="watermarkText" placeholder="যেমন: EasyTools">
+   <label class="field">Font Size</label>
+   <input id="watermarkSize" type="number" min="8" max="100" value="40">
+   <div class="actions"><button class="action" onclick="addWatermark()">Add Watermark</button></div>
+  </div>
+
+  <div class="panel" id="panel-number">
+   <p class="note">প্রতিটি পৃষ্ঠার নিচে পৃষ্ঠা নম্বর যোগ হবে।</p>
+   <label class="field">Starting Number</label>
+   <input id="startNumber" type="number" min="1" value="1">
+   <div class="actions"><button class="action" onclick="addPageNumbers()">Add Page Numbers</button></div>
+  </div>
+
+  <div class="panel" id="panel-info">
+   <div class="actions"><button class="action" onclick="pdfInformation()">Show PDF Information</button></div>
+   <div id="pdfInfo" class="info" style="margin-top:14px">PDF-এর তথ্য এখানে দেখা যাবে।</div>
+  </div>
+
+  <div class="status" id="status"></div>
+ </section>
+
+ <section class="card no-print">
+  <h2>📥 Download</h2>
+  <p class="note">কোনো কাজ সফল হলে এখানে Download বাটন দেখা যাবে।</p>
+  <div id="downloadArea"></div>
+ </section>
+
+</main>
+
+<footer>© 2026 EasyTools | PDF Tools</footer>
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+ "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+const {PDFDocument,StandardFonts,rgb,degrees}=PDFLib;
+const $=id=>document.getElementById(id);
+
+let selectedTool="image";
+let outputUrl=null;
+let outputName="easytools-output.pdf";
+
+const titles={
+ image:"🖼️ Image to PDF",
+ text:"📝 TXT to PDF",
+ html:"🌐 HTML to PDF",
+ merge:"📚 Merge PDF",
+ split:"✂️ Split PDF",
+ rotate:"🔄 Rotate PDF",
+ delete:"🗑️ Delete PDF Pages",
+ reorder:"🔀 Reorder PDF Pages",
+ extract:"📑 Extract PDF Pages",
+ preview:"👁️ PDF Preview",
+ watermark:"💧 PDF Watermark",
+ number:"🔢 PDF Page Number",
+ info:"ℹ️ PDF Information"
+};
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ $("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙";
+}
+
+document.querySelectorAll(".tool").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".tool").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  btn.classList.add("active");
+  selectedTool=btn.dataset.tool;
+  $("panel-"+selectedTool).classList.add("active");
+  $("toolTitle").textContent=titles[selectedTool];
+  $("status").textContent="";
+ });
+});
+
+function getFiles(){
+ return Array.from($("fileInput").files||[]);
+}
+
+function getPdfs(){
+ return getFiles().filter(f=>f.type==="application/pdf"||f.name.toLowerCase().endsWith(".pdf"));
+}
+
+$("fileInput").addEventListener("change",()=>{
+ const files=getFiles();
+ $("fileStatus").textContent=files.length?
+  files.map(f=>f.name+" ("+(f.size/1024).toFixed(1)+" KB)").join(" • "):
+  "এখনো কোনো ফাইল নির্বাচন করা হয়নি।";
+
+ const txt=files.find(f=>f.name.toLowerCase().endsWith(".txt"));
+ if(txt){
+  txt.text().then(t=>$("textContent").value=t);
+ }
+ const html=files.find(f=>/\.(html|htm)$/i.test(f.name));
+ if(html){
+  html.text().then(t=>$("htmlContent").value=t);
+ }
+});
+
+function setStatus(message){
+ $("status").textContent=message;
+}
+
+function downloadBlob(blob,name){
+ if(outputUrl)URL.revokeObjectURL(outputUrl);
+ outputUrl=URL.createObjectURL(blob);
+ outputName=name;
+
+ $("downloadArea").innerHTML="";
+ const a=document.createElement("a");
+ a.href=outputUrl;
+ a.download=name;
+ a.textContent="⬇️ Download "+name;
+ a.className="action";
+ a.style.display="inline-block";
+ a.style.textDecoration="none";
+ $("downloadArea").appendChild(a);
+ setStatus("কাজ সম্পন্ন হয়েছে। Download বাটনে চাপ দিন।");
+}
+
+function savePdf(bytes,name="easytools-output.pdf"){
+ const blob=new Blob([bytes],{type:"application/pdf"});
+ downloadBlob(blob,name);
+}
+
+function parsePages(input,total){
+ const parts=input.split(",").map(x=>x.trim()).filter(Boolean);
+ if(!parts.length)throw new Error("পৃষ্ঠা নম্বর লিখুন।");
+ const pages=[];
+ for(const part of parts){
+  const m=part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+  if(!m)throw new Error("পৃষ্ঠা নম্বরের ফরম্যাট সঠিক নয়।");
+  const start=Number(m[1]),end=Number(m[2]||m[1]);
+  if(start<1||end<start||end>total)
+   throw new Error("পৃষ্ঠা নম্বর PDF-এর সীমার বাইরে।");
+  for(let n=start;n<=end;n++)pages.push(n-1);
+ }
+ return pages;
+}
+
+async function loadPdf(file){
+ if(!file)throw new Error("একটি PDF ফাইল নির্বাচন করুন।");
+ return PDFDocument.load(await file.arrayBuffer());
+}
+
+function needPdf(){
+ const files=getPdfs();
+ if(!files.length)throw new Error("প্রথমে একটি PDF ফাইল নির্বাচন করুন।");
+ return files;
+}
+
+async function imageToPdf(){
+ try{
+  const files=getFiles().filter(f=>f.type.startsWith("image/"));
+  if(!files.length)throw new Error("এক বা একাধিক ছবি নির্বাচন করুন।");
+
+  const doc=await PDFDocument.create();
+  const size=$("imageSize").value;
+  const fit=$("imageFit").value;
+
+  for(const file of files){
+   const img=new Image();
+   const url=URL.createObjectURL(file);
+   await new Promise((resolve,reject)=>{
+    img.onload=resolve;img.onerror=reject;img.src=url;
+   });
+
+   const canvas=document.createElement("canvas");
+   canvas.width=img.naturalWidth;
+   canvas.height=img.naturalHeight;
+   const ctx=canvas.getContext("2d");
+   ctx.drawImage(img,0,0);
+   const png=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+   URL.revokeObjectURL(url);
+
+   const embedded=await doc.embedPng(await png.arrayBuffer());
+   let w,h;
+   if(size==="a4"){w=595.28;h=841.89}
+   else if(size==="letter"){w=612;h=792}
+   else{w=embedded.width;h=embedded.height}
+
+   const page=doc.addPage([w,h]);
+   const scale=fit==="cover"?Math.max(w/embedded.width,h/embedded.height):
+    Math.min(w/embedded.width,h/embedded.height);
+   const iw=embedded.width*scale,ih=embedded.height*scale;
+   page.drawImage(embedded,{x:(w-iw)/2,y:(h-ih)/2,width:iw,height:ih});
+  }
+  savePdf(await doc.save(),"images-to-pdf.pdf");
+ }catch(e){setStatus(e.message||"ছবি থেকে PDF তৈরি করা যায়নি।")}
+}
+
+async function textToPdf(){
+ try{
+  const text=$("textContent").value;
+  if(!text.trim())throw new Error("কিছু লেখা লিখুন অথবা TXT ফাইল নির্বাচন করুন।");
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF();
+  doc.setFont("helvetica");
+  const lines=doc.splitTextToSize(text,180);
+  let y=15;
+  for(const line of lines){
+   if(y>280){doc.addPage();y=15}
+   doc.text(line,15,y);
+   y+=7;
+  }
+  downloadBlob(doc.output("blob"),"text-to-pdf.pdf");
+ }catch(e){setStatus(e.message)}
+}
+
+async function htmlToPdf(){
+ try{
+  const html=$("htmlContent").value;
+  if(!html.trim())throw new Error("HTML কোড লিখুন অথবা HTML ফাইল নির্বাচন করুন।");
+  const frame=document.createElement("iframe");
+  frame.style.cssText="position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0";
+  document.body.appendChild(frame);
+  const doc=frame.contentDocument;
+  doc.open();
+  doc.write("<!DOCTYPE html><html><head><meta charset='UTF-8'><style>body{font-family:Arial,sans-serif;padding:30px;overflow-wrap:anywhere}img{max-width:100%}</style></head><body>"+html+"</body></html>");
+  doc.close();
+  await new Promise(r=>setTimeout(r,400));
+  const canvas=await html2canvas(doc.body,{scale:1.5,useCORS:true});
+  frame.remove();
+  const {jsPDF}=window.jspdf;
+  const pdf=new jsPDF("p","mm","a4");
+  const pageW=210,pageH=297;
+  const imgData=canvas.toDataURL("image/jpeg",0.9);
+  const imgH=canvas.height*pageW/canvas.width;
+  let remaining=imgH,position=0;
+  pdf.addImage(imgData,"JPEG",0,position,pageW,imgH);
+  remaining-=pageH;
+  while(remaining>0){
+   position-=pageH;
+   pdf.addPage();
+   pdf.addImage(imgData,"JPEG",0,position,pageW,imgH);
+   remaining-=pageH;
+  }
+  downloadBlob(pdf.output("blob"),"html-to-pdf.pdf");
+ }catch(e){setStatus(e.message||"HTML থেকে PDF তৈরি করা যায়নি।")}
+}
+
+async function mergePdf(){
+ try{
+  const files=needPdf();
+  if(files.length<2)throw new Error("কমপক্ষে দুটি PDF নির্বাচন করুন।");
+  const merged=await PDFDocument.create();
+  for(const file of files){
+   const src=await loadPdf(file);
+   const pages=await merged.copyPages(src,src.getPageIndices());
+   pages.forEach(p=>merged.addPage(p));
+  }
+  savePdf(await merged.save(),"merged.pdf");
+ }catch(e){setStatus(e.message)}
+}
+
+async function splitPdf(){
+ try{
+  const src=await loadPdf(needPdf()[0]);
+  const pages=parsePages($("splitRange").value,src.getPageCount());
+  const out=await PDFDocument.create();
+  const copied=await out.copyPages(src,pages);
+  copied.forEach(p=>out.addPage(p));
+  savePdf(await out.save(),"split-pages.pdf");
+ }catch(e){setStatus(e.message)}
+}
+
+async function rotatePdf(){
+ try{
+  const src=await loadPdf(needPdf()[0]);
+  const angle=Number($("rotation").value);
+  src.getPages().forEach(p=>{
+   p.setRotation(degrees((p.getRotation().angle+angle)%360));
+  });
+  savePdf(await src.save(),"rotated.pdf");
+ }catch(e){setStatus(e.message)}
+}
+
+async function deletePages(){
+ try{
+  const src=await loadPdf(needPdf()[0]);
+  const remove=parsePages($("deleteRange").value,src.getPageCount());
+  if(remove.length>=src.getPageCount())
+   throw new Error("সব পৃষ্ঠা মুছে ফেলা যাবে না।");
+  [...remove].sort((a,b)=>b-a).forEach(i=>src.removePage(i));
+  savePdf(await src.save(),"pages-deleted.pdf");
+ }catch(e){setStatus(e.message)}
+}
+
+async function reorderPages(){
+ try{
+  const src=await loadPdf(needPdf()[0]);
+  const pages=parsePages($("pageOrder").value,src.getPageCount());
+  if(pages.length!==src.getPageCount()||
+   new Set(pages).size!==src.getPageCount())
+   throw new Error("প্রতিটি পৃষ্ঠার নম্বর একবার করে দিতে হবে।");
+  const out=await PDFDocument.create();
+  const copied=await out.copyPages(src,pages);
+  copied.forEach(p=>out.addPage(p));
+  savePdf(await out.save(),"reordered.pdf");
+ }catch(e){setStatus(e.message)}
+}
+
+async function extractPages(){
+ try{
+  const src=await loadPdf(needPdf()[0]);
+  const pages=parsePages($("extractRange").value,src.getPageCount());
+  const out=await PDFDocument.create();
+  const copied=await out.copyPages(src,pages);
+  copied.forEach(p=>out.addPage(p));
+  savePdf(await out.save(),"extracted-pages.pdf");
+ }catch(e){setStatus(e.message)}
+}
+
+async function previewPdf(){
+ try{
+  const file=needPdf()[0];
+  const data=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data}).promise;
+  const page=await pdf.getPage(1);
+  const viewport=page.getViewport({scale:1.3});
+  const canvas=document.createElement("canvas");
+  canvas.width=viewport.width;
+  canvas.height=viewport.height;
+  await page.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
+  $("pdfPreview").innerHTML="";
+  $("pdfPreview").appendChild(canvas);
+  setStatus("প্রথম পৃষ্ঠার Preview দেখানো হয়েছে।");
+ }catch(e){setStatus(e.message||"PDF Preview করা যায়নি।")}
+}
+
+async function addWatermark(){
+ try{
+  const text=$("watermarkText").value.trim();
+  if(!text)throw new Error("Watermark Text লিখুন।");
+  const size=Number($("watermarkSize").value);
+  if(!Number.isFinite(size)||size<8||size>100)throw new Error("Font Size 8 থেকে 100 হতে হবে।");
+  const doc=await loadPdf(needPdf()[0]);
+  const font=await doc.embedFont(StandardFonts.Helvetica);
+  doc.getPages().forEach(page=>{
+   const {width,height}=page.getSize();
+   const tw=font.widthOfTextAtSize(text,size);
+   page.drawText(text,{
+    x:(width-tw)/2,y:height/2,size,font,
+    color:rgb(.65,.65,.65),opacity:.35,
+    rotate:degrees(35)
+   });
+  });
+  savePdf(await doc.save(),"watermarked.pdf");
+ }catch(e){setStatus(e.message)}
+}
+
+async function addPageNumbers(){
+ try{
+  const start=Number($("startNumber").value);
+  if(!Number.isInteger(start)||start<1)throw new Error("Starting Number সঠিক নয়।");
+  const doc=await loadPdf(needPdf()[0]);
+  const font=await doc.embedFont(StandardFonts.Helvetica);
+  doc.getPages().forEach((page,i)=>{
+   const {width}=page.getSize();
+   const text=String(start+i);
+   const size=11;
+   const tw=font.widthOfTextAtSize(text,size);
+   page.drawText(text,{
+    x:(width-tw)/2,y:18,size,font,color:rgb(.25,.25,.25)
+   });
+  });
+  savePdf(await doc.save(),"numbered.pdf");
+ }catch(e){setStatus(e.message)}
+}
+
+async function pdfInformation(){
+ try{
+  const doc=await loadPdf(needPdf()[0]);
+  const pages=doc.getPages();
+  const meta={
+   "পৃষ্ঠা সংখ্যা":pages.length,
+   "PDF Version":doc.getVersion(),
+   "Title":doc.getTitle()||"নেই",
+   "Author":doc.getAuthor()||"নেই",
+   "Subject":doc.getSubject()||"নেই",
+   "Creator":doc.getCreator()||"নেই",
+   "Producer":doc.getProducer()||"নেই",
+   "Creation Date":doc.getCreationDate()?.toLocaleString()||"নেই",
+   "Modification Date":doc.getModificationDate()?.toLocaleString()||"নেই"
+  };
+  $("pdfInfo").innerHTML=Object.entries(meta).map(([k,v])=>
+   "<div><b>"+escapeHtml(k)+":</b> "+escapeHtml(v)+"</div>"
+  ).join("");
+  setStatus("PDF Information দেখানো হয়েছে।");
+ }catch(e){setStatus(e.message)}
+}
+
+function escapeHtml(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+</script>
+
+</body>
+</html>
+
