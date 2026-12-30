@@ -28,9 +28,7 @@ body.dark {
     --light:#d8c09b;
     --dark:#765238;
 }
-* {
-    box-sizing:border-box;
-}
+* {box-sizing:border-box;}
 body {
     margin:0;
     background:var(--bg);
@@ -47,23 +45,15 @@ header {
     align-items:center;
     gap:10px;
 }
-header h1 {
-    font-size:22px;
-    margin:0;
-}
-button,select {
-    font:inherit;
-}
+header h1 {font-size:22px;margin:0;}
+button,select {font:inherit;}
 button {
     cursor:pointer;
     border:0;
     border-radius:9px;
     padding:10px 14px;
 }
-button:disabled {
-    opacity:.45;
-    cursor:not-allowed;
-}
+button:disabled {opacity:.45;cursor:not-allowed;}
 .theme-btn {
     background:#ffffff20;
     color:white;
@@ -118,10 +108,7 @@ select {
     gap:9px;
     margin-top:14px;
 }
-.primary {
-    background:var(--accent);
-    color:white;
-}
+.primary {background:var(--accent);color:white;}
 .secondary {
     background:var(--bg);
     color:var(--text);
@@ -190,15 +177,9 @@ select {
     box-shadow:none;
     transform:none;
 }
-.square.light {
-    background:var(--light);
-}
-.square.dark-square {
-    background:var(--dark);
-}
-.square.selected {
-    box-shadow:inset 0 0 0 4px #ffe45c;
-}
+.square.light {background:var(--light);}
+.square.dark-square {background:var(--dark);}
+.square.selected {box-shadow:inset 0 0 0 4px #ffe45c;}
 .square.target::after {
     content:"";
     position:absolute;
@@ -209,9 +190,7 @@ select {
     box-shadow:0 0 0 3px #ffffffaa;
     pointer-events:none;
 }
-.square.capture-target::after {
-    background:#ffcf36;
-}
+.square.capture-target::after {background:#ffcf36;}
 .piece {
     position:relative;
     flex:0 0 76%;
@@ -244,11 +223,7 @@ select {
     background:radial-gradient(circle at 35% 25%,#777,#292929 65%,#090909);
     color:#fff;
 }
-
-/* King crown: গুটির আকার পরিবর্তন হবে না */
-.piece.king {
-    border:3px solid #f5d65a;
-}
+.piece.king {border:3px solid #f5d65a;}
 .piece.king::after {
     content:"♛";
     display:block;
@@ -260,9 +235,7 @@ select {
     text-shadow:0 1px 2px #4b2600;
     pointer-events:none;
 }
-.side-panel h3 {
-    margin:0 0 12px;
-}
+.side-panel h3 {margin:0 0 12px;}
 .score {
     display:flex;
     justify-content:space-between;
@@ -284,9 +257,7 @@ select {
     font-size:12px;
     line-height:1.5;
 }
-#confirmBtn {
-    display:none;
-}
+#confirmBtn {display:none;}
 footer {
     text-align:center;
     color:var(--muted);
@@ -294,28 +265,18 @@ footer {
     padding:15px;
 }
 @media(max-width:700px) {
-    .game-layout {
-        grid-template-columns:minmax(0,1fr);
-    }
+    .game-layout {grid-template-columns:minmax(0,1fr);}
     .side-panel {
         display:grid;
         grid-template-columns:1fr 1fr;
         gap:12px;
     }
-    .side-panel h3 {
-        grid-column:1/-1;
-    }
-    .board {
-        border-width:3px;
-    }
+    .side-panel h3 {grid-column:1/-1;}
+    .board {border-width:3px;}
 }
 @media(max-width:390px) {
-    header h1 {
-        font-size:18px;
-    }
-    .side-panel {
-        grid-template-columns:1fr;
-    }
+    header h1 {font-size:18px;}
+    .side-panel {grid-template-columns:1fr;}
 }
 @media(prefers-reduced-motion:reduce) {
     *,
@@ -348,6 +309,7 @@ footer {
                     <option value="international">International Checkers</option>
                     <option value="russian">Russian Checkers</option>
                     <option value="brazilian">Brazilian Checkers</option>
+                    <option value="turkish">Turkish Checkers</option>
                 </select>
             </div>
 
@@ -399,6 +361,7 @@ footer {
             Auto Capture ON: চাল নির্বাচন করলেই চাল কার্যকর হবে।
             OFF: চাল নির্বাচন করার পর Confirm Move চাপতে হবে।
             Mandatory Capture নির্বাচিত ভার্সনের নিয়ম অনুযায়ী কার্যকর হবে।
+            Turkish Checkers-এ সব ঘর ব্যবহারযোগ্য।
         </p>
     </section>
 
@@ -480,11 +443,17 @@ function rules() {
 
     return {
         size: v === "international" ? 10 : 8,
-        rows: v === "international" ? 4 : 3,
+        rows: v === "international" ? 4 : v === "turkish" ? 2 : 3,
         flyingKings: v !== "american",
         menCaptureBackward: v !== "american",
-        maxCapture: v === "international" || v === "brazilian",
-        stopOnCrown: v === "american"
+        maxCapture:
+            v === "international" ||
+            v === "brazilian" ||
+            v === "turkish",
+        stopOnCrown:
+            v === "american" ||
+            v === "turkish",
+        turkish: v === "turkish"
     };
 }
 
@@ -507,10 +476,20 @@ const DIAGONALS = [
     [-1,-1],[-1,1],[1,-1],[1,1]
 ];
 
+const ORTHOGONALS = [
+    [-1,0],[1,0],[0,-1],[0,1]
+];
+
 function forwardDirections(color) {
     return color === "r"
         ? [[-1,-1],[-1,1]]
         : [[1,-1],[1,1]];
+}
+
+function turkishManDirections(color) {
+    return color === "r"
+        ? [[-1,0],[0,-1],[0,1]]
+        : [[1,0],[0,-1],[0,1]];
 }
 
 /* INITIAL BOARD */
@@ -523,18 +502,36 @@ function createInitialState() {
         Array(n).fill(null)
     );
 
-    for (let r=0; r<cfg.rows; r++) {
-        for (let c=0; c<n; c++) {
-            if ((r+c)%2 === 1) {
+    if (cfg.turkish) {
+
+        // Turkish: দুই সারিতে ৮টি করে গুটি
+        for (let r=0; r<2; r++) {
+            for (let c=0; c<n; c++) {
                 board[r][c] = {color:"b",king:false};
             }
         }
-    }
 
-    for (let r=n-cfg.rows; r<n; r++) {
-        for (let c=0; c<n; c++) {
-            if ((r+c)%2 === 1) {
+        for (let r=n-2; r<n; r++) {
+            for (let c=0; c<n; c++) {
                 board[r][c] = {color:"r",king:false};
+            }
+        }
+
+    } else {
+
+        for (let r=0; r<cfg.rows; r++) {
+            for (let c=0; c<n; c++) {
+                if ((r+c)%2 === 1) {
+                    board[r][c] = {color:"b",king:false};
+                }
+            }
+        }
+
+        for (let r=n-cfg.rows; r<n; r++) {
+            for (let c=0; c<n; c++) {
+                if ((r+c)%2 === 1) {
+                    board[r][c] = {color:"r",king:false};
+                }
             }
         }
     }
@@ -563,7 +560,11 @@ function getCapturesFrom(s,startR,startC) {
 
         if (currentPiece.king && cfg.flyingKings) {
 
-            for (const [dr,dc] of DIAGONALS) {
+            const kingDirections = cfg.turkish
+                ? ORTHOGONALS
+                : DIAGONALS;
+
+            for (const [dr,dc] of kingDirections) {
                 let rr = r+dr;
                 let cc = c+dc;
                 let enemyPos = null;
@@ -572,11 +573,17 @@ function getCapturesFrom(s,startR,startC) {
                     const p = board[rr][cc];
 
                     if (p) {
+
+                        // Turkish-এ আগে ধরা গুটি একই চালের
+                        // বাকি অংশে বাধা হিসেবে থাকবে।
+                        if (p.captured) break;
+
                         if (!enemyPos && p.color !== currentPiece.color) {
                             enemyPos = {r:rr,c:cc};
                         } else {
                             break;
                         }
+
                     } else if (enemyPos) {
                         options.push({
                             to:{r:rr,c:cc},
@@ -591,11 +598,17 @@ function getCapturesFrom(s,startR,startC) {
 
         } else {
 
-            const dirs = currentPiece.king
-                ? DIAGONALS
-                : (cfg.menCaptureBackward
+            let dirs;
+
+            if (currentPiece.king) {
+                dirs = cfg.turkish ? ORTHOGONALS : DIAGONALS;
+            } else if (cfg.turkish) {
+                dirs = turkishManDirections(currentPiece.color);
+            } else {
+                dirs = cfg.menCaptureBackward
                     ? DIAGONALS
-                    : forwardDirections(currentPiece.color));
+                    : forwardDirections(currentPiece.color);
+            }
 
             for (const [dr,dc] of dirs) {
                 const mr = r+dr;
@@ -609,6 +622,7 @@ function getCapturesFrom(s,startR,startC) {
 
                 if (
                     middle &&
+                    !middle.captured &&
                     middle.color !== currentPiece.color &&
                     !board[lr][lc]
                 ) {
@@ -636,7 +650,18 @@ function getCapturesFrom(s,startR,startC) {
             const nextBoard = board.map(row => row.slice());
 
             nextBoard[r][c] = null;
-            nextBoard[option.cap.r][option.cap.c] = null;
+
+            if (cfg.turkish) {
+                // Turkish capture sequence শেষ না হওয়া পর্যন্ত
+                // ধরা গুটির ঘর ব্লক থাকবে।
+                nextBoard[option.cap.r][option.cap.c] = {
+                    color:"x",
+                    king:false,
+                    captured:true
+                };
+            } else {
+                nextBoard[option.cap.r][option.cap.c] = null;
+            }
 
             const nextPiece = {...currentPiece};
             const crownRow = nextPiece.color === "r" ? 0 : n-1;
@@ -701,7 +726,12 @@ function getQuietMovesFrom(s,r,c) {
     const moves = [];
 
     if (piece.king && cfg.flyingKings) {
-        for (const [dr,dc] of DIAGONALS) {
+
+        const kingDirections = cfg.turkish
+            ? ORTHOGONALS
+            : DIAGONALS;
+
+        for (const [dr,dc] of kingDirections) {
             let rr = r+dr;
             let cc = c+dc;
 
@@ -717,10 +747,18 @@ function getQuietMovesFrom(s,r,c) {
                 cc += dc;
             }
         }
+
     } else {
-        const dirs = piece.king
-            ? DIAGONALS
-            : forwardDirections(piece.color);
+
+        let dirs;
+
+        if (piece.king) {
+            dirs = cfg.turkish ? ORTHOGONALS : DIAGONALS;
+        } else if (cfg.turkish) {
+            dirs = turkishManDirections(piece.color);
+        } else {
+            dirs = forwardDirections(piece.color);
+        }
 
         for (const [dr,dc] of dirs) {
             const rr = r+dr;
@@ -813,10 +851,10 @@ function updateInfo() {
 
     for (const row of state.board) {
         for (const p of row) {
-            if (!p) continue;
+            if (!p || p.captured) continue;
 
             if (p.color === "r") red++;
-            else black++;
+            else if (p.color === "b") black++;
         }
     }
 
@@ -888,14 +926,13 @@ function renderBoard() {
 
             const piece = state.board[r][c];
 
-            if (piece) {
+            if (piece && !piece.captured) {
                 const disk = document.createElement("div");
 
                 disk.className = "piece " +
                     (piece.color==="r" ? "red" : "black") +
                     (piece.king ? " king" : "");
 
-                /* King চিহ্ন CSS দিয়ে দেখানো হবে */
                 square.appendChild(disk);
             }
 
@@ -946,7 +983,7 @@ function handleSquare(r,c) {
         }
     }
 
-    if (piece && piece.color === state.turn) {
+    if (piece && !piece.captured && piece.color === state.turn) {
         selected = {r,c};
 
         selectedMoves = getAllMoves(state,state.turn)
@@ -1105,10 +1142,10 @@ function checkGameEnd() {
 
     for (const row of state.board) {
         for (const p of row) {
-            if (!p) continue;
+            if (!p || p.captured) continue;
 
             if (p.color === "r") red++;
-            else black++;
+            else if (p.color === "b") black++;
         }
     }
 
@@ -1138,7 +1175,7 @@ function evaluate(s,aiColor) {
         for (let c=0; c<n; c++) {
             const p = s.board[r][c];
 
-            if (!p) continue;
+            if (!p || p.captured) continue;
 
             let value = p.king ? 180 : 100;
 
