@@ -75,6 +75,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <button class="tool" data-tool="pdfimage"><span>🖼️</span>PDF to JPG / PNG</button>
 <button class="tool" data-tool="pdftxt"><span>📝</span>PDF to TXT</button>
 <button class="tool" data-tool="pdfhtml"><span>🌐</span>PDF to HTML</button>
+<button class="tool" data-tool="headerfooter"><span>📃</span>Header &amp; Footer</button>
 </div></section>
 <section class="card">
 <h2 id="toolTitle">🖼️ Image to PDF</h2>
@@ -133,6 +134,29 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <div class="progress" id="pdfHtmlProgress"><div id="pdfHtmlProgressBar"></div></div>
 <div id="pdfHtmlDetails" class="status"></div>
 </div>
+
+<div class="panel" id="panel-headerfooter">
+<p class="note">PDF-এর প্রতিটি পৃষ্ঠার উপরে Header এবং নিচে Footer যোগ করুন। {page} দিলে বর্তমান পৃষ্ঠা এবং {total} দিলে মোট পৃষ্ঠা সংখ্যা বসবে।</p>
+<label class="field">Header Text (ঐচ্ছিক)</label>
+<input id="hfHeader" type="text" maxlength="120" placeholder="যেমন: EasyTools Document">
+<div class="grid">
+<div><label class="field">Header Alignment</label><select id="hfHeaderAlign"><option value="left">বামে</option><option value="center" selected>মাঝখানে</option><option value="right">ডানে</option></select></div>
+<div><label class="field">Header Position</label><select id="hfHeaderPosition"><option value="top">উপরের দিকে</option><option value="inside">উপরের ভেতরের দিকে</option></select></div>
+</div>
+<label class="field">Footer Text (ঐচ্ছিক)</label>
+<input id="hfFooter" type="text" maxlength="120" placeholder="যেমন: Confidential | Page {page} of {total}">
+<div class="grid">
+<div><label class="field">Footer Alignment</label><select id="hfFooterAlign"><option value="left">বামে</option><option value="center" selected>মাঝখানে</option><option value="right">ডানে</option></select></div>
+<div><label class="field">Footer Position</label><select id="hfFooterPosition"><option value="bottom">নিচের দিকে</option><option value="inside">নিচের ভেতরের দিকে</option></select></div>
+</div>
+<div class="grid">
+<div><label class="field">Font Size</label><input id="hfFontSize" type="number" min="6" max="24" value="10"></div>
+<div><label class="field">Margin (pt)</label><input id="hfMargin" type="number" min="10" max="100" value="28"></div>
+</div>
+<p class="note">নোট: এই সংস্করণে ইংরেজি/ASCII অক্ষর সবচেয়ে ভালো সমর্থিত। বাংলা অক্ষরের জন্য বাংলা-সমর্থিত ফন্ট এম্বেড করতে হবে। মূল PDF-এর একটি কপি রেখে কাজ করুন।</p>
+<div class="actions"><button class="action" onclick="addHeaderFooter()">Add Header &amp; Footer</button></div>
+</div>
+
 <div class="panel" id="panel-protect">
 <p class="note">PDF-এ পাসওয়ার্ড যোগ করে AES-256 encryption দিয়ে সুরক্ষিত করুন। ফাইলটি ব্রাউজারেই প্রসেস হবে; সার্ভারে আপলোড করার কথা নয়।</p>
 <div class="info" style="margin:12px 0">নিচের Protect PDF টুলে PDF নির্বাচন করুন, একটি শক্তিশালী পাসওয়ার্ড দিন এবং Encrypt/Protect বাটনে চাপুন। পাসওয়ার্ড নিরাপদে সংরক্ষণ করুন—হারালে PDF খোলা কঠিন বা অসম্ভব হতে পারে।</div>
@@ -148,7 +172,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 const {PDFDocument,StandardFonts,rgb,degrees}=PDFLib,$=id=>document.getElementById(id);
 let selectedTool="image",outputUrl=null;
-const titles={image:"🖼️ Image to PDF",text:"📝 TXT to PDF",html:"🌐 HTML to PDF",merge:"📚 Merge PDF",split:"✂️ Split PDF",rotate:"🔄 Rotate PDF",delete:"🗑️ Delete PDF Pages",reorder:"🔀 Reorder Pages",extract:"📑 Extract Pages",preview:"👁️ PDF Preview",watermark:"💧 PDF Watermark",number:"🔢 PDF Page Number",info:"ℹ️ PDF Information",compress:"🗜️ Compress PDF",protect:"🔐 Protect PDF",pdfimage:"🖼️ PDF to JPG / PNG",pdftxt:"📝 PDF to TXT",pdfhtml:"🌐 PDF to HTML"};
+const titles={image:"🖼️ Image to PDF",text:"📝 TXT to PDF",html:"🌐 HTML to PDF",merge:"📚 Merge PDF",split:"✂️ Split PDF",rotate:"🔄 Rotate PDF",delete:"🗑️ Delete PDF Pages",reorder:"🔀 Reorder Pages",extract:"📑 Extract Pages",preview:"👁️ PDF Preview",watermark:"💧 PDF Watermark",number:"🔢 PDF Page Number",info:"ℹ️ PDF Information",compress:"🗜️ Compress PDF",protect:"🔐 Protect PDF",pdfimage:"🖼️ PDF to JPG / PNG",pdftxt:"📝 PDF to TXT",pdfhtml:"🌐 PDF to HTML",headerfooter:"📃 Header & Footer"};
 function toggleTheme(){document.body.classList.toggle("dark");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙"}
 document.querySelectorAll(".tool").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tool").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));btn.classList.add("active");selectedTool=btn.dataset.tool;$("panel-"+selectedTool).classList.add("active");$("toolTitle").textContent=titles[selectedTool];$("status").textContent=""}));
 function getFiles(){return Array.from($("fileInput").files||[])}
@@ -174,6 +198,50 @@ async function addWatermark(){try{const t=$("watermarkText").value.trim(),z=Numb
 async function addPageNumbers(){try{const n=Number($("startNumber").value);if(!Number.isInteger(n)||n<1)throw Error("Starting Number সঠিক নয়।");const d=await loadPdf(needPdf()[0]),f=await d.embedFont(StandardFonts.Helvetica);d.getPages().forEach((p,i)=>{const {width:w}=p.getSize(),t=String(n+i),z=11,tw=f.widthOfTextAtSize(t,z);p.drawText(t,{x:(w-tw)/2,y:18,size:z,font:f,color:rgb(.25,.25,.25)})});savePdf(await d.save(),"numbered.pdf")}catch(e){setStatus(e.message)}}
 async function pdfInformation(){try{const d=await loadPdf(needPdf()[0]),p=d.getPages(),m={"পৃষ্ঠা সংখ্যা":p.length,"PDF Version":d.getVersion(),"Title":d.getTitle()||"নেই","Author":d.getAuthor()||"নেই","Subject":d.getSubject()||"নেই","Creator":d.getCreator()||"নেই","Producer":d.getProducer()||"নেই","Creation Date":d.getCreationDate()?.toLocaleString()||"নেই","Modification Date":d.getModificationDate()?.toLocaleString()||"নেই"};$("pdfInfo").innerHTML=Object.entries(m).map(([k,v])=>"<div><b>"+escapeHtml(k)+":</b> "+escapeHtml(v)+"</div>").join("");setStatus("PDF Information দেখানো হয়েছে।")}catch(e){setStatus(e.message)}}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+async function addHeaderFooter(){
+ try{
+  const header=$("hfHeader").value.trim();
+  const footer=$("hfFooter").value.trim();
+  const size=Number($("hfFontSize").value);
+  const margin=Number($("hfMargin").value);
+  if(!header&&!footer) throw Error("Header অথবা Footer-এর লেখা দিন।");
+  if(!Number.isFinite(size)||size<6||size>24) throw Error("Font Size 6 থেকে 24-এর মধ্যে হতে হবে।");
+  if(!Number.isFinite(margin)||margin<10||margin>100) throw Error("Margin 10 থেকে 100 pt-এর মধ্যে হতে হবে।");
+  const doc=await loadPdf(needPdf()[0]);
+  const font=await doc.embedFont(StandardFonts.Helvetica);
+  const pages=doc.getPages();
+  const total=pages.length;
+  const drawAligned=(page,text,alignment,y)=>{
+   const {width}=page.getSize();
+   const measured=font.widthOfTextAtSize(text,size);
+   let x=margin;
+   if(alignment==="center") x=(width-measured)/2;
+   if(alignment==="right") x=width-margin-measured;
+   if(x<2) x=2;
+   page.drawText(text,{x,y,size,font,color:rgb(.18,.25,.23),maxWidth:Math.max(1,width-2*margin)});
+  };
+  pages.forEach((page,index)=>{
+   const {height}=page.getSize();
+   const pageNo=index+1;
+   if(header){
+    const text=header.replace(/\{page\}/gi,String(pageNo)).replace(/\{total\}/gi,String(total));
+    const y=$("hfHeaderPosition").value==="inside"?height-margin-size:height-margin;
+    drawAligned(page,text,$("hfHeaderAlign").value,y);
+   }
+   if(footer){
+    const text=footer.replace(/\{page\}/gi,String(pageNo)).replace(/\{total\}/gi,String(total));
+    const y=$("hfFooterPosition").value==="inside"?margin+size:margin;
+    drawAligned(page,text,$("hfFooterAlign").value,y);
+   }
+  });
+  savePdf(await doc.save(),"header-footer.pdf");
+ }catch(e){
+  const message=e?.message||"Header & Footer যোগ করা যায়নি।";
+  setStatus(message.includes("WinAnsi")||message.includes("encode")?"এই ফন্টে বাংলা বা বিশেষ অক্ষর সমর্থিত নয়। ইংরেজি অক্ষর ব্যবহার করুন।":message);
+ }
+}
+
 async function pdfToHtml(){
  const btn=$("pdfHtmlBtn"),wrap=$("pdfHtmlProgress"),bar=$("pdfHtmlProgressBar"),details=$("pdfHtmlDetails");
  let pdf=null;
