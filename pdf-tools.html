@@ -9,6 +9,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@chalidade/protect-pdf@0/dist/element.js"></script>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#E0F2F1;--card:#fff;--text:#173B35;--muted:#607873;--primary:#00796B;--dark:#004D40;--border:#C8DED9;--input:#F5FAF8}
@@ -38,6 +39,7 @@ button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;flex-wrap:wr
 .note{font-size:12px;color:var(--muted);line-height:1.6}
 .progress{height:9px;background:var(--border);border-radius:20px;overflow:hidden;margin-top:12px;display:none}
 .progress>div{height:100%;width:0;background:var(--primary);transition:width .15s}
+protect-pdf{display:block;--sr-brand-1:#00796B;--sr-brand-2:#004D40;--radius:12px}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 @media(max-width:650px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.hero h1{font-size:22px}.card{padding:15px}}
 @media print{header,.hero,.no-print,footer{display:none!important}body{background:white;color:black}.card{border:0}}
@@ -68,6 +70,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <button class="tool" data-tool="number"><span>🔢</span>Page Number</button>
 <button class="tool" data-tool="info"><span>ℹ️</span>PDF Information</button>
 <button class="tool" data-tool="compress"><span>🗜️</span>Compress PDF</button>
+<button class="tool" data-tool="protect"><span>🔐</span>Protect PDF</button>
 </div></section>
 <section class="card">
 <h2 id="toolTitle">🖼️ Image to PDF</h2>
@@ -95,6 +98,12 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 <div class="progress" id="compressProgress"><div id="compressProgressBar"></div></div>
 <div id="compressDetails" class="status"></div>
 </div>
+<div class="panel" id="panel-protect">
+<p class="note">PDF-এ পাসওয়ার্ড যোগ করে AES-256 encryption দিয়ে সুরক্ষিত করুন। ফাইলটি ব্রাউজারেই প্রসেস হবে; সার্ভারে আপলোড করার কথা নয়।</p>
+<div class="info" style="margin:12px 0">নিচের Protect PDF টুলে PDF নির্বাচন করুন, একটি শক্তিশালী পাসওয়ার্ড দিন এবং Encrypt/Protect বাটনে চাপুন। পাসওয়ার্ড নিরাপদে সংরক্ষণ করুন—হারালে PDF খোলা কঠিন বা অসম্ভব হতে পারে।</div>
+<protect-pdf theme="auto" lang="en"></protect-pdf>
+<p class="note">নোট: এই ফিচারটি একটি তৃতীয়-পক্ষের ওপেন-সোর্স ব্রাউজার কম্পোনেন্ট ব্যবহার করে। এটি লোড হতে ইন্টারনেট প্রয়োজন। গুরুত্বপূর্ণ নথিতে ব্যবহারের আগে একটি কপি দিয়ে পরীক্ষা করুন।</p>
+</div>
 <div class="status" id="status"></div>
 </section>
 <section class="card no-print"><h2>📥 Download</h2><p class="note">কোনো কাজ সফল হলে এখানে Download বাটন দেখা যাবে।</p><div id="downloadArea"></div></section>
@@ -104,7 +113,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 const {PDFDocument,StandardFonts,rgb,degrees}=PDFLib,$=id=>document.getElementById(id);
 let selectedTool="image",outputUrl=null;
-const titles={image:"🖼️ Image to PDF",text:"📝 TXT to PDF",html:"🌐 HTML to PDF",merge:"📚 Merge PDF",split:"✂️ Split PDF",rotate:"🔄 Rotate PDF",delete:"🗑️ Delete PDF Pages",reorder:"🔀 Reorder Pages",extract:"📑 Extract Pages",preview:"👁️ PDF Preview",watermark:"💧 PDF Watermark",number:"🔢 PDF Page Number",info:"ℹ️ PDF Information",compress:"🗜️ Compress PDF"};
+const titles={image:"🖼️ Image to PDF",text:"📝 TXT to PDF",html:"🌐 HTML to PDF",merge:"📚 Merge PDF",split:"✂️ Split PDF",rotate:"🔄 Rotate PDF",delete:"🗑️ Delete PDF Pages",reorder:"🔀 Reorder Pages",extract:"📑 Extract Pages",preview:"👁️ PDF Preview",watermark:"💧 PDF Watermark",number:"🔢 PDF Page Number",info:"ℹ️ PDF Information",compress:"🗜️ Compress PDF",protect:"🔐 Protect PDF"};
 function toggleTheme(){document.body.classList.toggle("dark");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙"}
 document.querySelectorAll(".tool").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tool").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));btn.classList.add("active");selectedTool=btn.dataset.tool;$("panel-"+selectedTool).classList.add("active");$("toolTitle").textContent=titles[selectedTool];$("status").textContent=""}));
 function getFiles(){return Array.from($("fileInput").files||[])}
