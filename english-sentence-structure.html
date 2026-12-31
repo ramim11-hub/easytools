@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e54">
+<title>Lesson 19 - Basic Grammar | English Academy</title>
+
+<style>
+:root{
+    --bg:#f2f7f5;
+    --card:#ffffff;
+    --text:#19332e;
+    --muted:#647873;
+    --primary:#087f69;
+    --primary2:#056452;
+    --border:#dce9e4;
+    --soft:#e8f5f0;
+    --good:#16834b;
+    --bad:#d43d3d;
+    --shadow:0 5px 20px rgba(0,0,0,.06);
+}
+body.dark{
+    --bg:#101b19;
+    --card:#192824;
+    --text:#e8f5ef;
+    --muted:#a6bbb2;
+    --primary:#35c49d;
+    --primary2:#159b7b;
+    --border:#30443d;
+    --soft:#203a31;
+    --good:#4bd58a;
+    --bad:#ff7777;
+    --shadow:0 5px 20px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,"Noto Sans Bengali",sans-serif;
+    line-height:1.7;
+    transition:.2s;
+}
+header{
+    background:linear-gradient(135deg,#075e54,#079b78);
+    color:white;
+    padding:30px 16px;
+    text-align:center;
+}
+header h1{margin:0;font-size:28px}
+header p{margin:8px 0 0}
+.container{max-width:1050px;margin:auto;padding:20px 15px 45px}
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+button,.btn{
+    border:0;
+    border-radius:9px;
+    background:var(--primary);
+    color:white;
+    padding:10px 15px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+}
+button:hover,.btn:hover{filter:brightness(.92)}
+.secondary{background:#647873}
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+}
+h2{font-size:22px;margin:0 0 12px}
+h3{font-size:18px;margin:15px 0 8px}
+.muted{color:var(--muted)}
+.highlight{
+    background:var(--soft);
+    border-left:4px solid var(--primary);
+    padding:13px;
+    border-radius:8px;
+    margin:12px 0;
+}
+.formula{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    padding:16px;
+    background:var(--soft);
+    color:var(--primary);
+    border-radius:10px;
+    margin:12px 0;
+}
+.example{
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    margin:9px 0;
+}
+.example strong{color:var(--primary)}
+.tag{
+    display:inline-block;
+    padding:4px 9px;
+    border-radius:20px;
+    background:var(--soft);
+    color:var(--primary);
+    font-size:12px;
+    margin:3px;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:var(--soft)}
+.progress-track{
+    height:10px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+}
+.progress-fill{
+    height:100%;
+    width:0;
+    background:var(--primary);
+    transition:.3s;
+}
+.progress-info{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:7px;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:12px;
+}
+.mini{
+    background:var(--soft);
+    border-radius:10px;
+    padding:14px;
+}
+.mini h3{margin-top:0;color:var(--primary)}
+input,select{
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--card);
+    color:var(--text);
+    font-size:15px;
+    margin:7px 0;
+}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.answer-box{
+    padding:12px;
+    border-radius:8px;
+    margin-top:12px;
+    background:var(--soft);
+}
+.option{
+    display:block;
+    width:100%;
+    text-align:left;
+    margin:8px 0;
+    background:var(--soft);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+.option.correct{background:#d9f5e4;color:#126b3c;border-color:#16834b}
+.option.wrong{background:#ffe3e3;color:#a52b2b;border-color:#d43d3d}
+body.dark .option.correct{background:#194a32;color:#a5f3c4}
+body.dark .option.wrong{background:#542b2b;color:#ffb4b4}
+#quizFeedback{font-weight:bold;margin:12px 0}
+footer{text-align:center;color:var(--muted);padding:20px}
+hr{border:0;border-top:1px solid var(--border);margin:20px 0}
+@media(max-width:600px){
+    header h1{font-size:23px}
+    .card{padding:15px}
+    h2{font-size:19px}
+    table{font-size:13px}
+    th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📘 English Academy</h1>
+    <p>Lesson 19: Basic Grammar – Sentence Structure</p>
+    <p>বেসিক ইংরেজি ব্যাকরণ – বাক্য গঠন</p>
+</header>
+
+<div class="container">
+
+<div class="topbar">
+    <a class="btn" href="english-academy.html">← Back to Academy</a>
+    <button class="secondary" onclick="toggleTheme()">🌙 Theme</button>
+</div>
+
+<div class="card">
+    <h2>📊 Your Learning Progress</h2>
+    <div class="progress-info">
+        <span>Topics completed</span>
+        <span id="progressText">0 / 8</span>
+    </div>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+    <p class="muted" id="progressMessage">Start learning to track your progress.</p>
+</div>
+
+<!-- TOPIC 1 -->
+<section class="card">
+    <h2>1. What is a Sentence? (বাক্য কাকে বলে?)</h2>
+
+    <p><strong>English:</strong> A sentence is a group of words that expresses a complete meaning.</p>
+    <p><strong>বাংলা:</strong> একাধিক শব্দ সঠিকভাবে সাজিয়ে সম্পূর্ণ অর্থ প্রকাশ করলে তাকে Sentence বা বাক্য বলে।</p>
+
+    <div class="example">
+        <strong>I eat rice.</strong><br>
+        আমি ভাত খাই।
+    </div>
+    <div class="example">
+        <strong>She reads a book.</strong><br>
+        সে একটি বই পড়ে।
+    </div>
+    <div class="example">
+        <strong>They play football.</strong><br>
+        তারা ফুটবল খেলে।
+    </div>
+
+    <div class="highlight">
+        <strong>Remember (মনে রাখবে):</strong><br>
+        A sentence begins with a capital letter and usually ends with a full stop, question mark, or exclamation mark.<br>
+        বাক্যের শুরুতে সাধারণত Capital Letter থাকে এবং শেষে বাক্যের ধরন অনুযায়ী Full Stop (.), Question Mark (?) অথবা Exclamation Mark (!) বসে।
+    </div>
+
+    <h3>Examples of sentence endings (বাক্যের শেষ চিহ্ন)</h3>
+    <ul>
+        <li>I am a student. — আমি একজন শিক্ষার্থী।</li>
+        <li>Are you happy? — তুমি কি খুশি?</li>
+        <li>What a beautiful flower! — কী সুন্দর ফুল!</li>
+    </ul>
+
+    <button onclick="markTopic(1,this)">✓ Mark as Learned</button>
+</section>
+
+<!-- TOPIC 2 -->
+<section class="card">
+    <h2>2. Parts of a Sentence (বাক্যের অংশ)</h2>
+
+    <p><strong>English:</strong> A basic sentence can contain a Subject, Verb and Object.</p>
+    <p><strong>বাংলা:</strong> একটি সাধারণ বাক্যে Subject, Verb এবং Object থাকতে পারে।</p>
+
+    <div class="formula">Subject + Verb + Object</div>
+
+    <div class="grid">
+        <div class="mini">
+            <h3>Subject (কর্তা)</h3>
+            <p>Who or what the sentence is about.</p>
+            <p>বাক্যে যার সম্পর্কে বলা হয় বা যে কাজটি করে।</p>
+            <strong>Example:</strong> Rahim
+        </div>
+        <div class="mini">
+            <h3>Verb (ক্রিয়া)</h3>
+            <p>Shows an action or state.</p>
+            <p>কাজ বা অবস্থা প্রকাশ করে।</p>
+            <strong>Example:</strong> eats
+        </div>
+        <div class="mini">
+            <h3>Object (কর্ম)</h3>
+            <p>Receives the action of the verb.</p>
+            <p>ক্রিয়ার কাজটি যার ওপর পড়ে।</p>
+            <strong>Example:</strong> rice
+        </div>
+    </div>
+
+    <div class="example">
+        <strong>Rahim eats rice.</strong><br>
+        Rahim = Subject<br>
+        eats = Verb<br>
+        rice = Object<br>
+        বাংলা: রহিম ভাত খায়।
+    </div>
+
+    <div class="example">
+        <strong>She loves music.</strong><br>
+        She = Subject | loves = Verb | music = Object<br>
+        বাংলা: সে গান ভালোবাসে।
+    </div>
+
+    <div class="highlight">
+        <strong>Important:</strong> Not every sentence needs an object.<br>
+        মনে রাখবে: প্রতিটি বাক্যে Object থাকা বাধ্যতামূলক নয়।
+        <br><br>
+        Example: Birds fly. — পাখিরা উড়ে।
+        <br>Birds = Subject, fly = Verb.
+    </div>
+
+    <button onclick="markTopic(2,this)">✓ Mark as Learned</button>
+</section>
+
+<!-- TOPIC 3 -->
+<section class="card">
+    <h2>3. Basic Sentence Structure (বাক্য গঠনের নিয়ম)</h2>
+
+    <p>English sentences commonly follow these patterns:</p>
+    <p>ইংরেজি বাক্যে সাধারণত নিচের গঠনগুলো দেখা যায়:</p>
+
+    <table>
+        <tr>
+            <th>Formula</th>
+            <th>Example</th>
+            <th>বাংলা অর্থ</th>
+        </tr>
+        <tr>
+            <td>Subject + Verb</td>
+            <td>Birds fly.</td>
+            <td>পাখিরা উড়ে।</td>
+        </tr>
+        <tr>
+            <td>Subject + Verb + Object</td>
+            <td>I read books.</td>
+            <td>আমি বই পড়ি।</td>
+        </tr>
+        <tr>
+            <td>Subject + Be Verb + Complement</td>
+            <td>She is happy.</td>
+            <td>সে খুশি।</td>
+        </tr>
+        <tr>
+            <td>Subject + Verb + Adverb</td>
+            <td>He runs quickly.</td>
+            <td>সে দ্রুত দৌড়ায়।</td>
+        </tr>
+    </table>
+
+    <div class="highlight">
+        **Complement:** A word or phrase that completes the meaning after a linking verb.<br>
+        বাংলা: Linking Verb-এর পরে বসে Subject সম্পর্কে অতিরিক্ত তথ্য দেয়।
+        <br><br>
+        Example: He is a teacher. — সে একজন শিক্ষক।
+    </div>
+
+    <button onclick="markTopic(3,this)">✓ Mark as Learned</button>
+</section>
+
+<!-- TOPIC 4 -->
+<section class="card">
+    <h2>4. Positive Sentence (হ্যাঁ-বোধক বাক্য)</h2>
+
+    <p><strong>English:</strong> A positive sentence states that something happens or is true.</p>
+    <p><strong>বাংলা:</strong> যে বাক্যে কোনো কাজ হওয়া বা কোনো বিষয় সত্য বলে প্রকাশ করা হয়, তাকে Positive Sentence বলে।</p>
+
+    <div class="formula">Subject + Verb + Object</div>
+
+    <div class="example">
+        I play cricket.<br>
+        আমি ক্রিকেট খেলি।
+    </div>
+    <div class="example">
+        He reads English.<br>
+        সে ইংরেজি পড়ে।
+    </div>
+    <div class="example">
+        They are students.<br>
+        তারা শিক্ষার্থী।
+    </div>
+
+    <h3>Important rule (গুরুত্বপূর্ণ নিয়ম)</h3>
+    <p>In the Present Simple tense, use <strong>verb + s/es</strong> with He, She and It, and singular names.</p>
+    <p>Present Simple Tense-এ He, She, It এবং একবচন নামের সঙ্গে সাধারণত Verb-এর শেষে s/es যোগ হয়।</p>
+
+    <table>
+        <tr><th>Subject</th><th>Correct sentence</th></tr>
+        <tr><td>I</td><td>I play.</td></tr>
+        <tr><td>You</td><td>You play.</td></tr>
+        <tr><td>He</td><td>He plays.</td></tr>
+        <tr><td>She</td><td>She plays.</td></tr>
+        <tr><td>They</td><td>They play.</td></tr>
+    </table>
+
+    <button onclick="markTopic(4,this)">✓ Mark as Learned</button>
+</section>
+
+<!-- TOPIC 5 -->
+<section class="card">
+    <h2>5. Negative Sentence (না-বোধক বাক্য)</h2>
+
+    <p><strong>English:</strong> A negative sentence says that something does not happen or is not true.</p>
+    <p><strong>বাংলা:</strong> যে বাক্যে কোনো কাজ না হওয়া বা কোনো বিষয় সত্য নয় বোঝায়, তাকে Negative Sentence বলে।</p>
+
+    <h3>Present Simple Negative</h3>
+    <div class="formula">Subject + do/does + not + Base Verb</div>
+
+    <table>
+        <tr><th>Subject</th><th>Helping verb</th><th>Example</th></tr>
+        <tr><td>I / You / We / They</td><td>do not (don't)</td><td>I do not play.</td></tr>
+        <tr><td>He / She / It</td><td>does not (doesn't)</td><td>He does not play.</td></tr>
+    </table>
+
+    <div class="example">
+        I do not eat meat.<br>
+        আমি মাংস খাই না।
+    </div>
+    <div class="example">
+        She does not like tea.<br>
+        সে চা পছন্দ করে না।
+    </div>
+    <div class="example">
+        They do not watch TV.<br>
+        তারা টিভি দেখে না।
+    </div>
+
+    <div class="highlight">
+        **Important rule:** After does not, use the base form of the verb.<br>
+        Does not-এর পরে Verb-এর মূল রূপ বসে।
+        <br><br>
+        ❌ He does not plays.<br>
+        ✅ He does not play.
+    </div>
+
+    <h3>Negative with Be Verb</h3>
+    <div class="formula">Subject + am/is/are + not</div>
+    <ul>
+        <li>I am not tired. — আমি ক্লান্ত নই।</li>
+        <li>He is not happy. — সে খুশি নয়।</li>
+        <li>They are not ready. — তারা প্রস্তুত নয়।</li>
+    </ul>
+
+    <button onclick="markTopic(5,this)">✓ Mark as Learned</button>
+</section>
+
+<!-- TOPIC 6 -->
+<section class="card">
+    <h2>6. Question Sentence (প্রশ্নবোধক বাক্য)</h2>
+
+    <p><strong>English:</strong> A question sentence asks something.</p>
+    <p><strong>বাংলা:</strong> যে বাক্যের মাধ্যমে কোনো প্রশ্ন করা হয় তাকে Question Sentence বলে।</p>
+
+    <h3>Questions with Do / Does</h3>
+    <div class="formula">Do/Does + Subject + Base Verb + ...?</div>
+
+    <div class="example">
+        Do you play football?<br>
+        তুমি কি ফুটবল খেলো?
+    </div>
+    <div class="example">
+        Does he read books?<br>
+        সে কি বই পড়ে?
+    </div>
+    <div class="example">
+        Do they speak English?<br>
+        তারা কি ইংরেজি বলে?
+    </div>
+
+    <h3>Questions with Be Verb</h3>
+    <div class="formula">Am/Is/Are + Subject + ...?</div>
+
+    <div class="example">
+        Are you happy?<br>
+        তুমি কি খুশি?
+    </div>
+    <div class="example">
+        Is she a teacher?<br>
+        সে কি একজন শিক্ষক?
+    </div>
+    <div class="example">
+        Am I late?<br>
+        আমি কি দেরি করে ফেলেছি?
+    </div>
+
+    <h3>WH Questions (তথ্য জানতে প্রশ্ন)</h3>
+    <table>
+        <tr><th>Question word</th><th>বাংলা অর্থ</th><th>Example</th></tr>
+        <tr><td>What</td><td>কী</td><td>What is your name?</td></tr>
+        <tr><td>Who</td><td>কে</td><td>Who are you?</td></tr>
+        <tr><td>Where</td><td>কোথায়</td><td>Where do you live?</td></tr>
+        <tr><td>When</td><td>কখন</td><td>When do you study?</td></tr>
+        <tr><td>Why</td><td>কেন</td><td>Why are you sad?</td></tr>
+        <tr><td>How</td><td>কীভাবে / কেমন</td><td>How are you?</td></tr>
+    </table>
+
+    <button onclick="markTopic(6,this)">✓ Mark as Learned</button>
+</section>
+
+<!-- TOPIC 7 -->
+<section class="card">
+    <h2>7. Correct vs Incorrect Sentences (শুদ্ধ ও ভুল বাক্য)</h2>
+
+    <p>Learn from these common mistakes.</p>
+    <p>নিচের সাধারণ ভুলগুলো থেকে সঠিক বাক্য শেখো।</p>
+
+    <table>
+        <tr><th>❌ Incorrect (ভুল)</th><th>✅ Correct (সঠিক)</th></tr>
+        <tr><td>He play football.</td><td>He plays football.</td></tr>
+        <tr><td>She do not sing.</td><td>She does not sing.</td></tr>
+        <tr><td>Does he plays?</td><td>Does he play?</td></tr>
+        <tr><td>I is a student.</td><td>I am a student.</td></tr>
+        <tr><td>They is happy.</td><td>They are happy.</td></tr>
+        <tr><td>Are you play?</td><td>Do you play?</td></tr>
+    </table>
+
+    <div class="highlight">
+        **Remember:** Do not use two main verbs in the wrong form together.<br>
+        মনে রাখবে: বাক্যের Tense ও Helping Verb অনুযায়ী Main Verb-এর সঠিক রূপ ব্যবহার করতে হবে।
+    </div>
+
+    <button onclick="markTopic(7,this)">✓ Mark as Learned</button>
+</section>
+
+<!-- TOPIC 8 -->
+<section class="card">
+    <h2>8. Build Your Own Sentence (নিজে বাক্য তৈরি করো)</h2>
+
+    <p>Select words and build a simple English sentence.</p>
+    <p>শব্দ নির্বাচন করে নিজে ইংরেজি বাক্য তৈরি করো।</p>
+
+    <label>Subject (কর্তা)</label>
+    <select id="buildSubject">
+        <option value="I">I — আমি</option>
+        <option value="You">You — তুমি</option>
+        <option value="He">He — সে (ছেলে)</option>
+        <option value="She">She — সে (মেয়ে)</option>
+        <option value="We">We — আমরা</option>
+        <option value="They">They — তারা</option>
+    </select>
+
+    <label>Verb (ক্রিয়া)</label>
+    <select id="buildVerb">
+        <option value="eat">eat — খাই</option>
+        <option value="play">play — খেলি</option>
+        <option value="read">read — পড়ি</option>
+        <option value="write">write — লিখি</option>
+        <option value="like">like — পছন্দ করি</option>
+    </select>
+
+    <label>Object (কর্ম)</label>
+    <select id="buildObject">
+        <option value="rice">rice — ভাত</option>
+        <option value="football">football — ফুটবল</option>
+        <option value="books">books — বই</option>
+        <option value="English">English — ইংরেজি</option>
+        <option value="music">music — গান</option>
+    </select>
+
+    <button onclick="buildSentence()">Build Sentence</button>
+    <div class="answer-box" id="buildResult">Your sentence will appear here.</div>
+
+    <hr>
+
+    <h3>Writing Practice (লেখার অনুশীলন)</h3>
+    <p>Translate these sentences into English.</p>
+    <p>নিচের বাক্যগুলো ইংরেজিতে লেখার চেষ্টা করো।</p>
+
+    <div class="example">১. আমি ভাত খাই।</div>
+    <input id="write1" placeholder="Write your English sentence">
+
+    <div class="example">২. সে বই পড়ে।</div>
+    <input id="write2" placeholder="Write your English sentence">
+
+    <div class="example">৩. তারা ফুটবল খেলে না।</div>
+    <input id="write3" placeholder="Write your English sentence">
+
+    <div class="example">৪. তুমি কি ইংরেজি বলো?</div>
+    <input id="write4" placeholder="Write your English sentence">
+
+    <button onclick="checkWriting()">Check My Answers</button>
+    <div class="answer-box" id="writingResult" style="display:none"></div>
+
+    <button onclick="markTopic(8,this)" style="margin-top:15px">✓ Mark as Learned</button>
+</section>
+
+<!-- QUIZ -->
+<section class="card" id="quiz">
+    <h2>🧠 Lesson 19 – Grammar Quiz</h2>
+    <p>প্রতি রাউন্ডে ১০টি প্রশ্ন থাকবে। প্রতিবার নতুন করে প্রশ্ন সাজানো হবে।</p>
+    <div class="progress-info">
+        <span id="questionNumber">Question 1 / 10</span>
+        <span id="quizScore">Score: 0</span>
+    </div>
+    <div class="progress-track">
+        <div class="progress-fill" id="quizProgress"></div>
+    </div>
+
+    <h3 id="questionText">Question will appear here</h3>
+    <div id="options"></div>
+    <div id="quizFeedback"></div>
+
+    <div class="action-row">
+        <button id="nextBtn" onclick="nextQuestion()" style="display:none">Next Question →</button>
+        <button id="restartBtn" onclick="startQuiz()" class="secondary" style="display:none">Start New Round ↻</button>
+    </div>
+</section>
+
+<div class="card">
+    <h2>🎯 Lesson 19 Complete!</h2>
+    <p>আজ তুমি শিখেছো কীভাবে ইংরেজি বাক্য তৈরি করতে হয়।</p>
+    <p>Today you learned how to build basic English sentences.</p>
+    <div class="highlight">
+        Practice every day. ছোট ছোট বাক্য তৈরি করার মাধ্যমে ধীরে ধীরে ইংরেজিতে দক্ষ হও।
+    </div>
+    <a class="btn" href="english-academy.html">← Back to English Academy</a>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 English Academy | EasyTools</p>
+    <p>Learn English Step by Step</p>
+</footer>
+
+<script>
+/* THEME */
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+    localStorage.setItem(
+        "ea19_theme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+    );
+}
+if(localStorage.getItem("ea19_theme")==="dark"){
+    document.body.classList.add("dark");
+}
+
+/* TOPIC PROGRESS */
+const TOTAL_TOPICS=8;
+let learnedTopics=JSON.parse(localStorage.getItem("ea19_topics")||"[]");
+
+function updateProgress(){
+    learnedTopics=[...new Set(learnedTopics)];
+    const count=learnedTopics.length;
+    const percent=(count/TOTAL_TOPICS)*100;
+
+    document.getElementById("progressText").textContent=
+        count+" / "+TOTAL_TOPICS;
+
+    document.getElementById("progressBar").style.width=percent+"%";
+
+    document.getElementById("progressMessage").textContent=
+        count===TOTAL_TOPICS
+        ? "Excellent! You have completed all learning topics. 🎉"
+        : "আরও "+(TOTAL_TOPICS-count)+"টি Topic শেখা বাকি।";
+    
+    document.querySelectorAll("[onclick^='markTopic']").forEach(btn=>{
+        const match=btn.getAttribute("onclick").match(/markTopic\((\d+)/);
+        if(match && learnedTopics.includes(Number(match[1]))){
+            btn.textContent="✓ Learned";
+            btn.disabled=true;
+            btn.style.opacity=".7";
+        }
+    });
+}
+
+function markTopic(id,button){
+    if(!learnedTopics.includes(id)){
+        learnedTopics.push(id);
+        localStorage.setItem("ea19_topics",JSON.stringify(learnedTopics));
+    }
+    updateProgress();
+}
+updateProgress();
+
+/* SENTENCE BUILDER */
+function buildSentence(){
+    const subject=document.getElementById("buildSubject").value;
+    const verb=document.getElementById("buildVerb").value;
+    const object=document.getElementById("buildObject").value;
+
+    let finalVerb=verb;
+    if(["He","She"].includes(subject)){
+        if(verb==="play") finalVerb="plays";
+        else if(verb==="read") finalVerb="reads";
+        else if(verb==="write") finalVerb="writes";
+        else if(verb==="eat") finalVerb="eats";
+        else if(verb==="like") finalVerb="likes";
+    }
+
+    const sentence=subject+" "+finalVerb+" "+object+".";
+    document.getElementById("buildResult").innerHTML=
+        "<strong>"+sentence+"</strong><br>Sentence structure: Subject + Verb + Object";
+}
+
+/* WRITING PRACTICE */
+function normalize(text){
+    return text.trim().toLowerCase()
+        .replace(/[.!?]+$/,"")
+        .replace(/\s+/g," ");
+}
+
+function checkWriting(){
+    const answers=[
+        {
+            id:"write1",
+            accepted:["i eat rice"]
+        },
+        {
+            id:"write2",
+            accepted:["he reads books","she reads books"]
+        },
+        {
+            id:"write3",
+            accepted:["they do not play football","they don't play football"]
+        },
+        {
+            id:"write4",
+            accepted:["do you speak english","do you talk in english"]
+        }
+    ];
+
+    let correct=0;
+    let output="";
+
+    answers.forEach((item,index)=>{
+        const value=normalize(document.getElementById(item.id).value);
+        const isCorrect=item.accepted.includes(value);
+
+        if(isCorrect) correct++;
+
+        output+=
+            "<p>"+(index+1)+". "+
+            (isCorrect
+                ? "✅ Correct!"
+                : "❌ Correct answer: "+item.accepted[0])+
+            "</p>";
+    });
+
+    document.getElementById("writingResult").style.display="block";
+    document.getElementById("writingResult").innerHTML=
+        "<strong>Your score: "+correct+" / 4</strong>"+output;
+}
+
+/* QUIZ QUESTION BANK */
+const questionBank=[
+    {
+        q:"What is a sentence?",
+        o:[
+            "A group of words with complete meaning",
+            "Only one letter",
+            "A random group of letters",
+            "Only a verb"
+        ],
+        a:0,
+        e:"A sentence expresses a complete meaning. বাক্য সম্পূর্ণ অর্থ প্রকাশ করে।"
+    },
+    {
+        q:"What is the Subject in 'Rahim eats rice'?",
+        o:["eats","rice","Rahim","None"],
+        a:2,
+        e:"Rahim is the Subject (কর্তা)।"
+    },
+    {
+        q:"What is the Verb in 'She reads books'?",
+        o:["She","reads","books","None"],
+        a:1,
+        e:"Reads is the Verb (ক্রিয়া)।"
+    },
+    {
+        q:"What is the Object in 'I play football'?",
+        o:["I","play","football","None"],
+        a:2,
+        e:"Football is the Object (কর্ম)।"
+    },
+    {
+        q:"Choose the correct sentence.",
+        o:["He play football.","He plays football.","He playing football.","He plays footballs every."],
+        a:1,
+        e:"He/She/It-এর সঙ্গে Present Simple-এ সাধারণত Verb-এর শেষে s/es বসে।"
+    },
+    {
+        q:"Choose the correct negative sentence.",
+        o:["She do not sing.","She does not sings.","She does not sing.","She not sing."],
+        a:2,
+        e:"Does not-এর পরে Verb-এর base form বসে।"
+    },
+    {
+        q:"Choose the correct question.",
+        o:["Does he plays?","Do he play?","Does he play?","He does play?"],
+        a:2,
+        e:"Does + Subject + Base Verb + ?"
+    },
+    {
+        q:"Which one is a Subject?",
+        o:["runs","book","They","quickly"],
+        a:2,
+        e:"They হলো Subject বা কর্তা।"
+    },
+    {
+        q:"Which sentence has no Object?",
+        o:["I eat rice.","She reads books.","Birds fly.","He likes tea."],
+        a:2,
+        e:"Birds fly বাক্যে Subject ও Verb আছে, Object নেই।"
+    },
+    {
+        q:"What is the Bengali meaning of 'I am happy'?",
+        o:["আমি দুঃখিত","আমি খুশি","আমি অসুস্থ","আমি ক্ষুধার্ত"],
+        a:1,
+        e:"I am happy = আমি খুশি।"
+    },
+    {
+        q:"Choose the correct sentence.",
+        o:["I is a student.","I are a student.","I am a student.","I be a student."],
+        a:2,
+        e:"I-এর সঙ্গে am ব্যবহার হয়।"
+    },
+    {
+        q:"Choose the correct sentence.",
+        o:["They is happy.","They are happy.","They am happy.","They be happy."],
+        a:1,
+        e:"They-এর সঙ্গে are ব্যবহার হয়।"
+    },
+    {
+        q:"Which mark is usually used at the end of a question?",
+        o:[".","?","! ",","],
+        a:1,
+        e:"Question-এর শেষে Question Mark (?) বসে।"
+    },
+    {
+        q:"What is the English of 'আমি ভাত খাই'?",
+        o:["I eat rice.","I eats rice.","I eating rice.","Rice I eat am."],
+        a:0,
+        e:"I eat rice = আমি ভাত খাই।"
+    },
+    {
+        q:"Choose the correct negative sentence.",
+        o:["I does not play.","I do not play.","I not do play.","I do not plays."],
+        a:1,
+        e:"I-এর সঙ্গে do not ব্যবহার হয়।"
+    },
+    {
+        q:"What is the Subject + Verb + Object pattern?",
+        o:["SVO","VSOO","OVS","SSV"],
+        a:0,
+        e:"SVO means Subject + Verb + Object."
+    },
+    {
+        q:"Which word is a Verb?",
+        o:["Teacher","Beautiful","Write","School"],
+        a:2,
+        e:"Write একটি Verb বা কাজ বোঝানো শব্দ।"
+    },
+    {
+        q:"What is the English of 'তুমি কি খুশি?'",
+        o:["You happy?","Are you happy?","Do you happy?","Is you happy?"],
+        a:1,
+        e:"Are you happy? = তুমি কি খুশি?"
+    },
+    {
+        q:"Which is a WH question word?",
+        o:["And","But","Where","The"],
+        a:2,
+        e:"Where অর্থ কোথায়।"
+    },
+    {
+        q:"Choose the correct sentence.",
+        o:["Does she like tea?","Does she likes tea?","Do she like tea?","She does likes tea?"],
+        a:0,
+        e:"Does-এর পরে মূল Verb (like) ব্যবহার হয়।"
+    },
+    {
+        q:"What is a Complement?",
+        o:[
+            "A word that completes the meaning",
+            "Always a question mark",
+            "Only a subject",
+            "A punctuation mark"
+        ],
+        a:0,
+        e:"Complement বাক্যের অর্থ সম্পূর্ণ করতে সাহায্য করে।"
+    },
+    {
+        q:"Which sentence is positive?",
+        o:["I do not eat.","I am not sad.","I like books.","Do you play?"],
+        a:2,
+        e:"I like books একটি Positive Sentence।"
+    },
+    {
+        q:"Choose the correct form.",
+        o:["She go to school.","She goes to school.","She going school.","She gone to school."],
+        a:1,
+        e:"Go-এর সঙ্গে He/She/It হলে goes হয়।"
+    },
+    {
+        q:"What is the English of 'তারা ফুটবল খেলে না'?",
+        o:[
+            "They does not play football.",
+            "They do not play football.",
+            "They not play football.",
+            "They do not plays football."
+        ],
+        a:1,
+        e:"They-এর সঙ্গে do not + base verb ব্যবহার হয়।"
+    },
+    {
+        q:"Which one is an Object in 'He drinks water'?",
+        o:["He","drinks","water","None"],
+        a:2,
+        e:"Water হলো Object।"
+    }
+];
+
+let quizQuestions=[];
+let currentQuestion=0;
+let score=0;
+let answered=false;
+
+function shuffle(array){
+    const copy=[...array];
+    for(let i=copy.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [copy[i],copy[j]]=[copy[j],copy[i]];
+    }
+    return copy;
+}
+
+function startQuiz(){
+    quizQuestions=shuffle(questionBank).slice(0,10);
+    currentQuestion=0;
+    score=0;
+    answered=false;
+
+    document.getElementById("restartBtn").style.display="none";
+    document.getElementById("nextBtn").style.display="none";
+    showQuestion();
+}
+
+function showQuestion(){
+    answered=false;
+    const q=quizQuestions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent=
+        "Question "+(currentQuestion+1)+" / 10";
+
+    document.getElementById("quizScore").textContent="Score: "+score;
+    document.getElementById("quizProgress").style.width=
+        (currentQuestion/10*100)+"%";
+
+    document.getElementById("questionText").textContent=q.q;
+    document.getElementById("quizFeedback").textContent="";
+    document.getElementById("nextBtn").style.display="none";
+
+    const options=document.getElementById("options");
+    options.innerHTML="";
+
+    q.o.forEach((option,index)=>{
+        const button=document.createElement("button");
+        button.className="option";
+        button.textContent=String.fromCharCode(65+index)+". "+option;
+
+        button.addEventListener("click",()=>checkAnswer(index,button));
+        options.appendChild(button);
+    });
+}
+
+function checkAnswer(selected,button){
+    if(answered)return;
+    answered=true;
+
+    const q=quizQuestions[currentQuestion];
+    const buttons=document.querySelectorAll("#options button");
+
+    buttons.forEach((btn,index)=>{
+        btn.disabled=true;
+        if(index===q.a)btn.classList.add("correct");
+    });
+
+    const feedback=document.getElementById("quizFeedback");
+
+    if(selected===q.a){
+        score++;
+        feedback.style.color="var(--good)";
+        feedback.textContent="✅ Correct! "+q.e;
+    }else{
+        button.classList.add("wrong");
+        feedback.style.color="var(--bad)";
+        feedback.textContent="❌ Incorrect. "+q.e;
+    }
+
+    document.getElementById("quizScore").textContent="Score: "+score;
+    document.getElementById("nextBtn").style.display="inline-block";
+
+    if(currentQuestion===9){
+        document.getElementById("nextBtn").textContent="See Result";
+    }else{
+        document.getElementById("nextBtn").textContent="Next Question →";
+    }
+}
+
+function nextQuestion(){
+    if(!answered)return;
+
+    currentQuestion++;
+
+    if(currentQuestion>=10){
+        showResult();
+    }else{
+        showQuestion();
+    }
+}
+
+function showResult(){
+    document.getElementById("questionNumber").textContent="Quiz Completed";
+    document.getElementById("questionText").textContent=
+        "🎉 Your Final Result";
+
+    document.getElementById("quizProgress").style.width="100%";
+    document.getElementById("quizScore").textContent="Score: "+score+"/10";
+
+    document.getElementById("options").innerHTML="";
+
+    let message="";
+    if(score===10)message="Excellent! Perfect score! 🏆";
+    else if(score>=8)message="Very good! Keep practicing! 🌟";
+    else if(score>=5)message="Good effort! Practice more. 👍";
+    else message="Keep learning. You can improve! 💪";
+
+    document.getElementById("quizFeedback").style.color="var(--primary)";
+    document.getElementById("quizFeedback").innerHTML=
+        "<h3>"+score+" / 10</h3><p>"+message+"</p>";
+
+    document.getElementById("nextBtn").style.display="none";
+    document.getElementById("restartBtn").style.display="inline-block";
+}
+
+startQuiz();
+</script>
+
+</body>
+</html>
