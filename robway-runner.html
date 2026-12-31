@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ROBWAY RUNNER - EasyTools</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  overflow:hidden;
+  background:#071322;
+  color:white;
+  font-family:Arial,sans-serif;
+  touch-action:none;
+  user-select:none;
+}
+#game{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+}
+canvas{display:block;width:100%;height:100%}
+
+#hud{
+  position:absolute;
+  top:12px;
+  left:12px;
+  right:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  pointer-events:none;
+  z-index:5;
+}
+.info{
+  background:#06172cbb;
+  border:1px solid #42d9ff77;
+  border-radius:12px;
+  padding:9px 13px;
+  min-width:90px;
+  backdrop-filter:blur(7px);
+}
+.info small{display:block;color:#9bdfff;font-size:11px}
+.info strong{font-size:21px}
+#pauseBtn{
+  pointer-events:auto;
+  border:1px solid #42d9ff;
+  background:#06172cdd;
+  color:white;
+  width:43px;height:43px;
+  border-radius:12px;
+  font-size:20px;
+}
+
+#controls{
+  position:absolute;
+  bottom:20px;
+  left:0;right:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  padding:0 15px;
+  z-index:6;
+  pointer-events:none;
+}
+.controlGroup{
+  display:grid;
+  grid-template-columns:repeat(2,58px);
+  gap:9px;
+  pointer-events:auto;
+}
+.ctrl{
+  width:58px;height:58px;
+  border-radius:17px;
+  border:2px solid #6de8ff;
+  background:#06213acc;
+  color:white;
+  font-size:25px;
+  font-weight:bold;
+  box-shadow:0 4px 15px #00cfff44;
+  touch-action:none;
+}
+.ctrl:active{background:#087ea9;transform:scale(.94)}
+#jump{border-color:#4cffb1}
+#slide{border-color:#ffce62}
+
+#overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+  background:#03101cbb;
+  padding:20px;
+}
+.panel{
+  width:min(390px,100%);
+  padding:26px 20px;
+  text-align:center;
+  border:2px solid #42d9ff;
+  border-radius:24px;
+  background:linear-gradient(160deg,#102d4c,#071426);
+  box-shadow:0 0 35px #00cfff44;
+}
+.logo{
+  font-size:32px;
+  font-weight:900;
+  color:#61e9ff;
+  text-shadow:0 0 15px #00cfff;
+}
+.robotEmoji{font-size:65px;margin:12px}
+.panel p{color:#c4e8f8;line-height:1.6;font-size:14px;margin:12px 0 18px}
+.mainBtn{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:13px;
+  background:linear-gradient(90deg,#00bde9,#0875ff);
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+  margin-top:8px;
+}
+.secondaryBtn{
+  background:#203c58;
+  border:1px solid #5ccfff;
+}
+#soundBtn{margin-top:12px}
+.hidden{display:none!important}
+#message{
+  position:absolute;
+  top:28%;
+  left:0;right:0;
+  text-align:center;
+  color:#fff;
+  font-size:28px;
+  font-weight:bold;
+  text-shadow:0 0 15px #00cfff;
+  pointer-events:none;
+  z-index:4;
+}
+#hint{
+  position:absolute;
+  bottom:95px;
+  width:100%;
+  text-align:center;
+  color:#d2f6ff;
+  font-size:11px;
+  pointer-events:none;
+  z-index:4;
+}
+@media(max-height:500px){
+  .ctrl{width:48px;height:48px}
+  .controlGroup{grid-template-columns:repeat(2,48px)}
+  #controls{bottom:8px}
+  #hint{bottom:65px}
+}
+</style>
+</head>
+
+<body>
+<div id="game">
+
+  <div id="hud">
+    <div class="info">
+      <small>SCORE</small>
+      <strong id="score">0</strong>
+    </div>
+    <div class="info">
+      <small>COINS</small>
+      <strong id="coins">0</strong>
+    </div>
+    <button id="pauseBtn">Ⅱ</button>
+  </div>
+
+  <div id="message"></div>
+  <div id="hint">SWIPE OR USE BUTTONS TO MOVE</div>
+
+  <div id="controls">
+    <div class="controlGroup">
+      <button class="ctrl" id="left">◀</button>
+      <button class="ctrl" id="right">▶</button>
+    </div>
+    <div class="controlGroup">
+      <button class="ctrl" id="jump">⬆</button>
+      <button class="ctrl" id="slide">⬇</button>
+    </div>
+  </div>
+
+  <div id="overlay">
+    <div class="panel">
+      <div class="logo">ROBWAY RUNNER</div>
+      <div class="robotEmoji">🤖</div>
+      <p>
+        Run through the subway!<br>
+        Collect coins, avoid trains and obstacles.<br>
+        Swipe or use the control buttons.
+      </p>
+      <button class="mainBtn" id="startBtn">▶ START GAME</button>
+      <button class="mainBtn secondaryBtn" id="soundBtn">🔊 SOUND: ON</button>
+      <p style="font-size:11px;margin-bottom:0">EASYTOOLS 3D GAME</p>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+(() => {
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+if(!window.THREE){
+  $("message").textContent="3D ENGINE FAILED TO LOAD";
+  return;
+}
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x72c9ef);
+scene.fog = new THREE.Fog(0x72c9ef,35,115);
+
+const camera = new THREE.PerspectiveCamera(
+  65,window.innerWidth/window.innerHeight,.1,180
+);
+camera.position.set(0,6.5,10.5);
+camera.lookAt(0,1,-9);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias:true,
+  powerPreference:"high-performance"
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.7));
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;
+$("game").prepend(renderer.domElement);
+
+// Lighting
+scene.add(new THREE.HemisphereLight(0xdff7ff,0x43536b,1.35));
+
+const sunlight=new THREE.DirectionalLight(0xffffff,1.25);
+sunlight.position.set(-7,14,8);
+sunlight.castShadow=true;
+sunlight.shadow.mapSize.set(1024,1024);
+scene.add(sunlight);
+
+// Materials
+const mat=(color,metalness=0,roughness=.55)=>new THREE.MeshStandardMaterial({
+  color,metalness,roughness
+});
+
+const white=mat(0xf2f4ff,.15,.3);
+const blue=mat(0x087aff,.35,.28);
+const dark=mat(0x101625,.25,.35);
+const cyan=mat(0x00eaff,.35,.2);
+const black=mat(0x070b18,.1,.25);
+const pink=mat(0xff477c);
+const groundMat=mat(0x38465a);
+
+// Geometry helpers
+function box(w,h,d,material,x=0,y=0,z=0,parent=scene){
+  const mesh=new THREE.Mesh(
+    new THREE.BoxGeometry(w,h,d),material
+  );
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function sphere(r,material,x,y,z,parent=scene){
+  const mesh=new THREE.Mesh(
+    new THREE.SphereGeometry(r,20,16),material
+  );
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function cylinder(rt,rb,h,material,x,y,z,parent=scene){
+  const mesh=new THREE.Mesh(
+    new THREE.CylinderGeometry(rt,rb,h,16),material
+  );
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+
+// Ground and track
+box(200,.4,200,groundMat,0,-.35,-55);
+
+const trackMat=mat(0x263548);
+const railMat=mat(0x9baec2,.7,.25);
+const sleeperMat=mat(0x755a45);
+
+box(8,.12,120,trackMat,0,-.08,-50);
+
+for(let lane=-1;lane<=1;lane++){
+  box(.07,.09,120,railMat,lane*2.4,-.005,-50);
+}
+
+const sleepers=[];
+for(let i=0;i<32;i++){
+  const s=box(7.8,.12,.28,sleeperMat,0,-.08,-i*3);
+  sleepers.push(s);
+}
+
+// Side scenery
+const scenery=[];
+for(let i=0;i<24;i++){
+  for(let side of [-1,1]){
+    const z=-i*5-3;
+    const tree=new THREE.Group();
+    const trunk=cylinder(.18,.25,2.5,mat(0x765036),0,1.1,0,tree);
+    sphere(1.05,mat(0x269e60),0,2.5,0,tree);
+    sphere(.7,mat(0x35c46e),-.4,2.9,.2,tree);
+    tree.position.set(side*7,0,z);
+    scene.add(tree);
+    scenery.push(tree);
+  }
+}
+
+// Decorative distant buildings
+for(let i=0;i<18;i++){
+  const side=i%2===0?-1:1;
+  const h=3+Math.random()*8;
+  const b=box(2,h,2,mat(i%2?0x65b6d8:0x4d87b7),
+    side*(10+Math.random()*5),h/2,-i*7-10);
+  scenery.push(b);
+}
+
+// Robot character
+const player=new THREE.Group();
+scene.add(player);
+player.position.set(0,0,0);
+
+const robot=new THREE.Group();
+player.add(robot);
+
+// Head
+const head=box(1.35,1.05,.8,white,0,2.55,0,robot);
+
+// Face screen
+box(1.08,.68,.08,black,0,2.58,.43,robot);
+
+// Eyes
+for(let side of [-1,1]){
+  const eye=sphere(.115,cyan,side*.29,2.68,.5,robot);
+  eye.scale.set(1,1.25,.45);
+  sphere(.035,white,side*.29-.035,2.72,.55,robot);
+
+  // Ear panels
+  const ear=box(.22,.65,.5,blue,side*.77,2.55,0,robot);
+  ear.rotation.z=side*-.08;
+}
+
+// Smile
+const mouth=new THREE.Mesh(
+  new THREE.TorusGeometry(.16,.025,8,20,Math.PI),
+  pink
+);
+mouth.position.set(0,2.39,.51);
+mouth.rotation.z=Math.PI;
+robot.add(mouth);
+
+// Antenna
+cylinder(.055,.07,.35,dark,0,3.24,0,robot);
+sphere(.14,cyan,0,3.48,0,robot);
+
+// Body
+box(.95,1,.65,white,0,1.45,0,robot);
+box(.67,.22,.12,blue,0,1.03,.34,robot);
+sphere(.19,cyan,0,1.52,.37,robot);
+
+// Shoulder pieces
+for(let side of [-1,1]){
+  sphere(.25,blue,side*.57,1.72,0,robot);
+}
+
+// Arms with pivots
+const arms=[];
+for(let side of [-1,1]){
+  const pivot=new THREE.Group();
+  pivot.position.set(side*.62,1.7,0);
+  robot.add(pivot);
+
+  const upper=cylinder(.13,.15,.48,dark,0,-.23,0,pivot);
+  upper.rotation.z=side*.25;
+
+  const fore=cylinder(.12,.14,.42,white,side*.05,-.62,0,pivot);
+  fore.rotation.z=-side*.15;
+
+  sphere(.16,blue,side*.08,-.86,0,pivot);
+  arms.push(pivot);
+}
+
+// Legs
+const legs=[];
+for(let side of [-1,1]){
+  const pivot=new THREE.Group();
+  pivot.position.set(side*.28,.98,0);
+  robot.add(pivot);
+
+  cylinder(.14,.17,.5,dark,0,-.22,0,pivot);
+
+  const shin=box(.35,.48,.38,white,0,-.66,0,pivot);
+  box(.35,.15,.4,blue,0,-.48,.02,pivot);
+  box(.42,.22,.62,blue,0,-.99,.12,pivot);
+  legs.push(pivot);
+}
+
+// Robot shadow
+const shadow=new THREE.Mesh(
+  new THREE.CircleGeometry(.7,24),
+  new THREE.MeshBasicMaterial({color:0x15273a,transparent:true,opacity:.3})
+);
+shadow.rotation.x=-Math.PI/2;
+shadow.position.set(0,.01,.1);
+scene.add(shadow);
+
+// Objects
+const obstacles=[];
+const coins=[];
+const coinMaterial=mat(0xffd23f,.65,.2);
+const redMaterial=mat(0xe53935,.3,.3);
+const trainMaterial=mat(0x1765ae,.4,.3);
+
+function createObstacle(type,lane,z){
+  const group=new THREE.Group();
+  group.position.set(lane*2.4,0,z);
+
+  if(type==="train"){
+    box(1.85,2.5,5,trainMaterial,0,1.25,0,group);
+    box(1.55,.65,.08,white,0,1.85,2.54,group);
+    box(.55,.55,.1,cyan,-.55,1.85,2.6,group);
+    box(.55,.55,.1,cyan,.55,1.85,2.6,group);
+    box(1.2,.15,.1,dark,0,.4,2.6,group);
+  }else if(type==="barrier"){
+    box(1.7,.8,.55,redMaterial,0,.65,0,group);
+    box(.13,.9,.13,dark,-.7,.25,0,group);
+    box(.13,.9,.13,dark,.7,.25,0,group);
+  }else{
+    box(1.5,1.2,.6,redMaterial,0,.6,0,group);
+    box(1.7,.12,.7,white,0,1.2,0,group);
+  }
+
+  scene.add(group);
+  obstacles.push({group,type,lane,active:true});
+}
+
+function createCoin(lane,z,y=1.35){
+  const group=new THREE.Group();
+  group.position.set(lane*2.4,y,z);
+
+  const coin=new THREE.Mesh(
+    new THREE.TorusGeometry(.32,.085,12,24),
+    coinMaterial
+  );
+  group.add(coin);
+
+  const center=sphere(.1,mat(0xfff2a0),0,0,0,group);
+  scene.add(group);
+  coins.push({group,active:true});
+}
+
+// Game state
+let running=false;
+let paused=false;
+let gameOver=false;
+let lane=0;
+let jumpY=0;
+let jumpVelocity=0;
+let slideTime=0;
+let score=0;
+let coinCount=0;
+let speed=18;
+let spawnTimer=0;
+let coinTimer=0;
+let soundOn=true;
+let soundCtx=null;
+let animationTime=0;
+let lastTime=0;
+let distance=0;
+let highScore=Number(localStorage.getItem("robwayHighScore")||0);
+
+function updateHUD(){
+  $("score").textContent=Math.floor(score);
+  $("coins").textContent=coinCount;
+}
+
+function beep(freq=550,duration=.08){
+  if(!soundOn)return;
+  try{
+    soundCtx=soundCtx||new(window.AudioContext||window.webkitAudioContext)();
+    const osc=soundCtx.createOscillator();
+    const gain=soundCtx.createGain();
+    osc.frequency.value=freq;
+    osc.type="sine";
+    gain.gain.setValueAtTime(.08,soundCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,soundCtx.currentTime+duration);
+    osc.connect(gain);
+    gain.connect(soundCtx.destination);
+    osc.start();
+    osc.stop(soundCtx.currentTime+duration);
+  }catch(e){}
+}
+
+function moveLeft(){
+  if(!running||paused||gameOver)return;
+  lane=Math.max(-1,lane-1);
+  beep(350,.05);
+}
+
+function moveRight(){
+  if(!running||paused||gameOver)return;
+  lane=Math.min(1,lane+1);
+  beep(420,.05);
+}
+
+function jump(){
+  if(!running||paused||gameOver)return;
+  if(jumpY<=.02){
+    jumpVelocity=9.5;
+    slideTime=0;
+    beep(650,.08);
+  }
+}
+
+function slide(){
+  if(!running||paused||gameOver)return;
+  slideTime=.75;
+  beep(250,.07);
+}
+
+// Button controls
+$("left").addEventListener("pointerdown",e=>{
+  e.preventDefault();moveLeft();
+});
+$("right").addEventListener("pointerdown",e=>{
+  e.preventDefault();moveRight();
+});
+$("jump").addEventListener("pointerdown",e=>{
+  e.preventDefault();jump();
+});
+$("slide").addEventListener("pointerdown",e=>{
+  e.preventDefault();slide();
+});
+
+// Swipe controls
+let touchStartX=0,touchStartY=0,touchStartTime=0;
+
+renderer.domElement.addEventListener("touchstart",e=>{
+  if(!running||paused||gameOver)return;
+  const t=e.changedTouches[0];
+  touchStartX=t.clientX;
+  touchStartY=t.clientY;
+  touchStartTime=Date.now();
+},{passive:true});
+
+renderer.domElement.addEventListener("touchend",e=>{
+  if(!running||paused||gameOver)return;
+  const t=e.changedTouches[0];
+  const dx=t.clientX-touchStartX;
+  const dy=t.clientY-touchStartY;
+
+  if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;
+
+  if(Math.abs(dx)>Math.abs(dy)){
+    dx>0?moveRight():moveLeft();
+  }else{
+    dy<0?jump():slide();
+  }
+},{passive:true});
+
+// Keyboard controls
+window.addEventListener("keydown",e=>{
+  if(e.repeat)return;
+  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key))
+    e.preventDefault();
+
+  if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")moveLeft();
+  if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")moveRight();
+  if(e.key==="ArrowUp"||e.key===" ")jump();
+  if(e.key==="ArrowDown"||e.key.toLowerCase()==="s")slide();
+  if(e.key==="Escape"||e.key.toLowerCase()==="p")togglePause();
+});
+
+// Start / pause
+function resetGame(){
+  obstacles.forEach(o=>scene.remove(o.group));
+  coins.forEach(c=>scene.remove(c.group));
+  obstacles.length=0;
+  coins.length=0;
+
+  lane=0;
+  jumpY=0;
+  jumpVelocity=0;
+  slideTime=0;
+  score=0;
+  coinCount=0;
+  speed=18;
+  spawnTimer=.7;
+  coinTimer=.3;
+  distance=0;
+  gameOver=false;
+  paused=false;
+
+  player.position.set(0,0,0);
+  robot.scale.set(1,1,1);
+  updateHUD();
+}
+
+function startGame(){
+  resetGame();
+  running=true;
+  $("overlay").classList.add("hidden");
+  $("hint").classList.remove("hidden");
+  $("message").textContent="";
+  lastTime=performance.now();
+  beep(700,.12);
+}
+
+function endGame(){
+  running=false;
+  gameOver=true;
+
+  const finalScore=Math.floor(score);
+  if(finalScore>highScore){
+    highScore=finalScore;
+    localStorage.setItem("robwayHighScore",highScore);
+  }
+
+  $("overlay").classList.remove("hidden");
+  $("hint").classList.add("hidden");
+
+  $("overlay").querySelector(".panel").innerHTML=`
+    <div class="logo">GAME OVER</div>
+    <div class="robotEmoji">🤖</div>
+    <p>
+      Your Score: <b>${finalScore}</b><br>
+      Coins Collected: <b>${coinCount}</b><br>
+      High Score: <b>${highScore}</b>
+    </p>
+    <button class="mainBtn" id="restartBtn">↻ PLAY AGAIN</button>
+    <button class="mainBtn secondaryBtn" id="menuBtn">MAIN MENU</button>
+  `;
+
+  $("restartBtn").onclick=startGame;
+  $("menuBtn").onclick=showMainMenu;
+  beep(130,.3);
+}
+
+function showMainMenu(){
+  running=false;
+  paused=false;
+  $("overlay").classList.remove("hidden");
+  $("hint").classList.add("hidden");
+  $("overlay").querySelector(".panel").innerHTML=`
+    <div class="logo">ROBWAY RUNNER</div>
+    <div class="robotEmoji">🤖</div>
+    <p>
+      Run through the subway!<br>
+      Collect coins and avoid obstacles.
+    </p>
+    <button class="mainBtn" id="startAgain">▶ START GAME</button>
+    <button class="mainBtn secondaryBtn" id="soundAgain">
+      ${soundOn?"🔊":"🔇"} SOUND: ${soundOn?"ON":"OFF"}
+    </button>
+  `;
+  $("startAgain").onclick=startGame;
+  $("soundAgain").onclick=()=>{
+    soundOn=!soundOn;
+    showMainMenu();
+  };
+}
+
+function togglePause(){
+  if(!running||gameOver)return;
+  paused=!paused;
+
+  if(paused){
+    $("overlay").classList.remove("hidden");
+    $("overlay").querySelector(".panel").innerHTML=`
+      <div class="logo">PAUSED</div>
+      <div class="robotEmoji">🤖</div>
+      <p>Take a break!</p>
+      <button class="mainBtn" id="resumeBtn">▶ RESUME</button>
+      <button class="mainBtn secondaryBtn" id="restartPause">↻ RESTART</button>
+      <button class="mainBtn secondaryBtn" id="menuPause">MAIN MENU</button>
+    `;
+    $("resumeBtn").onclick=()=>{
+      paused=false;
+      $("overlay").classList.add("hidden");
+      lastTime=performance.now();
+    };
+    $("restartPause").onclick=startGame;
+    $("menuPause").onclick=showMainMenu;
+  }else{
+    $("overlay").classList.add("hidden");
+    lastTime=performance.now();
+  }
+}
+
+$("startBtn").onclick=startGame;
+$("pauseBtn").onclick=togglePause;
+
+$("soundBtn").onclick=()=>{
+  soundOn=!soundOn;
+  $("soundBtn").textContent=soundOn?"🔊 SOUND: ON":"🔇 SOUND: OFF";
+  beep(500,.08);
+};
+
+// Collision
+function checkCollision(){
+  const px=player.position.x;
+
+  for(const o of obstacles){
+    if(!o.active)continue;
+
+    const dz=Math.abs(o.group.position.z);
+    if(dz>1.15)continue;
+
+    if(Math.abs(px-o.group.position.x)>1.05)continue;
+
+    if(o.type==="barrier"){
+      if(jumpY>1.25)continue;
+      if(slideTime>0)continue;
+    }else if(o.type==="block"){
+      if(jumpY>1.35)continue;
+    }else{
+      if(jumpY>1.5||slideTime>0)continue;
+    }
+
+    endGame();
+    return;
+  }
+
+  for(const c of coins){
+    if(!c.active)continue;
+
+    const dz=Math.abs(c.group.position.z);
+    const dx=Math.abs(px-c.group.position.x);
+
+    if(dz<1.1&&dx<.9&&Math.abs((jumpY+1.2)-c.group.position.y)<1.6){
+      c.active=false;
+      scene.remove(c.group);
+      coinCount++;
+      score+=50;
+      updateHUD();
+      beep(850,.08);
+    }
+  }
+}
+
+// Animation
+function animateRobot(dt){
+  animationTime+=dt*speed*.32;
+
+  if(slideTime>0){
+    robot.scale.y=.55;
+    robot.position.y=.1;
+  }else{
+    robot.scale.y=1;
+    robot.position.y=jumpY;
+  }
+
+  legs[0].rotation.x=Math.sin(animationTime)*.65;
+  legs[1].rotation.x=-Math.sin(animationTime)*.65;
+  arms[0].rotation.x=-Math.sin(animationTime)*.55;
+  arms[1].rotation.x=Math.sin(animationTime)*.55;
+
+  player.position.x+=(lane*2.4-player.position.x)*Math.min(1,dt*12);
+  shadow.position.x=player.position.x;
+  shadow.scale.setScalar(1-jumpY*.12);
+}
+
+function updateGame(dt){
+  if(!running||paused||gameOver)return;
+
+  dt=Math.min(dt,.04);
+
+  distance+=speed*dt;
+  score+=dt*10;
+  speed=Math.min(34,18+distance*.012);
+
+  // Jump physics
+  if(jumpY>0||jumpVelocity>0){
+    jumpY+=jumpVelocity*dt;
+    jumpVelocity-=24*dt;
+    if(jumpY<0){
+      jumpY=0;
+      jumpVelocity=0;
+    }
+  }
+
+  if(slideTime>0)slideTime=Math.max(0,slideTime-dt);
+
+  animateRobot(dt);
+
+  // Move track sleepers
+  for(const s of sleepers){
+    s.position.z+=speed*dt;
+    if(s.position.z>5)s.position.z-=96;
+  }
+
+  // Move scenery
+  for(const s of scenery){
+    s.position.z+=speed*dt*.75;
+    if(s.position.z>10)s.position.z-=120;
+  }
+
+  // Spawn obstacles
+  spawnTimer-=dt;
+  if(spawnTimer<=0){
+    const lanePick=Math.floor(Math.random()*3)-1;
+    const types=["train","barrier","block"];
+    const type=types[Math.floor(Math.random()*types.length)];
+    createObstacle(type,lanePick,-78);
+    spawnTimer=Math.max(.85,1.55-(speed-18)*.025);
+  }
+
+  // Spawn coins
+  coinTimer-=dt;
+  if(coinTimer<=0){
+    const coinLane=Math.floor(Math.random()*3)-1;
+    for(let i=0;i<5;i++){
+      createCoin(coinLane,-65-i*2.2,1.3);
+    }
+    coinTimer=2.2;
+  }
+
+  // Move obstacles and coins
+  for(const o of obstacles){
+    if(!o.active)continue;
+    o.group.position.z+=speed*dt;
+    if(o.group.position.z>12){
+      o.active=false;
+      scene.remove(o.group);
+    }
+  }
+
+  for(const c of coins){
+    if(!c.active)continue;
+    c.group.position.z+=speed*dt;
+    c.group.rotation.y+=dt*3;
+    if(c.group.position.z>12){
+      c.active=false;
+      scene.remove(c.group);
+    }
+  }
+
+  checkCollision();
+  updateHUD();
+
+  // Camera follows lane smoothly
+  camera.position.x+=(player.position.x*.22-camera.position.x)*dt*2.5;
+  camera.lookAt(player.position.x*.15,1.4,-9);
+}
+
+// Render loop
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt=lastTime?Math.min((now-lastTime)/1000,.05):0;
+  lastTime=now;
+
+  updateGame(dt);
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(loop);
+
+// Resize
+window.addEventListener("resize",()=>{
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.7));
+});
+
+})();
+</script>
+</body>
+</html>
