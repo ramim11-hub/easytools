@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004d40">
+<title>Basic English Vocabulary | English Academy</title>
+
+<style>
+:root {
+    --bg:#eef5f3;
+    --panel:#fff;
+    --text:#17332d;
+    --muted:#71817b;
+    --primary:#00796b;
+    --dark:#004d40;
+    --border:#dce8e4;
+    --correct:#16834a;
+    --wrong:#d84343;
+}
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+header {
+    background:var(--dark);
+    color:white;
+    padding:23px 15px;
+    text-align:center;
+}
+header h1 { margin:0 0 8px; }
+header p { margin:0;color:#c8e6df; }
+.container {
+    width:min(1050px,94%);
+    margin:22px auto;
+}
+.top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:18px;
+}
+.back {
+    color:var(--primary);
+    text-decoration:none;
+    font-weight:bold;
+}
+.card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:20px;
+    margin-bottom:18px;
+    box-shadow:0 4px 15px #17332d0b;
+}
+h2 { margin-top:0; }
+button,input,select { font:inherit; }
+button {
+    border:0;
+    border-radius:10px;
+    padding:11px 15px;
+    background:var(--primary);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+button:hover { opacity:.88; }
+button:disabled { opacity:.55;cursor:not-allowed; }
+input,select {
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:white;
+    color:var(--text);
+}
+.muted { color:var(--muted);line-height:1.6; }
+.center { text-align:center; }
+.progress {
+    height:12px;
+    background:#dce8e4;
+    border-radius:20px;
+    overflow:hidden;
+}
+.progress-fill {
+    height:100%;
+    width:0;
+    background:#16a085;
+    transition:.3s;
+}
+.progress-text {
+    color:var(--muted);
+    font-size:14px;
+    margin:8px 0 15px;
+}
+.category-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+    gap:10px;
+}
+.category-btn {
+    background:#e7f3ef;
+    color:var(--dark);
+    border:2px solid transparent;
+    padding:14px 8px;
+}
+.category-btn.active {
+    background:var(--primary);
+    color:white;
+}
+.search-row {
+    display:grid;
+    grid-template-columns:1fr 180px;
+    gap:10px;
+    margin-bottom:15px;
+}
+.word-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:12px;
+}
+.word-card {
+    background:#f8fbfa;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:15px;
+    text-align:center;
+}
+.word-emoji { font-size:45px; }
+.word-name {
+    font-size:22px;
+    font-weight:bold;
+    margin:8px 0;
+}
+.word-meaning {
+    color:var(--muted);
+    margin:6px 0 12px;
+}
+.word-actions {
+    display:flex;
+    gap:7px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+.word-actions button {
+    font-size:13px;
+    padding:9px 11px;
+}
+.learned-btn {
+    background:#e1eee9;
+    color:var(--dark);
+}
+.learned-btn.done {
+    background:#d9f5e5;
+    color:var(--correct);
+}
+.quiz-question {
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    margin:22px 0;
+}
+.quiz-emoji {
+    font-size:65px;
+    text-align:center;
+    margin:12px;
+}
+.options {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+}
+.options button {
+    background:#e7f3ef;
+    color:var(--text);
+    border:2px solid var(--border);
+    font-size:17px;
+}
+.options button.correct {
+    background:#d9f5e5;
+    border-color:var(--correct);
+}
+.options button.wrong {
+    background:#ffe1e1;
+    border-color:var(--wrong);
+}
+.feedback {
+    min-height:25px;
+    text-align:center;
+    font-weight:bold;
+    margin-top:12px;
+}
+.actions {
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+.hidden { display:none; }
+.empty {
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
+}
+footer {
+    text-align:center;
+    color:var(--muted);
+    padding:20px;
+    font-size:13px;
+}
+@media(max-width:520px) {
+    .card { padding:15px; }
+    .search-row { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 English Academy</h1>
+    <p>Lesson 4: Basic English Vocabulary</p>
+</header>
+
+<main class="container">
+
+    <div class="top">
+        <a class="back" href="english-academy.html">← Back to Academy</a>
+        <strong id="learnedCount">Learned: 0 / 100</strong>
+    </div>
+
+    <section class="card">
+        <h2>📊 Your Learning Progress</h2>
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">0% Completed</div>
+        <p class="muted">শব্দ শিখে "Mark Learned" চাপলে তোমার অগ্রগতি সংরক্ষিত হবে।</p>
+    </section>
+
+    <section class="card">
+        <h2>📂 Choose a Category</h2>
+        <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="card">
+        <h2>🔎 Find a Word</h2>
+        <div class="search-row">
+            <input type="search" id="searchInput"
+                placeholder="Search English or Bangla word...">
+            <select id="sortSelect">
+                <option value="default">Default Order</option>
+                <option value="az">A to Z</option>
+                <option value="za">Z to A</option>
+            </select>
+        </div>
+
+        <p class="muted" id="resultCount"></p>
+        <div class="word-grid" id="wordGrid"></div>
+    </section>
+
+    <section class="card">
+        <h2>📝 Vocabulary Quiz</h2>
+        <p class="muted">ছবি দেখে সঠিক ইংরেজি শব্দটি নির্বাচন করো।</p>
+
+        <div id="quizArea">
+            <div class="quiz-emoji" id="quizEmoji">🍎</div>
+            <div class="quiz-question" id="quizQuestion"></div>
+            <div class="options" id="quizOptions"></div>
+            <div class="feedback" id="quizFeedback"></div>
+            <p class="center" id="quizProgress"></p>
+        </div>
+
+        <div id="quizResult" class="hidden center">
+            <h2>🎉 Quiz Completed!</h2>
+            <div class="quiz-question" id="finalScore"></div>
+            <p id="resultMessage"></p>
+            <button onclick="startQuiz()">Play Again</button>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    English Academy | EasyTools
+</footer>
+
+<script>
+"use strict";
+
+const categories = [
+    {id:"fruits",name:"🍎 Fruits"},
+    {id:"animals",name:"🐘 Animals"},
+    {id:"colors",name:"🎨 Colors"},
+    {id:"numbers",name:"🔢 Numbers"},
+    {id:"shapes",name:"🔷 Shapes"},
+    {id:"family",name:"👨‍👩‍👧 Family"},
+    {id:"body",name:"🖐️ Body Parts"},
+    {id:"foods",name:"🍽️ Foods"},
+    {id:"objects",name:"📦 Everyday Objects"},
+    {id:"common",name:"💬 Common Words"}
+];
+
+const words = [
+    // Fruits
+    {id:1,c:"fruits",w:"Apple",m:"আপেল",e:"🍎"},
+    {id:2,c:"fruits",w:"Banana",m:"কলা",e:"🍌"},
+    {id:3,c:"fruits",w:"Mango",m:"আম",e:"🥭"},
+    {id:4,c:"fruits",w:"Orange",m:"কমলা",e:"🍊"},
+    {id:5,c:"fruits",w:"Grapes",m:"আঙুর",e:"🍇"},
+    {id:6,c:"fruits",w:"Watermelon",m:"তরমুজ",e:"🍉"},
+    {id:7,c:"fruits",w:"Pineapple",m:"আনারস",e:"🍍"},
+    {id:8,c:"fruits",w:"Papaya",m:"পেঁপে",e:"🍈"},
+    {id:9,c:"fruits",w:"Guava",m:"পেয়ারা",e:"🍐"},
+    {id:10,c:"fruits",w:"Coconut",m:"নারকেল",e:"🥥"},
+
+    // Animals
+    {id:11,c:"animals",w:"Cat",m:"বিড়াল",e:"🐱"},
+    {id:12,c:"animals",w:"Dog",m:"কুকুর",e:"🐶"},
+    {id:13,c:"animals",w:"Cow",m:"গরু",e:"🐄"},
+    {id:14,c:"animals",w:"Goat",m:"ছাগল",e:"🐐"},
+    {id:15,c:"animals",w:"Lion",m:"সিংহ",e:"🦁"},
+    {id:16,c:"animals",w:"Tiger",m:"বাঘ",e:"🐯"},
+    {id:17,c:"animals",w:"Elephant",m:"হাতি",e:"🐘"},
+    {id:18,c:"animals",w:"Monkey",m:"বানর",e:"🐒"},
+    {id:19,c:"animals",w:"Rabbit",m:"খরগোশ",e:"🐰"},
+    {id:20,c:"animals",w:"Horse",m:"ঘোড়া",e:"🐴"},
+
+    // Colors
+    {id:21,c:"colors",w:"Red",m:"লাল",e:"🔴"},
+    {id:22,c:"colors",w:"Blue",m:"নীল",e:"🔵"},
+    {id:23,c:"colors",w:"Green",m:"সবুজ",e:"🟢"},
+    {id:24,c:"colors",w:"Yellow",m:"হলুদ",e:"🟡"},
+    {id:25,c:"colors",w:"Black",m:"কালো",e:"⚫"},
+    {id:26,c:"colors",w:"White",m:"সাদা",e:"⚪"},
+    {id:27,c:"colors",w:"Orange",m:"কমলা রং",e:"🟠"},
+    {id:28,c:"colors",w:"Purple",m:"বেগুনি",e:"🟣"},
+    {id:29,c:"colors",w:"Pink",m:"গোলাপি",e:"🌸"},
+    {id:30,c:"colors",w:"Brown",m:"বাদামি",e:"🟤"},
+
+    // Numbers
+    {id:31,c:"numbers",w:"One",m:"এক",e:"1️⃣"},
+    {id:32,c:"numbers",w:"Two",m:"দুই",e:"2️⃣"},
+    {id:33,c:"numbers",w:"Three",m:"তিন",e:"3️⃣"},
+    {id:34,c:"numbers",w:"Four",m:"চার",e:"4️⃣"},
+    {id:35,c:"numbers",w:"Five",m:"পাঁচ",e:"5️⃣"},
+    {id:36,c:"numbers",w:"Six",m:"ছয়",e:"6️⃣"},
+    {id:37,c:"numbers",w:"Seven",m:"সাত",e:"7️⃣"},
+    {id:38,c:"numbers",w:"Eight",m:"আট",e:"8️⃣"},
+    {id:39,c:"numbers",w:"Nine",m:"নয়",e:"9️⃣"},
+    {id:40,c:"numbers",w:"Ten",m:"দশ",e:"🔟"},
+
+    // Shapes
+    {id:41,c:"shapes",w:"Circle",m:"বৃত্ত",e:"⭕"},
+    {id:42,c:"shapes",w:"Square",m:"বর্গক্ষেত্র",e:"🟦"},
+    {id:43,c:"shapes",w:"Triangle",m:"ত্রিভুজ",e:"🔺"},
+    {id:44,c:"shapes",w:"Rectangle",m:"আয়তক্ষেত্র",e:"▭"},
+    {id:45,c:"shapes",w:"Star",m:"তারা",e:"⭐"},
+    {id:46,c:"shapes",w:"Heart",m:"হৃদয় আকৃতি",e:"❤️"},
+    {id:47,c:"shapes",w:"Diamond",m:"হীরক আকৃতি",e:"💎"},
+    {id:48,c:"shapes",w:"Oval",m:"ডিম্বাকার",e:"🥚"},
+    {id:49,c:"shapes",w:"Cube",m:"ঘনক",e:"🧊"},
+    {id:50,c:"shapes",w:"Cylinder",m:"বেলন",e:"🥫"},
+
+    // Family
+    {id:51,c:"family",w:"Father",m:"বাবা",e:"👨"},
+    {id:52,c:"family",w:"Mother",m:"মা",e:"👩"},
+    {id:53,c:"family",w:"Brother",m:"ভাই",e:"👦"},
+    {id:54,c:"family",w:"Sister",m:"বোন",e:"👧"},
+    {id:55,c:"family",w:"Grandfather",m:"দাদা / নানা",e:"👴"},
+    {id:56,c:"family",w:"Grandmother",m:"দাদি / নানি",e:"👵"},
+    {id:57,c:"family",w:"Son",m:"ছেলে",e:"👦"},
+    {id:58,c:"family",w:"Daughter",m:"মেয়ে",e:"👧"},
+    {id:59,c:"family",w:"Uncle",m:"চাচা / মামা",e:"👨"},
+    {id:60,c:"family",w:"Aunt",m:"চাচি / খালা / ফুফু",e:"👩"},
+
+    // Body Parts
+    {id:61,c:"body",w:"Head",m:"মাথা",e:"🧑"},
+    {id:62,c:"body",w:"Eye",m:"চোখ",e:"👁️"},
+    {id:63,c:"body",w:"Ear",m:"কান",e:"👂"},
+    {id:64,c:"body",w:"Nose",m:"নাক",e:"👃"},
+    {id:65,c:"body",w:"Mouth",m:"মুখ",e:"👄"},
+    {id:66,c:"body",w:"Hand",m:"হাত",e:"✋"},
+    {id:67,c:"body",w:"Leg",m:"পা",e:"🦵"},
+    {id:68,c:"body",w:"Foot",m:"পায়ের পাতা",e:"🦶"},
+    {id:69,c:"body",w:"Finger",m:"আঙুল",e:"☝️"},
+    {id:70,c:"body",w:"Hair",m:"চুল",e:"💇"},
+
+    // Foods
+    {id:71,c:"foods",w:"Rice",m:"ভাত / চাল",e:"🍚"},
+    {id:72,c:"foods",w:"Bread",m:"রুটি / পাউরুটি",e:"🍞"},
+    {id:73,c:"foods",w:"Milk",m:"দুধ",e:"🥛"},
+    {id:74,c:"foods",w:"Egg",m:"ডিম",e:"🥚"},
+    {id:75,c:"foods",w:"Fish",m:"মাছ",e:"🐟"},
+    {id:76,c:"foods",w:"Meat",m:"মাংস",e:"🍖"},
+    {id:77,c:"foods",w:"Cake",m:"কেক",e:"🎂"},
+    {id:78,c:"foods",w:"Soup",m:"স্যুপ",e:"🍲"},
+    {id:79,c:"foods",w:"Cheese",m:"পনির",e:"🧀"},
+    {id:80,c:"foods",w:"Butter",m:"মাখন",e:"🧈"},
+
+    // Everyday Objects
+    {id:81,c:"objects",w:"Book",m:"বই",e:"📚"},
+    {id:82,c:"objects",w:"Pen",m:"কলম",e:"🖊️"},
+    {id:83,c:"objects",w:"Table",m:"টেবিল",e:"🪑"},
+    {id:84,c:"objects",w:"Chair",m:"চেয়ার",e:"🪑"},
+    {id:85,c:"objects",w:"Phone",m:"ফোন",e:"📱"},
+    {id:86,c:"objects",w:"Clock",m:"ঘড়ি",e:"🕒"},
+    {id:87,c:"objects",w:"Bag",m:"ব্যাগ",e:"🎒"},
+    {id:88,c:"objects",w:"Door",m:"দরজা",e:"🚪"},
+    {id:89,c:"objects",w:"Window",m:"জানালা",e:"🪟"},
+    {id:90,c:"objects",w:"Key",m:"চাবি",e:"🔑"},
+
+    // Common Words
+    {id:91,c:"common",w:"Hello",m:"হ্যালো / নমস্কার",e:"👋"},
+    {id:92,c:"common",w:"Thank You",m:"ধন্যবাদ",e:"🙏"},
+    {id:93,c:"common",w:"Please",m:"অনুগ্রহ করে",e:"😊"},
+    {id:94,c:"common",w:"Sorry",m:"দুঃখিত",e:"🙏"},
+    {id:95,c:"common",w:"Yes",m:"হ্যাঁ",e:"👍"},
+    {id:96,c:"common",w:"No",m:"না",e:"👎"},
+    {id:97,c:"common",w:"Good",m:"ভালো",e:"🌟"},
+    {id:98,c:"common",w:"Bad",m:"খারাপ",e:"⚠️"},
+    {id:99,c:"common",w:"Happy",m:"খুশি",e:"😃"},
+    {id:100,c:"common",w:"Beautiful",m:"সুন্দর",e:"🌺"}
+];
+
+let selectedCategory = "all";
+let learned = new Set();
+
+try {
+    const saved = JSON.parse(
+        localStorage.getItem("ea_vocabulary_learned") || "[]"
+    );
+
+    if (Array.isArray(saved)) {
+        learned = new Set(
+            saved.filter(id => words.some(w => w.id === id))
+        );
+    }
+} catch(error) {
+    learned = new Set();
+}
+
+function saveProgress() {
+    localStorage.setItem(
+        "ea_vocabulary_learned",
+        JSON.stringify([...learned])
+    );
+}
+
+function updateProgress() {
+    const count = learned.size;
+    const percent = Math.round(count / words.length * 100);
+
+    document.getElementById("learnedCount").textContent =
+        `Learned: ${count} / ${words.length}`;
+
+    document.getElementById("progressFill").style.width =
+        percent + "%";
+
+    document.getElementById("progressText").textContent =
+        percent + "% Completed";
+}
+
+function renderCategories() {
+    const area = document.getElementById("categoryGrid");
+    area.innerHTML = "";
+
+    const all = document.createElement("button");
+    all.className = "category-btn";
+    all.textContent = "📚 All Words";
+    all.type = "button";
+
+    if (selectedCategory === "all") {
+        all.classList.add("active");
+    }
+
+    all.addEventListener("click", () => {
+        selectedCategory = "all";
+        renderCategories();
+        renderWords();
+    });
+
+    area.appendChild(all);
+
+    categories.forEach(category => {
+        const btn = document.createElement("button");
+        btn.className = "category-btn";
+        btn.textContent = category.name;
+        btn.type = "button";
+
+        if (selectedCategory === category.id) {
+            btn.classList.add("active");
+        }
+
+        btn.addEventListener("click", () => {
+            selectedCategory = category.id;
+            renderCategories();
+            renderWords();
+        });
+
+        area.appendChild(btn);
+    });
+}
+
+function getFilteredWords() {
+    const query = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const sort = document.getElementById("sortSelect").value;
+
+    let result = words.filter(item => {
+        const categoryMatch =
+            selectedCategory === "all" ||
+            item.c === selectedCategory;
+
+        const searchMatch =
+            item.w.toLowerCase().includes(query) ||
+            item.m.toLowerCase().includes(query);
+
+        return categoryMatch && searchMatch;
+    });
+
+    if (sort === "az") {
+        result.sort((a,b) => a.w.localeCompare(b.w));
+    } else if (sort === "za") {
+        result.sort((a,b) => b.w.localeCompare(a.w));
+    }
+
+    return result;
+}
+
+function renderWords() {
+    const area = document.getElementById("wordGrid");
+    const result = getFilteredWords();
+
+    area.innerHTML = "";
+
+    document.getElementById("resultCount").textContent =
+        `Showing ${result.length} word(s)`;
+
+    if (!result.length) {
+        area.innerHTML =
+            '<div class="empty">No matching words found.</div>';
+        return;
+    }
+
+    result.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "word-card";
+
+        const emoji = document.createElement("div");
+        emoji.className = "word-emoji";
+        emoji.textContent = item.e;
+
+        const name = document.createElement("div");
+        name.className = "word-name";
+        name.textContent = item.w;
+
+        const meaning = document.createElement("div");
+        meaning.className = "word-meaning";
+        meaning.textContent = item.m;
+
+        const actions = document.createElement("div");
+        actions.className = "word-actions";
+
+        const listen = document.createElement("button");
+        listen.textContent = "🔊 Listen";
+        listen.type = "button";
+        listen.addEventListener("click", () => speak(item.w));
+
+        const learnedBtn = document.createElement("button");
+        learnedBtn.className = "learned-btn";
+        learnedBtn.type = "button";
+
+        function updateLearnedButton() {
+            const done = learned.has(item.id);
+            learnedBtn.textContent = done
+                ? "✓ Learned"
+                : "Mark Learned";
+            learnedBtn.classList.toggle("done",done);
+        }
+
+        updateLearnedButton();
+
+        learnedBtn.addEventListener("click", () => {
+            if (learned.has(item.id)) {
+                learned.delete(item.id);
+            } else {
+                learned.add(item.id);
+            }
+
+            saveProgress();
+            updateProgress();
+            updateLearnedButton();
+        });
+
+        actions.append(listen,learnedBtn);
+        card.append(emoji,name,meaning,actions);
+        area.appendChild(card);
+    });
+}
+
+function speak(text) {
+    if (!("speechSynthesis" in window)) {
+        alert("Audio is not supported in this browser.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.85;
+
+    speechSynthesis.speak(utterance);
+}
+
+// Quiz
+let quizQuestions = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizLocked = false;
+
+function shuffle(array) {
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i],result[j]] = [result[j],result[i]];
+    }
+
+    return result;
+}
+
+function makeQuestion() {
+    const item = words[
+        Math.floor(Math.random() * words.length)
+    ];
+
+    const wrong = shuffle(
+        words.filter(x => x.id !== item.id)
+    ).slice(0,3);
+
+    return {
+        item,
+        choices:shuffle([item,...wrong])
+    };
+}
+
+function startQuiz() {
+    quizQuestions = Array.from({length:10},makeQuestion);
+    quizIndex = 0;
+    quizScore = 0;
+    quizLocked = false;
+
+    document.getElementById("quizArea").classList.remove("hidden");
+    document.getElementById("quizResult").classList.add("hidden");
+
+    showQuestion();
+}
+
+function showQuestion() {
+    const q = quizQuestions[quizIndex];
+
+    quizLocked = false;
+
+    document.getElementById("quizEmoji").textContent =
+        q.item.e;
+
+    document.getElementById("quizQuestion").textContent =
+        "What is this in English?";
+
+    document.getElementById("quizProgress").textContent =
+        `Question ${quizIndex + 1} / 10`;
+
+    document.getElementById("quizFeedback").textContent = "";
+
+    const area = document.getElementById("quizOptions");
+    area.innerHTML = "";
+
+    q.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = choice.w;
+
+        btn.addEventListener("click", () => {
+            answerQuestion(choice,btn);
+        });
+
+        area.appendChild(btn);
+    });
+}
+
+function answerQuestion(choice,selectedButton) {
+    if (quizLocked) return;
+
+    quizLocked = true;
+
+    const q = quizQuestions[quizIndex];
+    const buttons = [
+        ...document.getElementById("quizOptions").children
+    ];
+
+    buttons.forEach(btn => {
+        btn.disabled = true;
+
+        if (btn.textContent === q.item.w) {
+            btn.classList.add("correct");
+        }
+    });
+
+    if (choice.id === q.item.id) {
+        quizScore++;
+
+        document.getElementById("quizFeedback").textContent =
+            "✓ Correct answer!";
+        document.getElementById("quizFeedback").style.color =
+            "var(--correct)";
+    } else {
+        selectedButton.classList.add("wrong");
+
+        document.getElementById("quizFeedback").textContent =
+            "Correct answer: " + q.item.w;
+        document.getElementById("quizFeedback").style.color =
+            "var(--wrong)";
+    }
+
+    setTimeout(() => {
+        quizIndex++;
+
+        if (quizIndex < quizQuestions.length) {
+            showQuestion();
+        } else {
+            finishQuiz();
+        }
+    },1100);
+}
+
+function finishQuiz() {
+    document.getElementById("quizArea").classList.add("hidden");
+    document.getElementById("quizResult").classList.remove("hidden");
+
+    document.getElementById("finalScore").textContent =
+        `Your Score: ${quizScore}/10`;
+
+    document.getElementById("resultMessage").textContent =
+        quizScore >= 8
+            ? "Excellent! Great vocabulary knowledge!"
+            : quizScore >= 5
+                ? "Good job! Keep learning new words."
+                : "Keep practising. You can improve!";
+}
+
+document.getElementById("searchInput")
+    .addEventListener("input",renderWords);
+
+document.getElementById("sortSelect")
+    .addEventListener("change",renderWords);
+
+renderCategories();
+renderWords();
+updateProgress();
+startQuiz();
+</script>
+
+</body>
+</html>
