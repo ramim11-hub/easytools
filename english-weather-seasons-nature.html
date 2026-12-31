@@ -1,0 +1,1052 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087e8b">
+<title>Weather, Seasons & Nature | English Academy</title>
+
+<style>
+:root{
+    --bg:#f1f7fa;
+    --panel:#ffffff;
+    --text:#183044;
+    --muted:#647786;
+    --primary:#087e8b;
+    --primary2:#075e68;
+    --border:#dce8ed;
+    --soft:#e5f5f7;
+    --success:#16834a;
+    --danger:#d13c3c;
+    --shadow:0 5px 20px rgba(20,55,75,.07);
+}
+body.dark{
+    --bg:#101c27;
+    --panel:#1a2a38;
+    --text:#e8f2f8;
+    --muted:#a8bac7;
+    --primary:#38b8c5;
+    --primary2:#2096a3;
+    --border:#304453;
+    --soft:#203d49;
+    --shadow:0 5px 20px rgba(0,0,0,.18);
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    line-height:1.6;
+    transition:.2s;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.container{
+    width:min(1120px,94%);
+    margin:auto;
+}
+header{
+    background:linear-gradient(135deg,#087e8b,#155e9b);
+    color:white;
+    padding:25px 0;
+}
+.header-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+header h1{margin:0;font-size:clamp(24px,4vw,35px)}
+header p{margin:5px 0 0;color:#e0f7fa}
+.header-actions{display:flex;gap:9px;flex-wrap:wrap}
+.header-actions button{
+    border:1px solid #ffffff66;
+    background:#ffffff20;
+    color:white;
+    padding:9px 13px;
+    border-radius:9px;
+}
+main{padding:22px 0 40px}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:19px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+}
+h2{font-size:21px;margin:0 0 13px}
+h3{font-size:17px;margin:0 0 8px}
+p{margin:7px 0}
+.muted{color:var(--muted)}
+.hero{
+    background:var(--soft);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:18px;
+}
+.hero h2{margin-bottom:5px}
+.progress-track{
+    height:11px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+}
+.progress-fill{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#0a9b9b,#38b8c5);
+    transition:width .3s;
+}
+.progress-info{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    font-size:14px;
+}
+.toolbar{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+}
+input,select,textarea{
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:10px 12px;
+    min-width:0;
+}
+input{flex:1;min-width:190px}
+select{min-width:150px}
+button.primary,.primary{
+    background:var(--primary);
+    color:white;
+    border:0;
+    border-radius:9px;
+    padding:10px 15px;
+}
+button.primary:hover{background:var(--primary2)}
+button.secondary{
+    background:var(--soft);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:9px 13px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(205px,1fr));
+    gap:12px;
+}
+.word-card{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:13px;
+    background:var(--panel);
+}
+.word-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+}
+.word-emoji{font-size:27px}
+.word-card h3{margin:5px 0 2px}
+.word-card .meaning{color:var(--muted);font-size:14px}
+.word-card .category{
+    font-size:11px;
+    color:var(--primary);
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+.word-actions{
+    display:flex;
+    gap:7px;
+    margin-top:11px;
+}
+.word-actions button{flex:1;font-size:13px}
+.learned{
+    border-color:var(--success);
+    background:color-mix(in srgb,var(--success) 5%,var(--panel));
+}
+.badge{
+    display:inline-block;
+    padding:3px 8px;
+    border-radius:20px;
+    background:var(--soft);
+    color:var(--primary);
+    font-size:12px;
+}
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:12px;
+}
+.info-box{
+    padding:14px;
+    border-radius:11px;
+    background:var(--soft);
+    border:1px solid var(--border);
+}
+.info-box .emoji{font-size:27px}
+.season-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:12px;
+}
+.season{
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--panel);
+}
+.season .emoji{font-size:30px}
+.example{
+    padding:12px;
+    border-left:4px solid var(--primary);
+    background:var(--soft);
+    border-radius:7px;
+    margin:9px 0;
+}
+.example strong{display:block}
+.example small{color:var(--muted)}
+.conversation{
+    padding:14px;
+    background:var(--soft);
+    border-radius:12px;
+}
+.line{
+    margin:9px 0;
+    padding:9px 11px;
+    border-radius:9px;
+    background:var(--panel);
+}
+.line b{color:var(--primary)}
+textarea{width:100%;min-height:100px;resize:vertical}
+.quiz-question{
+    font-size:19px;
+    font-weight:bold;
+    margin:15px 0;
+}
+.quiz-options{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:9px;
+}
+.quiz-option{
+    text-align:left;
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:12px;
+}
+.quiz-option:hover:not(:disabled){border-color:var(--primary)}
+.quiz-option.correct{
+    background:#e0f5e9;
+    color:#126b3a;
+    border-color:#16834a;
+}
+.quiz-option.wrong{
+    background:#ffebeb;
+    color:#a32626;
+    border-color:#d13c3c;
+}
+body.dark .quiz-option.correct{background:#173c2a;color:#a7edc1}
+body.dark .quiz-option.wrong{background:#482323;color:#ffc0c0}
+.feedback{margin-top:12px;font-weight:bold}
+.quiz-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+.hidden{display:none!important}
+footer{
+    text-align:center;
+    color:var(--muted);
+    padding:15px;
+    font-size:13px;
+}
+.back-link{
+    display:inline-block;
+    text-decoration:none;
+    color:var(--primary);
+    font-weight:bold;
+    margin-bottom:15px;
+}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+@media(max-width:600px){
+    .card{padding:14px}
+    .toolbar>*{width:100%}
+    .toolbar input{min-width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container header-row">
+    <div>
+        <h1>🌦️ Weather, Seasons & Nature</h1>
+        <p>English Academy · Lesson 15</p>
+    </div>
+    <div class="header-actions">
+        <button id="themeBtn" type="button">🌙 Dark Mode</button>
+        <button id="backBtn" type="button">← Academy</button>
+    </div>
+</div>
+</header>
+
+<main class="container">
+
+<a class="back-link" href="english-academy.html">← Back to English Academy</a>
+
+<section class="hero">
+    <h2>Welcome to Lesson 15!</h2>
+    <p>আজ আমরা আবহাওয়া, ঋতু, প্রকৃতি এবং প্রাকৃতিক ঘটনা সম্পর্কে ইংরেজি শিখব।</p>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-info">
+        <span>Learned: <b id="learnedCount">0</b> / <b id="totalCount">0</b></span>
+        <span>Progress: <b id="progressPercent">0%</b></span>
+    </div>
+</section>
+
+<section class="card">
+    <h2>📚 Weather Vocabulary</h2>
+    <p class="muted">ইংরেজি শব্দ, বাংলা অর্থ এবং উচ্চারণ শিখুন। শেখা হলে Learned বাটনে ক্লিক করুন।</p>
+
+    <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search English or বাংলা...">
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Weather">Weather</option>
+            <option value="Sky">Sky</option>
+            <option value="Seasons">Seasons</option>
+            <option value="Nature">Nature</option>
+            <option value="Natural Events">Natural Events</option>
+            <option value="Temperature">Temperature</option>
+        </select>
+        <select id="sortSelect">
+            <option value="az">A to Z</option>
+            <option value="za">Z to A</option>
+        </select>
+    </div>
+
+    <div class="grid" id="vocabularyGrid"></div>
+    <p class="muted" id="noWords" hidden>No vocabulary found.</p>
+</section>
+
+<section class="card">
+    <h2>☀️ Weather Conditions</h2>
+    <div class="info-grid">
+        <div class="info-box"><div class="emoji">☀️</div><b>Sunny</b><p>রৌদ্রোজ্জ্বল</p></div>
+        <div class="info-box"><div class="emoji">🌧️</div><b>Rainy</b><p>বৃষ্টিময়</p></div>
+        <div class="info-box"><div class="emoji">☁️</div><b>Cloudy</b><p>মেঘলা</p></div>
+        <div class="info-box"><div class="emoji">💨</div><b>Windy</b><p>বাতাসযুক্ত</p></div>
+        <div class="info-box"><div class="emoji">🌫️</div><b>Foggy</b><p>কুয়াশাচ্ছন্ন</p></div>
+        <div class="info-box"><div class="emoji">⛈️</div><b>Stormy</b><p>ঝড়ো</p></div>
+    </div>
+    <div class="example">
+        <strong>It is sunny today.</strong>
+        <small>আজ রৌদ্রোজ্জ্বল আবহাওয়া।</small>
+        <button class="secondary speak" data-text="It is sunny today." type="button">🔊 Listen</button>
+    </div>
+    <div class="example">
+        <strong>It is raining outside.</strong>
+        <small>বাইরে বৃষ্টি হচ্ছে।</small>
+        <button class="secondary speak" data-text="It is raining outside." type="button">🔊 Listen</button>
+    </div>
+    <div class="example">
+        <strong>The sky is cloudy.</strong>
+        <small>আকাশ মেঘলা।</small>
+        <button class="secondary speak" data-text="The sky is cloudy." type="button">🔊 Listen</button>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🌱 Seasons of the Year</h2>
+    <p class="muted">ইংরেজিতে প্রচলিত চারটি ঋতু এবং বাংলাদেশে প্রচলিত ছয় ঋতুর নাম শিখুন।</p>
+
+    <div class="season-grid">
+        <div class="season">
+            <div class="emoji">🌸</div>
+            <h3>Spring</h3>
+            <p>বসন্ত</p>
+            <button class="secondary speak" data-text="Spring" type="button">🔊 Listen</button>
+        </div>
+        <div class="season">
+            <div class="emoji">☀️</div>
+            <h3>Summer</h3>
+            <p>গ্রীষ্ম</p>
+            <button class="secondary speak" data-text="Summer" type="button">🔊 Listen</button>
+        </div>
+        <div class="season">
+            <div class="emoji">🍂</div>
+            <h3>Autumn / Fall</h3>
+            <p>শরৎ (Autumn/Fall ইংরেজির ভিন্ন ব্যবহার)</p>
+            <button class="secondary speak" data-text="Autumn. Fall." type="button">🔊 Listen</button>
+        </div>
+        <div class="season">
+            <div class="emoji">❄️</div>
+            <h3>Winter</h3>
+            <p>শীত</p>
+            <button class="secondary speak" data-text="Winter" type="button">🔊 Listen</button>
+        </div>
+        <div class="season">
+            <div class="emoji">🌧️</div>
+            <h3>Monsoon</h3>
+            <p>বর্ষাকাল</p>
+            <button class="secondary speak" data-text="Monsoon" type="button">🔊 Listen</button>
+        </div>
+        <div class="season">
+            <div class="emoji">🌾</div>
+            <h3>Late Autumn</h3>
+            <p>হেমন্ত</p>
+            <button class="secondary speak" data-text="Late autumn" type="button">🔊 Listen</button>
+        </div>
+    </div>
+    <p class="muted">মনে রাখুন: বাংলাদেশের প্রচলিত ছয় ঋতু হলো Summer, Rainy Season, Autumn, Late Autumn, Winter এবং Spring।</p>
+</section>
+
+<section class="card">
+    <h2>🌳 Nature Vocabulary</h2>
+    <div class="info-grid">
+        <div class="info-box">🌳 <b>Tree</b><p>গাছ</p></div>
+        <div class="info-box">🌲 <b>Forest</b><p>বন</p></div>
+        <div class="info-box">🏞️ <b>River</b><p>নদী</p></div>
+        <div class="info-box">⛰️ <b>Mountain</b><p>পাহাড়</p></div>
+        <div class="info-box">🌊 <b>Ocean</b><p>মহাসাগর</p></div>
+        <div class="info-box">🏖️ <b>Beach</b><p>সমুদ্রসৈকত</p></div>
+        <div class="info-box">🌼 <b>Flower</b><p>ফুল</p></div>
+        <div class="info-box">🌿 <b>Plant</b><p>উদ্ভিদ / গাছ</p></div>
+        <div class="info-box">🏜️ <b>Desert</b><p>মরুভূমি</p></div>
+        <div class="info-box">🌅 <b>Horizon</b><p>দিগন্ত</p></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🌪️ Natural Events</h2>
+    <div class="info-grid">
+        <div class="info-box">⛈️ <b>Thunderstorm</b><p>বজ্রঝড়</p></div>
+        <div class="info-box">⚡ <b>Lightning</b><p>বিদ্যুৎ চমক</p></div>
+        <div class="info-box">🌊 <b>Flood</b><p>বন্যা</p></div>
+        <div class="info-box">🏜️ <b>Drought</b><p>খরা</p></div>
+        <div class="info-box">🌪️ <b>Cyclone</b><p>ঘূর্ণিঝড়</p></div>
+        <div class="info-box">🌫️ <b>Fog</b><p>কুয়াশা</p></div>
+        <div class="info-box">🌈 <b>Rainbow</b><p>রংধনু</p></div>
+        <div class="info-box">❄️ <b>Hail</b><p>শিলাবৃষ্টি</p></div>
+    </div>
+    <p class="muted">প্রাকৃতিক ঘটনা সম্পর্কে শব্দ শেখার উদ্দেশ্য হলো ইংরেজিতে সঠিকভাবে বর্ণনা করতে পারা।</p>
+</section>
+
+<section class="card">
+    <h2>🌡️ Temperature & Climate</h2>
+    <div class="info-grid">
+        <div class="info-box"><b>Hot</b><p>গরম</p></div>
+        <div class="info-box"><b>Warm</b><p>উষ্ণ</p></div>
+        <div class="info-box"><b>Cool</b><p>শীতল</p></div>
+        <div class="info-box"><b>Cold</b><p>ঠান্ডা</p></div>
+        <div class="info-box"><b>Freezing</b><p>হিমশীতল</p></div>
+        <div class="info-box"><b>Temperature</b><p>তাপমাত্রা</p></div>
+        <div class="info-box"><b>Climate</b><p>জলবায়ু</p></div>
+        <div class="info-box"><b>Forecast</b><p>পূর্বাভাস</p></div>
+    </div>
+
+    <hr>
+    <h3>Useful Sentences</h3>
+    <div class="example">
+        <strong>The weather is very hot.</strong>
+        <small>আবহাওয়া খুব গরম।</small>
+        <button class="secondary speak" data-text="The weather is very hot." type="button">🔊 Listen</button>
+    </div>
+    <div class="example">
+        <strong>It is cold this morning.</strong>
+        <small>আজ সকালে ঠান্ডা।</small>
+        <button class="secondary speak" data-text="It is cold this morning." type="button">🔊 Listen</button>
+    </div>
+    <div class="example">
+        <strong>What is the temperature today?</strong>
+        <small>আজ তাপমাত্রা কত?</small>
+        <button class="secondary speak" data-text="What is the temperature today?" type="button">🔊 Listen</button>
+    </div>
+</section>
+
+<section class="card">
+    <h2>💬 Daily Weather Conversation</h2>
+    <div class="conversation">
+        <div class="line"><b>Person A:</b> How is the weather today?<br><span class="muted">আজ আবহাওয়া কেমন?</span></div>
+        <div class="line"><b>Person B:</b> It is sunny and warm.<br><span class="muted">রৌদ্রোজ্জ্বল এবং উষ্ণ।</span></div>
+        <div class="line"><b>Person A:</b> Is it going to rain?<br><span class="muted">বৃষ্টি হতে যাচ্ছে কি?</span></div>
+        <div class="line"><b>Person B:</b> I don't think so.<br><span class="muted">আমার মনে হয় না।</span></div>
+        <div class="line"><b>Person A:</b> Let's go outside.<br><span class="muted">চলো বাইরে যাই।</span></div>
+    </div>
+    <button class="primary speak" data-text="How is the weather today? It is sunny and warm. Is it going to rain? I don't think so. Let's go outside." type="button" style="margin-top:12px">🔊 Listen to Conversation</button>
+</section>
+
+<section class="card">
+    <h2>✍️ Writing Practice</h2>
+    <p>নিচের বিষয়গুলো নিয়ে ইংরেজিতে কয়েকটি বাক্য লেখার চেষ্টা করুন।</p>
+    <ul>
+        <li>Describe today's weather.</li>
+        <li>Write about your favourite season.</li>
+        <li>Describe the nature around you.</li>
+        <li>Write five weather-related words.</li>
+    </ul>
+    <textarea id="writingArea" placeholder="Write your English sentences here..."></textarea>
+    <div class="toolbar" style="margin-top:10px">
+        <button class="primary" id="saveWriting" type="button">Save Writing</button>
+        <button class="secondary" id="clearWriting" type="button">Clear</button>
+    </div>
+    <p class="muted" id="writingStatus" aria-live="polite"></p>
+</section>
+
+<section class="card">
+    <h2>🧠 Lesson 15 Quiz</h2>
+    <p class="muted">প্রতি রাউন্ডে ১০টি প্রশ্ন থাকবে। প্রশ্ন শেষ হলে নতুন রাউন্ড শুরু করতে পারবেন।</p>
+    <div class="progress-info">
+        <span>Question: <b id="quizNumber">0</b> / 10</span>
+        <span>Score: <b id="quizScore">0</b></span>
+    </div>
+    <div id="quizArea">
+        <p>নিজের শেখা যাচাই করতে কুইজ শুরু করুন।</p>
+        <button class="primary" id="startQuiz" type="button">Start Quiz</button>
+    </div>
+    <div id="quizResult" class="hidden"></div>
+</section>
+
+</main>
+
+<footer>
+English Academy · Lesson 15 · Weather, Seasons & Nature
+</footer>
+
+<script>
+"use strict";
+
+const vocabulary = [
+    {word:"Weather",meaning:"আবহাওয়া",category:"Weather",emoji:"🌤️"},
+    {word:"Sunny",meaning:"রৌদ্রোজ্জ্বল",category:"Weather",emoji:"☀️"},
+    {word:"Rainy",meaning:"বৃষ্টিময়",category:"Weather",emoji:"🌧️"},
+    {word:"Cloudy",meaning:"মেঘলা",category:"Weather",emoji:"☁️"},
+    {word:"Windy",meaning:"বাতাসযুক্ত",category:"Weather",emoji:"💨"},
+    {word:"Stormy",meaning:"ঝড়ো",category:"Weather",emoji:"⛈️"},
+    {word:"Foggy",meaning:"কুয়াশাচ্ছন্ন",category:"Weather",emoji:"🌫️"},
+    {word:"Snowy",meaning:"তুষারময়",category:"Weather",emoji:"❄️"},
+    {word:"Humid",meaning:"আর্দ্র",category:"Weather",emoji:"💧"},
+    {word:"Dry",meaning:"শুষ্ক",category:"Weather",emoji:"🏜️"},
+    {word:"Breezy",meaning:"হালকা বাতাসযুক্ত",category:"Weather",emoji:"🍃"},
+    {word:"Drizzle",meaning:"গুঁড়ি গুঁড়ি বৃষ্টি",category:"Weather",emoji:"🌦️"},
+    {word:"Shower",meaning:"স্বল্প সময়ের বৃষ্টি",category:"Weather",emoji:"🌧️"},
+    {word:"Downpour",meaning:"মুষলধারে বৃষ্টি",category:"Weather",emoji:"🌧️"},
+    {word:"Overcast",meaning:"পুরো আকাশ মেঘে ঢাকা",category:"Weather",emoji:"☁️"},
+
+    {word:"Sky",meaning:"আকাশ",category:"Sky",emoji:"🌌"},
+    {word:"Sun",meaning:"সূর্য",category:"Sky",emoji:"☀️"},
+    {word:"Moon",meaning:"চাঁদ",category:"Sky",emoji:"🌙"},
+    {word:"Star",meaning:"তারা",category:"Sky",emoji:"⭐"},
+    {word:"Cloud",meaning:"মেঘ",category:"Sky",emoji:"☁️"},
+    {word:"Rainbow",meaning:"রংধনু",category:"Sky",emoji:"🌈"},
+    {word:"Sunrise",meaning:"সূর্যোদয়",category:"Sky",emoji:"🌅"},
+    {word:"Sunset",meaning:"সূর্যাস্ত",category:"Sky",emoji:"🌇"},
+    {word:"Thunder",meaning:"বজ্রধ্বনি",category:"Sky",emoji:"🌩️"},
+    {word:"Lightning",meaning:"বিদ্যুৎ চমক",category:"Sky",emoji:"⚡"},
+    {word:"Horizon",meaning:"দিগন্ত",category:"Sky",emoji:"🌄"},
+    {word:"Mist",meaning:"হালকা কুয়াশা",category:"Sky",emoji:"🌫️"},
+
+    {word:"Spring",meaning:"বসন্ত",category:"Seasons",emoji:"🌸"},
+    {word:"Summer",meaning:"গ্রীষ্ম",category:"Seasons",emoji:"☀️"},
+    {word:"Autumn",meaning:"শরৎ",category:"Seasons",emoji:"🍂"},
+    {word:"Fall",meaning:"শরৎ",category:"Seasons",emoji:"🍁"},
+    {word:"Winter",meaning:"শীত",category:"Seasons",emoji:"❄️"},
+    {word:"Monsoon",meaning:"বর্ষাকাল",category:"Seasons",emoji:"🌧️"},
+    {word:"Late Autumn",meaning:"হেমন্ত",category:"Seasons",emoji:"🌾"},
+    {word:"Season",meaning:"ঋতু",category:"Seasons",emoji:"🌍"},
+    {word:"Seasonal",meaning:"ঋতুভিত্তিক",category:"Seasons",emoji:"🌱"},
+
+    {word:"Nature",meaning:"প্রকৃতি",category:"Nature",emoji:"🌿"},
+    {word:"Tree",meaning:"গাছ",category:"Nature",emoji:"🌳"},
+    {word:"Forest",meaning:"বন",category:"Nature",emoji:"🌲"},
+    {word:"River",meaning:"নদী",category:"Nature",emoji:"🏞️"},
+    {word:"Mountain",meaning:"পাহাড়",category:"Nature",emoji:"⛰️"},
+    {word:"Hill",meaning:"টিলা",category:"Nature",emoji:"🏔️"},
+    {word:"Ocean",meaning:"মহাসাগর",category:"Nature",emoji:"🌊"},
+    {word:"Sea",meaning:"সাগর",category:"Nature",emoji:"🌊"},
+    {word:"Beach",meaning:"সমুদ্রসৈকত",category:"Nature",emoji:"🏖️"},
+    {word:"Lake",meaning:"হ্রদ",category:"Nature",emoji:"💧"},
+    {word:"Waterfall",meaning:"জলপ্রপাত",category:"Nature",emoji:"🏞️"},
+    {word:"Desert",meaning:"মরুভূমি",category:"Nature",emoji:"🏜️"},
+    {word:"Flower",meaning:"ফুল",category:"Nature",emoji:"🌼"},
+    {word:"Plant",meaning:"উদ্ভিদ",category:"Nature",emoji:"🌱"},
+    {word:"Leaf",meaning:"পাতা",category:"Nature",emoji:"🍃"},
+    {word:"Grass",meaning:"ঘাস",category:"Nature",emoji:"🌿"},
+    {word:"Soil",meaning:"মাটি",category:"Nature",emoji:"🟤"},
+    {word:"Stone",meaning:"পাথর",category:"Nature",emoji:"🪨"},
+    {word:"Island",meaning:"দ্বীপ",category:"Nature",emoji:"🏝️"},
+    {word:"Valley",meaning:"উপত্যকা",category:"Nature",emoji:"🏞️"},
+    {word:"Environment",meaning:"পরিবেশ",category:"Nature",emoji:"🌍"},
+
+    {word:"Flood",meaning:"বন্যা",category:"Natural Events",emoji:"🌊"},
+    {word:"Drought",meaning:"খরা",category:"Natural Events",emoji:"🏜️"},
+    {word:"Cyclone",meaning:"ঘূর্ণিঝড়",category:"Natural Events",emoji:"🌀"},
+    {word:"Hurricane",meaning:"প্রবল ঘূর্ণিঝড়",category:"Natural Events",emoji:"🌀"},
+    {word:"Earthquake",meaning:"ভূমিকম্প",category:"Natural Events",emoji:"🌍"},
+    {word:"Thunderstorm",meaning:"বজ্রঝড়",category:"Natural Events",emoji:"⛈️"},
+    {word:"Hail",meaning:"শিলাবৃষ্টি",category:"Natural Events",emoji:"🧊"},
+    {word:"Hailstone",meaning:"শিলার টুকরা",category:"Natural Events",emoji:"🧊"},
+    {word:"Landslide",meaning:"ভূমিধস",category:"Natural Events",emoji:"⛰️"},
+    {word:"Tornado",meaning:"ঘূর্ণিবায়ু",category:"Natural Events",emoji:"🌪️"},
+    {word:"Wildfire",meaning:"বনাঞ্চলের আগুন",category:"Natural Events",emoji:"🔥"},
+    {word:"Avalanche",meaning:"তুষারধস",category:"Natural Events",emoji:"🏔️"},
+
+    {word:"Temperature",meaning:"তাপমাত্রা",category:"Temperature",emoji:"🌡️"},
+    {word:"Climate",meaning:"জলবায়ু",category:"Temperature",emoji:"🌍"},
+    {word:"Forecast",meaning:"পূর্বাভাস",category:"Temperature",emoji:"📡"},
+    {word:"Hot",meaning:"গরম",category:"Temperature",emoji:"🔥"},
+    {word:"Warm",meaning:"উষ্ণ",category:"Temperature",emoji:"🌤️"},
+    {word:"Cool",meaning:"শীতল",category:"Temperature",emoji:"🍃"},
+    {word:"Cold",meaning:"ঠান্ডা",category:"Temperature",emoji:"🥶"},
+    {word:"Freezing",meaning:"হিমশীতল",category:"Temperature",emoji:"🧊"},
+    {word:"Mild",meaning:"মৃদু",category:"Temperature",emoji:"🌤️"},
+    {word:"Degree",meaning:"ডিগ্রি",category:"Temperature",emoji:"🌡️"},
+    {word:"Celsius",meaning:"সেলসিয়াস",category:"Temperature",emoji:"🌡️"},
+    {word:"Fahrenheit",meaning:"ফারেনহাইট",category:"Temperature",emoji:"🌡️"}
+];
+
+const STORAGE_KEY = "ea_lesson15_learned";
+const THEME_KEY = "ea_lesson15_theme";
+const WRITING_KEY = "ea_lesson15_writing";
+
+let learned = loadLearned();
+
+function loadLearned(){
+    try{
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return new Set(Array.isArray(saved) ? saved : []);
+    }catch(error){
+        return new Set();
+    }
+}
+
+function saveLearned(){
+    localStorage.setItem(STORAGE_KEY,JSON.stringify([...learned]));
+    updateProgress();
+}
+
+function updateProgress(){
+    const count = learned.size;
+    const total = vocabulary.length;
+    const percent = Math.round((count/total)*100);
+
+    document.getElementById("learnedCount").textContent = count;
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("progressPercent").textContent = percent+"%";
+    document.getElementById("progressFill").style.width = percent+"%";
+}
+
+function renderVocabulary(){
+    const grid = document.getElementById("vocabularyGrid");
+    const search = document.getElementById("searchInput").value.trim().toLowerCase();
+    const category = document.getElementById("categoryFilter").value;
+    const sort = document.getElementById("sortSelect").value;
+
+    let items = vocabulary.filter(item=>{
+        const matchesSearch =
+            item.word.toLowerCase().includes(search) ||
+            item.meaning.toLowerCase().includes(search);
+
+        const matchesCategory = category === "all" || item.category === category;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    items.sort((a,b)=>{
+        return sort === "az"
+            ? a.word.localeCompare(b.word)
+            : b.word.localeCompare(a.word);
+    });
+
+    grid.replaceChildren();
+    document.getElementById("noWords").hidden = items.length !== 0;
+
+    items.forEach(item=>{
+        const isLearned = learned.has(item.word);
+        const article = document.createElement("article");
+        article.className = "word-card" + (isLearned ? " learned" : "");
+
+        const top = document.createElement("div");
+        top.className = "word-top";
+
+        const emoji = document.createElement("span");
+        emoji.className = "word-emoji";
+        emoji.textContent = item.emoji;
+
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = isLearned ? "✓ Learned" : item.category;
+
+        top.append(emoji,badge);
+
+        const title = document.createElement("h3");
+        title.textContent = item.word;
+
+        const meaning = document.createElement("p");
+        meaning.className = "meaning";
+        meaning.textContent = item.meaning;
+
+        const actions = document.createElement("div");
+        actions.className = "word-actions";
+
+        const listen = document.createElement("button");
+        listen.type = "button";
+        listen.className = "secondary";
+        listen.textContent = "🔊 Listen";
+        listen.addEventListener("click",()=>speak(item.word));
+
+        const learn = document.createElement("button");
+        learn.type = "button";
+        learn.className = "primary";
+        learn.textContent = isLearned ? "Learned ✓" : "Mark Learned";
+        learn.addEventListener("click",()=>{
+            if(learned.has(item.word)){
+                learned.delete(item.word);
+            }else{
+                learned.add(item.word);
+            }
+            saveLearned();
+            renderVocabulary();
+        });
+
+        actions.append(listen,learn);
+        article.append(top,title,meaning,actions);
+        grid.appendChild(article);
+    });
+}
+
+function speak(text){
+    if(!("speechSynthesis" in window)){
+        alert("Your browser does not support text-to-speech.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.85;
+    utterance.pitch = 1;
+
+    window.speechSynthesis.speak(utterance);
+}
+
+document.querySelectorAll(".speak").forEach(button=>{
+    button.addEventListener("click",()=>{
+        speak(button.dataset.text);
+    });
+});
+
+document.getElementById("searchInput").addEventListener("input",renderVocabulary);
+document.getElementById("categoryFilter").addEventListener("change",renderVocabulary);
+document.getElementById("sortSelect").addEventListener("change",renderVocabulary);
+
+function applyTheme(theme){
+    document.body.classList.toggle("dark",theme==="dark");
+    document.getElementById("themeBtn").textContent =
+        theme==="dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+let currentTheme = localStorage.getItem(THEME_KEY) || "light";
+applyTheme(currentTheme);
+
+document.getElementById("themeBtn").addEventListener("click",()=>{
+    currentTheme = currentTheme==="dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY,currentTheme);
+    applyTheme(currentTheme);
+});
+
+document.getElementById("backBtn").addEventListener("click",()=>{
+    window.location.href = "english-academy.html";
+});
+
+/* Writing practice */
+const writingArea = document.getElementById("writingArea");
+writingArea.value = localStorage.getItem(WRITING_KEY) || "";
+
+document.getElementById("saveWriting").addEventListener("click",()=>{
+    localStorage.setItem(WRITING_KEY,writingArea.value);
+    document.getElementById("writingStatus").textContent = "Writing saved successfully!";
+});
+
+document.getElementById("clearWriting").addEventListener("click",()=>{
+    if(confirm("Are you sure you want to clear your writing?")){
+        writingArea.value = "";
+        localStorage.removeItem(WRITING_KEY);
+        document.getElementById("writingStatus").textContent = "Writing cleared.";
+    }
+});
+
+/* Quiz */
+const quizArea = document.getElementById("quizArea");
+const quizResult = document.getElementById("quizResult");
+
+let quizBank = [];
+let currentQuestions = [];
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+
+function shuffle(array){
+    const result = [...array];
+    for(let i=result.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [result[i],result[j]] = [result[j],result[i]];
+    }
+    return result;
+}
+
+function makeQuizBank(){
+    const bank = [];
+
+    vocabulary.forEach(item=>{
+        bank.push({
+            question:`What is the Bengali meaning of "${item.word}"?`,
+            correct:item.meaning,
+            options:vocabulary
+                .filter(v=>v.meaning!==item.meaning)
+                .map(v=>v.meaning)
+        });
+
+        bank.push({
+            question:`Which English word means "${item.meaning}"?`,
+            correct:item.word,
+            options:vocabulary
+                .filter(v=>v.word!==item.word)
+                .map(v=>v.word)
+        });
+    });
+
+    const extras = [
+        {
+            question:"Which season comes after winter?",
+            correct:"Spring",
+            options:["Summer","Autumn","Monsoon"]
+        },
+        {
+            question:"Which word means বন্যা?",
+            correct:"Flood",
+            options:["Drought","Cyclone","Fog"]
+        },
+        {
+            question:"What is the meaning of Climate?",
+            correct:"জলবায়ু",
+            options:["তাপমাত্রা","আবহাওয়া","পূর্বাভাস"]
+        },
+        {
+            question:"Which one is a natural water body?",
+            correct:"River",
+            options:["Desert","Mountain","Forest"]
+        },
+        {
+            question:"What does Sunny mean?",
+            correct:"রৌদ্রোজ্জ্বল",
+            options:["মেঘলা","কুয়াশাচ্ছন্ন","ঝড়ো"]
+        },
+        {
+            question:"Which instrument is commonly used to measure temperature?",
+            correct:"Thermometer",
+            options:["Barometer","Compass","Ruler"]
+        },
+        {
+            question:"What is the English word for পাহাড়?",
+            correct:"Mountain",
+            options:["Ocean","Valley","Beach"]
+        },
+        {
+            question:"Which word means কুয়াশা?",
+            correct:"Fog",
+            options:["Rain","Wind","Cloud"]
+        },
+        {
+            question:"What does Forecast mean?",
+            correct:"পূর্বাভাস",
+            options:["পরিবেশ","ঋতু","দিগন্ত"]
+        },
+        {
+            question:"Which word means গাছ?",
+            correct:"Tree",
+            options:["Flower","Leaf","Grass"]
+        },
+        {
+            question:"Which season is generally the coldest?",
+            correct:"Winter",
+            options:["Summer","Spring","Autumn"]
+        },
+        {
+            question:"What does Humid mean?",
+            correct:"আর্দ্র",
+            options:["শুষ্ক","ঠান্ডা","গরম"]
+        }
+    ];
+
+    extras.forEach(q=>bank.push(q));
+
+    return bank;
+}
+
+function startQuiz(){
+    quizBank = shuffle(makeQuizBank());
+    currentQuestions = quizBank.splice(0,10);
+    questionIndex = 0;
+    score = 0;
+    answered = false;
+
+    quizResult.classList.add("hidden");
+    quizArea.classList.remove("hidden");
+    showQuestion();
+}
+
+function showQuestion(){
+    if(questionIndex>=currentQuestions.length){
+        finishQuiz();
+        return;
+    }
+
+    answered = false;
+    const q = currentQuestions[questionIndex];
+
+    document.getElementById("quizNumber").textContent = questionIndex+1;
+    document.getElementById("quizScore").textContent = score;
+
+    quizArea.replaceChildren();
+
+    const question = document.createElement("div");
+    question.className = "quiz-question";
+    question.textContent = q.question;
+
+    const optionsBox = document.createElement("div");
+    optionsBox.className = "quiz-options";
+
+    const options = shuffle([q.correct,...shuffle(q.options).slice(0,3)]);
+
+    options.forEach(option=>{
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "quiz-option";
+        button.textContent = option;
+
+        button.addEventListener("click",()=>{
+            checkAnswer(button,option,q.correct,optionsBox);
+        });
+
+        optionsBox.appendChild(button);
+    });
+
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+    feedback.id = "quizFeedback";
+    feedback.setAttribute("aria-live","polite");
+
+    const footer = document.createElement("div");
+    footer.className = "quiz-footer";
+
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "primary";
+    next.textContent = "Next Question →";
+    next.disabled = true;
+    next.id = "nextQuestion";
+
+    next.addEventListener("click",()=>{
+        questionIndex++;
+        showQuestion();
+    });
+
+    const count = document.createElement("span");
+    count.className = "muted";
+    count.textContent = "Question "+(questionIndex+1)+" of 10";
+
+    footer.append(count,next);
+    quizArea.append(question,optionsBox,feedback,footer);
+}
+
+function checkAnswer(button,selected,correct,optionsBox){
+    if(answered) return;
+
+    answered = true;
+
+    const buttons = optionsBox.querySelectorAll("button");
+    buttons.forEach(btn=>{
+        btn.disabled = true;
+        if(btn.textContent===correct){
+            btn.classList.add("correct");
+        }
+    });
+
+    const feedback = document.getElementById("quizFeedback");
+
+    if(selected===correct){
+        score++;
+        feedback.textContent = "✓ Correct answer!";
+        feedback.style.color = "var(--success)";
+    }else{
+        button.classList.add("wrong");
+        feedback.textContent = "✗ Correct answer: "+correct;
+        feedback.style.color = "var(--danger)";
+    }
+
+    document.getElementById("quizScore").textContent = score;
+    document.getElementById("nextQuestion").disabled = false;
+}
+
+function finishQuiz(){
+    quizArea.classList.add("hidden");
+    quizResult.classList.remove("hidden");
+
+    const percentage = Math.round((score/10)*100);
+
+    quizResult.replaceChildren();
+
+    const heading = document.createElement("h3");
+    heading.textContent = "🎉 Quiz Completed!";
+
+    const resultText = document.createElement("p");
+    resultText.textContent = "Your score: "+score+" / 10 ("+percentage+"%)";
+
+    const message = document.createElement("p");
+    message.textContent =
+        percentage>=80 ? "Excellent work! Keep learning." :
+        percentage>=50 ? "Good effort! Practice a little more." :
+        "Keep practicing. You can improve!";
+
+    const again = document.createElement("button");
+    again.type = "button";
+    again.className = "primary";
+    again.textContent = "Start Another Round";
+    again.addEventListener("click",startQuiz);
+
+    quizResult.append(heading,resultText,message,again);
+    document.getElementById("quizNumber").textContent = "10";
+}
+
+document.getElementById("startQuiz").addEventListener("click",startQuiz);
+
+renderVocabulary();
+updateProgress();
+</script>
+
+</body>
+</html>
