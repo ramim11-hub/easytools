@@ -1,0 +1,910 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004d40">
+<title>Family & Relationships | English Academy</title>
+
+<style>
+:root{
+    --bg:#eef4f2;
+    --panel:#fff;
+    --text:#18332d;
+    --muted:#71817b;
+    --accent:#008f72;
+    --border:#dce8e3;
+    --soft:#e3f5ef;
+}
+body.dark{
+    --bg:#101b19;
+    --panel:#192824;
+    --text:#e6f3ee;
+    --muted:#a1b5ac;
+    --accent:#36c9a2;
+    --border:#30463e;
+    --soft:#203d34;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    line-height:1.6;
+}
+header{
+    background:linear-gradient(135deg,#004d40,#008f72);
+    color:white;
+    padding:25px 16px;
+}
+.header-inner,.container{
+    max-width:1100px;
+    margin:auto;
+}
+.header-inner{padding:0 15px}
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+.back,.theme{
+    color:white;
+    text-decoration:none;
+    background:#ffffff20;
+    border:1px solid #ffffff50;
+    padding:9px 14px;
+    border-radius:9px;
+    cursor:pointer;
+}
+h1{font-size:28px;margin:20px 0 5px}
+.subtitle{margin:0;color:#e0fff5}
+.container{padding:22px 15px 40px}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:19px;
+    margin-bottom:18px;
+}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:14px}
+.progress-track{
+    height:10px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:10px;
+}
+.progress-fill{
+    height:100%;
+    width:0;
+    background:var(--accent);
+    transition:.3s;
+}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:15px;
+}
+.stat{
+    background:var(--soft);
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+}
+.stat strong{
+    display:block;
+    font-size:22px;
+    color:var(--accent);
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+    gap:10px;
+}
+.item{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:13px;
+    text-align:center;
+}
+.item.learned{
+    background:var(--soft);
+    border-color:var(--accent);
+}
+.emoji{font-size:29px;display:block}
+.item strong{
+    display:block;
+    color:var(--accent);
+    font-size:17px;
+}
+.item small{color:var(--muted)}
+button{
+    border:0;
+    border-radius:9px;
+    padding:10px 14px;
+    background:var(--accent);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+button:hover{filter:brightness(.92)}
+button.secondary{
+    background:var(--soft);
+    color:var(--accent);
+}
+.item button{margin-top:8px;padding:7px 10px}
+.controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin:12px 0;
+}
+input,select,textarea{
+    min-width:0;
+    padding:11px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    border-radius:9px;
+    font-size:15px;
+}
+input{flex:1}
+.info{
+    background:var(--soft);
+    padding:14px;
+    border-radius:10px;
+    margin:10px 0;
+}
+.info p{margin:5px 0}
+.two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+.tree{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    padding:15px 5px;
+}
+.tree-row{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+.tree-person{
+    background:var(--soft);
+    border:1px solid var(--border);
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    min-width:110px;
+}
+.tree-person strong{
+    display:block;
+    color:var(--accent);
+}
+.tree-line{
+    width:2px;
+    height:22px;
+    background:var(--accent);
+}
+.quiz-question{
+    font-size:19px;
+    font-weight:bold;
+    margin:18px 0;
+}
+.options{display:grid;gap:9px}
+.option{
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+    text-align:left;
+    font-weight:normal;
+}
+.option.correct{
+    background:#d7f5e4;
+    color:#145b32;
+    border-color:#35a76a;
+}
+.option.wrong{
+    background:#ffe1e1;
+    color:#8d2424;
+    border-color:#db7777;
+}
+.feedback{margin-top:12px;font-weight:bold;min-height:25px}
+.quiz-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+.result{text-align:center;padding:15px}
+.result strong{
+    display:block;
+    font-size:32px;
+    color:var(--accent);
+}
+footer{
+    text-align:center;
+    padding:20px;
+    color:var(--muted);
+    font-size:13px;
+}
+@media(max-width:600px){
+    h1{font-size:24px}
+    .two-col{grid-template-columns:1fr}
+    .card{padding:15px}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .stat strong{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+    <div class="top">
+        <a class="back" href="english-academy.html">← English Academy</a>
+        <button class="theme" id="themeBtn">🌙 Dark Mode</button>
+    </div>
+    <h1>👨‍👩‍👧‍👦 Family, Relationships & People</h1>
+    <p class="subtitle">Lesson 8 · Learn about family, people and relationships</p>
+</div>
+</header>
+
+<main class="container">
+
+<section class="card">
+    <h2>📊 Your Learning Progress</h2>
+    <div id="progressText">0 of 80 words learned</div>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="stats">
+        <div class="stat">
+            <strong id="learnedCount">0</strong>
+            <small>Learned</small>
+        </div>
+        <div class="stat">
+            <strong id="totalCount">0</strong>
+            <small>Total Words</small>
+        </div>
+        <div class="stat">
+            <strong id="quizBest">0%</strong>
+            <small>Best Quiz</small>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>👨‍👩‍👧 Family Members – পরিবারের সদস্য</h2>
+    <p class="muted">Learn the names of your closest family members.</p>
+    <div class="grid" id="familyGrid"></div>
+</section>
+
+<section class="card">
+    <h2>👴 Extended Family – আত্মীয়স্বজন</h2>
+    <p class="muted">Learn about your relatives and extended family.</p>
+    <div class="grid" id="extendedGrid"></div>
+</section>
+
+<section class="card">
+    <h2>🤝 Relationships – সম্পর্ক</h2>
+    <div class="grid" id="relationshipGrid"></div>
+</section>
+
+<section class="card">
+    <h2>👩‍⚕️ People & Professions – মানুষ ও পেশা</h2>
+    <div class="grid" id="professionGrid"></div>
+</section>
+
+<section class="card">
+    <h2>😊 Describing People – মানুষের গুণাবলি</h2>
+    <div class="grid" id="qualityGrid"></div>
+</section>
+
+<section class="card">
+    <h2>🌳 Family Tree – পারিবারিক গাছ</h2>
+    <p class="muted">A simple example of a family tree.</p>
+
+    <div class="tree">
+        <div class="tree-row">
+            <div class="tree-person">
+                <span class="emoji">👴</span>
+                <strong>Grandfather</strong>
+                দাদা / নানা
+            </div>
+            <div class="tree-person">
+                <span class="emoji">👵</span>
+                <strong>Grandmother</strong>
+                দাদি / নানি
+            </div>
+        </div>
+
+        <div class="tree-line"></div>
+
+        <div class="tree-row">
+            <div class="tree-person">
+                <span class="emoji">👨</span>
+                <strong>Father</strong>
+                বাবা
+            </div>
+            <div class="tree-person">
+                <span class="emoji">👩</span>
+                <strong>Mother</strong>
+                মা
+            </div>
+        </div>
+
+        <div class="tree-line"></div>
+
+        <div class="tree-row">
+            <div class="tree-person">
+                <span class="emoji">👦</span>
+                <strong>Son</strong>
+                ছেলে
+            </div>
+            <div class="tree-person">
+                <span class="emoji">👧</span>
+                <strong>Daughter</strong>
+                মেয়ে
+            </div>
+        </div>
+    </div>
+
+    <div class="info">
+        <strong>Remember:</strong>
+        <p>Grandparents = Grandfather + Grandmother</p>
+        <p>Parents = Father + Mother</p>
+        <p>Siblings = Brothers + Sisters</p>
+    </div>
+</section>
+
+<section class="card">
+    <h2>📝 Sentence Making – বাক্য তৈরি</h2>
+
+    <div class="info">
+        <h3>1. Introducing your family</h3>
+        <p>I have a small family. – আমার একটি ছোট পরিবার আছে।</p>
+        <p>My father is a teacher. – আমার বাবা একজন শিক্ষক।</p>
+        <p>My mother is kind. – আমার মা দয়ালু।</p>
+        <p>I have one brother. – আমার একজন ভাই আছে।</p>
+    </div>
+
+    <div class="info">
+        <h3>2. Talking about relationships</h3>
+        <p>He is my best friend. – সে আমার সবচেয়ে ভালো বন্ধু।</p>
+        <p>She is my sister. – সে আমার বোন।</p>
+        <p>They are my relatives. – তারা আমার আত্মীয়।</p>
+        <p>We are classmates. – আমরা সহপাঠী।</p>
+    </div>
+
+    <div class="info">
+        <h3>3. Talking about people</h3>
+        <p>He is an honest person. – তিনি একজন সৎ মানুষ।</p>
+        <p>She is very helpful. – তিনি খুব সাহায্যকারী।</p>
+        <p>My friend is friendly. – আমার বন্ধু বন্ধুসুলভ।</p>
+    </div>
+
+    <button onclick="speak('I have a small family. My father is a teacher. My mother is kind. I have one brother. He is my best friend. She is my sister. They are my relatives. We are classmates. He is an honest person. She is very helpful.')">🔊 Listen to All Sentences</button>
+</section>
+
+<section class="card">
+    <h2>✍️ Practice – বাংলা থেকে ইংরেজি</h2>
+    <p class="muted">Write the correct English word.</p>
+
+    <div class="info">
+        <h3 id="practiceQuestion">Question</h3>
+        <input id="practiceAnswer" type="text" placeholder="Write English word...">
+
+        <div class="controls">
+            <button onclick="checkPractice()">Check Answer</button>
+            <button class="secondary" onclick="newPractice()">Next Word</button>
+        </div>
+
+        <div class="feedback" id="practiceFeedback"></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🧠 English Academy Quiz</h2>
+    <p class="muted">Test your knowledge with 10 questions.</p>
+
+    <div id="quizArea">
+        <div class="quiz-footer">
+            <span id="quizProgress">Question 1 of 10</span>
+            <span id="quizScore">Score: 0</span>
+        </div>
+
+        <div class="quiz-question" id="questionText"></div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="quizFeedback"></div>
+
+        <div class="quiz-footer">
+            <button id="nextBtn" onclick="nextQuestion()" disabled>
+                Next Question →
+            </button>
+        </div>
+    </div>
+
+    <div id="quizResult" class="result" style="display:none"></div>
+    <button class="secondary" onclick="restartQuiz()">↻ Restart Quiz</button>
+</section>
+
+</main>
+
+<footer>
+    English Academy · Learn English Step by Step
+</footer>
+
+<script>
+const STORAGE_KEY="ea_family_relationships_progress_v1";
+const BEST_KEY="ea_family_relationships_best_v1";
+const THEME_KEY="ea_family_relationships_theme_v1";
+
+const categories=[
+{
+id:"family",
+element:"familyGrid",
+words:[
+["Father","বাবা","👨"],
+["Mother","মা","👩"],
+["Parents","বাবা-মা","👨‍👩‍👧"],
+["Brother","ভাই","👦"],
+["Sister","বোন","👧"],
+["Son","ছেলে","👦"],
+["Daughter","মেয়ে","👧"],
+["Husband","স্বামী","👨"],
+["Wife","স্ত্রী","👩"],
+["Child","শিশু / সন্তান","🧒"],
+["Children","শিশুরা / সন্তানরা","👧"],
+["Baby","শিশু","👶"],
+["Sibling","সহোদর ভাই বা বোন","👫"],
+["Twins","যমজ","👶"]
+]
+},
+{
+id:"extended",
+element:"extendedGrid",
+words:[
+["Grandfather","দাদা / নানা","👴"],
+["Grandmother","দাদি / নানি","👵"],
+["Grandparents","দাদা-দাদি / নানা-নানি","👴"],
+["Grandson","নাতি","👦"],
+["Granddaughter","নাতনি","👧"],
+["Uncle","চাচা / মামা / কাকা","👨"],
+["Aunt","চাচি / মামী / খালা / ফুফু","👩"],
+["Cousin","চাচাতো / মামাতো / খালাতো / ফুফাতো ভাই-বোন","🧑"],
+["Nephew","ভাই বা বোনের ছেলে","👦"],
+["Niece","ভাই বা বোনের মেয়ে","👧"],
+["Relative","আত্মীয়","👨‍👩‍👧"],
+["In-laws","বৈবাহিক সূত্রের আত্মীয়","👨‍👩‍👧"]
+]
+},
+{
+id:"relationship",
+element:"relationshipGrid",
+words:[
+["Friend","বন্ধু","🤝"],
+["Best Friend","সবচেয়ে ভালো বন্ধু","💚"],
+["Neighbor","প্রতিবেশী","🏠"],
+["Classmate","সহপাঠী","🎒"],
+["Colleague","সহকর্মী","💼"],
+["Teacher","শিক্ষক","👩‍🏫"],
+["Student","শিক্ষার্থী","🧑‍🎓"],
+["Guest","অতিথি","🧳"],
+["Stranger","অপরিচিত ব্যক্তি","🧑"],
+["Partner","সঙ্গী / অংশীদার","🤝"],
+["Teammate","দলীয় সহকর্মী","⚽"],
+["Roommate","একই ঘরের বাসিন্দা","🏡"]
+]
+},
+{
+id:"profession",
+element:"professionGrid",
+words:[
+["Doctor","ডাক্তার","👨‍⚕️"],
+["Nurse","নার্স","👩‍⚕️"],
+["Engineer","প্রকৌশলী","👷"],
+["Farmer","কৃষক","👨‍🌾"],
+["Police Officer","পুলিশ কর্মকর্তা","👮"],
+["Driver","চালক","🚗"],
+["Teacher","শিক্ষক","👨‍🏫"],
+["Pilot","বিমানচালক","✈️"],
+["Artist","শিল্পী","🎨"],
+["Scientist","বিজ্ঞানী","🔬"],
+["Lawyer","আইনজীবী","⚖️"],
+["Chef","রাঁধুনি","👨‍🍳"],
+["Writer","লেখক","✍️"],
+["Businessperson","ব্যবসায়ী","💼"],
+["Architect","স্থপতি","🏢"],
+["Mechanic","মেকানিক","🔧"]
+]
+},
+{
+id:"quality",
+element:"qualityGrid",
+words:[
+["Kind","দয়ালু","💚"],
+["Helpful","সাহায্যকারী","🤝"],
+["Honest","সৎ","⭐"],
+["Friendly","বন্ধুসুলভ","😊"],
+["Polite","ভদ্র","🙏"],
+["Brave","সাহসী","🦁"],
+["Clever","চতুর / বুদ্ধিমান","🧠"],
+["Intelligent","মেধাবী","📚"],
+["Hardworking","পরিশ্রমী","💪"],
+["Patient","ধৈর্যশীল","🌱"],
+["Generous","উদার","🎁"],
+["Responsible","দায়িত্বশীল","✅"],
+["Creative","সৃজনশীল","🎨"],
+["Respectful","শ্রদ্ধাশীল","🙏"],
+["Funny","মজার / হাস্যরসিক","😄"],
+["Quiet","শান্ত / চুপচাপ","🤫"]
+]
+}
+];
+
+const learned=new Set(
+    JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")
+);
+
+const allWords=categories.flatMap(category=>
+    category.words.map(word=>({
+        id:category.id+"-"+word[0],
+        english:word[0],
+        bangla:word[1],
+        emoji:word[2]
+    }))
+);
+
+function speak(text){
+    if(!("speechSynthesis" in window)){
+        alert("Your browser does not support speech.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang="en-US";
+    utterance.rate=.85;
+    speechSynthesis.speak(utterance);
+}
+
+function saveProgress(){
+    localStorage.setItem(STORAGE_KEY,JSON.stringify([...learned]));
+    updateProgress();
+}
+
+function updateProgress(){
+    const total=allWords.length;
+    const count=learned.size;
+    const percent=count/total*100;
+
+    document.getElementById("learnedCount").textContent=count;
+    document.getElementById("totalCount").textContent=total;
+    document.getElementById("progressText").textContent=
+        count+" of "+total+" words learned ("+percent.toFixed(1)+"%)";
+
+    document.getElementById("progressFill").style.width=
+        percent+"%";
+
+    document.getElementById("quizBest").textContent=
+        (localStorage.getItem(BEST_KEY)||"0")+"%";
+}
+
+function renderCategories(){
+    categories.forEach(category=>{
+        const grid=document.getElementById(category.element);
+        grid.innerHTML="";
+
+        category.words.forEach(word=>{
+            const [english,bangla,emoji]=word;
+            const id=category.id+"-"+english;
+
+            const item=document.createElement("div");
+            item.className="item"+(learned.has(id)?" learned":"");
+
+            const icon=document.createElement("span");
+            icon.className="emoji";
+            icon.textContent=emoji;
+
+            const title=document.createElement("strong");
+            title.textContent=english;
+
+            const meaning=document.createElement("small");
+            meaning.textContent=bangla;
+
+            const line=document.createElement("br");
+
+            const listen=document.createElement("button");
+            listen.className="secondary";
+            listen.textContent="🔊 Listen";
+            listen.onclick=()=>speak(english);
+
+            const mark=document.createElement("button");
+            mark.textContent=learned.has(id)?"✓ Learned":"Mark Learned";
+            mark.className="secondary";
+
+            mark.onclick=()=>{
+                if(learned.has(id)){
+                    learned.delete(id);
+                }else{
+                    learned.add(id);
+                }
+
+                saveProgress();
+                renderCategories();
+            };
+
+            item.append(icon,title,meaning,line,listen,mark);
+            grid.appendChild(item);
+        });
+    });
+}
+
+/* PRACTICE */
+
+let currentPractice=null;
+
+function newPractice(){
+    currentPractice=
+        allWords[Math.floor(Math.random()*allWords.length)];
+
+    document.getElementById("practiceQuestion").textContent=
+        "What is the English word for: "+currentPractice.bangla+"?";
+
+    document.getElementById("practiceAnswer").value="";
+    document.getElementById("practiceFeedback").textContent="";
+}
+
+function checkPractice(){
+    const answer=document.getElementById("practiceAnswer")
+        .value.trim().toLowerCase();
+
+    const feedback=document.getElementById("practiceFeedback");
+
+    if(!answer){
+        feedback.style.color="#d65b5b";
+        feedback.textContent="Please write an answer first.";
+        return;
+    }
+
+    if(answer===currentPractice.english.toLowerCase()){
+        feedback.style.color="var(--accent)";
+        feedback.textContent="✓ Correct! Well done!";
+    }else{
+        feedback.style.color="#d65b5b";
+        feedback.textContent="Correct answer: "+currentPractice.english;
+    }
+}
+
+/* QUIZ */
+
+const questions=[
+{
+q:"What is the English word for বাবা?",
+a:"Father",
+o:["Brother","Father","Uncle","Son"]
+},
+{
+q:"What is the Bangla meaning of Grandmother?",
+a:"দাদি / নানি",
+o:["মা","বোন","দাদি / নানি","খালা"]
+},
+{
+q:"Who is a Cousin?",
+a:"চাচাতো / মামাতো / খালাতো / ফুফাতো ভাই-বোন",
+o:["শিক্ষক","বন্ধু","চাচাতো / মামাতো / খালাতো / ফুফাতো ভাই-বোন","প্রতিবেশী"]
+},
+{
+q:"What is the English word for বন্ধু?",
+a:"Friend",
+o:["Guest","Friend","Neighbor","Stranger"]
+},
+{
+q:"Who treats sick people?",
+a:"Doctor",
+o:["Farmer","Pilot","Doctor","Artist"]
+},
+{
+q:"What is the Bangla meaning of Honest?",
+a:"সৎ",
+o:["দয়ালু","সৎ","সাহসী","চতুর"]
+},
+{
+q:"What is the English word for শিক্ষক?",
+a:"Teacher",
+o:["Student","Driver","Teacher","Writer"]
+},
+{
+q:"What is the opposite idea of Helpful?",
+a:"Unhelpful",
+o:["Friendly","Kind","Unhelpful","Polite"]
+},
+{
+q:"What does Siblings mean?",
+a:"Brothers and sisters",
+o:["Parents","Brothers and sisters","Grandparents","Friends"]
+},
+{
+q:"What is the English word for প্রতিবেশী?",
+a:"Neighbor",
+o:["Neighbor","Colleague","Classmate","Guest"]
+}
+];
+
+let quizOrder=[];
+let quizIndex=0;
+let quizScore=0;
+let answered=false;
+
+function restartQuiz(){
+    quizOrder=[...questions].sort(()=>Math.random()-.5);
+    quizIndex=0;
+    quizScore=0;
+
+    document.getElementById("quizArea").style.display="block";
+    document.getElementById("quizResult").style.display="none";
+
+    renderQuestion();
+}
+
+function renderQuestion(){
+    const q=quizOrder[quizIndex];
+    answered=false;
+
+    document.getElementById("quizProgress").textContent=
+        "Question "+(quizIndex+1)+" of "+quizOrder.length;
+
+    document.getElementById("quizScore").textContent=
+        "Score: "+quizScore;
+
+    document.getElementById("questionText").textContent=q.q;
+    document.getElementById("quizFeedback").textContent="";
+    document.getElementById("nextBtn").disabled=true;
+
+    const options=document.getElementById("options");
+    options.innerHTML="";
+
+    q.o.forEach(option=>{
+        const btn=document.createElement("button");
+        btn.className="option";
+        btn.textContent=option;
+
+        btn.onclick=()=>{
+            if(answered)return;
+            answered=true;
+
+            if(option===q.a){
+                quizScore++;
+                btn.classList.add("correct");
+
+                document.getElementById("quizFeedback").textContent=
+                    "✓ Correct!";
+                document.getElementById("quizFeedback").style.color=
+                    "var(--accent)";
+            }else{
+                btn.classList.add("wrong");
+
+                document.getElementById("quizFeedback").textContent=
+                    "Correct answer: "+q.a;
+
+                document.getElementById("quizFeedback").style.color=
+                    "#d65b5b";
+
+                [...options.children].forEach(button=>{
+                    if(button.textContent===q.a){
+                        button.classList.add("correct");
+                    }
+                });
+            }
+
+            document.getElementById("quizScore").textContent=
+                "Score: "+quizScore;
+
+            document.getElementById("nextBtn").disabled=false;
+        };
+
+        options.appendChild(btn);
+    });
+}
+
+function nextQuestion(){
+    if(!answered)return;
+
+    quizIndex++;
+
+    if(quizIndex<quizOrder.length){
+        renderQuestion();
+    }else{
+        finishQuiz();
+    }
+}
+
+function finishQuiz(){
+    document.getElementById("quizArea").style.display="none";
+
+    const percent=Math.round(quizScore/questions.length*100);
+    const best=Number(localStorage.getItem(BEST_KEY)||0);
+
+    if(percent>best){
+        localStorage.setItem(BEST_KEY,String(percent));
+    }
+
+    updateProgress();
+
+    const result=document.getElementById("quizResult");
+    result.style.display="block";
+
+    const heading=document.createElement("h3");
+    heading.textContent="🎉 Quiz Completed!";
+
+    const score=document.createElement("strong");
+    score.textContent=quizScore+"/"+questions.length;
+
+    const percentage=document.createElement("p");
+    percentage.textContent="Your Score: "+percent+"%";
+
+    const message=document.createElement("p");
+    message.textContent=percent>=80
+        ?"Excellent! You are doing great."
+        :percent>=50
+        ?"Good job! Keep practicing."
+        :"Keep learning and try again!";
+
+    result.replaceChildren(heading,score,percentage,message);
+}
+
+/* THEME */
+
+const themeBtn=document.getElementById("themeBtn");
+
+function updateThemeButton(){
+    themeBtn.textContent=document.body.classList.contains("dark")
+        ?"☀️ Light Mode"
+        :"🌙 Dark Mode";
+}
+
+if(localStorage.getItem(THEME_KEY)==="dark"){
+    document.body.classList.add("dark");
+}
+
+themeBtn.onclick=()=>{
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        THEME_KEY,
+        document.body.classList.contains("dark")?"dark":"light"
+    );
+
+    updateThemeButton();
+};
+
+/* INITIALIZE */
+
+renderCategories();
+updateProgress();
+newPractice();
+restartQuiz();
+updateThemeButton();
+
+</script>
+</body>
+</html>
