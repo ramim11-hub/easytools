@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075985">
+<title>Lesson 17 | Places in Town - English Academy</title>
+
+<style>
+:root{
+  --bg:#f1f5f9;
+  --panel:#ffffff;
+  --text:#172033;
+  --muted:#64748b;
+  --primary:#075985;
+  --primary2:#0284c7;
+  --border:#dbe3ed;
+  --soft:#e0f2fe;
+  --success:#15803d;
+  --shadow:0 5px 20px rgba(15,23,42,.07);
+}
+body.dark{
+  --bg:#0f172a;
+  --panel:#1e293b;
+  --text:#f1f5f9;
+  --muted:#a8b4c5;
+  --primary:#38bdf8;
+  --primary2:#0ea5e9;
+  --border:#334155;
+  --soft:#123653;
+  --success:#4ade80;
+  --shadow:0 5px 20px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+}
+header{
+  background:linear-gradient(135deg,#075985,#0284c7);
+  color:white;
+  padding:25px 16px;
+  text-align:center;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;color:#e0f2fe}
+.container{max-width:1050px;margin:auto;padding:18px}
+.topbar{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px;
+}
+button,.btn{
+  border:0;border-radius:9px;padding:10px 14px;
+  cursor:pointer;font-size:14px;font-weight:bold;
+  background:var(--primary);color:white;
+}
+button:hover,.btn:hover{opacity:.88}
+.secondary{background:var(--soft);color:var(--text)}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:18px;margin:15px 0;
+  box-shadow:var(--shadow);
+}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:17px;margin:10px 0}
+.muted{color:var(--muted)}
+.progress-track{
+  height:11px;background:var(--border);
+  border-radius:20px;overflow:hidden;margin:10px 0;
+}
+.progress-fill{
+  height:100%;width:0;background:#16a34a;transition:.2s;
+}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{
+  flex:1;min-width:120px;background:var(--soft);
+  padding:12px;border-radius:10px;text-align:center;
+}
+.stat strong{display:block;font-size:22px}
+.controls{
+  display:flex;gap:9px;flex-wrap:wrap;margin:12px 0;
+}
+input,select,textarea{
+  padding:11px;border:1px solid var(--border);
+  border-radius:9px;background:var(--panel);
+  color:var(--text);font-size:15px;max-width:100%;
+}
+input{flex:1;min-width:180px}
+select{min-width:150px}
+.word-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+  gap:12px;
+}
+.word-card{
+  border:1px solid var(--border);
+  border-radius:12px;padding:14px;background:var(--panel);
+}
+.word-card.learned{border:2px solid var(--success)}
+.word-emoji{font-size:30px}
+.word-name{font-weight:bold;font-size:18px}
+.bangla{color:var(--muted);margin:3px 0 10px}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap}
+.card-actions button{padding:8px 10px;font-size:12px}
+.tag{
+  display:inline-block;padding:3px 8px;border-radius:20px;
+  background:var(--soft);font-size:11px;margin-bottom:7px;
+}
+.section-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+.info-card{
+  background:var(--soft);padding:14px;border-radius:11px;
+}
+.info-card p{margin:5px 0}
+.example{
+  padding:11px;border-bottom:1px solid var(--border);
+}
+.example:last-child{border:0}
+.quiz-box{text-align:center}
+.quiz-question{font-size:21px;font-weight:bold;margin:18px 0}
+.quiz-options{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;max-width:600px;margin:15px auto;
+}
+.quiz-options button{
+  background:var(--soft);color:var(--text);
+  border:1px solid var(--border);padding:13px;
+}
+.quiz-options button:disabled{opacity:.65;cursor:default}
+.feedback{font-weight:bold;min-height:25px;margin:10px}
+textarea{width:100%;min-height:110px;resize:vertical}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:520px){
+  header h1{font-size:22px}
+  .container{padding:12px}
+  .quiz-options{grid-template-columns:1fr}
+  .panel{padding:14px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>🏙️ English Academy</h1>
+  <p>Lesson 17: Places in Town, Buildings & Community</p>
+</header>
+
+<main class="container">
+
+  <div class="topbar">
+    <button class="secondary" onclick="goBack()">← Back to Academy</button>
+    <button class="secondary" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+  </div>
+
+  <section class="panel">
+    <h2>📊 Your Learning Progress</h2>
+    <div class="stats">
+      <div class="stat"><strong id="totalWords">0</strong><span>Total Words</span></div>
+      <div class="stat"><strong id="learnedWords">0</strong><span>Learned</span></div>
+      <div class="stat"><strong id="progressPercent">0%</strong><span>Progress</span></div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+    <p class="muted" id="progressText">Start learning new words!</p>
+  </section>
+
+  <section class="panel">
+    <h2>📚 Learn New Words</h2>
+    <p class="muted">ইংরেজি শব্দের বাংলা অর্থ শেখো। Listen বাটনে চাপ দিয়ে উচ্চারণ শোনো।</p>
+    <div class="controls">
+      <input id="searchInput" placeholder="Search English or Bangla..." oninput="renderWords()">
+      <select id="categoryFilter" onchange="renderWords()">
+        <option value="all">All Categories</option>
+        <option value="Public Places">Public Places</option>
+        <option value="Buildings">Buildings</option>
+        <option value="Shops">Shops</option>
+        <option value="Community">Community</option>
+        <option value="Transport Places">Transport Places</option>
+        <option value="Other Places">Other Places</option>
+      </select>
+      <select id="sortFilter" onchange="renderWords()">
+        <option value="default">Default Order</option>
+        <option value="az">A to Z</option>
+        <option value="za">Z to A</option>
+      </select>
+    </div>
+    <div class="word-grid" id="wordGrid"></div>
+  </section>
+
+  <section class="panel">
+    <h2>🏢 Places and Their Uses</h2>
+    <div class="section-grid">
+      <div class="info-card">
+        <h3>🏥 Hospital</h3>
+        <p>A place where sick people receive medical care.</p>
+        <p class="muted">হাসপাতাল — অসুস্থ মানুষ চিকিৎসা পান।</p>
+      </div>
+      <div class="info-card">
+        <h3>🏫 School</h3>
+        <p>A place where students learn.</p>
+        <p class="muted">স্কুল — শিক্ষার্থীরা পড়াশোনা করে।</p>
+      </div>
+      <div class="info-card">
+        <h3>📚 Library</h3>
+        <p>A place where people read or borrow books.</p>
+        <p class="muted">লাইব্রেরি — বই পড়া বা ধার নেওয়ার জায়গা।</p>
+      </div>
+      <div class="info-card">
+        <h3>🏦 Bank</h3>
+        <p>A place where people keep and manage money.</p>
+        <p class="muted">ব্যাংক — টাকা জমা ও পরিচালনার জায়গা।</p>
+      </div>
+      <div class="info-card">
+        <h3>🚉 Railway Station</h3>
+        <p>A place where trains stop for passengers.</p>
+        <p class="muted">রেলওয়ে স্টেশন — ট্রেন থামে।</p>
+      </div>
+      <div class="info-card">
+        <h3>🛒 Supermarket</h3>
+        <p>A large shop where people buy different products.</p>
+        <p class="muted">সুপারমার্কেট — বিভিন্ন পণ্য কেনার জায়গা।</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>🧭 Useful Sentences</h2>
+    <p class="muted">প্রতিটি বাক্য পড়ো এবং চাইলে উচ্চারণ শোনো।</p>
+    <div id="sentenceList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>💬 Conversation: Asking for Directions</h2>
+    <div class="example">
+      <strong>Person A:</strong> Excuse me, where is the nearest hospital?
+      <p class="muted">মাফ করবেন, সবচেয়ে কাছের হাসপাতাল কোথায়?</p>
+    </div>
+    <div class="example">
+      <strong>Person B:</strong> Go straight and turn left.
+      <p class="muted">সোজা যান এবং বামে ঘুরুন।</p>
+    </div>
+    <div class="example">
+      <strong>Person A:</strong> Is it far from here?
+      <p class="muted">এখান থেকে কি অনেক দূরে?</p>
+    </div>
+    <div class="example">
+      <strong>Person B:</strong> No, it is near the bank.
+      <p class="muted">না, এটি ব্যাংকের কাছে।</p>
+    </div>
+    <button onclick="speak('Excuse me, where is the nearest hospital? Go straight and turn left. Is it far from here? No, it is near the bank.')">🔊 Listen to Conversation</button>
+  </section>
+
+  <section class="panel">
+    <h2>✍️ Writing Practice</h2>
+    <p>নিচের শব্দগুলো দিয়ে নিজের ইংরেজি বাক্য লেখার চেষ্টা করো:</p>
+    <p><strong>School · Hospital · Market · Park · Library</strong></p>
+    <textarea id="writingArea" placeholder="Example: My school is near my house."></textarea>
+    <div class="controls">
+      <button onclick="checkWriting()">Check My Writing</button>
+      <button class="secondary" onclick="clearWriting()">Clear</button>
+    </div>
+    <p id="writingFeedback" class="muted"></p>
+    <p class="muted">এটি একটি সাধারণ writing checklist; এটি স্বয়ংক্রিয় grammar checker নয়।</p>
+  </section>
+
+  <section class="panel quiz-box">
+    <h2>🧠 Practice Quiz</h2>
+    <p class="muted">প্রতি রাউন্ডে ১০টি প্রশ্ন। পরের রাউন্ডে নতুন করে প্রশ্ন সাজানো হবে।</p>
+    <div class="stats">
+      <div class="stat"><strong id="quizNumber">0/10</strong><span>Question</span></div>
+      <div class="stat"><strong id="quizScore">0</strong><span>Correct Answers</span></div>
+    </div>
+    <div id="quizArea">
+      <p class="quiz-question">Ready to test your knowledge?</p>
+      <button onclick="startQuiz()">Start Quiz</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>🎯 Learning Tips</h2>
+    <ul>
+      <li>প্রতিদিন ৫–১০টি নতুন শব্দ শেখো।</li>
+      <li>শব্দের উচ্চারণ শুনে নিজে বলার চেষ্টা করো।</li>
+      <li>প্রতিটি শব্দ দিয়ে একটি বাক্য তৈরি করো।</li>
+      <li>বাস্তব জীবনে জায়গাগুলোর ইংরেজি নাম মনে করার চেষ্টা করো।</li>
+      <li>কুইজ দিয়ে নিজের শেখা যাচাই করো।</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>English Academy · Lesson 17 · EasyTools</footer>
+
+<script>
+const words = [
+  ["🏫","School","স্কুল","Public Places"],
+  ["🏥","Hospital","হাসপাতাল","Public Places"],
+  ["📚","Library","গ্রন্থাগার","Public Places"],
+  ["🏦","Bank","ব্যাংক","Public Places"],
+  ["🌳","Park","পার্ক","Public Places"],
+  ["🕌","Mosque","মসজিদ","Public Places"],
+  ["⛪","Church","গির্জা","Public Places"],
+  ["🛕","Temple","মন্দির","Public Places"],
+  ["🏛️","Museum","জাদুঘর","Public Places"],
+  ["🏟️","Stadium","স্টেডিয়াম","Public Places"],
+  ["🎭","Theatre","থিয়েটার","Public Places"],
+  ["🏛️","Town Hall","পৌরসভা ভবন","Public Places"],
+  ["🏢","Office","অফিস","Buildings"],
+  ["🏠","House","বাড়ি","Buildings"],
+  ["🏬","Building","ভবন","Buildings"],
+  ["🏨","Hotel","হোটেল","Buildings"],
+  ["🏢","Apartment","অ্যাপার্টমেন্ট","Buildings"],
+  ["🏭","Factory","কারখানা","Buildings"],
+  ["🏰","Palace","প্রাসাদ","Buildings"],
+  ["🏘️","Cottage","ছোট কুটির","Buildings"],
+  ["🏪","Shop","দোকান","Shops"],
+  ["🛒","Supermarket","সুপারমার্কেট","Shops"],
+  ["🥖","Bakery","বেকারি","Shops"],
+  ["💊","Pharmacy","ওষুধের দোকান","Shops"],
+  ["🥩","Butcher Shop","মাংসের দোকান","Shops"],
+  ["👕","Clothing Store","কাপড়ের দোকান","Shops"],
+  ["📱","Electronics Store","ইলেকট্রনিকসের দোকান","Shops"],
+  ["🍽️","Restaurant","রেস্তোরাঁ","Shops"],
+  ["☕","Cafe","ক্যাফে","Shops"],
+  ["💇","Barbershop","নাপিতের দোকান","Shops"],
+  ["🚒","Fire Station","ফায়ার সার্ভিস স্টেশন","Community"],
+  ["🚓","Police Station","থানা","Community"],
+  ["📮","Post Office","ডাকঘর","Community"],
+  ["🏛️","City Hall","সিটি করপোরেশন ভবন","Community"],
+  ["⚖️","Court","আদালত","Community"],
+  ["🗳️","Community Center","কমিউনিটি সেন্টার","Community"],
+  ["🏢","Embassy","দূতাবাস","Community"],
+  ["🧑‍🚒","Fire Department","অগ্নিনির্বাপণ বিভাগ","Community"],
+  ["🚌","Bus Station","বাস স্টেশন","Transport Places"],
+  ["🚉","Railway Station","রেলওয়ে স্টেশন","Transport Places"],
+  ["✈️","Airport","বিমানবন্দর","Transport Places"],
+  ["⚓","Port","বন্দর","Transport Places"],
+  ["🚕","Taxi Stand","ট্যাক্সি স্ট্যান্ড","Transport Places"],
+  ["🅿️","Parking Lot","গাড়ি পার্কিংয়ের জায়গা","Transport Places"],
+  ["⛽","Gas Station","জ্বালানি স্টেশন","Transport Places"],
+  ["🚇","Metro Station","মেট্রো স্টেশন","Transport Places"],
+  ["🌉","Bridge","সেতু","Other Places"],
+  ["🛣️","Road","রাস্তা","Other Places"],
+  ["🚦","Crossroads","রাস্তার মোড়","Other Places"],
+  ["🌆","City","শহর","Other Places"],
+  ["🏘️","Village","গ্রাম","Other Places"],
+  ["🏙️","Town","ছোট শহর","Other Places"],
+  ["🌊","Beach","সমুদ্রসৈকত","Other Places"],
+  ["⛰️","Mountain","পাহাড়","Other Places"],
+  ["🌾","Farm","খামার","Other Places"],
+  ["⚰️","Cemetery","কবরস্থান","Other Places"],
+  ["🏞️","Garden","বাগান","Other Places"],
+  ["🏞️","Lake","হ্রদ","Other Places"],
+  ["🛍️","Shopping Mall","শপিং মল","Shops"],
+  ["🏥","Clinic","ক্লিনিক","Public Places"],
+  ["🧪","Laboratory","পরীক্ষাগার","Buildings"],
+  ["🎓","University","বিশ্ববিদ্যালয়","Public Places"],
+  ["🧸","Playground","খেলার মাঠ","Public Places"],
+  ["🏊","Swimming Pool","সুইমিং পুল","Public Places"],
+  ["🏋️","Gym","ব্যায়ামাগার","Public Places"],
+  ["📰","Newsstand","সংবাদপত্রের স্টল","Shops"],
+  ["🌸","Flower Shop","ফুলের দোকান","Shops"],
+  ["🥬","Grocery Store","মুদি দোকান","Shops"],
+  ["🧹","Laundry","কাপড় ধোয়ার দোকান","Shops"],
+  ["🪑","Furniture Store","আসবাবপত্রের দোকান","Shops"],
+  ["📷","Photo Studio","ফটো স্টুডিও","Shops"],
+  ["🦷","Dental Clinic","দাঁতের ক্লিনিক","Public Places"],
+  ["🐾","Veterinary Clinic","পশু চিকিৎসাকেন্দ্র","Public Places"],
+  ["🏛️","Government Office","সরকারি অফিস","Community"],
+  ["🤝","Charity Center","দাতব্য সংস্থা কেন্দ্র","Community"],
+  ["🏘️","Neighborhood","পাড়া বা মহল্লা","Other Places"]
+];
+
+const sentences = [
+ ["Where is the nearest bank?","সবচেয়ে কাছের ব্যাংক কোথায়?"],
+ ["The hospital is near the school.","হাসপাতালটি স্কুলের কাছে।"],
+ ["I go to the market every Friday.","আমি প্রতি শুক্রবার বাজারে যাই।"],
+ ["The library is opposite the park.","লাইব্রেরিটি পার্কের বিপরীতে।"],
+ ["There is a pharmacy beside the hospital.","হাসপাতালের পাশে একটি ওষুধের দোকান আছে।"],
+ ["The bus station is far from here.","বাস স্টেশনটি এখান থেকে দূরে।"],
+ ["Turn right at the crossroads.","রাস্তার মোড়ে ডান দিকে ঘুরুন।"],
+ ["My house is in a quiet neighborhood.","আমার বাড়ি একটি শান্ত পাড়ায়।"],
+ ["The airport is outside the city.","বিমানবন্দরটি শহরের বাইরে।"],
+ ["Let's meet in front of the library.","চলো লাইব্রেরির সামনে দেখা করি।"],
+ ["The restaurant is between the bank and the hotel.","রেস্তোরাঁটি ব্যাংক ও হোটেলের মাঝখানে।"],
+ ["The park is behind the school.","পার্কটি স্কুলের পেছনে।"]
+];
+
+const storageKey = "ea_lesson17_learned";
+let learned = loadLearned();
+
+function loadLearned(){
+  try{
+    const data = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    return Array.isArray(data) ? data : [];
+  }catch(e){return [];}
+}
+function saveLearned(){
+  localStorage.setItem(storageKey,JSON.stringify(learned));
+}
+function updateProgress(){
+  const total=words.length;
+  const count=learned.length;
+  const percent=Math.round(count/total*100);
+  document.getElementById("totalWords").textContent=total;
+  document.getElementById("learnedWords").textContent=count;
+  document.getElementById("progressPercent").textContent=percent+"%";
+  document.getElementById("progressBar").style.width=percent+"%";
+  document.getElementById("progressText").textContent=
+    count===total ? "Excellent! You learned every word!" :
+    `${count} of ${total} words learned. Keep going!`;
+}
+function renderWords(){
+  const search=document.getElementById("searchInput").value.trim().toLowerCase();
+  const category=document.getElementById("categoryFilter").value;
+  const sort=document.getElementById("sortFilter").value;
+  let filtered=words.map((w,i)=>({w,i})).filter(({w})=>{
+    return (category==="all" || w[3]===category) &&
+      (w[1].toLowerCase().includes(search) || w[2].toLowerCase().includes(search));
+  });
+  if(sort==="az") filtered.sort((a,b)=>a.w[1].localeCompare(b.w[1]));
+  if(sort==="za") filtered.sort((a,b)=>b.w[1].localeCompare(a.w[1]));
+
+  const grid=document.getElementById("wordGrid");
+  grid.innerHTML="";
+  if(!filtered.length){
+    grid.innerHTML='<p class="muted">No matching words found.</p>';
+    return;
+  }
+  filtered.forEach(({w,i})=>{
+    const isLearned=learned.includes(i);
+    const card=document.createElement("div");
+    card.className="word-card"+(isLearned?" learned":"");
+    const tag=document.createElement("span");
+    tag.className="tag";
+    tag.textContent=w[3];
+    const emoji=document.createElement("div");
+    emoji.className="word-emoji";
+    emoji.textContent=w[0];
+    const name=document.createElement("div");
+    name.className="word-name";
+    name.textContent=w[1];
+    const meaning=document.createElement("div");
+    meaning.className="bangla";
+    meaning.textContent=w[2];
+    const actions=document.createElement("div");
+    actions.className="card-actions";
+    const listen=document.createElement("button");
+    listen.textContent="🔊 Listen";
+    listen.onclick=()=>speak(w[1]);
+    const mark=document.createElement("button");
+    mark.className="secondary";
+    mark.textContent=isLearned?"✓ Learned":"Mark Learned";
+    mark.onclick=()=>toggleLearned(i);
+    actions.append(listen,mark);
+    card.append(tag,emoji,name,meaning,actions);
+    grid.appendChild(card);
+  });
+}
+function toggleLearned(index){
+  if(learned.includes(index)){
+    learned=learned.filter(x=>x!==index);
+  }else{
+    learned.push(index);
+  }
+  saveLearned();
+  updateProgress();
+  renderWords();
+}
+function speak(text){
+  if(!("speechSynthesis" in window)){
+    alert("Your browser does not support text-to-speech.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang="en-US";
+  utterance.rate=.85;
+  speechSynthesis.speak(utterance);
+}
+function renderSentences(){
+  const list=document.getElementById("sentenceList");
+  sentences.forEach(([english,bangla])=>{
+    const div=document.createElement("div");
+    div.className="example";
+    const strong=document.createElement("strong");
+    strong.textContent=english;
+    const meaning=document.createElement("p");
+    meaning.className="muted";
+    meaning.textContent=bangla;
+    const btn=document.createElement("button");
+    btn.className="secondary";
+    btn.textContent="🔊 Listen";
+    btn.onclick=()=>speak(english);
+    div.append(strong,meaning,btn);
+    list.appendChild(div);
+  });
+}
+function checkWriting(){
+  const value=document.getElementById("writingArea").value.trim();
+  const feedback=document.getElementById("writingFeedback");
+  if(!value){
+    feedback.textContent="Please write at least one sentence first.";
+    return;
+  }
+  const count=value.split(/[.!?]+/).filter(s=>s.trim()).length;
+  feedback.textContent=`Good practice! You wrote approximately ${count} sentence(s). Read them aloud and check spelling and punctuation.`;
+}
+function clearWriting(){
+  document.getElementById("writingArea").value="";
+  document.getElementById("writingFeedback").textContent="";
+}
+function goBack(){
+  window.location.href="english-academy.html";
+}
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+  const dark=document.body.classList.contains("dark");
+  document.getElementById("themeBtn").textContent=dark?"☀️ Light Mode":"🌙 Dark Mode";
+  localStorage.setItem("ea_lesson17_theme",dark?"dark":"light");
+}
+if(localStorage.getItem("ea_lesson17_theme")==="dark"){
+  document.body.classList.add("dark");
+  document.getElementById("themeBtn").textContent="☀️ Light Mode";
+}
+
+/* Quiz */
+let quizQuestions=[];
+let currentQuestion=0;
+let score=0;
+let answered=false;
+
+function shuffle(array){
+  const result=[...array];
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+}
+function makeQuizBank(){
+  const bank=[];
+  words.forEach(w=>{
+    bank.push({
+      question:`What is the Bangla meaning of "${w[1]}"?`,
+      correct:w[2],
+      options:shuffle([w[2],...shuffle(words.filter(x=>x[2]!==w[2]).map(x=>x[2])).slice(0,3)])
+    });
+    bank.push({
+      question:`Which English word means "${w[2]}"?`,
+      correct:w[1],
+      options:shuffle([w[1],...shuffle(words.filter(x=>x[1]!==w[1]).map(x=>x[1])).slice(0,3)])
+    });
+  });
+  const extras=[
+    ["Where do students study?","School",["School","Hospital","Bank","Airport"]],
+    ["Where can you borrow books?","Library",["Library","Bakery","Factory","Hotel"]],
+    ["Where can you catch a train?","Railway Station",["Railway Station","Pharmacy","Museum","Park"]],
+    ["Where can you buy medicine?","Pharmacy",["Pharmacy","Stadium","Port","Bridge"]],
+    ["Where do firefighters work?","Fire Station",["Fire Station","Library","Cafe","Market"]],
+    ["Where can you see old objects?","Museum",["Museum","Bakery","Gym","Airport"]],
+    ["Where can you deposit money?","Bank",["Bank","Beach","Garden","Theatre"]],
+    ["Where do planes take off and land?","Airport",["Airport","Bus Station","Shop","School"]],
+    ["What does 'near' mean?","কাছে",["কাছে","দূরে","পেছনে","উপরে"]],
+    ["What does 'opposite' mean?","বিপরীতে",["বিপরীতে","মাঝখানে","ভিতরে","নিচে"]]
+  ];
+  extras.forEach(([question,correct,options])=>bank.push({question,correct,options:shuffle(options)}));
+  return shuffle(bank);
+}
+function startQuiz(){
+  quizQuestions=makeQuizBank();
+  currentQuestion=0;
+  score=0;
+  document.getElementById("quizScore").textContent=score;
+  showQuestion();
+}
+function showQuestion(){
+  answered=false;
+  const area=document.getElementById("quizArea");
+  if(currentQuestion>=10){
+    area.innerHTML="";
+    const title=document.createElement("h3");
+    title.textContent="🎉 Round Completed!";
+    const result=document.createElement("p");
+    result.textContent=`You got ${score} out of 10 correct answers.`;
+    const again=document.createElement("button");
+    again.textContent="Start Another Round";
+    again.onclick=startQuiz;
+    area.append(title,result,again);
+    document.getElementById("quizNumber").textContent="10/10";
+    return;
+  }
+  const q=quizQuestions[currentQuestion];
+  document.getElementById("quizNumber").textContent=(currentQuestion+1)+"/10";
+  area.innerHTML="";
+  const question=document.createElement("div");
+  question.className="quiz-question";
+  question.textContent=q.question;
+  const options=document.createElement("div");
+  options.className="quiz-options";
+  const feedback=document.createElement("div");
+  feedback.className="feedback";
+  feedback.id="quizFeedback";
+  q.options.forEach(option=>{
+    const btn=document.createElement("button");
+    btn.textContent=option;
+    btn.onclick=()=>answerQuestion(option,btn,options,feedback,q.correct);
+    options.appendChild(btn);
+  });
+  area.append(question,options,feedback);
+}
+function answerQuestion(option,button,options,feedback,correct){
+  if(answered)return;
+  answered=true;
+  if(option===correct){
+    score++;
+    feedback.textContent="✓ Correct answer!";
+    feedback.style.color="var(--success)";
+  }else{
+    feedback.textContent="✗ Correct answer: "+correct;
+    feedback.style.color="#dc2626";
+  }
+  document.getElementById("quizScore").textContent=score;
+  [...options.children].forEach(btn=>btn.disabled=true);
+  const next=document.createElement("button");
+  next.textContent=currentQuestion===9?"See Result":"Next Question →";
+  next.onclick=()=>{
+    currentQuestion++;
+    showQuestion();
+  };
+  feedback.after(next);
+}
+
+updateProgress();
+renderWords();
+renderSentences();
+</script>
+</body>
+</html>
