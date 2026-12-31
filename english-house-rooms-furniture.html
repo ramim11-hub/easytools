@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14532d">
+<title>Lesson 12 - House, Rooms & Furniture | English Academy</title>
+
+<style>
+:root{
+ --bg:#f1f5f3;--panel:#fff;--text:#172b22;--muted:#64746b;
+ --primary:#15803d;--primary2:#166534;--border:#d9e5dc;
+ --soft:#dcfce7;--green:#15803d;--red:#dc2626;
+ --shadow:0 7px 24px rgba(15,23,42,.07)
+}
+body.dark{
+ --bg:#0f172a;--panel:#1e293b;--text:#e2e8f0;--muted:#94a3b8;
+ --primary:#4ade80;--primary2:#22c55e;--border:#334155;
+ --soft:#14532d;--green:#4ade80;--red:#f87171;
+ --shadow:0 7px 24px rgba(0,0,0,.2)
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.6
+}
+header{
+ background:linear-gradient(135deg,#14532d,#15803d);
+ color:white;text-align:center;padding:26px 15px
+}
+header h1{margin:0 0 5px;font-size:27px}
+header p{margin:0;color:#dcfce7}
+.top-actions{
+ display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px
+}
+button,a.btn{
+ border:0;border-radius:9px;padding:10px 14px;
+ font-weight:600;font-size:14px;cursor:pointer;text-decoration:none
+}
+button:hover,a.btn:hover{opacity:.88}
+.btn-primary{background:var(--primary);color:white}
+.btn-light{background:white;color:#14532d}
+.btn-soft{background:var(--soft);color:var(--text)}
+.btn-danger{background:#fee2e2;color:#991b1b}
+.container{max-width:1100px;margin:22px auto;padding:0 15px}
+.panel{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:20px;margin-bottom:20px;box-shadow:var(--shadow)
+}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:17px;margin:12px 0 8px}
+.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--soft);padding:14px;border-radius:11px;text-align:center}
+.stat strong{display:block;font-size:23px}
+.stat span{font-size:13px;color:var(--muted)}
+.progress-track{
+ height:12px;background:var(--border);border-radius:20px;overflow:hidden;margin:12px 0
+}
+.progress-fill{
+ height:100%;width:0;background:linear-gradient(90deg,#16a34a,#4ade80);transition:.3s
+}
+.progress-info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+input,select,textarea{
+ width:100%;padding:11px;border:1px solid var(--border);
+ border-radius:9px;background:var(--panel);color:var(--text);font-size:15px
+}
+.search-row input{flex:2;min-width:190px}
+.search-row select{flex:1;min-width:140px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tab{background:var(--soft);color:var(--text)}
+.tab.active{background:var(--primary);color:white}
+.vocab-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px
+}
+.word-card{padding:14px;border:1px solid var(--border);border-radius:12px}
+.word-top{display:flex;align-items:center;gap:10px}
+.emoji{font-size:30px}
+.word-card h3{margin:0}
+.word-card p{margin:3px 0;color:var(--muted)}
+.word-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.word-actions button{font-size:12px;padding:8px 10px}
+.learned{background:#dcfce7!important;color:#166534!important}
+body.dark .learned{background:#14532d!important;color:#dcfce7!important}
+.empty{grid-column:1/-1;text-align:center;padding:25px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.example{
+ background:var(--soft);border-left:4px solid var(--primary);
+ padding:12px;border-radius:8px;margin:10px 0
+}
+.lesson-list{padding-left:22px}
+.lesson-list li{margin:7px 0}
+.chat{background:var(--soft);padding:12px;border-radius:10px;margin:9px 0}
+.chat strong{color:var(--primary)}
+.quiz-question{font-size:18px;font-weight:bold;margin:16px 0}
+.quiz-options{display:grid;gap:9px}
+.quiz-option{
+ background:var(--soft);color:var(--text);border:1px solid var(--border);
+ text-align:left
+}
+.quiz-option.correct{background:#dcfce7;color:#166534;border-color:#16a34a}
+.quiz-option.wrong{background:#fee2e2;color:#991b1b;border-color:#dc2626}
+.feedback{font-weight:bold;margin-top:12px}
+.quiz-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px}
+.practice-box{background:var(--soft);padding:14px;border-radius:10px;margin:10px 0}
+footer{text-align:center;padding:25px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+@media(max-width:650px){
+ header h1{font-size:22px}
+ .stats,.two-col{grid-template-columns:1fr}
+ .panel{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>🏠 House, Rooms & Furniture</h1>
+ <p>English Academy | Lesson 12</p>
+ <div class="top-actions">
+  <a class="btn btn-light" href="english-academy.html">← English Academy</a>
+  <button class="btn btn-light" onclick="toggleTheme()">🌙 Theme</button>
+ </div>
+</header>
+
+<main class="container">
+
+<section class="panel">
+ <h2>📚 Lesson Overview</h2>
+ <p>এই Lesson-এ তুমি বাড়ি, ঘর, আসবাবপত্র এবং দৈনন্দিন গৃহস্থালি জিনিসের ইংরেজি নাম শিখবে।</p>
+ <div class="stats">
+  <div class="stat"><strong id="totalWords">0</strong><span>Total Vocabulary</span></div>
+  <div class="stat"><strong id="learnedWords">0</strong><span>Learned Words</span></div>
+  <div class="stat"><strong id="progressPercent">0%</strong><span>Completion</span></div>
+ </div>
+ <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+ <div class="progress-info">
+  <span id="progressText">0 of 0 words learned</span>
+  <button class="btn btn-soft" onclick="resetProgress()">Reset Progress</button>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>1. 🏡 House & Home Vocabulary</h2>
+ <p class="muted">ইংরেজি শব্দ, বাংলা অর্থ ও উচ্চারণ শিখো।</p>
+ <div class="search-row">
+  <input id="searchInput" type="search" placeholder="Search English or বাংলা..." oninput="renderVocabulary()">
+  <select id="sortSelect" onchange="renderVocabulary()">
+   <option value="az">A to Z</option>
+   <option value="za">Z to A</option>
+  </select>
+ </div>
+ <div class="tabs" id="categoryTabs"></div>
+ <div class="vocab-grid" id="vocabGrid"></div>
+</section>
+
+<section class="panel">
+ <h2>2. 🚪 Different Rooms in a House</h2>
+ <div class="two-col">
+  <div>
+   <h3>Common Rooms</h3>
+   <ul class="lesson-list">
+    <li>Living room — বসার ঘর</li>
+    <li>Bedroom — শোবার ঘর</li>
+    <li>Dining room — খাবার ঘর</li>
+    <li>Kitchen — রান্নাঘর</li>
+    <li>Bathroom — গোসলখানা</li>
+    <li>Toilet — টয়লেট</li>
+    <li>Study room — পড়ার ঘর</li>
+    <li>Guest room — অতিথি কক্ষ</li>
+    <li>Balcony — বারান্দা</li>
+    <li>Store room — মালামাল রাখার ঘর</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Parts of a House</h3>
+   <ul class="lesson-list">
+    <li>Roof — ছাদ</li>
+    <li>Ceiling — ঘরের উপরের অংশ</li>
+    <li>Floor — মেঝে</li>
+    <li>Wall — দেয়াল</li>
+    <li>Door — দরজা</li>
+    <li>Window — জানালা</li>
+    <li>Stairs — সিঁড়ি</li>
+    <li>Gate — ফটক</li>
+    <li>Garden — বাগান</li>
+    <li>Garage — গাড়ি রাখার জায়গা</li>
+   </ul>
+  </div>
+ </div>
+ <div class="example">
+  <strong>Example:</strong><br>
+  My bedroom is upstairs.<br>
+  আমার শোবার ঘর উপরে।
+  <button class="btn btn-soft" onclick="speak('My bedroom is upstairs.')">🔊 Listen</button>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>3. 🛋️ Furniture & Household Items</h2>
+ <div class="two-col">
+  <div>
+   <h3>Living Room & Bedroom</h3>
+   <ul class="lesson-list">
+    <li>Sofa — সোফা</li>
+    <li>Chair — চেয়ার</li>
+    <li>Table — টেবিল</li>
+    <li>Bed — বিছানা</li>
+    <li>Pillow — বালিশ</li>
+    <li>Blanket — কম্বল</li>
+    <li>Wardrobe — কাপড়ের আলমারি</li>
+    <li>Bookshelf — বইয়ের তাক</li>
+    <li>Mirror — আয়না</li>
+    <li>Curtain — পর্দা</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Other Household Items</h3>
+   <ul class="lesson-list">
+    <li>Fan — পাখা</li>
+    <li>Light — বাতি</li>
+    <li>Clock — ঘড়ি</li>
+    <li>Carpet — কার্পেট</li>
+    <li>Television — টেলিভিশন</li>
+    <li>Remote control — রিমোট</li>
+    <li>Dustbin — ময়লার ঝুড়ি</li>
+    <li>Broom — ঝাড়ু</li>
+    <li>Mop — মোছার মপ</li>
+    <li>Bucket — বালতি</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>4. 🍳 Kitchen & Bathroom Vocabulary</h2>
+ <div class="two-col">
+  <div>
+   <h3>Kitchen Items</h3>
+   <ul class="lesson-list">
+    <li>Plate — প্লেট</li>
+    <li>Glass — গ্লাস</li>
+    <li>Cup — কাপ</li>
+    <li>Spoon — চামচ</li>
+    <li>Fork — কাঁটা চামচ</li>
+    <li>Knife — ছুরি</li>
+    <li>Pot — হাঁড়ি</li>
+    <li>Pan — ফ্রাইং প্যান</li>
+    <li>Refrigerator — ফ্রিজ</li>
+    <li>Stove — চুলা</li>
+    <li>Sink — সিঙ্ক</li>
+    <li>Kettle — কেটলি</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Bathroom Items</h3>
+   <ul class="lesson-list">
+    <li>Soap — সাবান</li>
+    <li>Shampoo — শ্যাম্পু</li>
+    <li>Towel — তোয়ালে</li>
+    <li>Toothbrush — টুথব্রাশ</li>
+    <li>Toothpaste — টুথপেস্ট</li>
+    <li>Comb — চিরুনি</li>
+    <li>Tap — পানির কল</li>
+    <li>Shower — শাওয়ার</li>
+    <li>Bucket — বালতি</li>
+    <li>Toilet paper — টয়লেট পেপার</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>5. 📍 Prepositions of Place</h2>
+ <p>কোনো জিনিস কোথায় আছে তা বোঝাতে এই শব্দগুলো ব্যবহার হয়।</p>
+ <div class="vocab-grid">
+  <div class="word-card"><h3>In — ভিতরে</h3><p>The book is in the bag.</p><p>বইটি ব্যাগের ভিতরে।</p></div>
+  <div class="word-card"><h3>On — উপরে</h3><p>The cup is on the table.</p><p>কাপটি টেবিলের উপরে।</p></div>
+  <div class="word-card"><h3>Under — নিচে</h3><p>The cat is under the chair.</p><p>বিড়ালটি চেয়ারের নিচে।</p></div>
+  <div class="word-card"><h3>Behind — পিছনে</h3><p>The garden is behind the house.</p><p>বাগানটি বাড়ির পিছনে।</p></div>
+  <div class="word-card"><h3>Beside — পাশে</h3><p>The lamp is beside the bed.</p><p>বাতিটি বিছানার পাশে।</p></div>
+  <div class="word-card"><h3>Between — মাঝখানে</h3><p>The table is between two chairs.</p><p>টেবিলটি দুটি চেয়ারের মাঝখানে।</p></div>
+  <div class="word-card"><h3>In front of — সামনে</h3><p>The car is in front of the house.</p><p>গাড়িটি বাড়ির সামনে।</p></div>
+  <div class="word-card"><h3>Above — উপরে</h3><p>The fan is above us.</p><p>পাখাটি আমাদের উপরে।</p></div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>6. 🗣️ Useful English Sentences</h2>
+ <div id="sentences"></div>
+</section>
+
+<section class="panel">
+ <h2>7. 💬 Conversation at Home</h2>
+ <div id="conversation"></div>
+ <button class="btn btn-primary" onclick="speakConversation()">🔊 Listen to Conversation</button>
+</section>
+
+<section class="panel">
+ <h2>8. ✍️ Writing Practice</h2>
+ <div class="practice-box">
+  <strong>বাংলা:</strong> আমার বাড়িতে তিনটি ঘর আছে।<br>
+  <strong>English:</strong> My house has three rooms.
+ </div>
+ <div class="practice-box">
+  <strong>বাংলা:</strong> রান্নাঘরটি নিচতলায়।<br>
+  <strong>English:</strong> The kitchen is downstairs.
+ </div>
+ <div class="practice-box">
+  <strong>বাংলা:</strong> বইটি টেবিলের উপরে আছে।<br>
+  <strong>English:</strong> The book is on the table.
+ </div>
+ <div class="practice-box">
+  <strong>বাংলা:</strong> আমার ঘরে একটি বিছানা আছে।<br>
+  <strong>English:</strong> There is a bed in my room.
+ </div>
+
+ <h3>Write Your Own Sentences</h3>
+ <textarea id="writingArea" rows="6" placeholder="Write your English sentences here..."></textarea>
+ <div class="word-actions">
+  <button class="btn btn-primary" onclick="saveWriting()">💾 Save</button>
+  <button class="btn btn-soft" onclick="loadWriting()">📂 Load</button>
+  <button class="btn btn-soft" onclick="speakWriting()">🔊 Listen</button>
+ </div>
+ <p class="muted" id="writingStatus"></p>
+</section>
+
+<section class="panel">
+ <h2>9. 🧠 Vocabulary Quiz</h2>
+ <p>প্রতি রাউন্ডে ১০টি প্রশ্ন থাকবে। সব প্রশ্ন শেষ হলে নতুন প্রশ্নের রাউন্ড শুরু হবে।</p>
+ <div class="progress-info">
+  <span id="quizRound">Round 1</span>
+  <span id="quizCount">Question 1 of 10</span>
+  <span id="quizScore">Score: 0</span>
+ </div>
+ <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
+
+ <div id="quizArea">
+  <div class="quiz-question" id="questionText"></div>
+  <div class="quiz-options" id="quizOptions"></div>
+  <div class="feedback" id="quizFeedback"></div>
+  <div class="quiz-footer">
+   <button class="btn btn-soft" onclick="speakQuestion()">🔊 Listen</button>
+   <button class="btn btn-primary" id="nextQuestionBtn" onclick="nextQuestion()" disabled>Next →</button>
+  </div>
+ </div>
+
+ <div id="quizResult" style="display:none">
+  <h3>🎉 Round Completed!</h3>
+  <p id="resultText"></p>
+  <button class="btn btn-primary" onclick="startNextRound()">Start Next Round →</button>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <p>English Academy | Lesson 12</p>
+ <p>Keep Learning, Keep Improving! 🌟</p>
+</footer>
+
+<script>
+/* VOCABULARY */
+
+const vocabulary = [
+ {word:"House",bn:"বাড়ি",emoji:"🏠",cat:"House"},
+ {word:"Home",bn:"বাসা / বাড়ি",emoji:"🏡",cat:"House"},
+ {word:"Apartment",bn:"ফ্ল্যাট",emoji:"🏢",cat:"House"},
+ {word:"Building",bn:"ভবন",emoji:"🏬",cat:"House"},
+ {word:"Room",bn:"ঘর",emoji:"🚪",cat:"House"},
+ {word:"Roof",bn:"ছাদ",emoji:"🏠",cat:"House"},
+ {word:"Ceiling",bn:"ঘরের ছাদ",emoji:"⬜",cat:"House"},
+ {word:"Floor",bn:"মেঝে",emoji:"🟫",cat:"House"},
+ {word:"Wall",bn:"দেয়াল",emoji:"🧱",cat:"House"},
+ {word:"Door",bn:"দরজা",emoji:"🚪",cat:"House"},
+ {word:"Window",bn:"জানালা",emoji:"🪟",cat:"House"},
+ {word:"Gate",bn:"ফটক",emoji:"🚧",cat:"House"},
+ {word:"Stairs",bn:"সিঁড়ি",emoji:"🪜",cat:"House"},
+ {word:"Balcony",bn:"বারান্দা",emoji:"🏙️",cat:"House"},
+ {word:"Garden",bn:"বাগান",emoji:"🌳",cat:"House"},
+ {word:"Garage",bn:"গাড়ি রাখার জায়গা",emoji:"🚗",cat:"House"},
+ {word:"Living room",bn:"বসার ঘর",emoji:"🛋️",cat:"Rooms"},
+ {word:"Bedroom",bn:"শোবার ঘর",emoji:"🛏️",cat:"Rooms"},
+ {word:"Dining room",bn:"খাবার ঘর",emoji:"🍽️",cat:"Rooms"},
+ {word:"Kitchen",bn:"রান্নাঘর",emoji:"🍳",cat:"Rooms"},
+ {word:"Bathroom",bn:"গোসলখানা",emoji:"🛁",cat:"Rooms"},
+ {word:"Toilet",bn:"টয়লেট",emoji:"🚽",cat:"Rooms"},
+ {word:"Study room",bn:"পড়ার ঘর",emoji:"📚",cat:"Rooms"},
+ {word:"Guest room",bn:"অতিথি কক্ষ",emoji:"🛌",cat:"Rooms"},
+ {word:"Store room",bn:"মালামাল রাখার ঘর",emoji:"📦",cat:"Rooms"},
+ {word:"Sofa",bn:"সোফা",emoji:"🛋️",cat:"Furniture"},
+ {word:"Chair",bn:"চেয়ার",emoji:"🪑",cat:"Furniture"},
+ {word:"Table",bn:"টেবিল",emoji:"🪑",cat:"Furniture"},
+ {word:"Bed",bn:"বিছানা",emoji:"🛏️",cat:"Furniture"},
+ {word:"Pillow",bn:"বালিশ",emoji:"🛏️",cat:"Furniture"},
+ {word:"Blanket",bn:"কম্বল",emoji:"🧣",cat:"Furniture"},
+ {word:"Mattress",bn:"তোশক",emoji:"🛏️",cat:"Furniture"},
+ {word:"Wardrobe",bn:"কাপড়ের আলমারি",emoji:"🚪",cat:"Furniture"},
+ {word:"Bookshelf",bn:"বইয়ের তাক",emoji:"📚",cat:"Furniture"},
+ {word:"Mirror",bn:"আয়না",emoji:"🪞",cat:"Furniture"},
+ {word:"Curtain",bn:"পর্দা",emoji:"🪟",cat:"Furniture"},
+ {word:"Carpet",bn:"কার্পেট",emoji:"🧶",cat:"Furniture"},
+ {word:"Clock",bn:"ঘড়ি",emoji:"🕒",cat:"Furniture"},
+ {word:"Fan",bn:"পাখা",emoji:"🌀",cat:"Furniture"},
+ {word:"Light",bn:"বাতি",emoji:"💡",cat:"Furniture"},
+ {word:"Television",bn:"টেলিভিশন",emoji:"📺",cat:"Furniture"},
+ {word:"Remote control",bn:"রিমোট",emoji:"🎮",cat:"Furniture"},
+ {word:"Dustbin",bn:"ময়লার ঝুড়ি",emoji:"🗑️",cat:"Furniture"},
+ {word:"Broom",bn:"ঝাড়ু",emoji:"🧹",cat:"Furniture"},
+ {word:"Mop",bn:"মোছার মপ",emoji:"🧽",cat:"Furniture"},
+ {word:"Bucket",bn:"বালতি",emoji:"🪣",cat:"Furniture"},
+ {word:"Plate",bn:"প্লেট",emoji:"🍽️",cat:"Kitchen"},
+ {word:"Glass",bn:"গ্লাস",emoji:"🥛",cat:"Kitchen"},
+ {word:"Cup",bn:"কাপ",emoji:"☕",cat:"Kitchen"},
+ {word:"Spoon",bn:"চামচ",emoji:"🥄",cat:"Kitchen"},
+ {word:"Fork",bn:"কাঁটা চামচ",emoji:"🍴",cat:"Kitchen"},
+ {word:"Knife",bn:"ছুরি",emoji:"🔪",cat:"Kitchen"},
+ {word:"Pot",bn:"হাঁড়ি",emoji:"🍲",cat:"Kitchen"},
+ {word:"Pan",bn:"ফ্রাইং প্যান",emoji:"🍳",cat:"Kitchen"},
+ {word:"Refrigerator",bn:"ফ্রিজ",emoji:"🧊",cat:"Kitchen"},
+ {word:"Stove",bn:"চুলা",emoji:"🔥",cat:"Kitchen"},
+ {word:"Sink",bn:"সিঙ্ক",emoji:"🚰",cat:"Kitchen"},
+ {word:"Kettle",bn:"কেটলি",emoji:"🫖",cat:"Kitchen"},
+ {word:"Soap",bn:"সাবান",emoji:"🧼",cat:"Bathroom"},
+ {word:"Shampoo",bn:"শ্যাম্পু",emoji:"🧴",cat:"Bathroom"},
+ {word:"Towel",bn:"তোয়ালে",emoji:"🧖",cat:"Bathroom"},
+ {word:"Toothbrush",bn:"টুথব্রাশ",emoji:"🪥",cat:"Bathroom"},
+ {word:"Toothpaste",bn:"টুথপেস্ট",emoji:"🦷",cat:"Bathroom"},
+ {word:"Comb",bn:"চিরুনি",emoji:"💇",cat:"Bathroom"},
+ {word:"Tap",bn:"পানির কল",emoji:"🚰",cat:"Bathroom"},
+ {word:"Shower",bn:"শাওয়ার",emoji:"🚿",cat:"Bathroom"},
+ {word:"Toilet paper",bn:"টয়লেট পেপার",emoji:"🧻",cat:"Bathroom"},
+ {word:"Washing machine",bn:"কাপড় ধোয়ার মেশিন",emoji:"🧺",cat:"Appliances"},
+ {word:"Air conditioner",bn:"শীতাতপ নিয়ন্ত্রণ যন্ত্র",emoji:"❄️",cat:"Appliances"},
+ {word:"Microwave",bn:"মাইক্রোওয়েভ",emoji:"📻",cat:"Appliances"},
+ {word:"Blender",bn:"ব্লেন্ডার",emoji:"🥤",cat:"Appliances"},
+ {word:"Iron",bn:"ইস্ত্রি",emoji:"♨️",cat:"Appliances"},
+ {word:"Ironing board",bn:"ইস্ত্রি করার বোর্ড",emoji:"🧺",cat:"Appliances"},
+ {word:"Vacuum cleaner",bn:"ভ্যাকুয়াম ক্লিনার",emoji:"🧹",cat:"Appliances"}
+];
+
+const STORAGE_KEY = "englishAcademyLesson12Learned";
+const THEME_KEY = "englishAcademyTheme";
+
+let activeCategory = "All";
+let learned = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+/* THEME */
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem(THEME_KEY,
+  document.body.classList.contains("dark") ? "dark" : "light");
+}
+
+if(localStorage.getItem(THEME_KEY)==="dark"){
+ document.body.classList.add("dark");
+}
+
+/* SPEECH */
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("Your browser does not support text-to-speech.");
+  return;
+ }
+ speechSynthesis.cancel();
+ const utterance = new SpeechSynthesisUtterance(text);
+ utterance.lang="en-US";
+ utterance.rate=.85;
+ speechSynthesis.speak(utterance);
+}
+
+/* VOCABULARY */
+
+function createTabs(){
+ const categories=["All",...new Set(vocabulary.map(x=>x.cat))];
+ document.getElementById("categoryTabs").innerHTML=categories.map(cat=>`
+  <button class="tab ${cat===activeCategory?"active":""}"
+   onclick="selectCategory('${cat}')">${cat}</button>
+ `).join("");
+}
+
+function selectCategory(cat){
+ activeCategory=cat;
+ createTabs();
+ renderVocabulary();
+}
+
+function renderVocabulary(){
+ const search=document.getElementById("searchInput").value.trim().toLowerCase();
+ const sort=document.getElementById("sortSelect").value;
+
+ let items=vocabulary.filter(item=>{
+  const categoryMatch=activeCategory==="All"||item.cat===activeCategory;
+  const searchMatch=item.word.toLowerCase().includes(search)||
+   item.bn.toLowerCase().includes(search);
+  return categoryMatch&&searchMatch;
+ });
+
+ items.sort((a,b)=>sort==="az"
+  ?a.word.localeCompare(b.word)
+  :b.word.localeCompare(a.word));
+
+ const grid=document.getElementById("vocabGrid");
+
+ if(!items.length){
+  grid.innerHTML='<div class="empty">No vocabulary found.</div>';
+  return;
+ }
+
+ grid.innerHTML=items.map(item=>{
+  const done=learned.has(item.word);
+  return `
+   <div class="word-card">
+    <div class="word-top">
+     <span class="emoji">${item.emoji}</span>
+     <div><h3>${item.word}</h3><p>${item.bn}</p></div>
+    </div>
+    <p class="muted">${item.cat}</p>
+    <div class="word-actions">
+     <button class="btn btn-soft" onclick="speak(${JSON.stringify(item.word)})">🔊 Listen</button>
+     <button class="btn ${done?"learned":"btn-primary"}"
+      onclick="toggleLearned(${JSON.stringify(item.word)})">
+      ${done?"✓ Learned":"Mark Learned"}
+     </button>
+    </div>
+   </div>`;
+ }).join("");
+}
+
+function toggleLearned(word){
+ if(learned.has(word)) learned.delete(word);
+ else learned.add(word);
+
+ localStorage.setItem(STORAGE_KEY,JSON.stringify([...learned]));
+ renderVocabulary();
+ updateProgress();
+}
+
+function updateProgress(){
+ const total=vocabulary.length;
+ const count=learned.size;
+ const percent=Math.round(count/total*100);
+
+ document.getElementById("totalWords").textContent=total;
+ document.getElementById("learnedWords").textContent=count;
+ document.getElementById("progressPercent").textContent=percent+"%";
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("progressText").textContent=
+  `${count} of ${total} words learned`;
+}
+
+function resetProgress(){
+ if(!confirm("Reset Lesson 12 progress?"))return;
+ learned.clear();
+ localStorage.removeItem(STORAGE_KEY);
+ renderVocabulary();
+ updateProgress();
+}
+
+/* SENTENCES */
+
+const sentences=[
+ ["This is my house.","এটি আমার বাড়ি।"],
+ ["My bedroom is upstairs.","আমার শোবার ঘর উপরে।"],
+ ["The kitchen is downstairs.","রান্নাঘর নিচতলায়।"],
+ ["There is a sofa in the living room.","বসার ঘরে একটি সোফা আছে।"],
+ ["The book is on the table.","বইটি টেবিলের উপরে।"],
+ ["The shoes are under the bed.","জুতাগুলো বিছানার নিচে।"],
+ ["Please close the door.","দয়া করে দরজাটি বন্ধ করো।"],
+ ["Please open the window.","দয়া করে জানালাটি খোলো।"],
+ ["Where is the bathroom?","গোসলখানা কোথায়?"],
+ ["My mother is cooking in the kitchen.","আমার মা রান্নাঘরে রান্না করছেন।"],
+ ["The clock is on the wall.","ঘড়িটি দেয়ালে আছে।"],
+ ["Please clean your room.","দয়া করে তোমার ঘর পরিষ্কার করো।"]
+];
+
+document.getElementById("sentences").innerHTML=sentences.map((x,i)=>`
+ <div class="example">
+  <strong>${i+1}. ${x[0]}</strong><br>${x[1]}<br>
+  <button class="btn btn-soft" onclick="speak(${JSON.stringify(x[0])})">🔊 Listen</button>
+ </div>
+`).join("");
+
+/* CONVERSATION */
+
+const conversation=[
+ ["Mother","Where is your bedroom?","তোমার শোবার ঘর কোথায়?"],
+ ["Child","It is upstairs.","এটি উপরে।"],
+ ["Mother","Please clean your room.","দয়া করে তোমার ঘর পরিষ্কার করো।"],
+ ["Child","Okay, I will clean it.","ঠিক আছে, আমি পরিষ্কার করব।"],
+ ["Mother","Put your books on the bookshelf.","তোমার বইগুলো বইয়ের তাকে রাখো।"],
+ ["Child","Where should I put my shoes?","আমি আমার জুতাগুলো কোথায় রাখব?"],
+ ["Mother","Put them beside the door.","সেগুলো দরজার পাশে রাখো।"],
+ ["Child","Okay, thank you.","ঠিক আছে, ধন্যবাদ।"]
+];
+
+document.getElementById("conversation").innerHTML=conversation.map(x=>`
+ <div class="chat">
+  <strong>${x[0]}:</strong> ${x[1]}<br>
+  <span class="muted">${x[2]}</span>
+ </div>
+`).join("");
+
+function speakConversation(){
+ speak(conversation.map(x=>x[0]+": "+x[1]).join(". "));
+}
+
+/* WRITING */
+
+function saveWriting(){
+ localStorage.setItem("lesson12Writing",
+  document.getElementById("writingArea").value);
+ document.getElementById("writingStatus").textContent=
+  "✓ Writing saved on this browser.";
+}
+
+function loadWriting(){
+ document.getElementById("writingArea").value=
+  localStorage.getItem("lesson12Writing")||"";
+ document.getElementById("writingStatus").textContent="Writing loaded.";
+}
+
+function speakWriting(){
+ const value=document.getElementById("writingArea").value.trim();
+ if(!value){alert("Please write something first.");return;}
+ speak(value);
+}
+
+/* QUIZ */
+
+let questionBank=[];
+let currentRound=[];
+let questionIndex=0;
+let score=0;
+let roundNumber=1;
+let answered=false;
+
+function shuffle(array){
+ const result=[...array];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
+
+function makeOptions(correct,all){
+ const wrong=shuffle([...new Set(all.filter(x=>x!==correct))]).slice(0,3);
+ return shuffle([correct,...wrong]);
+}
+
+function buildQuestionBank(){
+ const bank=[];
+ const allWords=vocabulary.map(x=>x.word);
+ const allMeanings=vocabulary.map(x=>x.bn);
+
+ vocabulary.forEach(item=>{
+  bank.push({
+   question:`What is the Bangla meaning of "${item.word}"?`,
+   correct:item.bn,
+   options:makeOptions(item.bn,allMeanings)
+  });
+
+  bank.push({
+   question:`Which English word means "${item.bn}"?`,
+   correct:item.word,
+   options:makeOptions(item.word,allWords)
+  });
+ });
+
+ const extra=[
+  ["Where do you sleep?","Bedroom",["Kitchen","Bathroom","Bedroom","Garage"]],
+  ["Where do you cook food?","Kitchen",["Bedroom","Kitchen","Balcony","Garage"]],
+  ["What does 'Ceiling' mean?","ঘরের ছাদ",["মেঝে","দরজা","ঘরের ছাদ","জানালা"]],
+  ["What does 'Curtain' mean?","পর্দা",["বালিশ","পর্দা","চেয়ার","আয়না"]],
+  ["What does 'Refrigerator' mean?","ফ্রিজ",["চুলা","ফ্রিজ","প্লেট","গ্লাস"]],
+  ["Which item is used for cleaning the floor?","Mop",["Pillow","Mop","Clock","Cup"]],
+  ["Where do you keep books?","Bookshelf",["Dustbin","Bookshelf","Stove","Sink"]],
+  ["What does 'Under' mean?","নিচে",["উপরে","ভিতরে","নিচে","পাশে"]],
+  ["What does 'Beside' mean?","পাশে",["পিছনে","পাশে","মাঝখানে","ভিতরে"]],
+  ["What does 'Between' mean?","মাঝখানে",["সামনে","উপরে","মাঝখানে","নিচে"]],
+  ["Which one is a kitchen item?","Spoon",["Pillow","Spoon","Blanket","Wardrobe"]],
+  ["Which one is a bathroom item?","Towel",["Towel","Bookshelf","Sofa","Carpet"]],
+  ["What does 'Broom' mean?","ঝাড়ু",["বালতি","ঝাড়ু","পর্দা","আয়না"]],
+  ["What does 'Balcony' mean?","বারান্দা",["রান্নাঘর","বারান্দা","বাথরুম","শোবার ঘর"]],
+  ["The book is ___ the table.","on",["under","behind","on","between"]],
+  ["The cat is ___ the chair.","under",["under","above","beside","in front of"]],
+  ["The lamp is ___ the bed.","beside",["between","beside","under","behind"]],
+  ["The car is ___ the house.","in front of",["in front of","inside","under","between"]],
+  ["Please ___ the door.","close",["eat","close","drink","read"]],
+  ["There is a bed ___ my room.","in",["on","under","in","behind"]],
+  ["Which word means বাড়ি?","House",["House","Chair","Spoon","Towel"]],
+  ["Which one is furniture?","Sofa",["Soap","Sofa","Shampoo","Knife"]],
+  ["Which appliance keeps food cold?","Refrigerator",["Fan","Refrigerator","Iron","Clock"]],
+  ["What does 'Pillow' mean?","বালিশ",["কম্বল","বালিশ","তোয়ালে","পর্দা"]],
+  ["What does 'Window' mean?","জানালা",["দরজা","জানালা","দেয়াল","ছাদ"]],
+  ["Where do you eat meals?","Dining room",["Dining room","Bathroom","Garage","Store room"]],
+  ["What does 'Mirror' mean?","আয়না",["আয়না","চামচ","কাপ","বালতি"]],
+  ["What does 'Washing machine' mean?","কাপড় ধোয়ার মেশিন",["ফ্রিজ","কাপড় ধোয়ার মেশিন","চুলা","পাখা"]],
+  ["Which one is used to brush teeth?","Toothbrush",["Comb","Toothbrush","Towel","Soap"]],
+  ["What does 'Garden' mean?","বাগান",["বাগান","ঘর","দরজা","মেঝে"]]
+ ];
+
+ extra.forEach(x=>bank.push({
+  question:x[0],
+  correct:x[1],
+  options:makeOptions(x[1],x[2])
+ }));
+
+ return shuffle(bank);
+}
+
+function startQuiz(){
+ questionBank=buildQuestionBank();
+ roundNumber=1;
+ startNextRound();
+}
+
+function startNextRound(){
+ if(questionBank.length<10){
+  questionBank=buildQuestionBank();
+ }
+
+ currentRound=questionBank.splice(0,10);
+ questionIndex=0;
+ score=0;
+ answered=false;
+
+ document.getElementById("quizArea").style.display="block";
+ document.getElementById("quizResult").style.display="none";
+ showQuestion();
+}
+
+function showQuestion(){
+ const q=currentRound[questionIndex];
+ answered=false;
+
+ document.getElementById("quizRound").textContent="Round "+roundNumber;
+ document.getElementById("quizCount").textContent=
+  `Question ${questionIndex+1} of 10`;
+ document.getElementById("quizScore").textContent="Score: "+score;
+ document.getElementById("quizProgress").style.width=
+  (questionIndex/10*100)+"%";
+ document.getElementById("questionText").textContent=q.question;
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("nextQuestionBtn").disabled=true;
+ document.getElementById("nextQuestionBtn").textContent=
+  questionIndex===9?"Finish Round →":"Next →";
+
+ document.getElementById("quizOptions").innerHTML=q.options.map(option=>`
+  <button class="quiz-option" onclick="checkAnswer(this,${JSON.stringify(option)})">
+   ${option}
+  </button>
+ `).join("");
+}
+
+function checkAnswer(button,selected){
+ if(answered)return;
+ answered=true;
+
+ const q=currentRound[questionIndex];
+
+ document.querySelectorAll(".quiz-option").forEach(btn=>{
+  btn.disabled=true;
+  if(btn.textContent.trim()===q.correct)btn.classList.add("correct");
+ });
+
+ if(selected===q.correct){
+  score++;
+  document.getElementById("quizFeedback").textContent=
+   "✓ Correct answer! Well done.";
+  document.getElementById("quizFeedback").style.color="var(--green)";
+ }else{
+  button.classList.add("wrong");
+  document.getElementById("quizFeedback").textContent=
+   "✗ Incorrect. Correct answer: "+q.correct;
+  document.getElementById("quizFeedback").style.color="var(--red)";
+ }
+
+ document.getElementById("quizScore").textContent="Score: "+score;
+ document.getElementById("nextQuestionBtn").disabled=false;
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ if(questionIndex<9){
+  questionIndex++;
+  showQuestion();
+ }else{
+  finishRound();
+ }
+}
+
+function finishRound(){
+ document.getElementById("quizArea").style.display="none";
+ document.getElementById("quizResult").style.display="block";
+ document.getElementById("quizProgress").style.width="100%";
+
+ let message=score===10?"Perfect! Excellent work!":
+  score>=7?"Very good! Keep practising.":
+  score>=5?"Good effort! Revise and try again.":
+  "Keep learning. You can improve!";
+
+ document.getElementById("resultText").textContent=
+  `Your score: ${score}/10. ${message}`;
+
+ roundNumber++;
+}
+
+function speakQuestion(){
+ const q=currentRound[questionIndex];
+ if(q)speak(q.question);
+}
+
+/* INITIALIZE */
+
+createTabs();
+renderVocabulary();
+updateProgress();
+startQuiz();
+
+</script>
+</body>
+</html>
