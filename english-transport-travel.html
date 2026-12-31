@@ -1,0 +1,922 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f766e">
+<title>Lesson 14 - Transportation & Travel | English Academy</title>
+
+<style>
+:root{
+ --bg:#f0fdfa;--panel:#fff;--text:#134e4a;--muted:#64748b;
+ --primary:#0f766e;--soft:#ccfbf1;--border:#d5e7e3;
+ --green:#15803d;--red:#dc2626;
+}
+body.dark{
+ --bg:#0f172a;--panel:#1e293b;--text:#e2e8f0;--muted:#94a3b8;
+ --primary:#2dd4bf;--soft:#134e4a;--border:#334155;
+ --green:#4ade80;--red:#f87171;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;line-height:1.6;
+}
+header{
+ background:linear-gradient(135deg,#115e59,#0f766e);
+ color:white;text-align:center;padding:27px 15px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:5px 0;color:#ccfbf1}
+.top-actions{
+ display:flex;justify-content:center;gap:10px;
+ flex-wrap:wrap;margin-top:15px;
+}
+button,.btn{
+ border:0;border-radius:9px;padding:10px 14px;
+ font-size:14px;font-weight:bold;cursor:pointer;
+ text-decoration:none;display:inline-block;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--primary);color:white}
+.btn-light{background:white;color:#115e59}
+.btn-soft{background:var(--soft);color:var(--text)}
+.container{max-width:1100px;margin:22px auto;padding:0 15px}
+.panel{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:20px;margin-bottom:20px;
+ box-shadow:0 5px 20px rgba(0,0,0,.04);
+}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:17px;margin:10px 0}
+.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--soft);padding:14px;border-radius:11px;text-align:center}
+.stat strong{display:block;font-size:24px}
+.stat span{font-size:13px;color:var(--muted)}
+.progress-track{
+ height:12px;background:var(--border);
+ border-radius:20px;overflow:hidden;margin:12px 0;
+}
+.progress-fill{
+ height:100%;width:0;background:linear-gradient(90deg,#0f766e,#2dd4bf);
+ transition:.3s;
+}
+.progress-info{
+ display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;margin:13px 0}
+input,select,textarea{
+ width:100%;padding:11px;border:1px solid var(--border);
+ border-radius:9px;background:var(--panel);color:var(--text);
+ font-size:15px;
+}
+.search-row input{flex:2;min-width:190px}
+.search-row select{flex:1;min-width:140px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tab{background:var(--soft);color:var(--text)}
+.tab.active{background:var(--primary);color:white}
+.vocab-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:12px;
+}
+.word-card{padding:14px;border:1px solid var(--border);border-radius:12px}
+.word-top{display:flex;align-items:center;gap:10px}
+.emoji{font-size:30px}
+.word-card h3{margin:0}
+.word-card p{margin:3px 0;color:var(--muted)}
+.word-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.word-actions button{font-size:12px;padding:8px 10px}
+.learned{background:#dcfce7!important;color:#166534!important}
+body.dark .learned{background:#14532d!important;color:#dcfce7!important}
+.empty{grid-column:1/-1;text-align:center;padding:25px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.example{
+ background:var(--soft);border-left:4px solid var(--primary);
+ padding:12px;border-radius:8px;margin:10px 0;
+}
+.lesson-list{padding-left:22px}
+.lesson-list li{margin:7px 0}
+.chat{background:var(--soft);padding:12px;border-radius:10px;margin:9px 0}
+.chat strong{color:var(--primary)}
+.quiz-question{font-size:18px;font-weight:bold;margin:16px 0}
+.quiz-options{display:grid;gap:9px}
+.quiz-option{
+ background:var(--soft);color:var(--text);
+ border:1px solid var(--border);text-align:left;
+}
+.quiz-option.correct{background:#dcfce7;color:#166534;border-color:#16a34a}
+.quiz-option.wrong{background:#fee2e2;color:#991b1b;border-color:#dc2626}
+.feedback{font-weight:bold;margin-top:12px}
+.quiz-footer{
+ display:flex;justify-content:space-between;gap:10px;
+ flex-wrap:wrap;margin-top:15px;
+}
+.practice-box{background:var(--soft);padding:14px;border-radius:10px;margin:10px 0}
+.direction-card{
+ background:var(--soft);padding:14px;border-radius:10px;text-align:center;
+}
+.direction-card strong{display:block;font-size:20px}
+footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:650px){
+ header h1{font-size:22px}
+ .stats,.two-col{grid-template-columns:1fr}
+ .panel{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🚗 Transportation, Travel & Directions</h1>
+<p>English Academy | Lesson 14</p>
+<div class="top-actions">
+<a class="btn btn-light" href="english-academy.html">← English Academy</a>
+<button class="btn btn-light" onclick="toggleTheme()">🌙 Theme</button>
+</div>
+</header>
+
+<main class="container">
+
+<section class="panel">
+<h2>📚 Lesson Overview</h2>
+<p>এই Lesson-এ যানবাহন, ভ্রমণ, রাস্তা, দিকনির্দেশনা এবং যাতায়াতের ইংরেজি শিখবে।</p>
+<div class="stats">
+ <div class="stat"><strong id="totalWords">0</strong><span>Total Vocabulary</span></div>
+ <div class="stat"><strong id="learnedWords">0</strong><span>Learned Words</span></div>
+ <div class="stat"><strong id="progressPercent">0%</strong><span>Completion</span></div>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+<div class="progress-info">
+ <span id="progressText">0 of 0 words learned</span>
+ <button class="btn btn-soft" onclick="resetProgress()">Reset Progress</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>1. 🚘 Transportation Vocabulary</h2>
+<p class="muted">শব্দের বাংলা অর্থ শেখো এবং উচ্চারণ শোনো।</p>
+<div class="search-row">
+ <input id="searchInput" type="search" placeholder="Search English or বাংলা..." oninput="renderVocabulary()">
+ <select id="sortSelect" onchange="renderVocabulary()">
+  <option value="az">A to Z</option>
+  <option value="za">Z to A</option>
+ </select>
+</div>
+<div class="tabs" id="categoryTabs"></div>
+<div class="vocab-grid" id="vocabGrid"></div>
+</section>
+
+<section class="panel">
+<h2>2. 🛣️ Road & Traffic Vocabulary</h2>
+<div class="two-col">
+<div>
+<h3>Roads & Places</h3>
+<ul class="lesson-list">
+<li>Road — রাস্তা</li>
+<li>Street — সড়ক / রাস্তা</li>
+<li>Highway — মহাসড়ক</li>
+<li>Bridge — সেতু</li>
+<li>Crossroad — রাস্তার মোড়</li>
+<li>Footpath — ফুটপাত</li>
+<li>Intersection — সংযোগস্থল</li>
+<li>Tunnel — সুড়ঙ্গ</li>
+<li>Parking lot — গাড়ি রাখার জায়গা</li>
+<li>Bus stop — বাস থামার জায়গা</li>
+</ul>
+</div>
+<div>
+<h3>Traffic Words</h3>
+<ul class="lesson-list">
+<li>Traffic — যান চলাচল</li>
+<li>Traffic jam — যানজট</li>
+<li>Traffic light — ট্রাফিক বাতি</li>
+<li>Signal — সংকেত</li>
+<li>Pedestrian — পথচারী</li>
+<li>Crosswalk — রাস্তা পারাপারের স্থান</li>
+<li>Speed — গতি</li>
+<li>Helmet — হেলমেট</li>
+<li>Seat belt — সিটবেল্ট</li>
+<li>Traffic police — ট্রাফিক পুলিশ</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>3. ✈️ Travel & Journey Vocabulary</h2>
+<div class="vocab-grid">
+<div class="word-card"><h3>Journey</h3><p>যাত্রা</p></div>
+<div class="word-card"><h3>Travel</h3><p>ভ্রমণ করা</p></div>
+<div class="word-card"><h3>Trip</h3><p>ছোট ভ্রমণ</p></div>
+<div class="word-card"><h3>Tour</h3><p>পর্যটন / সফর</p></div>
+<div class="word-card"><h3>Passenger</h3><p>যাত্রী</p></div>
+<div class="word-card"><h3>Tourist</h3><p>পর্যটক</p></div>
+<div class="word-card"><h3>Ticket</h3><p>টিকিট</p></div>
+<div class="word-card"><h3>Booking</h3><p>বুকিং / সংরক্ষণ</p></div>
+<div class="word-card"><h3>Destination</h3><p>গন্তব্য</p></div>
+<div class="word-card"><h3>Luggage</h3><p>ভ্রমণের মালপত্র</p></div>
+<div class="word-card"><h3>Suitcase</h3><p>স্যুটকেস</p></div>
+<div class="word-card"><h3>Passport</h3><p>পাসপোর্ট</p></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>4. 🏢 Airport, Railway & Bus Station</h2>
+<div class="two-col">
+<div>
+<h3>Airport</h3>
+<ul class="lesson-list">
+<li>Airport — বিমানবন্দর</li>
+<li>Airline — বিমান সংস্থা</li>
+<li>Flight — বিমানযাত্রা / ফ্লাইট</li>
+<li>Pilot — বৈমানিক</li>
+<li>Cabin crew — বিমানের কর্মী</li>
+<li>Boarding pass — বিমানে ওঠার পাস</li>
+<li>Departure — প্রস্থান</li>
+<li>Arrival — আগমন</li>
+<li>Security check — নিরাপত্তা পরীক্ষা</li>
+<li>Runway — বিমান ওঠানামার পথ</li>
+</ul>
+</div>
+<div>
+<h3>Railway & Bus Station</h3>
+<ul class="lesson-list">
+<li>Railway station — রেলস্টেশন</li>
+<li>Platform — প্ল্যাটফর্ম</li>
+<li>Train — ট্রেন</li>
+<li>Railway track — রেললাইন</li>
+<li>Train schedule — ট্রেনের সময়সূচি</li>
+<li>Bus terminal — বাস টার্মিনাল</li>
+<li>Conductor — পরিবহন সহকারী</li>
+<li>Driver — চালক</li>
+<li>Fare — ভাড়া</li>
+<li>Departure time — ছাড়ার সময়</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>5. 🧭 Directions & Positions</h2>
+<p>কোনো জায়গার অবস্থান বা দিক বোঝাতে নিচের শব্দগুলো ব্যবহার করা হয়।</p>
+<div class="vocab-grid">
+<div class="direction-card">⬆️<strong>Left</strong>বাম দিকে</div>
+<div class="direction-card">⬆️<strong>Right</strong>ডান দিকে</div>
+<div class="direction-card">⬆️<strong>Straight</strong>সোজা</div>
+<div class="direction-card">↩️<strong>Turn left</strong>বামে মোড় নাও</div>
+<div class="direction-card">↪️<strong>Turn right</strong>ডানে মোড় নাও</div>
+<div class="direction-card">⬆️<strong>Go straight</strong>সোজা যাও</div>
+<div class="direction-card">📍<strong>Near</strong>কাছে</div>
+<div class="direction-card">📍<strong>Far</strong>দূরে</div>
+<div class="direction-card">⬅️<strong>Opposite</strong>বিপরীতে</div>
+<div class="direction-card">↔️<strong>Next to</strong>পাশে</div>
+<div class="direction-card">🔙<strong>Behind</strong>পেছনে</div>
+<div class="direction-card">🔜<strong>In front of</strong>সামনে</div>
+</div>
+
+<div class="example">
+<strong>Example:</strong><br>
+Go straight and turn left.<br>
+সোজা যাও এবং বামে মোড় নাও।
+<button class="btn btn-soft" onclick="speak('Go straight and turn left.')">🔊 Listen</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>6. 🗣️ Useful Travel Sentences</h2>
+<div id="sentences"></div>
+</section>
+
+<section class="panel">
+<h2>7. 💬 Travel Conversations</h2>
+<div id="conversation"></div>
+<button class="btn btn-primary" onclick="speakConversation()">🔊 Listen to Conversation</button>
+</section>
+
+<section class="panel">
+<h2>8. ✍️ Writing Practice</h2>
+<div class="practice-box">
+<strong>বাংলা:</strong> আমি বাসে করে স্কুলে যাই।<br>
+<strong>English:</strong> I go to school by bus.
+</div>
+<div class="practice-box">
+<strong>বাংলা:</strong> বিমানবন্দর কোথায়?<br>
+<strong>English:</strong> Where is the airport?
+</div>
+<div class="practice-box">
+<strong>বাংলা:</strong> আমি একটি ট্রেনের টিকিট চাই।<br>
+<strong>English:</strong> I want a train ticket.
+</div>
+<div class="practice-box">
+<strong>বাংলা:</strong> সোজা যাও এবং ডানে মোড় নাও।<br>
+<strong>English:</strong> Go straight and turn right.
+</div>
+<div class="practice-box">
+<strong>বাংলা:</strong> আমার গন্তব্য ঢাকা।<br>
+<strong>English:</strong> My destination is Dhaka.
+</div>
+
+<h3>Write Your Own Sentences</h3>
+<textarea id="writingArea" rows="6" placeholder="Write your English sentences here..."></textarea>
+<div class="word-actions">
+<button class="btn btn-primary" onclick="saveWriting()">💾 Save</button>
+<button class="btn btn-soft" onclick="loadWriting()">📂 Load</button>
+<button class="btn btn-soft" onclick="speakWriting()">🔊 Listen</button>
+</div>
+<p class="muted" id="writingStatus"></p>
+</section>
+
+<section class="panel">
+<h2>9. 🧠 Vocabulary Quiz</h2>
+<p>প্রতি রাউন্ডে ১০টি প্রশ্ন থাকবে। প্রশ্ন শেষ হলে নতুন রাউন্ড শুরু করতে পারবে।</p>
+<div class="progress-info">
+<span id="quizRound">Round 1</span>
+<span id="quizCount">Question 1 of 10</span>
+<span id="quizScore">Score: 0</span>
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="quizProgress"></div>
+</div>
+
+<div id="quizArea">
+<div class="quiz-question" id="questionText"></div>
+<div class="quiz-options" id="quizOptions"></div>
+<div class="feedback" id="quizFeedback"></div>
+<div class="quiz-footer">
+<button class="btn btn-soft" onclick="speakQuestion()">🔊 Listen</button>
+<button class="btn btn-primary" id="nextQuestionBtn" onclick="nextQuestion()" disabled>Next →</button>
+</div>
+</div>
+
+<div id="quizResult" style="display:none">
+<h3>🎉 Round Completed!</h3>
+<p id="resultText"></p>
+<button class="btn btn-primary" onclick="startNextRound()">Start Next Round →</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>10. 🎯 Quick Revision</h2>
+<div class="example">
+<ul class="lesson-list">
+<li>Transportation — পরিবহন</li>
+<li>Journey — যাত্রা</li>
+<li>Destination — গন্তব্য</li>
+<li>Passenger — যাত্রী</li>
+<li>Traffic — যান চলাচল</li>
+<li>Direction — দিকনির্দেশনা</li>
+<li>Departure — প্রস্থান</li>
+<li>Arrival — আগমন</li>
+<li>Ticket — টিকিট</li>
+<li>Platform — প্ল্যাটফর্ম</li>
+<li>Highway — মহাসড়ক</li>
+<li>Crosswalk — রাস্তা পারাপারের স্থান</li>
+</ul>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>English Academy | Lesson 14</p>
+<p>Keep Learning, Keep Improving! 🌟</p>
+</footer>
+
+<script>
+/* VOCABULARY DATA */
+
+const vocabulary=[
+{word:"Car",bn:"গাড়ি",emoji:"🚗",cat:"Vehicles"},
+{word:"Bus",bn:"বাস",emoji:"🚌",cat:"Vehicles"},
+{word:"Train",bn:"ট্রেন",emoji:"🚆",cat:"Vehicles"},
+{word:"Airplane",bn:"বিমান",emoji:"✈️",cat:"Vehicles"},
+{word:"Bicycle",bn:"সাইকেল",emoji:"🚲",cat:"Vehicles"},
+{word:"Motorcycle",bn:"মোটরসাইকেল",emoji:"🏍️",cat:"Vehicles"},
+{word:"Rickshaw",bn:"রিকশা",emoji:"🛺",cat:"Vehicles"},
+{word:"CNG",bn:"সিএনজি",emoji:"🛺",cat:"Vehicles"},
+{word:"Truck",bn:"ট্রাক",emoji:"🚚",cat:"Vehicles"},
+{word:"Van",bn:"ভ্যান",emoji:"🚐",cat:"Vehicles"},
+{word:"Taxi",bn:"ট্যাক্সি",emoji:"🚕",cat:"Vehicles"},
+{word:"Ambulance",bn:"অ্যাম্বুলেন্স",emoji:"🚑",cat:"Vehicles"},
+{word:"Fire engine",bn:"অগ্নিনির্বাপণ গাড়ি",emoji:"🚒",cat:"Vehicles"},
+{word:"Ship",bn:"জাহাজ",emoji:"🚢",cat:"Vehicles"},
+{word:"Boat",bn:"নৌকা",emoji:"🚤",cat:"Vehicles"},
+{word:"Ferry",bn:"ফেরি",emoji:"⛴️",cat:"Vehicles"},
+{word:"Helicopter",bn:"হেলিকপ্টার",emoji:"🚁",cat:"Vehicles"},
+{word:"Subway",bn:"ভূগর্ভস্থ রেল",emoji:"🚇",cat:"Vehicles"},
+{word:"Tram",bn:"ট্রাম",emoji:"🚊",cat:"Vehicles"},
+{word:"Scooter",bn:"স্কুটার",emoji:"🛵",cat:"Vehicles"},
+
+{word:"Road",bn:"রাস্তা",emoji:"🛣️",cat:"Road"},
+{word:"Street",bn:"সড়ক",emoji:"🏙️",cat:"Road"},
+{word:"Highway",bn:"মহাসড়ক",emoji:"🛣️",cat:"Road"},
+{word:"Bridge",bn:"সেতু",emoji:"🌉",cat:"Road"},
+{word:"Crossroad",bn:"রাস্তার মোড়",emoji:"↔️",cat:"Road"},
+{word:"Footpath",bn:"ফুটপাত",emoji:"🚶",cat:"Road"},
+{word:"Intersection",bn:"সংযোগস্থল",emoji:"➕",cat:"Road"},
+{word:"Tunnel",bn:"সুড়ঙ্গ",emoji:"🚇",cat:"Road"},
+{word:"Parking lot",bn:"গাড়ি রাখার জায়গা",emoji:"🅿️",cat:"Road"},
+{word:"Bus stop",bn:"বাস থামার জায়গা",emoji:"🚏",cat:"Road"},
+{word:"Traffic",bn:"যান চলাচল",emoji:"🚦",cat:"Road"},
+{word:"Traffic jam",bn:"যানজট",emoji:"🚗",cat:"Road"},
+{word:"Traffic light",bn:"ট্রাফিক বাতি",emoji:"🚦",cat:"Road"},
+{word:"Signal",bn:"সংকেত",emoji:"🚥",cat:"Road"},
+{word:"Pedestrian",bn:"পথচারী",emoji:"🚶",cat:"Road"},
+{word:"Crosswalk",bn:"রাস্তা পারাপারের স্থান",emoji:"🚸",cat:"Road"},
+{word:"Helmet",bn:"হেলমেট",emoji:"⛑️",cat:"Road"},
+{word:"Seat belt",bn:"সিটবেল্ট",emoji:"🚘",cat:"Road"},
+{word:"Speed",bn:"গতি",emoji:"💨",cat:"Road"},
+{word:"Traffic police",bn:"ট্রাফিক পুলিশ",emoji:"👮",cat:"Road"},
+
+{word:"Journey",bn:"যাত্রা",emoji:"🧳",cat:"Travel"},
+{word:"Travel",bn:"ভ্রমণ করা",emoji:"🌍",cat:"Travel"},
+{word:"Trip",bn:"ছোট ভ্রমণ",emoji:"🎒",cat:"Travel"},
+{word:"Tour",bn:"পর্যটন / সফর",emoji:"🗺️",cat:"Travel"},
+{word:"Passenger",bn:"যাত্রী",emoji:"🧑",cat:"Travel"},
+{word:"Tourist",bn:"পর্যটক",emoji:"📸",cat:"Travel"},
+{word:"Ticket",bn:"টিকিট",emoji:"🎫",cat:"Travel"},
+{word:"Booking",bn:"বুকিং / সংরক্ষণ",emoji:"📅",cat:"Travel"},
+{word:"Destination",bn:"গন্তব্য",emoji:"📍",cat:"Travel"},
+{word:"Luggage",bn:"ভ্রমণের মালপত্র",emoji:"🧳",cat:"Travel"},
+{word:"Suitcase",bn:"স্যুটকেস",emoji:"🧳",cat:"Travel"},
+{word:"Passport",bn:"পাসপোর্ট",emoji:"📘",cat:"Travel"},
+{word:"Map",bn:"মানচিত্র",emoji:"🗺️",cat:"Travel"},
+{word:"Guide",bn:"পথপ্রদর্শক",emoji:"🧭",cat:"Travel"},
+{word:"Hotel",bn:"হোটেল",emoji:"🏨",cat:"Travel"},
+{word:"Reservation",bn:"আগাম সংরক্ষণ",emoji:"📋",cat:"Travel"},
+{word:"Fare",bn:"ভাড়া",emoji:"💵",cat:"Travel"},
+{word:"Route",bn:"যাতায়াতের পথ",emoji:"🛣️",cat:"Travel"},
+{word:"Departure",bn:"প্রস্থান",emoji:"🛫",cat:"Travel"},
+{word:"Arrival",bn:"আগমন",emoji:"🛬",cat:"Travel"},
+
+{word:"Airport",bn:"বিমানবন্দর",emoji:"🛫",cat:"Stations"},
+{word:"Airline",bn:"বিমান সংস্থা",emoji:"✈️",cat:"Stations"},
+{word:"Flight",bn:"বিমানযাত্রা",emoji:"🛩️",cat:"Stations"},
+{word:"Pilot",bn:"বৈমানিক",emoji:"👨‍✈️",cat:"Stations"},
+{word:"Boarding pass",bn:"বিমানে ওঠার পাস",emoji:"🎫",cat:"Stations"},
+{word:"Runway",bn:"বিমান ওঠানামার পথ",emoji:"🛬",cat:"Stations"},
+{word:"Railway station",bn:"রেলস্টেশন",emoji:"🚉",cat:"Stations"},
+{word:"Platform",bn:"প্ল্যাটফর্ম",emoji:"🚉",cat:"Stations"},
+{word:"Railway track",bn:"রেললাইন",emoji:"🚆",cat:"Stations"},
+{word:"Train schedule",bn:"ট্রেনের সময়সূচি",emoji:"🗓️",cat:"Stations"},
+{word:"Bus terminal",bn:"বাস টার্মিনাল",emoji:"🚌",cat:"Stations"},
+{word:"Conductor",bn:"পরিবহন সহকারী",emoji:"🧑‍✈️",cat:"Stations"},
+{word:"Driver",bn:"চালক",emoji:"🚗",cat:"Stations"},
+{word:"Security check",bn:"নিরাপত্তা পরীক্ষা",emoji:"🔍",cat:"Stations"},
+{word:"Check-in",bn:"যাত্রা নিবন্ধন",emoji:"🧾",cat:"Stations"},
+
+{word:"Left",bn:"বাম",emoji:"⬅️",cat:"Directions"},
+{word:"Right",bn:"ডান",emoji:"➡️",cat:"Directions"},
+{word:"Straight",bn:"সোজা",emoji:"⬆️",cat:"Directions"},
+{word:"Near",bn:"কাছে",emoji:"📍",cat:"Directions"},
+{word:"Far",bn:"দূরে",emoji:"🗺️",cat:"Directions"},
+{word:"Opposite",bn:"বিপরীতে",emoji:"↔️",cat:"Directions"},
+{word:"Behind",bn:"পেছনে",emoji:"🔙",cat:"Directions"},
+{word:"In front of",bn:"সামনে",emoji:"🔜",cat:"Directions"},
+{word:"Next to",bn:"পাশে",emoji:"↔️",cat:"Directions"},
+{word:"Between",bn:"মাঝখানে",emoji:"↔️",cat:"Directions"},
+{word:"Corner",bn:"কোণা / মোড়",emoji:"📐",cat:"Directions"},
+{word:"Across",bn:"ওপারে",emoji:"↔️",cat:"Directions"}
+];
+
+const STORAGE_KEY="englishAcademyLesson14Learned";
+const THEME_KEY="englishAcademyTheme";
+
+let activeCategory="All";
+let learned=new Set();
+
+try{
+ const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+ if(Array.isArray(saved))learned=new Set(saved);
+}catch(error){learned=new Set();}
+
+/* THEME */
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem(
+  THEME_KEY,
+  document.body.classList.contains("dark")?"dark":"light"
+ );
+}
+if(localStorage.getItem(THEME_KEY)==="dark"){
+ document.body.classList.add("dark");
+}
+
+/* SPEECH */
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("Your browser does not support text-to-speech.");
+  return;
+ }
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="en-US";
+ utterance.rate=.85;
+ speechSynthesis.speak(utterance);
+}
+
+/* VOCABULARY */
+
+function createTabs(){
+ const categories=["All",...new Set(vocabulary.map(x=>x.cat))];
+ const container=document.getElementById("categoryTabs");
+ container.innerHTML="";
+
+ categories.forEach(cat=>{
+  const button=document.createElement("button");
+  button.className="tab"+(cat===activeCategory?" active":"");
+  button.textContent=cat;
+  button.addEventListener("click",()=>{
+   activeCategory=cat;
+   createTabs();
+   renderVocabulary();
+  });
+  container.appendChild(button);
+ });
+}
+
+function renderVocabulary(){
+ const search=document.getElementById("searchInput").value.trim().toLowerCase();
+ const sort=document.getElementById("sortSelect").value;
+
+ let items=vocabulary.filter(item=>{
+  const categoryMatch=activeCategory==="All"||item.cat===activeCategory;
+  const searchMatch=
+   item.word.toLowerCase().includes(search)||
+   item.bn.toLowerCase().includes(search);
+  return categoryMatch&&searchMatch;
+ });
+
+ items.sort((a,b)=>sort==="az"
+  ?a.word.localeCompare(b.word)
+  :b.word.localeCompare(a.word)
+ );
+
+ const grid=document.getElementById("vocabGrid");
+ grid.innerHTML="";
+
+ if(!items.length){
+  grid.innerHTML='<div class="empty">No vocabulary found.</div>';
+  return;
+ }
+
+ items.forEach(item=>{
+  const done=learned.has(item.word);
+  const card=document.createElement("div");
+  card.className="word-card";
+
+  const top=document.createElement("div");
+  top.className="word-top";
+
+  const emoji=document.createElement("span");
+  emoji.className="emoji";
+  emoji.textContent=item.emoji;
+
+  const info=document.createElement("div");
+  const heading=document.createElement("h3");
+  heading.textContent=item.word;
+  const meaning=document.createElement("p");
+  meaning.textContent=item.bn;
+
+  info.append(heading,meaning);
+  top.append(emoji,info);
+
+  const category=document.createElement("p");
+  category.className="muted";
+  category.textContent=item.cat;
+
+  const actions=document.createElement("div");
+  actions.className="word-actions";
+
+  const listen=document.createElement("button");
+  listen.className="btn btn-soft";
+  listen.textContent="🔊 Listen";
+  listen.addEventListener("click",()=>speak(item.word));
+
+  const mark=document.createElement("button");
+  mark.className="btn "+(done?"learned":"btn-primary");
+  mark.textContent=done?"✓ Learned":"Mark Learned";
+  mark.addEventListener("click",()=>toggleLearned(item.word));
+
+  actions.append(listen,mark);
+  card.append(top,category,actions);
+  grid.appendChild(card);
+ });
+}
+
+function toggleLearned(word){
+ if(learned.has(word))learned.delete(word);
+ else learned.add(word);
+
+ localStorage.setItem(STORAGE_KEY,JSON.stringify([...learned]));
+ renderVocabulary();
+ updateProgress();
+}
+
+function updateProgress(){
+ const total=vocabulary.length;
+ const count=learned.size;
+ const percent=total?Math.round(count/total*100):0;
+
+ document.getElementById("totalWords").textContent=total;
+ document.getElementById("learnedWords").textContent=count;
+ document.getElementById("progressPercent").textContent=percent+"%";
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("progressText").textContent=
+  `${count} of ${total} words learned`;
+}
+
+function resetProgress(){
+ if(!confirm("Reset Lesson 14 progress?"))return;
+ learned.clear();
+ localStorage.removeItem(STORAGE_KEY);
+ renderVocabulary();
+ updateProgress();
+}
+
+/* SENTENCES */
+
+const sentences=[
+ ["How can I get to the railway station?","আমি কীভাবে রেলস্টেশনে যেতে পারি?"],
+ ["Where is the nearest bus stop?","সবচেয়ে কাছের বাসস্টপ কোথায়?"],
+ ["I want to buy a ticket.","আমি একটি টিকিট কিনতে চাই।"],
+ ["How much is the fare?","ভাড়া কত?"],
+ ["What time does the train leave?","ট্রেন কখন ছাড়ে?"],
+ ["What time does the flight arrive?","ফ্লাইট কখন পৌঁছায়?"],
+ ["Please show me the way.","দয়া করে আমাকে পথটি দেখান।"],
+ ["Go straight ahead.","সোজা সামনে যান।"],
+ ["Turn left at the next street.","পরের রাস্তায় বামে মোড় নিন।"],
+ ["Is this seat available?","এই আসনটি কি খালি?"],
+ ["I have lost my luggage.","আমার মালপত্র হারিয়ে গেছে।"],
+ ["My destination is Dhaka.","আমার গন্তব্য ঢাকা।"],
+ ["Where can I find a taxi?","আমি কোথায় ট্যাক্সি পাব?"],
+ ["The traffic is very heavy today.","আজ যানজট অনেক বেশি।"],
+ ["I need a map of this area.","আমার এই এলাকার একটি মানচিত্র দরকার।"]
+];
+
+document.getElementById("sentences").innerHTML=sentences.map((x,i)=>`
+ <div class="example">
+ <strong>${i+1}. ${x[0]}</strong><br>${x[1]}<br>
+ <button class="btn btn-soft" onclick="speak(${JSON.stringify(x[0])})">🔊 Listen</button>
+ </div>
+`).join("");
+
+/* CONVERSATION */
+
+const conversation=[
+ ["Traveller","Excuse me, where is the railway station?","মাফ করবেন, রেলস্টেশন কোথায়?"],
+ ["Local Person","Go straight and turn right.","সোজা যান এবং ডানে মোড় নিন।"],
+ ["Traveller","Is it far from here?","এখান থেকে কি অনেক দূর?"],
+ ["Local Person","No, it is about five minutes away.","না, প্রায় পাঁচ মিনিটের পথ।"],
+ ["Traveller","Thank you for your help.","আপনার সাহায্যের জন্য ধন্যবাদ।"],
+ ["Local Person","You're welcome.","আপনাকে স্বাগতম।"]
+];
+
+document.getElementById("conversation").innerHTML=conversation.map(x=>`
+ <div class="chat">
+ <strong>${x[0]}:</strong> ${x[1]}<br>
+ <span class="muted">${x[2]}</span>
+ </div>
+`).join("");
+
+function speakConversation(){
+ speak(conversation.map(x=>x[0]+": "+x[1]).join(". "));
+}
+
+/* WRITING */
+
+function saveWriting(){
+ localStorage.setItem(
+  "lesson14Writing",
+  document.getElementById("writingArea").value
+ );
+ document.getElementById("writingStatus").textContent=
+  "✓ Writing saved on this browser.";
+}
+
+function loadWriting(){
+ document.getElementById("writingArea").value=
+  localStorage.getItem("lesson14Writing")||"";
+ document.getElementById("writingStatus").textContent="Writing loaded.";
+}
+
+function speakWriting(){
+ const value=document.getElementById("writingArea").value.trim();
+ if(!value){
+  alert("Please write something first.");
+  return;
+ }
+ speak(value);
+}
+
+/* QUIZ */
+
+let questionBank=[];
+let currentRound=[];
+let questionIndex=0;
+let score=0;
+let roundNumber=1;
+let answered=false;
+
+function shuffle(array){
+ const result=[...array];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
+
+function makeOptions(correct,all){
+ const wrong=shuffle([...new Set(all.filter(x=>x!==correct))]).slice(0,3);
+ return shuffle([correct,...wrong]);
+}
+
+function buildQuestionBank(){
+ const bank=[];
+ const words=vocabulary.map(x=>x.word);
+ const meanings=vocabulary.map(x=>x.bn);
+
+ vocabulary.forEach(item=>{
+  bank.push({
+   question:`What is the Bangla meaning of "${item.word}"?`,
+   correct:item.bn,
+   options:makeOptions(item.bn,meanings)
+  });
+
+  bank.push({
+   question:`Which English word means "${item.bn}"?`,
+   correct:item.word,
+   options:makeOptions(item.word,words)
+  });
+ });
+
+ const extra=[
+ ["Which vehicle flies in the sky?","Airplane",["Airplane","Bus","Train","Bicycle"]],
+ ["Which vehicle travels on railway tracks?","Train",["Boat","Train","Car","Truck"]],
+ ["What does 'Passenger' mean?","যাত্রী",["চালক","যাত্রী","শিক্ষক","পর্যটক"]],
+ ["Where do airplanes take off and land?","Airport",["Library","Airport","School","Market"]],
+ ["What does 'Destination' mean?","গন্তব্য",["গন্তব্য","যাত্রা","টিকিট","ভাড়া"]],
+ ["Which word means 'মহাসড়ক'?","Highway",["Footpath","Highway","Bridge","Tunnel"]],
+ ["What does 'Traffic jam' mean?","যানজট",["যানজট","যাত্রা","সেতু","গতি"]],
+ ["Which item helps protect a motorcycle rider's head?","Helmet",["Helmet","Ticket","Map","Suitcase"]],
+ ["What does 'Departure' mean?","প্রস্থান",["আগমন","প্রস্থান","গন্তব্য","ভ্রমণ"]],
+ ["What does 'Arrival' mean?","আগমন",["আগমন","প্রস্থান","বুকিং","যাত্রা"]],
+ ["Which place has railway platforms?","Railway station",["Airport","Railway station","Hotel","Hospital"]],
+ ["What does 'Fare' mean?","ভাড়া",["ভাড়া","টিকিট","গন্তব্য","মানচিত্র"]],
+ ["What does 'Turn left' mean?","বামে মোড় নাও",["ডানে মোড় নাও","বামে মোড় নাও","সোজা যাও","পেছনে যাও"]],
+ ["What does 'Go straight' mean?","সোজা যাও",["সোজা যাও","বামে যাও","ডানে যাও","থেমে যাও"]],
+ ["What does 'Behind' mean?","পেছনে",["সামনে","পাশে","পেছনে","কাছে"]],
+ ["What does 'Opposite' mean?","বিপরীতে",["বিপরীতে","সামনে","পেছনে","দূরে"]],
+ ["Where can you keep travel clothes?","Suitcase",["Suitcase","Helmet","Map","Ticket"]],
+ ["Who flies an airplane?","Pilot",["Driver","Pilot","Passenger","Tourist"]],
+ ["What does 'Booking' mean?","বুকিং / সংরক্ষণ",["বুকিং / সংরক্ষণ","যাত্রা","গতি","আগমন"]],
+ ["Which vehicle travels on water?","Boat",["Boat","Train","Bus","Bicycle"]],
+ ["How can I get ___ the station?","to",["to","under","between","behind"]],
+ ["Go straight and turn ___.","right",["right","book","ticket","far"]],
+ ["I want to buy a ___.","ticket",["ticket","bridge","traffic","pilot"]],
+ ["The train leaves from the ___.","platform",["platform","helmet","suitcase","highway"]],
+ ["Where is the nearest bus ___?","stop",["stop","pilot","flight","map"]],
+ ["What does 'Luggage' mean?","ভ্রমণের মালপত্র",["ভ্রমণের মালপত্র","যাত্রী","ভাড়া","সড়ক"]],
+ ["Which word means 'পথচারী'?","Pedestrian",["Passenger","Pedestrian","Pilot","Driver"]],
+ ["What does 'Journey' mean?","যাত্রা",["যাত্রা","বিমান","রাস্তা","সেতু"]],
+ ["Which one is a water transport vehicle?","Ship",["Ship","Taxi","Truck","Motorcycle"]],
+ ["What does 'Near' mean?","কাছে",["কাছে","দূরে","বিপরীতে","পেছনে"]]
+ ];
+
+ extra.forEach(x=>{
+  bank.push({
+   question:x[0],
+   correct:x[1],
+   options:makeOptions(x[1],x[2])
+  });
+ });
+
+ return shuffle(bank);
+}
+
+function startQuiz(){
+ questionBank=buildQuestionBank();
+ roundNumber=1;
+ startNextRound();
+}
+
+function startNextRound(){
+ if(questionBank.length<10){
+  questionBank=buildQuestionBank();
+ }
+ currentRound=questionBank.splice(0,10);
+ questionIndex=0;
+ score=0;
+ answered=false;
+
+ document.getElementById("quizArea").style.display="block";
+ document.getElementById("quizResult").style.display="none";
+ showQuestion();
+}
+
+function showQuestion(){
+ const q=currentRound[questionIndex];
+ answered=false;
+
+ document.getElementById("quizRound").textContent="Round "+roundNumber;
+ document.getElementById("quizCount").textContent=
+  `Question ${questionIndex+1} of 10`;
+ document.getElementById("quizScore").textContent="Score: "+score;
+ document.getElementById("quizProgress").style.width=
+  (questionIndex/10*100)+"%";
+ document.getElementById("questionText").textContent=q.question;
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("nextQuestionBtn").disabled=true;
+ document.getElementById("nextQuestionBtn").textContent=
+  questionIndex===9?"Finish Round →":"Next →";
+
+ const options=document.getElementById("quizOptions");
+ options.innerHTML="";
+
+ q.options.forEach(option=>{
+  const button=document.createElement("button");
+  button.className="quiz-option";
+  button.textContent=option;
+  button.addEventListener("click",()=>checkAnswer(button,option));
+  options.appendChild(button);
+ });
+}
+
+function checkAnswer(button,selected){
+ if(answered)return;
+ answered=true;
+
+ const q=currentRound[questionIndex];
+
+ document.querySelectorAll(".quiz-option").forEach(btn=>{
+  btn.disabled=true;
+  if(btn.textContent===q.correct){
+   btn.classList.add("correct");
+  }
+ });
+
+ if(selected===q.correct){
+  score++;
+  document.getElementById("quizFeedback").textContent=
+   "✓ Correct answer! Well done.";
+  document.getElementById("quizFeedback").style.color="var(--green)";
+ }else{
+  button.classList.add("wrong");
+  document.getElementById("quizFeedback").textContent=
+   "✗ Incorrect. Correct answer: "+q.correct;
+  document.getElementById("quizFeedback").style.color="var(--red)";
+ }
+
+ document.getElementById("quizScore").textContent="Score: "+score;
+ document.getElementById("nextQuestionBtn").disabled=false;
+}
+
+function nextQuestion(){
+ if(!answered)return;
+
+ if(questionIndex<9){
+  questionIndex++;
+  showQuestion();
+ }else{
+  finishRound();
+ }
+}
+
+function finishRound(){
+ document.getElementById("quizArea").style.display="none";
+ document.getElementById("quizResult").style.display="block";
+ document.getElementById("quizProgress").style.width="100%";
+
+ let message="";
+ if(score===10)message="Perfect! Excellent work!";
+ else if(score>=7)message="Very good! Keep practising.";
+ else if(score>=5)message="Good effort! Revise and try again.";
+ else message="Keep learning. You can improve!";
+
+ document.getElementById("resultText").textContent=
+  `Your score: ${score}/10. ${message}`;
+
+ roundNumber++;
+}
+
+function speakQuestion(){
+ const q=currentRound[questionIndex];
+ if(q)speak(q.question);
+}
+
+/* INITIALIZE */
+
+createTabs();
+renderVocabulary();
+updateProgress();
+startQuiz();
+
+</script>
+</body>
+</html>
