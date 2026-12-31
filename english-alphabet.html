@@ -1,0 +1,1229 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004d40">
+<title>English Alphabet A-Z | English Academy</title>
+
+<style>
+:root {
+    --bg:#f2f7f5;
+    --card:#ffffff;
+    --text:#17352e;
+    --muted:#71817b;
+    --primary:#00695c;
+    --primary-dark:#004d40;
+    --accent:#26a69a;
+    --border:#dce8e3;
+    --success:#16834d;
+    --shadow:0 5px 18px rgba(0,0,0,.06);
+}
+
+body.dark {
+    --bg:#101c19;
+    --card:#1b2b26;
+    --text:#e8f4ef;
+    --muted:#a5b9b0;
+    --primary:#26a69a;
+    --primary-dark:#004d40;
+    --border:#354a41;
+    --shadow:0 5px 18px rgba(0,0,0,.2);
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    font-family:Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    transition:.2s;
+}
+
+button,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+.container {
+    width:min(1100px,93%);
+    margin:auto;
+}
+
+header {
+    background:var(--primary-dark);
+    color:white;
+    padding:13px 0;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.nav {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.logo {
+    font-size:19px;
+    font-weight:bold;
+}
+
+.nav-actions {
+    display:flex;
+    gap:8px;
+}
+
+.nav button {
+    border:1px solid #ffffff66;
+    background:transparent;
+    color:white;
+    padding:7px 11px;
+    border-radius:7px;
+}
+
+.hero {
+    background:linear-gradient(130deg,#004d40,#008b7c);
+    color:white;
+    padding:38px 0;
+    text-align:center;
+}
+
+.hero h1 {
+    font-size:clamp(27px,5vw,42px);
+    margin-bottom:8px;
+}
+
+.hero p {
+    color:#d9f2eb;
+    font-size:14px;
+}
+
+.hero-letters {
+    font-size:clamp(35px,8vw,65px);
+    font-weight:900;
+    letter-spacing:5px;
+    margin-top:15px;
+}
+
+section {
+    padding:30px 0;
+}
+
+.heading {
+    text-align:center;
+    margin-bottom:22px;
+}
+
+.heading h2 {
+    font-size:24px;
+}
+
+.heading p {
+    color:var(--muted);
+    font-size:13px;
+    margin-top:5px;
+}
+
+.progress-box {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:16px;
+    box-shadow:var(--shadow);
+}
+
+.progress-top {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.progress-track {
+    height:10px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-fill {
+    height:100%;
+    width:0;
+    background:var(--accent);
+    border-radius:20px;
+    transition:.3s;
+}
+
+.progress-note {
+    color:var(--muted);
+    font-size:12px;
+    margin-top:8px;
+}
+
+.alphabet-grid {
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:10px;
+}
+
+.letter-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    min-height:105px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    color:var(--text);
+    transition:.2s;
+    position:relative;
+}
+
+.letter-card:hover {
+    transform:translateY(-3px);
+    border-color:var(--accent);
+}
+
+.letter-card.active {
+    border:2px solid var(--accent);
+    background:#e5f6f1;
+    color:#004d40;
+}
+
+body.dark .letter-card.active {
+    background:#25473d;
+    color:#eafff5;
+}
+
+.letter-card.done::after {
+    content:"✓";
+    position:absolute;
+    right:7px;
+    top:3px;
+    color:var(--success);
+    font-weight:bold;
+}
+
+.big-letter {
+    font-size:32px;
+    font-weight:800;
+    line-height:1.1;
+}
+
+.small-letter {
+    font-size:14px;
+    color:var(--muted);
+}
+
+.detail {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:22px;
+    box-shadow:var(--shadow);
+    display:grid;
+    grid-template-columns:160px 1fr;
+    gap:22px;
+    align-items:center;
+}
+
+.letter-display {
+    background:#e0f2ed;
+    color:#00695c;
+    min-height:160px;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+body.dark .letter-display {
+    background:#25473d;
+    color:#c4f5e3;
+}
+
+.letter-display strong {
+    font-size:75px;
+    line-height:1;
+}
+
+.letter-display span {
+    font-size:20px;
+    margin-top:5px;
+}
+
+.detail-content h3 {
+    font-size:23px;
+    margin-bottom:5px;
+}
+
+.detail-content p {
+    color:var(--muted);
+    font-size:14px;
+    margin:5px 0;
+}
+
+.example-word {
+    font-size:22px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.example-meaning {
+    color:var(--primary)!important;
+    font-weight:bold;
+}
+
+.sound-row {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:14px;
+}
+
+.btn {
+    padding:10px 15px;
+    border:0;
+    border-radius:8px;
+    font-weight:bold;
+    font-size:13px;
+}
+
+.btn-primary {
+    background:var(--primary);
+    color:white;
+}
+
+.btn-secondary {
+    background:var(--bg);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+
+.navigation {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:15px;
+}
+
+.navigation button {
+    flex:1;
+}
+
+.note {
+    background:var(--card);
+    border-left:4px solid var(--accent);
+    padding:14px;
+    border-radius:8px;
+    font-size:13px;
+    color:var(--muted);
+    margin-top:15px;
+}
+
+.quiz-box {
+    max-width:650px;
+    margin:auto;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px;
+    box-shadow:var(--shadow);
+}
+
+.quiz-top {
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:var(--muted);
+}
+
+.quiz-question {
+    font-size:23px;
+    font-weight:bold;
+    text-align:center;
+    margin:25px 0;
+}
+
+.quiz-options {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.quiz-option {
+    padding:13px;
+    background:var(--bg);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:9px;
+}
+
+.quiz-option:disabled {
+    opacity:.85;
+}
+
+.quiz-feedback {
+    text-align:center;
+    font-weight:bold;
+    margin:15px 0;
+    min-height:24px;
+}
+
+.quiz-controls {
+    text-align:center;
+}
+
+.result {
+    text-align:center;
+    padding:15px 0;
+}
+
+.result h3 {
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.word-list {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.word-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:13px;
+}
+
+.word-card strong {
+    display:block;
+    color:var(--primary);
+}
+
+.word-card span {
+    color:var(--muted);
+    font-size:13px;
+}
+
+footer {
+    background:#003b33;
+    color:white;
+    padding:25px 0;
+    text-align:center;
+    font-size:13px;
+}
+
+footer a {
+    color:#80cbc4;
+    display:inline-block;
+    margin-top:10px;
+}
+
+@media(max-width:750px) {
+    .alphabet-grid {
+        grid-template-columns:repeat(5,1fr);
+    }
+
+    .detail {
+        grid-template-columns:120px 1fr;
+    }
+
+    .letter-display {
+        min-height:130px;
+    }
+
+    .letter-display strong {
+        font-size:60px;
+    }
+}
+
+@media(max-width:480px) {
+    .alphabet-grid {
+        grid-template-columns:repeat(4,1fr);
+        gap:7px;
+    }
+
+    .letter-card {
+        min-height:85px;
+    }
+
+    .big-letter {
+        font-size:27px;
+    }
+
+    .detail {
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .letter-display {
+        min-height:130px;
+    }
+
+    .sound-row {
+        justify-content:center;
+    }
+
+    .navigation {
+        flex-direction:column;
+    }
+
+    .word-list {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .quiz-options {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+        <a class="logo" href="english-academy.html">
+            📚 English Academy
+        </a>
+
+        <div class="nav-actions">
+            <button id="themeBtn" type="button">🌙</button>
+            <button type="button" onclick="location.href='english-academy.html'">
+                Home
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="hero">
+    <div class="container">
+        <h1>English Alphabet A–Z</h1>
+        <p>শূন্য থেকে ইংরেজি শেখার প্রথম ধাপ</p>
+        <div class="hero-letters">A B C D E</div>
+        <p>Learn • Listen • Practice • Remember</p>
+    </div>
+</div>
+
+<section>
+    <div class="container">
+
+        <div class="heading">
+            <h2>Your Learning Progress</h2>
+            <p>একটি একটি করে Letter শিখে সম্পূর্ণ করো।</p>
+        </div>
+
+        <div class="progress-box">
+            <div class="progress-top">
+                <span>Completed Letters</span>
+                <span id="progressText">0 / 26</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="progress-note" id="progressNote">
+                Start learning your first letter!
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="container">
+
+        <div class="heading">
+            <h2>Choose a Letter</h2>
+            <p>যেকোনো অক্ষরে চাপ দিয়ে শিখতে শুরু করো।</p>
+        </div>
+
+        <div class="alphabet-grid" id="alphabetGrid"></div>
+
+    </div>
+</section>
+
+<section>
+    <div class="container">
+
+        <div class="heading">
+            <h2>Learn Your Letter</h2>
+            <p>অক্ষর, উচ্চারণ, উদাহরণ ও বাংলা অর্থ শেখো।</p>
+        </div>
+
+        <div class="detail">
+
+            <div class="letter-display">
+                <strong id="displayCapital">A</strong>
+                <span id="displaySmall">a</span>
+            </div>
+
+            <div class="detail-content">
+
+                <h3 id="letterTitle">Letter A</h3>
+
+                <p>
+                    Capital Letter:
+                    <strong id="capitalName">A</strong>
+                </p>
+
+                <p>
+                    Small Letter:
+                    <strong id="smallName">a</strong>
+                </p>
+
+                <p>
+                    বাংলা উচ্চারণ:
+                    <strong id="banglaSound">এ</strong>
+                </p>
+
+                <div class="example-word" id="exampleWord">
+                    🍎 Apple
+                </div>
+
+                <p class="example-meaning" id="exampleMeaning">
+                    Apple = আপেল
+                </p>
+
+                <p id="exampleSentence">
+                    A is for Apple.
+                </p>
+
+                <div class="sound-row">
+                    <button class="btn btn-primary" id="letterSound">
+                        🔊 Letter Sound
+                    </button>
+
+                    <button class="btn btn-secondary" id="wordSound">
+                        🔊 Word Sound
+                    </button>
+
+                    <button class="btn btn-secondary" id="markDone">
+                        ✓ Mark as Learned
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn">
+                ← Previous
+            </button>
+
+            <button class="btn btn-primary" id="nextBtn">
+                Next Letter →
+            </button>
+        </div>
+
+        <div class="note">
+            <strong>মনে রাখবে:</strong>
+            বাংলা উচ্চারণগুলো কাছাকাছি বোঝানোর জন্য দেওয়া হয়েছে।
+            ইংরেজি অক্ষরের নাম ও শব্দের ভেতরের ধ্বনি সবসময় এক নয়।
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="container">
+
+        <div class="heading">
+            <h2>Alphabet Word Examples</h2>
+            <p>প্রতিটি Letter দিয়ে একটি করে সহজ শব্দ শেখো।</p>
+        </div>
+
+        <div class="word-list" id="wordList"></div>
+
+    </div>
+</section>
+
+<section id="quiz">
+    <div class="container">
+
+        <div class="heading">
+            <h2>Alphabet Practice Quiz</h2>
+            <p>নিজের শেখা যাচাই করো।</p>
+        </div>
+
+        <div class="quiz-box">
+
+            <div id="quizArea">
+
+                <div class="quiz-top">
+                    <span id="questionCount">Question 1 / 10</span>
+                    <span id="scoreText">Score: 0</span>
+                </div>
+
+                <div class="quiz-question" id="question">
+                    Which letter comes after A?
+                </div>
+
+                <div class="quiz-options" id="options"></div>
+
+                <div class="quiz-feedback" id="feedback"></div>
+
+                <div class="quiz-controls">
+                    <button class="btn btn-primary" id="nextQuestion" hidden>
+                        Next Question →
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="result" id="result" hidden>
+                <h3>🎉 Quiz Completed!</h3>
+                <p id="finalScore"></p>
+                <button class="btn btn-primary" id="restartQuiz">
+                    Try Again
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <h2>📚 English Academy</h2>
+        <p>Learn English Step by Step.</p>
+        <a href="english-academy.html">← Back to English Academy</a>
+        <p style="margin-top:12px;">
+            © <span id="year"></span> EasyTools
+        </p>
+    </div>
+</footer>
+
+<script>
+
+/* ALPHABET DATA */
+
+const letters = [
+ {letter:"A",sound:"এ",word:"Apple",meaning:"আপেল",emoji:"🍎",sentence:"A is for Apple."},
+ {letter:"B",sound:"বি",word:"Ball",meaning:"বল",emoji:"⚽",sentence:"B is for Ball."},
+ {letter:"C",sound:"সি",word:"Cat",meaning:"বিড়াল",emoji:"🐱",sentence:"C is for Cat."},
+ {letter:"D",sound:"ডি",word:"Dog",meaning:"কুকুর",emoji:"🐶",sentence:"D is for Dog."},
+ {letter:"E",sound:"ই",word:"Elephant",meaning:"হাতি",emoji:"🐘",sentence:"E is for Elephant."},
+ {letter:"F",sound:"এফ",word:"Fish",meaning:"মাছ",emoji:"🐟",sentence:"F is for Fish."},
+ {letter:"G",sound:"জি",word:"Giraffe",meaning:"জিরাফ",emoji:"🦒",sentence:"G is for Giraffe."},
+ {letter:"H",sound:"এইচ",word:"House",meaning:"বাড়ি",emoji:"🏠",sentence:"H is for House."},
+ {letter:"I",sound:"আই",word:"Ice Cream",meaning:"আইসক্রিম",emoji:"🍦",sentence:"I is for Ice Cream."},
+ {letter:"J",sound:"জে",word:"Juice",meaning:"জুস",emoji:"🧃",sentence:"J is for Juice."},
+ {letter:"K",sound:"কে",word:"Kite",meaning:"ঘুড়ি",emoji:"🪁",sentence:"K is for Kite."},
+ {letter:"L",sound:"এল",word:"Lion",meaning:"সিংহ",emoji:"🦁",sentence:"L is for Lion."},
+ {letter:"M",sound:"এম",word:"Mango",meaning:"আম",emoji:"🥭",sentence:"M is for Mango."},
+ {letter:"N",sound:"এন",word:"Nest",meaning:"পাখির বাসা",emoji:"🪺",sentence:"N is for Nest."},
+ {letter:"O",sound:"ও",word:"Orange",meaning:"কমলা",emoji:"🍊",sentence:"O is for Orange."},
+ {letter:"P",sound:"পি",word:"Pencil",meaning:"পেন্সিল",emoji:"✏️",sentence:"P is for Pencil."},
+ {letter:"Q",sound:"কিউ",word:"Queen",meaning:"রানি",emoji:"👑",sentence:"Q is for Queen."},
+ {letter:"R",sound:"আর",word:"Rabbit",meaning:"খরগোশ",emoji:"🐰",sentence:"R is for Rabbit."},
+ {letter:"S",sound:"এস",word:"Sun",meaning:"সূর্য",emoji:"☀️",sentence:"S is for Sun."},
+ {letter:"T",sound:"টি",word:"Tiger",meaning:"বাঘ",emoji:"🐯",sentence:"T is for Tiger."},
+ {letter:"U",sound:"ইউ",word:"Umbrella",meaning:"ছাতা",emoji:"☂️",sentence:"U is for Umbrella."},
+ {letter:"V",sound:"ভি",word:"Van",meaning:"ভ্যান গাড়ি",emoji:"🚐",sentence:"V is for Van."},
+ {letter:"W",sound:"ডাবলিউ",word:"Watch",meaning:"ঘড়ি",emoji:"⌚",sentence:"W is for Watch."},
+ {letter:"X",sound:"এক্স",word:"Xylophone",meaning:"এক ধরনের বাদ্যযন্ত্র",emoji:"🎼",sentence:"X is for Xylophone."},
+ {letter:"Y",sound:"ওয়াই",word:"Yellow",meaning:"হলুদ",emoji:"💛",sentence:"Y is for Yellow."},
+ {letter:"Z",sound:"জেড",word:"Zebra",meaning:"জেব্রা",emoji:"🦓",sentence:"Z is for Zebra."}
+];
+
+let currentIndex = 0;
+let learned = new Set();
+
+try {
+    const saved = JSON.parse(
+        localStorage.getItem("englishAlphabetLearned") || "[]"
+    );
+
+    if (Array.isArray(saved)) {
+        learned = new Set(
+            saved.filter(x => Number.isInteger(x) && x >= 0 && x < 26)
+        );
+    }
+} catch(e) {}
+
+
+/* ELEMENTS */
+
+const alphabetGrid = document.getElementById("alphabetGrid");
+
+const displayCapital = document.getElementById("displayCapital");
+const displaySmall = document.getElementById("displaySmall");
+const letterTitle = document.getElementById("letterTitle");
+const banglaSound = document.getElementById("banglaSound");
+const exampleWord = document.getElementById("exampleWord");
+const exampleMeaning = document.getElementById("exampleMeaning");
+const exampleSentence = document.getElementById("exampleSentence");
+
+
+/* CREATE ALPHABET GRID */
+
+function createGrid() {
+
+    alphabetGrid.innerHTML = "";
+
+    letters.forEach((item,index) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "letter-card";
+
+        button.innerHTML = `
+            <span class="big-letter">${item.letter}</span>
+            <span class="small-letter">${item.letter.toLowerCase()}</span>
+        `;
+
+        button.addEventListener("click", () => {
+            currentIndex = index;
+            showLetter();
+        });
+
+        alphabetGrid.appendChild(button);
+
+    });
+
+    updateGrid();
+}
+
+
+/* SHOW LETTER */
+
+function showLetter() {
+
+    const item = letters[currentIndex];
+
+    displayCapital.textContent = item.letter;
+    displaySmall.textContent = item.letter.toLowerCase();
+
+    letterTitle.textContent = "Letter " + item.letter;
+
+    document.getElementById("capitalName").textContent = item.letter;
+    document.getElementById("smallName").textContent =
+        item.letter.toLowerCase();
+
+    banglaSound.textContent = item.sound;
+
+    exampleWord.textContent = item.emoji + " " + item.word;
+
+    exampleMeaning.textContent =
+        item.word + " = " + item.meaning;
+
+    exampleSentence.textContent = item.sentence;
+
+    document.querySelectorAll(".letter-card").forEach((card,index) => {
+
+        card.classList.toggle("active",index === currentIndex);
+
+    });
+
+    document.getElementById("prevBtn").disabled =
+        currentIndex === 0;
+
+    document.getElementById("nextBtn").textContent =
+        currentIndex === 25 ? "Go to A ↻" : "Next Letter →";
+
+    document.getElementById("markDone").textContent =
+        learned.has(currentIndex)
+        ? "✓ Learned"
+        : "✓ Mark as Learned";
+
+}
+
+
+/* UPDATE PROGRESS */
+
+function updateProgress() {
+
+    const count = learned.size;
+    const percent = count / 26 * 100;
+
+    document.getElementById("progressText").textContent =
+        count + " / 26";
+
+    document.getElementById("progressFill").style.width =
+        percent + "%";
+
+    document.getElementById("progressNote").textContent =
+        count === 26
+        ? "🎉 Congratulations! All letters completed!"
+        : count + " letters learned. " +
+          (26-count) + " remaining.";
+
+    updateGrid();
+
+}
+
+function updateGrid() {
+
+    document.querySelectorAll(".letter-card").forEach((card,index) => {
+        card.classList.toggle("done",learned.has(index));
+    });
+
+}
+
+
+/* MARK LEARNED */
+
+document.getElementById("markDone").addEventListener("click",() => {
+
+    learned.add(currentIndex);
+
+    try {
+        localStorage.setItem(
+            "englishAlphabetLearned",
+            JSON.stringify([...learned])
+        );
+    } catch(e) {}
+
+    showLetter();
+    updateProgress();
+
+});
+
+
+/* NEXT AND PREVIOUS */
+
+document.getElementById("prevBtn").addEventListener("click",() => {
+
+    if (currentIndex > 0) {
+        currentIndex--;
+        showLetter();
+    }
+
+});
+
+document.getElementById("nextBtn").addEventListener("click",() => {
+
+    currentIndex = (currentIndex + 1) % 26;
+    showLetter();
+
+});
+
+
+/* TEXT TO SPEECH */
+
+let currentVoice = null;
+
+function speak(text) {
+
+    if (!("speechSynthesis" in window)) {
+        alert("Your browser does not support speech playback.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    utterance.lang = currentVoice || "en-US";
+    utterance.rate = 0.8;
+    utterance.pitch = 1;
+
+    window.speechSynthesis.speak(utterance);
+
+}
+
+document.getElementById("letterSound").addEventListener("click",() => {
+
+    speak(letters[currentIndex].letter);
+
+});
+
+document.getElementById("wordSound").addEventListener("click",() => {
+
+    speak(letters[currentIndex].word);
+
+});
+
+
+/* WORD LIST */
+
+const wordList = document.getElementById("wordList");
+
+letters.forEach(item => {
+
+    const card = document.createElement("div");
+
+    card.className = "word-card";
+
+    const strong = document.createElement("strong");
+    strong.textContent = item.letter + " - " + item.word;
+
+    const span = document.createElement("span");
+    span.textContent = item.meaning;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn-secondary";
+    button.style.marginTop = "8px";
+    button.textContent = "🔊 Listen";
+
+    button.addEventListener("click",() => speak(item.word));
+
+    card.append(strong,span,document.createElement("br"),button);
+
+    wordList.appendChild(card);
+
+});
+
+
+/* QUIZ */
+
+const quizQuestions = [
+
+    {
+        q:"Which letter comes after A?",
+        options:["C","B","D","E"],
+        answer:"B"
+    },
+
+    {
+        q:"Which letter comes before D?",
+        options:["A","B","C","E"],
+        answer:"C"
+    },
+
+    {
+        q:"Which word starts with C?",
+        options:["Dog","Cat","Ball","Apple"],
+        answer:"Cat"
+    },
+
+    {
+        q:"Which is the small letter of G?",
+        options:["g","q","j","y"],
+        answer:"g"
+    },
+
+    {
+        q:"Which letter comes after M?",
+        options:["L","N","O","P"],
+        answer:"N"
+    },
+
+    {
+        q:"Which word starts with B?",
+        options:["Fish","Sun","Ball","Tiger"],
+        answer:"Ball"
+    },
+
+    {
+        q:"What is the first letter of Apple?",
+        options:["B","C","A","D"],
+        answer:"A"
+    },
+
+    {
+        q:"Which letter comes before Z?",
+        options:["X","W","Y","V"],
+        answer:"Y"
+    },
+
+    {
+        q:"Which is a vowel?",
+        options:["B","E","G","K"],
+        answer:"E"
+    },
+
+    {
+        q:"Which word starts with M?",
+        options:["Mango","Apple","Dog","Cat"],
+        answer:"Mango"
+    }
+
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+const question = document.getElementById("question");
+const options = document.getElementById("options");
+const feedback = document.getElementById("feedback");
+const nextQuestion = document.getElementById("nextQuestion");
+
+function showQuestion() {
+
+    quizAnswered = false;
+
+    const item = quizQuestions[quizIndex];
+
+    question.textContent = item.q;
+
+    document.getElementById("questionCount").textContent =
+        "Question " + (quizIndex+1) + " / " + quizQuestions.length;
+
+    document.getElementById("scoreText").textContent =
+        "Score: " + quizScore;
+
+    options.innerHTML = "";
+    feedback.textContent = "";
+    nextQuestion.hidden = true;
+
+    item.options.forEach(answer => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "quiz-option";
+        button.textContent = answer;
+
+        button.addEventListener("click",() => {
+
+            if (quizAnswered) return;
+
+            quizAnswered = true;
+
+            const correct = answer === item.answer;
+
+            if (correct) {
+                quizScore++;
+                feedback.textContent = "✓ Correct! Well done!";
+                feedback.style.color = "#16834d";
+            } else {
+                feedback.textContent =
+                    "✗ Correct answer: " + item.answer;
+                feedback.style.color = "#d45a45";
+            }
+
+            [...options.children].forEach(btn => {
+
+                btn.disabled = true;
+
+                if (btn.textContent === item.answer) {
+                    btn.style.borderColor = "#16834d";
+                    btn.style.background = "#dff5e8";
+                    btn.style.color = "#17643a";
+                }
+
+            });
+
+            document.getElementById("scoreText").textContent =
+                "Score: " + quizScore;
+
+            nextQuestion.hidden = false;
+
+            nextQuestion.textContent =
+                quizIndex === quizQuestions.length-1
+                ? "See Result →"
+                : "Next Question →";
+
+        });
+
+        options.appendChild(button);
+
+    });
+
+}
+
+nextQuestion.addEventListener("click",() => {
+
+    if (!quizAnswered) return;
+
+    if (quizIndex < quizQuestions.length-1) {
+
+        quizIndex++;
+        showQuestion();
+
+    } else {
+
+        document.getElementById("quizArea").hidden = true;
+        document.getElementById("result").hidden = false;
+
+        document.getElementById("finalScore").textContent =
+            "Your Score: " + quizScore + " / " + quizQuestions.length;
+
+    }
+
+});
+
+document.getElementById("restartQuiz").addEventListener("click",() => {
+
+    quizIndex = 0;
+    quizScore = 0;
+
+    document.getElementById("quizArea").hidden = false;
+    document.getElementById("result").hidden = true;
+
+    showQuestion();
+
+});
+
+
+/* THEME */
+
+const themeBtn = document.getElementById("themeBtn");
+
+let savedTheme = "light";
+
+try {
+    savedTheme = localStorage.getItem("englishAlphabetTheme") || "light";
+} catch(e) {}
+
+function setTheme(theme) {
+
+    document.body.classList.toggle("dark",theme === "dark");
+
+    themeBtn.textContent =
+        theme === "dark" ? "☀️" : "🌙";
+
+}
+
+setTheme(savedTheme);
+
+themeBtn.addEventListener("click",() => {
+
+    const next = document.body.classList.contains("dark")
+        ? "light"
+        : "dark";
+
+    setTheme(next);
+
+    try {
+        localStorage.setItem("englishAlphabetTheme",next);
+    } catch(e) {}
+
+});
+
+
+/* INITIALIZE */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+createGrid();
+showLetter();
+updateProgress();
+
+</script>
+
+</body>
+</html>
