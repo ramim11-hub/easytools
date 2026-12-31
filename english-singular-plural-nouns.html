@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e54">
+<title>Lesson 22 - Singular & Plural Nouns | English Academy</title>
+
+<style>
+:root{
+ --bg:#f2f7f5;--card:#fff;--text:#19332e;--muted:#647873;
+ --primary:#087f69;--border:#dce9e4;--soft:#e8f5f0;
+ --good:#16834b;--bad:#d43d3d;
+}
+body.dark{
+ --bg:#101b19;--card:#192824;--text:#e8f5ef;--muted:#a6bbb2;
+ --primary:#35c49d;--border:#30443d;--soft:#203a31;
+ --good:#4bd58a;--bad:#ff7777;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#075e54,#079b78);color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;font-size:28px}
+.container{max-width:1050px;margin:auto;padding:20px 15px 45px}
+.topbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+button,.btn{border:0;border-radius:9px;background:var(--primary);color:white;padding:10px 15px;cursor:pointer;font-size:14px;font-weight:600;text-decoration:none;display:inline-block}
+button:disabled{opacity:.6;cursor:not-allowed}
+.secondary{background:#647873}
+.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:20px;margin-bottom:18px;box-shadow:0 5px 20px rgba(0,0,0,.05)}
+h2{font-size:22px;margin:0 0 12px}
+h3{font-size:18px;margin:14px 0 8px}
+.muted{color:var(--muted)}
+.highlight{background:var(--soft);border-left:4px solid var(--primary);padding:13px;border-radius:8px;margin:12px 0}
+.formula{text-align:center;font-size:21px;font-weight:bold;padding:15px;background:var(--soft);color:var(--primary);border-radius:10px;margin:12px 0}
+.example{padding:12px;border:1px solid var(--border);border-radius:9px;margin:9px 0}
+.example strong{color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.mini{background:var(--soft);padding:14px;border-radius:10px}
+.mini h3{color:var(--primary);margin-top:0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:var(--soft)}
+.progress-track{height:10px;background:var(--border);border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--primary);transition:.3s}
+.progress-info{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:15px;margin:7px 0}
+.option{display:block;width:100%;text-align:left;margin:8px 0;background:var(--soft);color:var(--text);border:1px solid var(--border)}
+.option.correct{background:#d9f5e4;color:#126b3c;border-color:var(--good)}
+.option.wrong{background:#ffe3e3;color:#a52b2b;border-color:var(--bad)}
+body.dark .option.correct{background:#194a32;color:#a5f3c4}
+body.dark .option.wrong{background:#542b2b;color:#ffb4b4}
+.answer-box{padding:12px;border-radius:8px;background:var(--soft);margin-top:12px}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:600px){header h1{font-size:23px}.card{padding:15px}h2{font-size:19px}table{font-size:13px}th,td{padding:7px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📘 English Academy</h1>
+<p>Lesson 22: Singular & Plural Nouns</p>
+<p>একবচন ও বহুবচন Noun</p>
+</header>
+
+<div class="container">
+
+<div class="topbar">
+<a class="btn" href="english-academy.html">← Back to Academy</a>
+<button class="secondary" onclick="toggleTheme()">🌙 Theme</button>
+</div>
+
+<div class="card">
+<h2>📊 Learning Progress</h2>
+<div class="progress-info">
+<span>Topics completed</span>
+<span id="progressText">0 / 9</span>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+<p class="muted" id="progressMessage">Start learning to track your progress.</p>
+</div>
+
+<section class="card">
+<h2>1. What is a Singular Noun?</h2>
+<p><strong>English:</strong> A singular noun names one person, animal, place or thing.</p>
+<p><strong>বাংলা:</strong> যে Noun দিয়ে একজন ব্যক্তি, একটি প্রাণী, একটি স্থান বা একটি বস্তু বোঝায়, তাকে Singular Noun বলে।</p>
+
+<div class="formula">Singular = One (একটি / একজন)</div>
+
+<div class="grid">
+<div class="mini"><h3>Book</h3>একটি বই</div>
+<div class="mini"><h3>Boy</h3>একটি ছেলে</div>
+<div class="mini"><h3>Cat</h3>একটি বিড়াল</div>
+<div class="mini"><h3>Apple</h3>একটি আপেল</div>
+<div class="mini"><h3>Teacher</h3>একজন শিক্ষক</div>
+<div class="mini"><h3>House</h3>একটি বাড়ি</div>
+</div>
+
+<h3>Sentence Examples</h3>
+<div class="example"><strong>I have a book.</strong><br>আমার একটি বই আছে।</div>
+<div class="example"><strong>She has a cat.</strong><br>তার একটি বিড়াল আছে।</div>
+<div class="example"><strong>He is a student.</strong><br>সে একজন শিক্ষার্থী।</div>
+
+<button onclick="markTopic(1)">✓ Mark as Learned</button>
+</section>
+
+<section class="card">
+<h2>2. What is a Plural Noun?</h2>
+<p><strong>English:</strong> A plural noun names more than one person, animal, place or thing.</p>
+<p><strong>বাংলা:</strong> যে Noun দিয়ে একের বেশি ব্যক্তি, প্রাণী, স্থান বা বস্তু বোঝায়, তাকে Plural Noun বলে।</p>
+
+<div class="formula">Plural = More than One (একাধিক)</div>
+
+<div class="grid">
+<div class="mini"><h3>Books</h3>অনেকগুলো বই</div>
+<div class="mini"><h3>Boys</h3>অনেকগুলো ছেলে</div>
+<div class="mini"><h3>Cats</h3>অনেকগুলো বিড়াল</div>
+<div class="mini"><h3>Apples</h3>অনেকগুলো আপেল</div>
+<div class="mini"><h3>Teachers</h3>অনেকজন শিক্ষক</div>
+<div class="mini"><h3>Houses</h3>অনেকগুলো বাড়ি</div>
+</div>
+
+<div class="example"><strong>One book → Two books</strong><br>একটি বই → দুটি বই</div>
+<div class="example"><strong>One cat → Three cats</strong><br>একটি বিড়াল → তিনটি বিড়াল</div>
+
+<button onclick="markTopic(2)">✓ Mark as Learned</button>
+</section>
+
+<section class="card">
+<h2>3. Rule One: Add S</h2>
+<p><strong>English:</strong> For most nouns, add S to make the plural form.</p>
+<p><strong>বাংলা:</strong> অধিকাংশ Noun-এর শেষে শুধু S যোগ করলে Plural হয়।</p>
+
+<div class="formula">Singular + S = Plural</div>
+
+<table>
+<tr><th>Singular</th><th>Plural</th><th>বাংলা অর্থ</th></tr>
+<tr><td>Book</td><td>Books</td><td>বই</td></tr>
+<tr><td>Pen</td><td>Pens</td><td>কলম</td></tr>
+<tr><td>Cat</td><td>Cats</td><td>বিড়াল</td></tr>
+<tr><td>Dog</td><td>Dogs</td><td>কুকুর</td></tr>
+<tr><td>Apple</td><td>Apples</td><td>আপেল</td></tr>
+<tr><td>Car</td><td>Cars</td><td>গাড়ি</td></tr>
+<tr><td>Girl</td><td>Girls</td><td>মেয়ে</td></tr>
+<tr><td>Chair</td><td>Chairs</td><td>চেয়ার</td></tr>
+</table>
+
+<button onclick="markTopic(3)">✓ Mark as Learned</button>
+</section>
+
+<section class="card">
+<h2>4. Rule Two: Add ES</h2>
+<p><strong>English:</strong> Nouns ending in s, ss, sh, ch, x and usually z take ES.</p>
+<p><strong>বাংলা:</strong> যেসব Noun-এর শেষে s, ss, sh, ch, x এবং সাধারণত z থাকে, সেগুলোর শেষে ES যোগ হয়।</p>
+
+<div class="formula">Noun + ES = Plural</div>
+
+<table>
+<tr><th>Singular</th><th>Plural</th><th>বাংলা অর্থ</th></tr>
+<tr><td>Bus</td><td>Buses</td><td>বাস</td></tr>
+<tr><td>Box</td><td>Boxes</td><td>বাক্স</td></tr>
+<tr><td>Watch</td><td>Watches</td><td>ঘড়ি</td></tr>
+<tr><td>Brush</td><td>Brushes</td><td>ব্রাশ</td></tr>
+<tr><td>Class</td><td>Classes</td><td>ক্লাস</td></tr>
+<tr><td>Dish</td><td>Dishes</td><td>থালা / খাবারের পদ</td></tr>
+<tr><td>Quiz</td><td>Quizzes</td><td>কুইজ</td></tr>
+</table>
+
+<div class="highlight">
+<strong>Remember:</strong> Quiz becomes quizzes with double Z.<br>
+মনে রাখবে: Quiz-এর Plural হলো Quizzes, এখানে Z দুবার হয়।
+</div>
+
+<button onclick="markTopic(4)">✓ Mark as Learned</button>
+</section>
+
+<section class="card">
+<h2>5. Rule Three: Change Y to IES</h2>
+<p><strong>English:</strong> When a noun ends in a consonant + Y, change Y to I and add ES.</p>
+<p><strong>বাংলা:</strong> Noun-এর শেষে Consonant + Y থাকলে Y বাদ দিয়ে IES যোগ করতে হয়।</p>
+
+<div class="formula">Consonant + Y → IES</div>
+
+<table>
+<tr><th>Singular</th><th>Plural</th><th>বাংলা অর্থ</th></tr>
+<tr><td>Baby</td><td>Babies</td><td>শিশু</td></tr>
+<tr><td>City</td><td>Cities</td><td>শহর</td></tr>
+<tr><td>Story</td><td>Stories</td><td>গল্প</td></tr>
+<tr><td>Lady</td><td>Ladies</td><td>মহিলা</td></tr>
+<tr><td>Country</td><td>Countries</td><td>দেশ</td></tr>
+<tr><td>Family</td><td>Families</td><td>পরিবার</td></tr>
+</table>
+
+<h3>But remember this exception!</h3>
+<p>যদি Y-এর আগে Vowel থাকে, তাহলে শুধু S যোগ হবে।</p>
+
+<table>
+<tr><th>Singular</th><th>Plural</th></tr>
+<tr><td>Boy</td><td>Boys</td></tr>
+<tr><td>Toy</td><td>Toys</td></tr>
+<tr><td>Key</td><td>Keys</td></tr>
+<tr><td>Day</td><td>Days</td></tr>
+<tr><td>Monkey</td><td>Monkeys</td></tr>
+</table>
+
+<button onclick="markTopic(5)">✓ Mark as Learned</button>
+</section>
+
+<section class="card">
+<h2>6. Rule Four: F / FE to VES</h2>
+<p><strong>English:</strong> Some nouns ending in F or FE change to VES in the plural.</p>
+<p><strong>বাংলা:</strong> কিছু Noun-এর শেষে F বা FE থাকলে F/FE পরিবর্তন করে VES হয়। তবে সব শব্দের ক্ষেত্রে এই নিয়ম প্রযোজ্য নয়।</p>
+
+<table>
+<tr><th>Singular</th><th>Plural</th><th>বাংলা অর্থ</th></tr>
+<tr><td>Leaf</td><td>Leaves</td><td>পাতা</td></tr>
+<tr><td>Wife</td><td>Wives</td><td>স্ত্রী</td></tr>
+<tr><td>Knife</td><td>Knives</td><td>ছুরি</td></tr>
+<tr><td>Wolf</td><td>Wolves</td><td>নেকড়ে</td></tr>
+<tr><td>Life</td><td>Lives</td><td>জীবন</td></tr>
+<tr><td>Half</td><td>Halves</td><td>অর্ধেক</td></tr>
+</table>
+
+<h3>Exceptions: Just add S</h3>
+<table>
+<tr><th>Singular</th><th>Plural</th></tr>
+<tr><td>Roof</td><td>Roofs</td></tr>
+<tr><td>Chief</td><td>Chiefs</td></tr>
+<tr><td>Belief</td><td>Beliefs</td></tr>
+<tr><td>Safe</td><td>Safes</td></tr>
+</table>
+
+<button onclick="markTopic(6)">✓ Mark as Learned</button>
+</section>
+
+<section class="card">
+<h2>7. Irregular Plurals</h2>
+<p><strong>English:</strong> Some nouns do not follow the regular plural rules. Their forms change completely.</p>
+<p><strong>বাংলা:</strong> কিছু Noun-এর Plural তৈরি করতে S বা ES যোগ করা যায় না। শব্দের রূপ পরিবর্তন হয়ে যায়। এগুলোকে Irregular Plurals বলে।</p>
+
+<table>
+<tr><th>Singular</th><th>Plural</th><th>বাংলা অর্থ</th></tr>
+<tr><td>Man</td><td>Men</td><td>পুরুষ</td></tr>
+<tr><td>Woman</td><td>Women</td><td>নারী</td></tr>
+<tr><td>Child</td><td>Children</td><td>শিশু</td></tr>
+<tr><td>Person</td><td>People</td><td>ব্যক্তি / মানুষ</td></tr>
+<tr><td>Foot</td><td>Feet</td><td>পা</td></tr>
+<tr><td>Tooth</td><td>Teeth</td><td>দাঁত</td></tr>
+<tr><td>Mouse</td><td>Mice</td><td>ইঁদুর</td></tr>
+<tr><td>Goose</td><td>Geese</td><td>রাজহাঁস</td></tr>
+</table>
+
+<div class="highlight">
+<strong>Important:</strong> Memorize these forms because they do not follow the usual S or ES rules.<br>
+গুরুত্বপূর্ণ: এই শব্দগুলোর Plural আলাদাভাবে মনে রাখতে হবে।
+</div>
+
+<button onclick="markTopic(7)">✓ Mark as Learned</button>
+</section>
+
+<section class="card">
+<h2>8. Same Singular and Plural Forms</h2>
+<p><strong>English:</strong> Some nouns have the same form in both singular and plural.</p>
+<p><strong>বাংলা:</strong> কিছু Noun-এর Singular ও Plural একই থাকে।</p>
+
+<table>
+<tr><th>Singular</th><th>Plural</th><th>বাংলা অর্থ</th></tr>
+<tr><td>Sheep</td><td>Sheep</td><td>ভেড়া</td></tr>
+<tr><td>Deer</td><td>Deer</td><td>হরিণ</td></tr>
+<tr><td>Fish</td><td>Fish</td><td>মাছ</td></tr>
+<tr><td>Species</td><td>Species</td><td>প্রজাতি</td></tr>
+<tr><td>Aircraft</td><td>Aircraft</td><td>বিমান</td></tr>
+</table>
+
+<div class="example">
+<strong>One sheep is in the field.</strong><br>
+একটি ভেড়া মাঠে আছে।
+</div>
+<div class="example">
+<strong>Five sheep are in the field.</strong><br>
+পাঁচটি ভেড়া মাঠে আছে।
+</div>
+
+<div class="highlight">
+Fish সাধারণত একাধিক মাছ বোঝাতেও Fish হয়। বিভিন্ন প্রজাতি বোঝানোর বিশেষ প্রসঙ্গে Fishes-ও ব্যবহার হতে পারে।
+</div>
+
+<button onclick="markTopic(8)">✓ Mark as Learned</button>
+</section>
+
+<section class="card">
+<h2>9. Singular & Plural in Sentences</h2>
+<p>Singular এবং Plural-এর সঙ্গে Verb-এর ব্যবহারও বুঝতে হবে।</p>
+<p>We must also learn how verbs change with singular and plural subjects.</p>
+
+<table>
+<tr><th>Singular</th><th>Plural</th></tr>
+<tr><td>This is a book.</td><td>These are books.</td></tr>
+<tr><td>That is a cat.</td><td>Those are cats.</td></tr>
+<tr><td>The boy plays.</td><td>The boys play.</td></tr>
+<tr><td>The child is happy.</td><td>The children are happy.</td></tr>
+<tr><td>There is a pen.</td><td>There are pens.</td></tr>
+</table>
+
+<h3>Important Rules</h3>
+<div class="example">
+<strong>Singular:</strong> He plays football.<br>
+সে ফুটবল খেলে।
+</div>
+<div class="example">
+<strong>Plural:</strong> They play football.<br>
+তারা ফুটবল খেলে।
+</div>
+
+<div class="highlight">
+<strong>Remember:</strong><br>
+He / She / It + singular verb (present simple)<br>
+They / We / You + base verb (present simple)<br><br>
+মনে রাখবে: Present Simple Tense-এ He/She/It-এর সঙ্গে সাধারণত Verb-এর শেষে S বা ES যোগ হয়। Plural Subject-এর সঙ্গে সাধারণত মূল Verb বসে।
+</div>
+
+<button onclick="markTopic(9)">✓ Mark as Learned</button>
+</section>
+
+<section class="card">
+<h2>✍️ Practice Exercise</h2>
+<p>সঠিক উত্তর নির্বাচন করো। Choose the correct plural form.</p>
+
+<div class="example">1. One book → Two ___</div>
+<select id="p1">
+<option value="">Choose</option><option value="book">Book</option><option value="books">Books</option><option value="bookes">Bookes</option>
+</select>
+
+<div class="example">2. One baby → Three ___</div>
+<select id="p2">
+<option value="">Choose</option><option value="babys">Babys</option><option value="babies">Babies</option><option value="babyes">Babyes</option>
+</select>
+
+<div class="example">3. One child → Four ___</div>
+<select id="p3">
+<option value="">Choose</option><option value="childs">Childs</option><option value="children">Children</option><option value="childes">Childes</option>
+</select>
+
+<div class="example">4. One box → Two ___</div>
+<select id="p4">
+<option value="">Choose</option><option value="boxs">Boxs</option><option value="boxes">Boxes</option><option value="boxies">Boxies</option>
+</select>
+
+<div class="example">5. One sheep → Five ___</div>
+<select id="p5">
+<option value="">Choose</option><option value="sheeps">Sheeps</option><option value="sheep">Sheep</option><option value="sheepes">Sheepes</option>
+</select>
+
+<button onclick="checkPractice()">Check Answers</button>
+<div id="practiceResult" class="answer-box" style="display:none"></div>
+</section>
+
+<section class="card" id="quiz">
+<h2>🧠 Lesson 22 – Quiz</h2>
+<p>প্রতি রাউন্ডে ১০টি প্রশ্ন থাকবে। প্রশ্নগুলো প্রশ্নব্যাংক থেকে এলোমেলোভাবে আসবে।</p>
+
+<div class="progress-info">
+<span id="questionNumber">Question 1 / 10</span>
+<span id="quizScore">Score: 0</span>
+</div>
+<div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
+
+<h3 id="questionText">Question</h3>
+<div id="options"></div>
+<div id="quizFeedback"></div>
+
+<div class="action-row">
+<button id="nextBtn" onclick="nextQuestion()" style="display:none">Next Question →</button>
+<button id="restartBtn" class="secondary" onclick="startQuiz()" style="display:none">New Round ↻</button>
+</div>
+</section>
+
+<div class="card">
+<h2>🎉 Lesson 22 Completed!</h2>
+<p>আজ তুমি Singular ও Plural Noun-এর গুরুত্বপূর্ণ নিয়মগুলো শিখেছো।</p>
+<p>Today you learned the main rules of singular and plural nouns.</p>
+<div class="highlight">
+প্রতিদিন নতুন শব্দের Singular ও Plural লিখে অনুশীলন করো।
+Practice by writing singular and plural forms of new words every day.
+</div>
+<a class="btn" href="english-academy.html">← Back to English Academy</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 English Academy | EasyTools</p>
+<p>Learn English Step by Step</p>
+</footer>
+
+<script>
+/* THEME */
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("ea22_theme",
+ document.body.classList.contains("dark")?"dark":"light");
+}
+if(localStorage.getItem("ea22_theme")==="dark"){
+ document.body.classList.add("dark");
+}
+
+/* PROGRESS */
+const TOTAL_TOPICS=9;
+let learnedTopics=JSON.parse(localStorage.getItem("ea22_topics")||"[]");
+
+function updateProgress(){
+ learnedTopics=[...new Set(learnedTopics)];
+ document.getElementById("progressText").textContent=
+ learnedTopics.length+" / "+TOTAL_TOPICS;
+ document.getElementById("progressBar").style.width=
+ Math.min(100,learnedTopics.length/TOTAL_TOPICS*100)+"%";
+ document.getElementById("progressMessage").textContent=
+ learnedTopics.length===TOTAL_TOPICS
+ ?"Excellent! All topics completed! 🎉"
+ :"আরও "+(TOTAL_TOPICS-learnedTopics.length)+"টি Topic শেখা বাকি।";
+
+ document.querySelectorAll("[data-topic]").forEach(btn=>{
+  if(learnedTopics.includes(Number(btn.dataset.topic))){
+   btn.textContent="✓ Learned";
+   btn.disabled=true;
+  }
+ });
+}
+
+function markTopic(id){
+ if(!learnedTopics.includes(id)){
+  learnedTopics.push(id);
+  localStorage.setItem("ea22_topics",JSON.stringify(learnedTopics));
+ }
+ updateProgress();
+}
+
+document.querySelectorAll("button[onclick^='markTopic']").forEach(btn=>{
+ const match=btn.getAttribute("onclick").match(/markTopic\((\d+)/);
+ if(match)btn.dataset.topic=match[1];
+});
+updateProgress();
+
+/* PRACTICE */
+function checkPractice(){
+ const answers=["books","babies","children","boxes","sheep"];
+ let score=0,output="";
+ answers.forEach((answer,index)=>{
+  const selected=document.getElementById("p"+(index+1)).value;
+  if(selected===answer){
+   score++;
+   output+="<p>Question "+(index+1)+": ✅ Correct</p>";
+  }else{
+   output+="<p>Question "+(index+1)+": ❌ Correct answer: "+answer+"</p>";
+  }
+ });
+ const result=document.getElementById("practiceResult");
+ result.style.display="block";
+ result.innerHTML="<strong>Score: "+score+" / 5</strong>"+output;
+}
+
+/* QUIZ BANK */
+const questionBank=[
+{q:"What is a Singular Noun?",o:["A noun naming one person or thing","A noun naming many things","An action word","A describing word"],a:0,e:"A singular noun names one person, animal, place or thing."},
+{q:"What is a Plural Noun?",o:["One thing","More than one person or thing","An action","A name"],a:1,e:"Plural means more than one."},
+{q:"What is the plural of Book?",o:["Bookes","Books","Bookies","Book"],a:1,e:"Most nouns add S."},
+{q:"What is the plural of Bus?",o:["Buss","Busies","Buses","Bus"],a:2,e:"Nouns ending in S usually add ES."},
+{q:"What is the plural of Box?",o:["Boxs","Boxes","Boxies","Box"],a:1,e:"Box becomes Boxes."},
+{q:"What is the plural of Baby?",o:["Babys","Babyes","Babies","Babyeses"],a:2,e:"Consonant + Y changes to IES."},
+{q:"What is the plural of Boy?",o:["Boies","Boys","Boyies","Boy"],a:1,e:"Vowel + Y: just add S."},
+{q:"What is the plural of City?",o:["Citys","Cities","Cityes","Citis"],a:1,e:"City becomes Cities."},
+{q:"What is the plural of Child?",o:["Childs","Childes","Children","Childrens"],a:2,e:"Child has an irregular plural: Children."},
+{q:"What is the plural of Man?",o:["Mans","Mens","Men","Manes"],a:2,e:"Man becomes Men."},
+{q:"What is the plural of Woman?",o:["Womans","Women","Womens","Womanes"],a:1,e:"Woman becomes Women."},
+{q:"What is the plural of Foot?",o:["Foots","Feets","Feet","Footes"],a:2,e:"Foot becomes Feet."},
+{q:"What is the plural of Tooth?",o:["Tooths","Teeth","Toothes","Toothies"],a:1,e:"Tooth becomes Teeth."},
+{q:"What is the plural of Mouse?",o:["Mouses","Mice","Mousees","Mices"],a:1,e:"Mouse becomes Mice."},
+{q:"What is the plural of Leaf?",o:["Leafs","Leaves","Leafes","Leavs"],a:1,e:"Leaf becomes Leaves."},
+{q:"What is the plural of Knife?",o:["Knifes","Knives","Knifees","Knifies"],a:1,e:"Knife becomes Knives."},
+{q:"What is the plural of Roof?",o:["Rooves","Roofs","Roofes","Roofies"],a:1,e:"Roof usually becomes Roofs."},
+{q:"What is the plural of Sheep?",o:["Sheeps","Sheepes","Sheep","Sheepies"],a:2,e:"Sheep has the same singular and plural form."},
+{q:"What is the plural of Deer?",o:["Deers","Deer","Deeres","Deeries"],a:1,e:"Deer usually stays the same."},
+{q:"What is the plural of Quiz?",o:["Quizs","Quizes","Quizzes","Quizies"],a:2,e:"Quiz becomes Quizzes with double Z."},
+{q:"What is the plural of Class?",o:["Class","Classs","Classes","Classies"],a:2,e:"Class becomes Classes."},
+{q:"What is the plural of Brush?",o:["Brushs","Brushes","Brushies","Brush"],a:1,e:"Brush becomes Brushes."},
+{q:"What is the plural of Story?",o:["Storys","Stories","Storyes","Storyies"],a:1,e:"Story becomes Stories."},
+{q:"What is the plural of Day?",o:["Daies","Days","Dayes","Dayies"],a:1,e:"Day has a vowel before Y, so add S."},
+{q:"What is the plural of Country?",o:["Countrys","Countries","Countryes","Countrys"],a:1,e:"Country becomes Countries."},
+{q:"What is the plural of Person?",o:["Persons only","People","Peoples only","Persones"],a:1,e:"People is the usual plural of Person."},
+{q:"Which is correct?",o:["Two childs","Two childes","Two children","Two childrens"],a:2,e:"Children is already plural; do not add S."},
+{q:"Choose the correct sentence.",o:["The boys plays.","The boys play.","The boys playing.","The boys is play."],a:1,e:"Plural subject Boys takes the base verb Play in the present simple."},
+{q:"Choose the correct sentence.",o:["There is two pens.","There are two pens.","There am two pens.","There be two pens."],a:1,e:"Use There are with a plural noun."},
+{q:"What is the plural of Goose?",o:["Gooses","Geese","Goosies","Goose"],a:1,e:"Goose becomes Geese."},
+{q:"What is the plural of Half?",o:["Halfs","Halves","Halfes","Halvies"],a:1,e:"Half becomes Halves."},
+{q:"What is the plural of Chief?",o:["Chieves","Chiefs","Chiefes","Chieves"],a:1,e:"Chief usually becomes Chiefs."},
+{q:"Which word has the same singular and plural form?",o:["Cat","Book","Aircraft","Baby"],a:2,e:"Aircraft has the same singular and plural form."},
+{q:"What is the plural of Wife?",o:["Wifes","Wives","Wifies","Wifees"],a:1,e:"Wife becomes Wives."},
+{q:"Which word is singular?",o:["Children","Men","Books","Apple"],a:3,e:"Apple is singular."},
+{q:"Which word is plural?",o:["Foot","Woman","Teeth","Child"],a:2,e:"Teeth is the plural of Tooth."},
+{q:"Choose the correct phrase.",o:["Three boxs","Three boxes","Three boxies","Three box"],a:1,e:"Box becomes Boxes."},
+{q:"Choose the correct sentence.",o:["These is books.","This are books.","These are books.","These am books."],a:2,e:"These is plural and takes Are."},
+{q:"What is the plural of Tomato?",o:["Tomatos","Tomatoes","Tomaties","Tomato"],a:1,e:"Tomato commonly becomes Tomatoes."},
+{q:"What is the plural of Potato?",o:["Potatos","Potatoes","Potaties","Potato"],a:1,e:"Potato becomes Potatoes."}
+];
+
+let quizQuestions=[];
+let currentQuestion=0;
+let score=0;
+let answered=false;
+
+function shuffle(array){
+ const copy=[...array];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
+}
+
+function startQuiz(){
+ quizQuestions=shuffle(questionBank).slice(0,10);
+ currentQuestion=0;
+ score=0;
+ document.getElementById("restartBtn").style.display="none";
+ showQuestion();
+}
+
+function showQuestion(){
+ answered=false;
+ const q=quizQuestions[currentQuestion];
+ document.getElementById("questionNumber").textContent=
+ "Question "+(currentQuestion+1)+" / 10";
+ document.getElementById("quizScore").textContent="Score: "+score;
+ document.getElementById("quizProgress").style.width=
+ (currentQuestion/10*100)+"%";
+ document.getElementById("questionText").textContent=q.q;
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("nextBtn").style.display="none";
+
+ const options=document.getElementById("options");
+ options.innerHTML="";
+ q.o.forEach((option,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=String.fromCharCode(65+index)+". "+option;
+  btn.addEventListener("click",()=>checkAnswer(index,btn));
+  options.appendChild(btn);
+ });
+}
+
+function checkAnswer(selected,button){
+ if(answered)return;
+ answered=true;
+ const q=quizQuestions[currentQuestion];
+ const buttons=document.querySelectorAll("#options button");
+ buttons.forEach((btn,index)=>{
+  btn.disabled=true;
+  if(index===q.a)btn.classList.add("correct");
+ });
+ const feedback=document.getElementById("quizFeedback");
+ if(selected===q.a){
+  score++;
+  feedback.style.color="var(--good)";
+  feedback.textContent="✅ Correct! "+q.e;
+ }else{
+  button.classList.add("wrong");
+  feedback.style.color="var(--bad)";
+  feedback.textContent="❌ Incorrect. "+q.e;
+ }
+ document.getElementById("quizScore").textContent="Score: "+score;
+ document.getElementById("nextBtn").style.display="inline-block";
+ document.getElementById("nextBtn").textContent=
+ currentQuestion===9?"See Result":"Next Question →";
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ currentQuestion++;
+ if(currentQuestion>=10)showResult();
+ else showQuestion();
+}
+
+function showResult(){
+ document.getElementById("questionNumber").textContent="Quiz Completed";
+ document.getElementById("questionText").textContent="🎉 Your Final Result";
+ document.getElementById("quizProgress").style.width="100%";
+ document.getElementById("quizScore").textContent="Score: "+score+"/10";
+ document.getElementById("options").innerHTML="";
+ const message=score===10?"Excellent! Perfect score! 🏆":
+ score>=8?"Very good! Keep practicing! 🌟":
+ score>=5?"Good effort! Practice more. 👍":
+ "Keep learning. You can improve! 💪";
+ document.getElementById("quizFeedback").style.color="var(--primary)";
+ document.getElementById("quizFeedback").innerHTML=
+ "<h3>"+score+" / 10</h3><p>"+message+"</p>";
+ document.getElementById("nextBtn").style.display="none";
+ document.getElementById("restartBtn").style.display="inline-block";
+}
+
+startQuiz();
+</script>
+</body>
+</html>
