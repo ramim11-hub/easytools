@@ -72,7 +72,7 @@ canvas{width:100%;height:auto;aspect-ratio:1;display:block;border-radius:5px;tou
 <div class="panel">
 <div id="scoreBoard"></div>
 <div id="status">Player 1 Turn</div>
-<div id="message">Drag the striker backwards and release to shoot.</div>
+<div id="message">Move the striker, then drag backwards to shoot.</div>
 <div id="powerBar"><div id="powerFill"></div></div>
 </div>
 
@@ -212,7 +212,6 @@ dragging=false;
 updatePositionControls();
 }
 
-/* Striker position controls */
 function updatePositionControls(){
 const leftBtn=document.getElementById("moveLeftBtn");
 const rightBtn=document.getElementById("moveRightBtn");
@@ -238,13 +237,15 @@ if(mode==="ai"&&currentPlayer===1)return;
 
 const side=getSide(currentPlayer);
 const step=22;
+const min=190;
+const max=610;
 
 if(side==="bottom"||side==="top"){
 striker.x+=direction*step;
-striker.x=Math.max(205,Math.min(595,striker.x));
+striker.x=Math.max(min,Math.min(max,striker.x));
 }else{
 striker.y+=direction*step;
-striker.y=Math.max(205,Math.min(595,striker.y));
+striker.y=Math.max(min,Math.min(max,striker.y));
 }
 
 striker.prevX=striker.x;
@@ -254,7 +255,6 @@ updatePositionControls();
 draw();
 }
 
-/* Scoreboard */
 function updateScore(){
 const box=document.getElementById("scoreBoard");
 box.innerHTML="";
