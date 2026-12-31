@@ -7,142 +7,47 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
- font-family:Arial,sans-serif;
- background:#081426;
- color:#fff;
- min-height:100vh;
-}
-header{
- background:linear-gradient(135deg,#047857,#0e7490);
- text-align:center;
- padding:25px 15px;
-}
+body{font-family:Arial,sans-serif;background:#081426;color:#fff;min-height:100vh}
+header{background:linear-gradient(135deg,#047857,#0e7490);text-align:center;padding:25px 15px}
 header h1{font-size:27px;margin-bottom:8px}
 header p{color:#d1fae5}
 .container{max-width:750px;margin:auto;padding:18px}
-.card{
- background:#14243a;
- border:1px solid #2b405b;
- border-radius:17px;
- padding:20px;
- margin-bottom:17px;
-}
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
- text-align:center;
-}
-.stat{
- background:#0c1a2d;
- padding:13px 5px;
- border-radius:12px;
-}
-.stat strong{
- display:block;
- font-size:24px;
- color:#34d399;
- margin-bottom:5px;
-}
+.card{background:#14243a;border:1px solid #2b405b;border-radius:17px;padding:20px;margin-bottom:17px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stat{background:#0c1a2d;padding:13px 5px;border-radius:12px}
+.stat strong{display:block;font-size:24px;color:#34d399;margin-bottom:5px}
 .stat small{color:#a8b8ce}
-.progress{
- height:10px;
- background:#334155;
- border-radius:20px;
- overflow:hidden;
- margin-top:15px;
-}
-.progress-fill{
- height:100%;
- width:0%;
- background:#10b981;
- transition:.3s;
-}
+.progress{height:10px;background:#334155;border-radius:20px;overflow:hidden;margin-top:15px}
+.progress-fill{height:100%;width:0%;background:#10b981;transition:.3s}
 .question-title{text-align:center;margin-bottom:18px}
-.animal-image{
- width:180px;
- height:180px;
- margin:15px auto 20px;
- border-radius:25px;
- background:#203b54;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:105px;
- border:2px solid #3b617d;
-}
-.question{
- text-align:center;
- font-size:21px;
- margin-bottom:20px;
-}
-.options{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-.option{
- background:#263c57;
- color:white;
- border:2px solid transparent;
- padding:16px 8px;
- border-radius:12px;
- font-size:17px;
- cursor:pointer;
- min-height:58px;
-}
+.animal-image{width:180px;height:180px;margin:15px auto 20px;border-radius:25px;background:#203b54;display:flex;align-items:center;justify-content:center;font-size:105px;border:2px solid #3b617d}
+.question{text-align:center;font-size:21px;margin-bottom:20px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{background:#263c57;color:white;border:2px solid transparent;padding:16px 8px;border-radius:12px;font-size:17px;cursor:pointer;min-height:58px}
 .option:hover:not(:disabled){background:#365477}
 .option:disabled{cursor:default;opacity:1}
-.option.correct{
- background:#047857;
- border-color:#34d399;
-}
-.option.wrong{
- background:#991b1b;
- border-color:#f87171;
-}
-.feedback{
- text-align:center;
- font-size:17px;
- font-weight:bold;
- margin-top:18px;
- min-height:25px;
-}
-button{
- border:0;
- border-radius:10px;
- padding:13px 18px;
- font-size:15px;
- font-weight:bold;
- cursor:pointer;
- color:white;
- background:#059669;
-}
+.option.correct{background:#047857;border-color:#34d399}
+.option.wrong{background:#991b1b;border-color:#f87171}
+.feedback{text-align:center;font-size:17px;font-weight:bold;margin-top:18px;min-height:25px;line-height:1.6}
+button{border:0;border-radius:10px;padding:13px 18px;font-size:15px;font-weight:bold;cursor:pointer;color:white;background:#059669}
 button:disabled{opacity:.5;cursor:not-allowed}
-.main-btn{
- width:100%;
- margin-top:18px;
- background:#059669;
-}
+.main-btn{width:100%;margin-top:18px;background:#059669}
 .secondary{background:#334155}
+.practice-btn{background:#b45309}
 .hidden{display:none!important}
-.info{
- color:#9fb1c8;
- text-align:center;
- line-height:1.6;
- font-size:13px;
-}
-footer{
- text-align:center;
- padding:20px;
- color:#718096;
-}
+.info{color:#9fb1c8;text-align:center;line-height:1.6;font-size:13px}
+.wrong-item{background:#0c1a2d;border:1px solid #334155;border-radius:9px;padding:10px;margin-top:8px;display:flex;justify-content:space-between;gap:8px}
+.wrong-item span{color:#fca5a5}
+.result-box{background:#0c1a2d;padding:15px;border-radius:12px;margin-top:15px;text-align:center;line-height:1.8}
+.status-message{text-align:center;margin-top:12px;color:#fbbf24;font-size:13px;line-height:1.6}
+footer{text-align:center;padding:20px;color:#718096}
+
 @media(max-width:450px){
- .container{padding:12px}
- .card{padding:15px}
- .animal-image{width:155px;height:155px;font-size:90px}
- .option{font-size:15px;padding:13px 5px}
+.container{padding:12px}
+.card{padding:15px}
+.animal-image{width:155px;height:155px;font-size:90px}
+.option{font-size:15px;padding:13px 5px}
+.wrong-item{font-size:13px}
 }
 </style>
 </head>
@@ -157,205 +62,213 @@ footer{
 <main class="container">
 
 <section class="card">
- <div class="stats">
-  <div class="stat">
-   <strong id="score">0</strong>
-   <small>Score</small>
-  </div>
-  <div class="stat">
-   <strong id="best">0</strong>
-   <small>Best Score</small>
-  </div>
-  <div class="stat">
-   <strong id="played">0</strong>
-   <small>Questions Played</small>
-  </div>
- </div>
+<div class="stats">
+<div class="stat"><strong id="score">0</strong><small>Score</small></div>
+<div class="stat"><strong id="best">0</strong><small>Best Score</small></div>
+<div class="stat"><strong id="played">0</strong><small>Questions Played</small></div>
+</div>
 
- <div class="progress">
-  <div class="progress-fill" id="progress"></div>
- </div>
-
- <p class="info" id="roundText" style="margin-top:10px">
-  Round 1 · 0 / 100 Questions
- </p>
+<div class="progress"><div class="progress-fill" id="progress"></div></div>
+<p class="info" id="roundText" style="margin-top:10px">Round 1 · 0 / 100 Questions</p>
 </section>
 
 <section class="card" id="game">
- <h2 class="question-title">🔍 Identify This Animal</h2>
-
- <div class="animal-image" id="animalImage">🐘</div>
-
- <p class="question">Which animal is this?</p>
-
- <div class="options" id="options"></div>
-
- <div class="feedback" id="feedback"></div>
-
- <button class="main-btn hidden" id="nextBtn">
-  Next Question ➡
- </button>
+<h2 class="question-title" id="gameTitle">🔍 Identify This Animal</h2>
+<div class="animal-image" id="animalImage">🐘</div>
+<p class="question">Which animal is this?</p>
+<div class="options" id="options"></div>
+<div class="feedback" id="feedback"></div>
+<button class="main-btn hidden" id="nextBtn">Next Question ➡</button>
 </section>
 
 <section class="card hidden" id="roundComplete">
- <h2 style="text-align:center">🏆 Round Completed!</h2>
- <p class="info" style="margin-top:15px">
-  Congratulations! You have answered all 100 animal questions.
- </p>
- <button class="main-btn" id="newRoundBtn">
-  Start New Round 🔄
- </button>
+<h2 style="text-align:center">🏆 Round Completed!</h2>
+<p class="info" style="margin-top:15px">Congratulations! You have answered all animal questions.</p>
+<button class="main-btn" id="newRoundBtn">Start New Round 🔄</button>
 </section>
 
 <section class="card">
- <p class="info">
-  🎯 Correct Answer = 10 Points<br>
-  📚 100 Different Animals Per Round<br>
-  🔄 Questions are shuffled in every new round.<br>
-  ⭐ Your Best Score is saved automatically.
- </p>
+<h2 style="text-align:center">🔁 Wrong Answers Practice</h2>
+<p class="info" style="margin:12px 0">শুধু ভুল করা প্রাণীগুলো আবার অনুশীলন করো।</p>
+
+<div class="stats">
+<div class="stat"><strong id="wrongCount">0</strong><small>Wrong Animals</small></div>
+<div class="stat"><strong id="fixedCount">0</strong><small>Corrected</small></div>
+</div>
+
+<button type="button" class="main-btn practice-btn" id="practiceBtn">
+🔁 Practice Wrong Answers
+</button>
+
+<p class="status-message" id="practiceStatus"></p>
+<div id="wrongList" style="margin-top:15px"></div>
+</section>
+
+<section class="card hidden" id="practiceComplete">
+<h2 style="text-align:center" id="practiceResultTitle">🎉 Practice Completed!</h2>
+<div class="result-box" id="practiceResult"></div>
+<button class="main-btn practice-btn" id="practiceAgainBtn">🔁 Practice Remaining Wrong Answers</button>
+<button class="main-btn secondary" id="backToGameBtn">Back to Game</button>
 </section>
 
 <section class="card">
- <button class="secondary" style="width:100%" id="restartBtn">
-  Restart Current Round
- </button>
+<p class="info">
+🎯 Correct Answer = 10 Points<br>
+📚 100 Different Animals Per Round<br>
+🔄 Questions are shuffled in every new round.<br>
+⭐ Your Best Score is saved automatically.<br>
+🔁 Wrong answers are saved for practice.
+</p>
+</section>
+
+<section class="card">
+<button class="secondary" style="width:100%" id="restartBtn">Restart Current Round</button>
 </section>
 
 </main>
 
-<footer>
-<p>EasyTools | Learning & Fun Games</p>
-</footer>
+<footer><p>EasyTools | Learning & Fun Games</p></footer>
 
 <script>
 "use strict";
 
-/* ANIMAL QUESTION DATABASE */
+/* ANIMAL DATABASE */
 
 const animals = [
-["Elephant","হাতি","🐘"],
-["Lion","সিংহ","🦁"],
-["Tiger","বাঘ","🐅"],
-["Giraffe","জিরাফ","🦒"],
-["Monkey","বানর","🐒"],
-["Panda","পান্ডা","🐼"],
-["Bear","ভালুক","🐻"],
-["Kangaroo","ক্যাঙ্গারু","🦘"],
-["Zebra","জেব্রা","🦓"],
-["Fox","শিয়াল","🦊"],
-["Wolf","নেকড়ে","🐺"],
-["Deer","হরিণ","🦌"],
-["Rabbit","খরগোশ","🐰"],
-["Mouse","ইঁদুর","🐭"],
-["Cat","বিড়াল","🐱"],
-["Dog","কুকুর","🐶"],
-["Cow","গরু","🐄"],
-["Horse","ঘোড়া","🐎"],
-["Sheep","ভেড়া","🐑"],
-["Goat","ছাগল","🐐"],
-["Pig","শূকর","🐖"],
-["Camel","উট","🐫"],
-["Leopard","চিতাবাঘ","🐆"],
-["Rhinoceros","গণ্ডার","🦏"],
-["Hippopotamus","জলহস্তী","🦛"],
-["Squirrel","কাঠবিড়ালি","🐿️"],
-["Bat","বাদুড়","🦇"],
-["Otter","ভোঁদড়","🦦"],
-["Sloth","স্লথ","🦥"],
-["Koala","কোয়ালা","🐨"],
-["Gorilla","গরিলা","🦍"],
-["Hedgehog","সজারু","🦔"],
-["Raccoon","র‍্যাকুন","🦝"],
-["Skunk","স্কাঙ্ক","🦨"],
-["Llama","লামা","🦙"],
-["Bison","বাইসন","🦬"],
-["Seal","সিল","🦭"],
-["Dolphin","ডলফিন","🐬"],
-["Whale","তিমি","🐳"],
-["Shark","হাঙর","🦈"],
-["Octopus","অক্টোপাস","🐙"],
-["Squid","স্কুইড","🦑"],
-["Crab","কাঁকড়া","🦀"],
-["Lobster","লবস্টার","🦞"],
-["Shrimp","চিংড়ি","🦐"],
-["Turtle","কচ্ছপ","🐢"],
-["Crocodile","কুমির","🐊"],
-["Snake","সাপ","🐍"],
-["Lizard","টিকটিকি","🦎"],
-["Frog","ব্যাঙ","🐸"],
-["Eagle","ঈগল","🦅"],
-["Owl","পেঁচা","🦉"],
-["Parrot","টিয়া","🦜"],
-["Peacock","ময়ূর","🦚"],
-["Penguin","পেঙ্গুইন","🐧"],
-["Duck","হাঁস","🦆"],
-["Chicken","মুরগি","🐔"],
-["Rooster","মোরগ","🐓"],
-["Swan","রাজহাঁস","🦢"],
-["Flamingo","ফ্লেমিংগো","🦩"],
-["Turkey","টার্কি","🦃"],
-["Dove","ঘুঘু","🕊️"],
-["Woodpecker","কাঠঠোকরা","🐦"],
-["Ostrich","উটপাখি","🪶"],
-["Butterfly","প্রজাপতি","🦋"],
-["Bee","মৌমাছি","🐝"],
-["Ladybug","লেডিবাগ","🐞"],
-["Ant","পিঁপড়া","🐜"],
-["Spider","মাকড়সা","🕷️"],
-["Scorpion","বিচ্ছু","🦂"],
-["Snail","শামুক","🐌"],
-["Worm","কেঁচো","🪱"],
-["Mosquito","মশা","🦟"],
-["Dragonfly","ফড়িং","🪰"],
-["Fly","মাছি","🪰"],
-["Grasshopper","ঘাসফড়িং","🦗"],
-["Cricket","ঝিঁঝিঁ পোকা","🦗"],
-["Peacock Spider","ময়ূর মাকড়সা","🕷️"],
-["Starfish","তারামাছ","⭐"],
-["Jellyfish","জেলিফিশ","🪼"],
-["Seahorse","সামুদ্রিক ঘোড়া","🐴"],
-["Goldfish","গোল্ডফিশ","🐠"],
-["Clownfish","ক্লাউনফিশ","🐠"],
-["Pufferfish","পটকা মাছ","🐡"],
-["Swordfish","সোর্ডফিশ","🐟"],
-["Salmon","স্যালমন মাছ","🐟"],
-["Piranha","পিরানহা","🐟"],
-["Angelfish","অ্যাঞ্জেলফিশ","🐠"],
-["Manta Ray","মানতা রে","🐟"],
-["Orca","অরকা","🐋"],
-["Armadillo","আর্মাডিলো","🦔"],
-["Meerkat","মিরক্যাট","🐾"],
-["Hyena","হায়েনা","🐕"],
-["Cheetah","চিতা","🐆"],
-["Polar Bear","মেরু ভালুক","🐻‍❄️"],
-["Reindeer","বল্গা হরিণ","🦌"],
-["Yak","চমরি গাই","🐂"],
-["Donkey","গাধা","🫏"],
-["Turkey Vulture","শকুন","🦅"],
+["Elephant","হাতি","🐘"],["Lion","সিংহ","🦁"],["Tiger","বাঘ","🐅"],
+["Giraffe","জিরাফ","🦒"],["Monkey","বানর","🐒"],["Panda","পান্ডা","🐼"],
+["Bear","ভালুক","🐻"],["Kangaroo","ক্যাঙ্গারু","🦘"],["Zebra","জেব্রা","🦓"],
+["Fox","শিয়াল","🦊"],["Wolf","নেকড়ে","🐺"],["Deer","হরিণ","🦌"],
+["Rabbit","খরগোশ","🐰"],["Mouse","ইঁদুর","🐭"],["Cat","বিড়াল","🐱"],
+["Dog","কুকুর","🐶"],["Cow","গরু","🐄"],["Horse","ঘোড়া","🐎"],
+["Sheep","ভেড়া","🐑"],["Goat","ছাগল","🐐"],["Pig","শূকর","🐖"],
+["Camel","উট","🐫"],["Leopard","চিতাবাঘ","🐆"],["Rhinoceros","গণ্ডার","🦏"],
+["Hippopotamus","জলহস্তী","🦛"],["Squirrel","কাঠবিড়ালি","🐿️"],["Bat","বাদুড়","🦇"],
+["Otter","ভোঁদড়","🦦"],["Sloth","স্লথ","🦥"],["Koala","কোয়ালা","🐨"],
+["Gorilla","গরিলা","🦍"],["Hedgehog","সজারু","🦔"],["Raccoon","র‍্যাকুন","🦝"],
+["Skunk","স্কাঙ্ক","🦨"],["Llama","লামা","🦙"],["Bison","বাইসন","🦬"],
+["Seal","সিল","🦭"],["Dolphin","ডলফিন","🐬"],["Whale","তিমি","🐳"],
+["Shark","হাঙর","🦈"],["Octopus","অক্টোপাস","🐙"],["Squid","স্কুইড","🦑"],
+["Crab","কাঁকড়া","🦀"],["Lobster","লবস্টার","🦞"],["Shrimp","চিংড়ি","🦐"],
+["Turtle","কচ্ছপ","🐢"],["Crocodile","কুমির","🐊"],["Snake","সাপ","🐍"],
+["Lizard","টিকটিকি","🦎"],["Frog","ব্যাঙ","🐸"],["Eagle","ঈগল","🦅"],
+["Owl","পেঁচা","🦉"],["Parrot","টিয়া","🦜"],["Peacock","ময়ূর","🦚"],
+["Penguin","পেঙ্গুইন","🐧"],["Duck","হাঁস","🦆"],["Chicken","মুরগি","🐔"],
+["Rooster","মোরগ","🐓"],["Swan","রাজহাঁস","🦢"],["Flamingo","ফ্লেমিংগো","🦩"],
+["Turkey","টার্কি","🦃"],["Dove","ঘুঘু","🕊️"],["Woodpecker","কাঠঠোকরা","🐦"],
+["Ostrich","উটপাখি","🪶"],["Butterfly","প্রজাপতি","🦋"],["Bee","মৌমাছি","🐝"],
+["Ladybug","লেডিবাগ","🐞"],["Ant","পিঁপড়া","🐜"],["Spider","মাকড়সা","🕷️"],
+["Scorpion","বিচ্ছু","🦂"],["Snail","শামুক","🐌"],["Worm","কেঁচো","🪱"],
+["Mosquito","মশা","🦟"],["Dragonfly","ফড়িং","🪰"],["Fly","মাছি","🪰"],
+["Grasshopper","ঘাসফড়িং","🦗"],["Cricket","ঝিঁঝিঁ পোকা","🦗"],
+["Peacock Spider","ময়ূর মাকড়সা","🕷️"],["Starfish","তারামাছ","⭐"],
+["Jellyfish","জেলিফিশ","🪼"],["Seahorse","সামুদ্রিক ঘোড়া","🐴"],
+["Goldfish","গোল্ডফিশ","🐠"],["Clownfish","ক্লাউনফিশ","🐠"],
+["Pufferfish","পটকা মাছ","🐡"],["Swordfish","সোর্ডফিশ","🐟"],
+["Salmon","স্যালমন মাছ","🐟"],["Piranha","পিরানহা","🐟"],
+["Angelfish","অ্যাঞ্জেলফিশ","🐠"],["Manta Ray","মানতা রে","🐟"],
+["Orca","অরকা","🐋"],["Armadillo","আর্মাডিলো","🦔"],
+["Meerkat","মিরক্যাট","🐾"],["Hyena","হায়েনা","🐕"],
+["Cheetah","চিতা","🐆"],["Polar Bear","মেরু ভালুক","🐻‍❄️"],
+["Reindeer","বল্গা হরিণ","🦌"],["Yak","চমরি গাই","🐂"],
+["Donkey","গাধা","🫏"],["Turkey Vulture","শকুন","🦅"],
 ["Alpaca","আলপাকা","🦙"]
 ];
 
-/* GAME STATE */
+/* SAFE STORAGE */
 
-let score = 0;
-let best = Number(localStorage.getItem("animalBestScore") || 0);
-let played = 0;
-let round = 1;
-let questionOrder = [];
-let currentIndex = 0;
-let answered = false;
+function storageGet(key,fallback){
+ try{
+  const value=localStorage.getItem(key);
+  return value===null ? fallback : value;
+ }catch(error){
+  return fallback;
+ }
+}
+
+function storageSet(key,value){
+ try{
+  localStorage.setItem(key,String(value));
+  return true;
+ }catch(error){
+  console.error("Storage error:",error);
+  return false;
+ }
+}
 
 /* ELEMENTS */
 
 const $ = id => document.getElementById(id);
 
-$("best").textContent = best;
+/* GAME STATE */
+
+let score=0;
+let best=Math.max(0,Number(storageGet("animalBestScore","0"))||0);
+let played=0;
+let round=1;
+let questionOrder=[];
+let currentIndex=0;
+let answered=false;
+let mode="normal";
+
+let practiceOrder=[];
+let practiceIndex=0;
+let practiceCorrect=0;
+let practiceWrong=0;
+
+let fixedCount=Math.max(0,Number(storageGet("animalFixedCount","0"))||0);
+
+/* WRONG ANSWERS FUNCTION */
+
+function loadWrongAnswers(){
+
+ try{
+  const saved=JSON.parse(storageGet("animalWrongAnswers","[]"));
+
+  if(!Array.isArray(saved))return [];
+
+  return [...new Set(saved.map(value=>Number(value)))].filter(
+   index=>Number.isInteger(index)&&index>=0&&index<animals.length
+  );
+
+ }catch(error){
+  console.error("Could not load wrong answers:",error);
+  return [];
+ }
+
+}
+
+let wrongAnswers=loadWrongAnswers();
+
+function saveWrongAnswers(){
+
+ storageSet("animalWrongAnswers",JSON.stringify(wrongAnswers));
+ updateWrongSection();
+
+}
+
+function addWrongAnswer(index){
+
+ if(!wrongAnswers.includes(index)){
+  wrongAnswers.push(index);
+ }
+
+ saveWrongAnswers();
+
+}
+
+function removeWrongAnswer(index){
+
+ wrongAnswers=wrongAnswers.filter(item=>item!==index);
+ saveWrongAnswers();
+
+}
 
 /* SHUFFLE */
 
 function shuffle(array){
- const result = [...array];
+
+ const result=[...array];
 
  for(let i=result.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
@@ -363,75 +276,189 @@ function shuffle(array){
  }
 
  return result;
+
 }
 
-/* START ROUND */
+/* WRONG ANSWERS DISPLAY */
+
+function updateWrongSection(){
+
+ $("wrongCount").textContent=wrongAnswers.length;
+ $("fixedCount").textContent=fixedCount;
+
+ $("wrongList").innerHTML="";
+
+ // IMPORTANT: Practice button is NEVER disabled.
+ $("practiceBtn").disabled=false;
+
+ if(wrongAnswers.length===0){
+
+  $("wrongList").innerHTML=
+   '<p class="info">🎉 No wrong answers saved yet. Play the game and answer some questions incorrectly to practice them here.</p>';
+
+  $("practiceStatus").textContent="এখনো কোনো ভুল উত্তর জমা হয়নি।";
+
+  return;
+
+ }
+
+ $("practiceStatus").textContent=
+  wrongAnswers.length+"টি ভুল প্রাণী অনুশীলনের জন্য প্রস্তুত।";
+
+ wrongAnswers.forEach(index=>{
+
+  const animal=animals[index];
+
+  const item=document.createElement("div");
+  item.className="wrong-item";
+
+  const name=document.createElement("strong");
+  name.textContent=animal[2]+" "+animal[0];
+
+  const meaning=document.createElement("span");
+  meaning.textContent=animal[1];
+
+  item.append(name,meaning);
+  $("wrongList").appendChild(item);
+
+ });
+
+}
+
+/* START NORMAL ROUND */
 
 function startRound(){
- questionOrder = shuffle(
-  animals.map((animal,index)=>index)
- );
 
- currentIndex = 0;
- played = 0;
- score = 0;
- answered = false;
+ mode="normal";
 
- $("score").textContent = score;
- $("played").textContent = played;
+ questionOrder=shuffle(animals.map((animal,index)=>index));
+
+ currentIndex=0;
+ played=0;
+ score=0;
+ answered=false;
+
+ $("score").textContent=score;
+ $("played").textContent=played;
 
  $("roundComplete").classList.add("hidden");
+ $("practiceComplete").classList.add("hidden");
  $("game").classList.remove("hidden");
 
+ $("gameTitle").textContent="🔍 Identify This Animal";
+
  showQuestion();
- updateProgress();
+
+}
+
+/* START WRONG PRACTICE */
+
+function startWrongPractice(){
+
+ // Reload latest saved list before starting.
+ wrongAnswers=loadWrongAnswers();
+ updateWrongSection();
+
+ if(wrongAnswers.length===0){
+
+  alert("No wrong answers available yet! Play the normal game and answer some questions incorrectly first.");
+
+  return;
+
+ }
+
+ mode="practice";
+
+ practiceOrder=shuffle([...wrongAnswers]);
+ practiceIndex=0;
+ practiceCorrect=0;
+ practiceWrong=0;
+ answered=false;
+
+ $("roundComplete").classList.add("hidden");
+ $("practiceComplete").classList.add("hidden");
+ $("game").classList.remove("hidden");
+
+ $("gameTitle").textContent="🔁 Practice Wrong Answers";
+
+ showQuestion();
+
 }
 
 /* SHOW QUESTION */
 
 function showQuestion(){
 
- if(currentIndex>=questionOrder.length){
-  completeRound();
-  return;
+ let animalIndex;
+
+ if(mode==="normal"){
+
+  if(currentIndex>=questionOrder.length){
+   completeRound();
+   return;
+  }
+
+  animalIndex=questionOrder[currentIndex];
+
+ }else{
+
+  if(practiceIndex>=practiceOrder.length){
+   completePractice();
+   return;
+  }
+
+  animalIndex=practiceOrder[practiceIndex];
+
  }
 
- answered = false;
+ answered=false;
 
- const animalIndex = questionOrder[currentIndex];
- const animal = animals[animalIndex];
+ const animal=animals[animalIndex];
 
- $("animalImage").textContent = animal[2];
- $("feedback").textContent = "";
+ $("animalImage").textContent=animal[2];
+ $("feedback").textContent="";
  $("nextBtn").classList.add("hidden");
 
- const wrongAnswers = shuffle(
-  animals
-   .map((item,index)=>({item,index}))
-   .filter(x=>x.index!==animalIndex)
+ const wrongOptions=shuffle(
+  animals.map((item,index)=>({item,index}))
+  .filter(x=>x.index!==animalIndex)
  ).slice(0,3);
 
- const options = shuffle([
+ const options=shuffle([
   {item:animal,index:animalIndex},
-  ...wrongAnswers
+  ...wrongOptions
  ]);
 
- $("options").innerHTML = "";
+ $("options").innerHTML="";
 
  options.forEach(option=>{
 
-  const btn = document.createElement("button");
-  btn.className = "option";
-  btn.textContent = option.item[0];
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=option.item[0];
 
   btn.addEventListener("click",()=>{
    checkAnswer(btn,option.index,animalIndex);
   });
 
   $("options").appendChild(btn);
+
  });
 
- updateProgress();
+ if(mode==="practice"){
+
+  $("roundText").textContent=
+   "Wrong Practice · "+(practiceIndex+1)+" / "+practiceOrder.length;
+
+  $("progress").style.width=
+   ((practiceIndex+1)/practiceOrder.length*100)+"%";
+
+ }else{
+
+  updateProgress();
+
+ }
+
 }
 
 /* CHECK ANSWER */
@@ -440,44 +467,82 @@ function checkAnswer(button,selectedIndex,correctIndex){
 
  if(answered)return;
 
- answered = true;
- played++;
+ answered=true;
 
- const correctAnimal = animals[correctIndex];
- const buttons = $("options").querySelectorAll("button");
+ const correctAnimal=animals[correctIndex];
+ const buttons=$("options").querySelectorAll("button");
 
  buttons.forEach(btn=>{
-  btn.disabled = true;
+
+  btn.disabled=true;
+
   if(btn.textContent===correctAnimal[0]){
    btn.classList.add("correct");
   }
+
  });
 
  if(selectedIndex===correctIndex){
 
-  score+=10;
-  $("feedback").textContent =
+  $("feedback").textContent=
    "✅ Correct! "+correctAnimal[1]+" — "+correctAnimal[0];
+
+  if(mode==="normal"){
+
+   score+=10;
+   $("score").textContent=score;
+
+   if(score>best){
+    best=score;
+    storageSet("animalBestScore",best);
+    $("best").textContent=best;
+   }
+
+  }else{
+
+   practiceCorrect++;
+
+   // Remove correctly answered animal from wrong list.
+   removeWrongAnswer(correctIndex);
+
+   fixedCount++;
+   storageSet("animalFixedCount",fixedCount);
+
+   $("fixedCount").textContent=fixedCount;
+
+  }
 
  }else{
 
   button.classList.add("wrong");
 
-  $("feedback").textContent =
+  $("feedback").textContent=
    "❌ Correct Answer: "+correctAnimal[0]+" ("+correctAnimal[1]+")";
+
+  if(mode==="normal"){
+
+   addWrongAnswer(correctIndex);
+
+  }else{
+
+   practiceWrong++;
+
+   // Incorrect answer remains in the wrong list.
+   addWrongAnswer(correctIndex);
+
+  }
+
  }
 
- $("score").textContent = score;
- $("played").textContent = played;
+ if(mode==="normal"){
 
- if(score>best){
-  best=score;
-  localStorage.setItem("animalBestScore",best);
-  $("best").textContent=best;
+  played++;
+  $("played").textContent=played;
+
  }
 
  $("nextBtn").classList.remove("hidden");
- updateProgress();
+
 }
 
 /* NEXT QUESTION */
@@ -486,42 +551,119 @@ $("nextBtn").addEventListener("click",()=>{
 
  if(!answered)return;
 
- currentIndex++;
-
- if(currentIndex>=questionOrder.length){
-  completeRound();
+ if(mode==="normal"){
+  currentIndex++;
  }else{
-  showQuestion();
+  practiceIndex++;
  }
+
+ showQuestion();
+
 });
 
-/* COMPLETE ROUND */
+/* COMPLETE NORMAL ROUND */
 
 function completeRound(){
 
  $("game").classList.add("hidden");
  $("roundComplete").classList.remove("hidden");
 
- $("roundText").textContent =
+ $("roundText").textContent=
   "Round "+round+" · 100 / 100 Questions";
+
+}
+
+/* COMPLETE PRACTICE */
+
+function completePractice(){
+
+ $("game").classList.add("hidden");
+ $("practiceComplete").classList.remove("hidden");
+
+ const remaining=wrongAnswers.length;
+
+ $("practiceResultTitle").textContent=
+  remaining===0
+   ? "🎉 All Answers Corrected!"
+   : "📚 Practice Session Completed!";
+
+ $("practiceResult").innerHTML="";
+
+ const results=[
+  "Total Questions: "+practiceOrder.length,
+  "Correct Answers: "+practiceCorrect,
+  "Wrong Answers: "+practiceWrong,
+  "Remaining Wrong Animals: "+remaining
+ ];
+
+ results.forEach(line=>{
+
+  const p=document.createElement("p");
+  p.textContent=line;
+  $("practiceResult").appendChild(p);
+
+ });
+
+ if(remaining===0){
+
+  const message=document.createElement("p");
+  message.style.color="#34d399";
+  message.style.fontWeight="bold";
+  message.textContent="🏆 Excellent! You corrected all wrong answers!";
+
+  $("practiceResult").appendChild(message);
+  $("practiceAgainBtn").classList.add("hidden");
+
+ }else{
+
+  const message=document.createElement("p");
+  message.style.color="#fbbf24";
+  message.textContent="আরও "+remaining+"টি প্রাণী অনুশীলন করা বাকি আছে।";
+
+  $("practiceResult").appendChild(message);
+  $("practiceAgainBtn").classList.remove("hidden");
+
+ }
+
+ $("roundText").textContent="Wrong Practice Completed";
+
+ updateWrongSection();
+
 }
 
 /* NEW ROUND */
 
 $("newRoundBtn").addEventListener("click",()=>{
+
  round++;
  startRound();
+
+});
+
+/* PRACTICE BUTTONS */
+
+$("practiceBtn").addEventListener("click",startWrongPractice);
+$("practiceAgainBtn").addEventListener("click",startWrongPractice);
+
+/* BACK TO GAME */
+
+$("backToGameBtn").addEventListener("click",()=>{
+
+ $("practiceComplete").classList.add("hidden");
+ startRound();
+
 });
 
 /* RESTART */
 
 $("restartBtn").addEventListener("click",()=>{
 
- if(!confirm("Restart this round? Your current round score will reset.")){
+ if(!confirm("Restart current round? Your current score will reset.")){
   return;
  }
 
  startRound();
+
 });
 
 /* PROGRESS */
@@ -532,12 +674,15 @@ function updateProgress(){
 
  $("progress").style.width=percent+"%";
 
- $("roundText").textContent =
+ $("roundText").textContent=
   "Round "+round+" · "+currentIndex+" / 100 Questions";
+
 }
 
 /* INITIALIZE */
 
+$("best").textContent=best;
+updateWrongSection();
 startRound();
 
 </script>
