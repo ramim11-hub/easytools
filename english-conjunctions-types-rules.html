@@ -1,0 +1,3328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004d40">
+
+<title>Lesson 28 - Conjunctions | English Academy</title>
+
+<style>
+:root {
+    --primary:#00695c;
+    --primary-dark:#004d40;
+    --bg:#f1f6f5;
+    --panel:#ffffff;
+    --text:#18332e;
+    --muted:#657873;
+    --border:#dce8e4;
+    --good:#16834a;
+    --bad:#d13b3b;
+    --soft:#e6f4ef;
+    --shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    font-family:Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.75;
+    transition:.25s;
+}
+
+body.dark {
+    --bg:#101a18;
+    --panel:#1c2a26;
+    --text:#edf7f3;
+    --muted:#afc0ba;
+    --border:#354a43;
+    --soft:#253e35;
+    --shadow:0 5px 20px rgba(0,0,0,.2);
+}
+
+header {
+    background:linear-gradient(135deg,#004d40,#008577);
+    color:white;
+    padding:35px 18px;
+    text-align:center;
+}
+
+header h1 {
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+header p {
+    font-size:15px;
+    opacity:.95;
+}
+
+.container {
+    max-width:1050px;
+    margin:auto;
+    padding:20px 15px 45px;
+}
+
+.topbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+button,.btn {
+    display:inline-block;
+    border:0;
+    background:var(--primary);
+    color:white;
+    padding:11px 18px;
+    border-radius:9px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+button:hover,.btn:hover {
+    background:var(--primary-dark);
+}
+
+button:disabled {
+    opacity:.55;
+    cursor:not-allowed;
+}
+
+.secondary {
+    background:#607d75;
+}
+
+.card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:23px;
+    margin:20px 0;
+    box-shadow:var(--shadow);
+}
+
+.card h2 {
+    color:var(--primary);
+    margin-bottom:12px;
+    font-size:22px;
+}
+
+body.dark .card h2 {
+    color:#72d8bc;
+}
+
+.card h3 {
+    margin:16px 0 8px;
+}
+
+p {
+    margin:9px 0;
+}
+
+ul,ol {
+    padding-left:25px;
+    margin:10px 0;
+}
+
+li {
+    margin:6px 0;
+}
+
+.progress-track {
+    width:100%;
+    height:12px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    margin:12px 0;
+}
+
+.progress-fill {
+    width:0%;
+    height:100%;
+    background:#16a36f;
+    transition:.3s;
+}
+
+.progress-info {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.example {
+    background:var(--soft);
+    padding:15px;
+    border-radius:10px;
+    margin:12px 0;
+    border-left:4px solid var(--primary);
+}
+
+.highlight {
+    background:#fff4d8;
+    color:#664b0b;
+    padding:14px;
+    border-radius:10px;
+    margin:13px 0;
+}
+
+body.dark .highlight {
+    background:#493c1d;
+    color:#ffedb5;
+}
+
+.correct {
+    color:var(--good);
+    font-weight:bold;
+}
+
+.incorrect {
+    color:var(--bad);
+    font-weight:bold;
+}
+
+.muted {
+    color:var(--muted);
+    font-size:14px;
+}
+
+.topic-button {
+    margin-top:12px;
+}
+
+input,select,textarea {
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--panel);
+    color:var(--text);
+    font-size:15px;
+}
+
+input[type="radio"],input[type="checkbox"] {
+    width:auto;
+    margin-right:7px;
+}
+
+textarea {
+    min-height:120px;
+    resize:vertical;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin:15px 0;
+}
+
+th,td {
+    border:1px solid var(--border);
+    padding:10px;
+    text-align:left;
+}
+
+th {
+    background:var(--soft);
+}
+
+.scene {
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+    margin:18px 0;
+}
+
+.scene-art {
+    background:linear-gradient(135deg,#d8f3e5,#e6efff);
+    min-height:160px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+    padding:20px;
+    font-size:48px;
+}
+
+body.dark .scene-art {
+    background:linear-gradient(135deg,#243d34,#26394b);
+}
+
+.scene-content {
+    padding:16px;
+}
+
+.answer-box {
+    background:var(--soft);
+    border-radius:10px;
+    padding:14px;
+    margin:12px 0;
+}
+
+.action-row {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+footer {
+    text-align:center;
+    padding:25px 15px;
+    background:var(--primary-dark);
+    color:white;
+    font-size:14px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size:24px;
+    }
+
+    .card {
+        padding:16px;
+    }
+
+    .card h2 {
+        font-size:19px;
+    }
+
+    table {
+        font-size:13px;
+    }
+}
+</style>
+</head>
+
+  
+<body>
+
+<header>
+    <h1>🔗 Lesson 28: Conjunctions</h1>
+    <p>Types, Rules, Examples & Complete Usage</p>
+    <p>সংযোজক অব্যয় — বিস্তারিতভাবে শেখা</p>
+</header>
+
+<div class="container">
+
+<div class="topbar">
+    <a href="english-academy.html" class="btn secondary">
+        ← English Academy
+    </a>
+
+    <button onclick="toggleTheme()">🌙 Toggle Theme</button>
+</div>
+
+<!-- LESSON PROGRESS -->
+<section class="card">
+    <h2>📈 Your Learning Progress</h2>
+
+    <div class="progress-info">
+        <span>Completed Topics</span>
+        <span id="progressText">0 / 14</span>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <p class="muted" id="progressMessage">
+        Start learning to track your progress.
+    </p>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="card">
+    <h2>📚 Lesson Introduction (পাঠ পরিচিতি)</h2>
+
+    <p>
+        এই Lesson-এ আমরা English Grammar-এর একটি গুরুত্বপূর্ণ
+        বিষয় <strong>Conjunction</strong> বিস্তারিতভাবে শিখব।
+    </p>
+
+    <p>
+        A conjunction is a word that connects words, phrases,
+        or clauses.
+    </p>
+
+    <p>
+        Conjunction হলো এমন একটি শব্দ, যা একাধিক শব্দ,
+        শব্দগুচ্ছ অথবা বাক্যের অংশকে যুক্ত করে।
+    </p>
+
+    <div class="example">
+        <h3>Example:</h3>
+        <p>I like tea <strong>and</strong> coffee.</p>
+        <p>আমি চা এবং কফি পছন্দ করি।</p>
+        <p><strong>and</strong> শব্দটি tea ও coffee-কে যুক্ত করেছে।</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Our Learning Goals:</strong>
+        <ul>
+            <li>Conjunction-এর সব গুরুত্বপূর্ণ ধরন শেখা।</li>
+            <li>প্রতিটি Conjunction-এর ব্যবহার বোঝা।</li>
+            <li>সঠিকভাবে English sentence তৈরি করা।</li>
+            <li>Common Grammar Mistakes সংশোধন করা।</li>
+            <li>ছবি ও বাস্তব উদাহরণ থেকে শেখা।</li>
+        </ul>
+    </div>
+</section>
+
+<!-- LESSON CONTENT STARTS HERE -->
+
+  
+<!-- TOPIC 1: WHAT IS A CONJUNCTION -->
+<section class="card" id="topic1">
+
+    <h2>1. What is a Conjunction? (Conjunction কী?)</h2>
+
+    <h3>Definition in English</h3>
+    <p>
+        A conjunction is a word used to connect words,
+        phrases, or clauses in a sentence.
+    </p>
+
+    <h3>বাংলায় সংজ্ঞা</h3>
+    <p>
+        Conjunction বা সংযোজক অব্যয় হলো এমন একটি শব্দ,
+        যা বাক্যের মধ্যে দুটি বা তার বেশি শব্দ, Phrase
+        অথবা Clause-কে যুক্ত করে।
+    </p>
+
+    <h3>সহজভাবে বুঝি</h3>
+    <p>
+        ধরো, তুমি দুটি আলাদা কথা বলতে চাও:
+    </p>
+
+    <div class="example">
+        <p>I like tea.</p>
+        <p>I like coffee.</p>
+    </div>
+
+    <p>
+        দুটি বাক্য আলাদা না রেখে Conjunction ব্যবহার করে
+        একসঙ্গে বলা যায়:
+    </p>
+
+    <div class="example">
+        <h3>Combined Sentence:</h3>
+        <p>I like tea <strong>and</strong> coffee.</p>
+        <p>আমি চা এবং কফি পছন্দ করি।</p>
+        <p><strong>and</strong> দুটি পছন্দকে যুক্ত করেছে।</p>
+    </div>
+
+    <h3>Conjunction কী কী যুক্ত করতে পারে?</h3>
+
+    <div class="example">
+        <h3>1. Words (শব্দ)</h3>
+        <p>Rahim <strong>and</strong> Karim are friends.</p>
+        <p>রহিম এবং করিম বন্ধু।</p>
+        <p>and = Rahim ও Karim-কে যুক্ত করেছে।</p>
+    </div>
+
+    <div class="example">
+        <h3>2. Phrases (শব্দগুচ্ছ)</h3>
+        <p>She likes <strong>reading books and watching movies.</strong></p>
+        <p>সে বই পড়তে এবং সিনেমা দেখতে পছন্দ করে।</p>
+        <p>and = দুটি কাজের Phrase-কে যুক্ত করেছে।</p>
+    </div>
+
+    <div class="example">
+        <h3>3. Clauses (বাক্যের অংশ)</h3>
+        <p>I stayed home <strong>because</strong> it was raining.</p>
+        <p>বৃষ্টি হচ্ছিল বলে আমি বাড়িতে ছিলাম।</p>
+        <p>because = দুটি Clause-এর মধ্যে কারণের সম্পর্ক তৈরি করেছে।</p>
+    </div>
+
+    <h3>Why Do We Need Conjunctions?</h3>
+
+    <p>Conjunction ব্যবহার করার প্রধান কারণগুলো হলো:</p>
+
+    <ul>
+        <li><strong>Addition:</strong> নতুন তথ্য যোগ করা।</li>
+        <li><strong>Contrast:</strong> বিপরীত ধারণা প্রকাশ করা।</li>
+        <li><strong>Reason:</strong> কোনো কাজের কারণ বলা।</li>
+        <li><strong>Result:</strong> কোনো কাজের ফলাফল প্রকাশ করা।</li>
+        <li><strong>Condition:</strong> কোনো শর্ত প্রকাশ করা।</li>
+        <li><strong>Time:</strong> সময়ের সম্পর্ক প্রকাশ করা।</li>
+    </ul>
+
+    <h3>Correct vs Incorrect</h3>
+
+    <div class="example">
+        <p class="incorrect">❌ I like tea coffee.</p>
+        <p class="correct">✓ I like tea and coffee.</p>
+        <p>ব্যাখ্যা: এখানে tea ও coffee যুক্ত করতে and প্রয়োজন।</p>
+    </div>
+
+    <div class="example">
+        <p class="incorrect">❌ He is poor but honest? (ভুল নয়, তবে এখানে প্রশ্নচিহ্ন অপ্রয়োজনীয়।)</p>
+        <p class="correct">✓ He is poor but honest.</p>
+        <p>ব্যাখ্যা: but বিপরীত দুটি ধারণা যুক্ত করেছে।</p>
+    </div>
+
+    <h3>Important Grammar Note</h3>
+
+    <div class="highlight">
+        সব Conjunction-এর কাজ এক নয়।
+        কোনোটি শব্দ যুক্ত করে, কোনোটি Clause যুক্ত করে,
+        আবার কোনোটি কারণ, শর্ত বা সময়ের সম্পর্ক প্রকাশ করে।
+        তাই প্রতিটি Conjunction-এর ব্যবহার আলাদাভাবে শিখতে হবে।
+    </div>
+
+    <h3>Quick Practice</h3>
+
+    <p>নিচের বাক্যে Conjunction কোনটি?</p>
+
+    <div class="example">
+        <p>Rina is happy because she passed the exam.</p>
+
+        <label>
+            <input type="radio" name="q1" value="Rina">
+            Rina
+        </label>
+
+        <label>
+            <input type="radio" name="q1" value="happy">
+            Happy
+        </label>
+
+        <label>
+            <input type="radio" name="q1" value="because">
+            Because
+        </label>
+
+        <label>
+            <input type="radio" name="q1" value="exam">
+            Exam
+        </label>
+
+        <p id="topic1Answer"></p>
+
+        <button onclick="
+            const a=document.querySelector('input[name=q1]:checked');
+            document.getElementById('topic1Answer').innerHTML =
+            !a ? 'আগে একটি উত্তর নির্বাচন করো।' :
+            a.value==='because'
+            ? '<span class=correct>✓ সঠিক! Because কারণ প্রকাশ করেছে।</span>'
+            : '<span class=incorrect>✗ সঠিক উত্তর: Because</span>';
+        ">Check Answer</button>
+    </div>
+
+    <button class="topic-button" onclick="markTopic(1,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+  
+<!-- TOPIC 2: COORDINATING CONJUNCTIONS -->
+<section class="card" id="topic2">
+
+    <h2>2. Coordinating Conjunctions</h2>
+
+    <h3>Definition in English</h3>
+    <p>
+        Coordinating conjunctions connect words, phrases,
+        or independent clauses that have equal grammatical importance.
+    </p>
+
+    <h3>বাংলায় ব্যাখ্যা</h3>
+    <p>
+        Coordinating Conjunction এমন শব্দ, যা সমান গুরুত্বের
+        দুটি শব্দ, Phrase অথবা সম্পূর্ণ বাক্যকে যুক্ত করে।
+    </p>
+
+    <div class="highlight">
+        <h3>FANBOYS = 7 Coordinating Conjunctions</h3>
+        <p><strong>F</strong> = For</p>
+        <p><strong>A</strong> = And</p>
+        <p><strong>N</strong> = Nor</p>
+        <p><strong>B</strong> = But</p>
+        <p><strong>O</strong> = Or</p>
+        <p><strong>Y</strong> = Yet</p>
+        <p><strong>S</strong> = So</p>
+    </div>
+
+    <h3>1. FOR — কারণ বোঝায়</h3>
+    <p>Meaning: কারণ / কেননা</p>
+
+    <div class="example">
+        <p>He stayed home, <strong>for</strong> he was sick.</p>
+        <p>সে বাড়িতে ছিল, কারণ সে অসুস্থ ছিল।</p>
+        <p><strong>for</strong> অসুস্থ থাকার কারণটি জানিয়েছে।</p>
+    </div>
+
+    <p>আরও উদাহরণ:</p>
+    <ul>
+        <li>I must sleep, for I am tired. — আমাকে ঘুমাতে হবে, কারণ আমি ক্লান্ত।</li>
+        <li>She was happy, for she won the prize. — সে খুশি ছিল, কারণ সে পুরস্কার জিতেছিল।</li>
+    </ul>
+
+    <p><strong>মনে রাখবে:</strong> কারণ বোঝাতে conjunction হিসেবে For সাধারণত একটু Formal English-এ ব্যবহৃত হয়।</p>
+
+    <h3>2. AND — যোগ বা সংযোজন বোঝায়</h3>
+    <p>Meaning: এবং / আর</p>
+
+    <div class="example">
+        <p>I bought a pen <strong>and</strong> a book.</p>
+        <p>আমি একটি কলম এবং একটি বই কিনেছি।</p>
+    </div>
+
+    <ul>
+        <li>Rahim and Karim are brothers. — রহিম ও করিম ভাই।</li>
+        <li>She sings and dances. — সে গান গায় এবং নাচে।</li>
+        <li>I opened the door and entered the room. — আমি দরজা খুলে ঘরে ঢুকলাম।</li>
+    </ul>
+
+    <h3>3. NOR — নেতিবাচক ধারণা যোগ করে</h3>
+    <p>Meaning: এবং না / তাও না</p>
+
+    <div class="example">
+        <p>He doesn't smoke, <strong>nor</strong> does he drink.</p>
+        <p>সে ধূমপান করে না, পানও করে না।</p>
+        <p>এখানে nor-এর পরে auxiliary verb subject-এর আগে এসেছে।</p>
+    </div>
+
+    <ul>
+        <li>She cannot sing, nor can she dance. — সে গান গাইতে পারে না, নাচতেও পারে না।</li>
+        <li>Neither Rahim nor Karim came. — রহিমও আসেনি, করিমও আসেনি।</li>
+    </ul>
+
+    <h3>4. BUT — বিপরীত ধারণা বোঝায়</h3>
+    <p>Meaning: কিন্তু / তবে</p>
+
+    <div class="example">
+        <p>He is poor <strong>but</strong> honest.</p>
+        <p>সে গরিব কিন্তু সৎ।</p>
+    </div>
+
+    <ul>
+        <li>I am tired, but I will work. — আমি ক্লান্ত, কিন্তু কাজ করব।</li>
+        <li>She is young but wise. — সে বয়সে তরুণ, কিন্তু জ্ঞানী।</li>
+    </ul>
+
+    <h3>5. OR — বিকল্প বা পছন্দ বোঝায়</h3>
+    <p>Meaning: অথবা / নাকি</p>
+
+    <div class="example">
+        <p>Would you like tea <strong>or</strong> coffee?</p>
+        <p>তুমি কি চা অথবা কফি চাইবে?</p>
+    </div>
+
+    <ul>
+        <li>Study hard or you may fail. — মনোযোগ দিয়ে পড়ো, নইলে ফেল করতে পারো।</li>
+        <li>You can walk or take a bus. — তুমি হেঁটে যেতে পারো অথবা বাসে যেতে পারো।</li>
+    </ul>
+
+    <h3>6. YET — অপ্রত্যাশিত বিপরীত ধারণা বোঝায়</h3>
+    <p>Meaning: তবুও / কিন্তু</p>
+
+    <div class="example">
+        <p>He is rich, <strong>yet</strong> he is unhappy.</p>
+        <p>সে ধনী, তবুও সে অসুখী।</p>
+    </div>
+
+    <ul>
+        <li>It was raining, yet they played. — বৃষ্টি হচ্ছিল, তবুও তারা খেলেছিল।</li>
+        <li>She is strict, yet kind. — তিনি কঠোর, তবুও দয়ালু।</li>
+    </ul>
+
+    <h3>7. SO — ফলাফল বোঝায়</h3>
+    <p>Meaning: তাই / সুতরাং</p>
+
+    <div class="example">
+        <p>It was raining, <strong>so</strong> I stayed home.</p>
+        <p>বৃষ্টি হচ্ছিল, তাই আমি বাড়িতে ছিলাম।</p>
+    </div>
+
+    <ul>
+        <li>I was hungry, so I ate. — আমার ক্ষুধা লেগেছিল, তাই আমি খেয়েছি।</li>
+        <li>He studied hard, so he passed. — সে মন দিয়ে পড়েছিল, তাই পাস করেছে।</li>
+    </ul>
+
+    <h3>Picture Description — FANBOYS in Action</h3>
+
+    <div class="scene">
+        <div style="font-size:55px;text-align:center;">👦 ☀️ 🌧️ 📚</div>
+        <p><strong>Scene:</strong> A boy wants to play outside, but it is raining. He stays inside and reads a book.</p>
+        <p><strong>বাংলা:</strong> একটি ছেলে বাইরে খেলতে চায়, কিন্তু বৃষ্টি হচ্ছে। তাই সে ঘরে থেকে বই পড়ে।</p>
+    </div>
+
+    <div class="example">
+        <p>He wants to play, <strong>but</strong> it is raining.</p>
+        <p>It is raining, <strong>so</strong> he reads a book.</p>
+        <p>He reads <strong>and</strong> learns new words.</p>
+    </div>
+
+    <h3>Important Comma Rule</h3>
+
+    <p>যখন FANBOYS দিয়ে দুটি সম্পূর্ণ Independent Clause যুক্ত করা হয়, তখন সাধারণত conjunction-এর আগে comma বসে।</p>
+
+    <div class="example">
+        <p class="correct">✓ I was tired, but I finished my homework.</p>
+        <p class="incorrect">✗ I was tired but, I finished my homework.</p>
+        <p>কিন্তু শুধু দুটি শব্দ যুক্ত করলে সাধারণত comma লাগে না:</p>
+        <p class="correct">✓ I like apples and oranges.</p>
+    </div>
+
+    <h3>Quick Practice</h3>
+
+    <p>সঠিক Conjunction নির্বাচন করো:</p>
+
+    <div class="example">
+        <p>I was hungry, _____ I ate some food.</p>
+
+        <label><input type="radio" name="q2" value="but"> But</label>
+        <label><input type="radio" name="q2" value="so"> So</label>
+        <label><input type="radio" name="q2" value="nor"> Nor</label>
+        <label><input type="radio" name="q2" value="yet"> Yet</label>
+
+        <p id="topic2Answer"></p>
+
+        <button onclick="
+            const a=document.querySelector('input[name=q2]:checked');
+            document.getElementById('topic2Answer').innerHTML =
+            !a ? 'আগে একটি উত্তর নির্বাচন করো।' :
+            a.value==='so'
+            ? '<span class=correct>✓ সঠিক! So ফলাফল প্রকাশ করেছে।</span>'
+            : '<span class=incorrect>✗ সঠিক উত্তর: So — তাই।</span>';
+        ">Check Answer</button>
+    </div>
+
+    <button class="topic-button" onclick="markTopic(2,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+  
+<!-- TOPIC 3: SUBORDINATING CONJUNCTIONS -->
+<section class="card" id="topic3">
+
+    <h2>3. Subordinating Conjunctions</h2>
+
+    <h3>Definition in English</h3>
+    <p>
+        A subordinating conjunction connects a dependent clause
+        to an independent clause.
+    </p>
+
+    <h3>বাংলায় ব্যাখ্যা</h3>
+    <p>
+        Subordinating Conjunction এমন শব্দ, যা একটি
+        Dependent Clause-কে একটি Independent Clause-এর
+        সঙ্গে যুক্ত করে।
+    </p>
+
+    <div class="highlight">
+        <strong>Independent Clause:</strong>
+        যে Clause একা সম্পূর্ণ অর্থ প্রকাশ করতে পারে।
+        <br/><br/>
+        <strong>Dependent Clause:</strong>
+        যে Clause একা সম্পূর্ণ অর্থ প্রকাশ করতে পারে না;
+        অন্য একটি Clause-এর ওপর নির্ভর করে।
+    </div>
+
+    <h3>Example দিয়ে বুঝি</h3>
+
+    <div class="example">
+        <p><strong>Independent:</strong> I stayed home.</p>
+        <p>আমি বাড়িতে ছিলাম।</p>
+
+        <p><strong>Dependent:</strong> Because it was raining.</p>
+        <p>কারণ বৃষ্টি হচ্ছিল।</p>
+
+        <p><strong>Complete Sentence:</strong></p>
+        <p>I stayed home <strong>because</strong> it was raining.</p>
+        <p>বৃষ্টি হচ্ছিল বলে আমি বাড়িতে ছিলাম।</p>
+    </div>
+
+    <h3>Important Subordinating Conjunctions</h3>
+
+    <div class="example">
+        <h3>1. BECAUSE — কারণ</h3>
+        <p>I stayed home because I was sick.</p>
+        <p>আমি অসুস্থ ছিলাম বলে বাড়িতে ছিলাম।</p>
+    </div>
+
+    <div class="example">
+        <h3>2. ALTHOUGH — যদিও</h3>
+        <p>Although he was tired, he continued working.</p>
+        <p>যদিও সে ক্লান্ত ছিল, তবুও কাজ চালিয়ে গিয়েছিল।</p>
+    </div>
+
+    <div class="example">
+        <h3>3. IF — যদি</h3>
+        <p>If you study, you will learn.</p>
+        <p>যদি তুমি পড়াশোনা করো, তাহলে শিখবে।</p>
+    </div>
+
+    <div class="example">
+        <h3>4. WHEN — যখন</h3>
+        <p>Call me when you arrive.</p>
+        <p>তুমি পৌঁছালে আমাকে ফোন করো।</p>
+    </div>
+
+    <div class="example">
+        <h3>5. WHILE — যখন / একই সময়ে / যদিও</h3>
+        <p>I listened to music while I was studying.</p>
+        <p>আমি পড়ার সময় গান শুনেছিলাম।</p>
+    </div>
+
+    <div class="example">
+        <h3>6. SINCE — যেহেতু / থেকে</h3>
+        <p>Since it was late, we went home.</p>
+        <p>যেহেতু অনেক রাত হয়েছিল, আমরা বাড়ি চলে গেলাম।</p>
+
+        <p>I have lived here since 2020.</p>
+        <p>আমি ২০২০ সাল থেকে এখানে বাস করছি।</p>
+    </div>
+
+    <div class="example">
+        <h3>7. UNLESS — যদি না</h3>
+        <p>You cannot succeed unless you work hard.</p>
+        <p>কঠোর পরিশ্রম না করলে তুমি সফল হতে পারবে না।</p>
+    </div>
+
+    <div class="example">
+        <h3>8. BEFORE — আগে</h3>
+        <p>Wash your hands before you eat.</p>
+        <p>খাওয়ার আগে হাত ধুয়ে নাও।</p>
+    </div>
+
+    <div class="example">
+        <h3>9. AFTER — পরে</h3>
+        <p>We went outside after the rain stopped.</p>
+        <p>বৃষ্টি থামার পরে আমরা বাইরে গেলাম।</p>
+    </div>
+
+    <div class="example">
+        <h3>10. UNTIL — যতক্ষণ না / পর্যন্ত</h3>
+        <p>Wait here until I return.</p>
+        <p>আমি ফিরে না আসা পর্যন্ত এখানে অপেক্ষা করো।</p>
+    </div>
+
+    <div class="example">
+        <h3>11. AS — যেহেতু / যখন</h3>
+        <p>As I was busy, I could not call you.</p>
+        <p>আমি ব্যস্ত থাকায় তোমাকে ফোন করতে পারিনি।</p>
+    </div>
+
+    <div class="example">
+        <h3>12. EVEN THOUGH — যদিও</h3>
+        <p>Even though it was cold, they went swimming.</p>
+        <p>ঠান্ডা থাকা সত্ত্বেও তারা সাঁতার কাটতে গিয়েছিল।</p>
+    </div>
+
+    <h3>Types of Relationships</h3>
+
+    <div class="example">
+        <h3>Reason (কারণ)</h3>
+        <p>because, since, as</p>
+        <p>She smiled because she was happy.</p>
+    </div>
+
+    <div class="example">
+        <h3>Condition (শর্ত)</h3>
+        <p>if, unless</p>
+        <p>If it rains, we will stay home.</p>
+    </div>
+
+    <div class="example">
+        <h3>Time (সময়)</h3>
+        <p>when, while, before, after, until</p>
+        <p>I will call you when I arrive.</p>
+    </div>
+
+    <div class="example">
+        <h3>Contrast (বিপরীত ধারণা)</h3>
+        <p>although, even though</p>
+        <p>Although he is young, he is responsible.</p>
+    </div>
+
+    <h3>Comma Rules</h3>
+
+    <p>
+        Dependent Clause বাক্যের শুরুতে থাকলে সাধারণত
+        তার শেষে comma বসে।
+    </p>
+
+    <div class="example">
+        <p class="correct">✓ Because I was tired, I went to bed.</p>
+        <p>কারণ আমি ক্লান্ত ছিলাম, তাই ঘুমাতে গেলাম।</p>
+
+        <p>
+            Dependent Clause বাক্যের শেষে থাকলে সাধারণত
+            comma প্রয়োজন হয় না।
+        </p>
+
+        <p class="correct">✓ I went to bed because I was tired.</p>
+    </div>
+
+    <h3>Picture Description</h3>
+
+    <div class="scene">
+        <div style="font-size:55px;text-align:center;">
+            🌧️ 🏠 👦 📖
+        </div>
+        <p><strong>Scene:</strong> A boy is reading a book at home because it is raining outside.</p>
+        <p><strong>বাংলা:</strong> বাইরে বৃষ্টি হচ্ছে বলে একটি ছেলে বাড়িতে বই পড়ছে।</p>
+    </div>
+
+    <div class="example">
+        <p>The boy is reading <strong>because</strong> it is raining.</p>
+        <p>Because it is raining, the boy is reading.</p>
+        <p><strong>because</strong> = কারণ প্রকাশ করেছে।</p>
+    </div>
+
+    <h3>Common Mistake</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ Because it was raining, so I stayed home.</p>
+        <p class="correct">✓ Because it was raining, I stayed home.</p>
+        <p class="correct">✓ It was raining, so I stayed home.</p>
+        <p>
+            ব্যাখ্যা: একই সাধারণ কারণ-ফলাফলের বাক্যে
+            Because এবং So একসঙ্গে ব্যবহার করবে না।
+        </p>
+    </div>
+
+    <h3>Quick Practice</h3>
+
+    <p>সঠিক Conjunction নির্বাচন করো:</p>
+
+    <div class="example">
+        <p>_____ you work hard, you will improve.</p>
+
+        <label><input type="radio" name="q3" value="If"> If</label>
+        <label><input type="radio" name="q3" value="But"> But</label>
+        <label><input type="radio" name="q3" value="And"> And</label>
+        <label><input type="radio" name="q3" value="Or"> Or</label>
+
+        <p id="topic3Answer"></p>
+
+        <button onclick="
+            const a=document.querySelector('input[name=q3]:checked');
+            document.getElementById('topic3Answer').innerHTML =
+            !a ? 'আগে একটি উত্তর নির্বাচন করো।' :
+            a.value==='If'
+            ? '<span class=correct>✓ সঠিক! If শর্ত প্রকাশ করেছে।</span>'
+            : '<span class=incorrect>✗ সঠিক উত্তর: If</span>';
+        ">Check Answer</button>
+    </div>
+
+    <button class="topic-button" onclick="markTopic(3,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+
+  
+<!-- TOPIC 4: CORRELATIVE CONJUNCTIONS -->
+<section class="card" id="topic4">
+
+    <h2>4. Correlative Conjunctions</h2>
+
+    <h3>Definition in English</h3>
+    <p>
+        Correlative conjunctions are pairs of words that work
+        together to connect words, phrases, or clauses.
+    </p>
+
+    <h3>বাংলায় ব্যাখ্যা</h3>
+    <p>
+        Correlative Conjunction হলো এমন Conjunction,
+        যেগুলো দুটি নির্দিষ্ট শব্দের জোড়া হিসেবে কাজ করে।
+        একটি শব্দ একা নয়, বরং অন্য শব্দটির সঙ্গে মিলে
+        বাক্যের দুটি অংশকে যুক্ত করে।
+    </p>
+
+    <div class="highlight">
+        <h3>Important Correlative Pairs</h3>
+        <p>1. Either ... or</p>
+        <p>2. Neither ... nor</p>
+        <p>3. Both ... and</p>
+        <p>4. Not only ... but also</p>
+        <p>5. Whether ... or</p>
+        <p>6. As ... as</p>
+    </div>
+
+    <h3>1. EITHER ... OR — হয় ... অথবা</h3>
+
+    <p>দুটি বিকল্পের মধ্যে একটি বেছে নেওয়া বোঝায়।</p>
+
+    <div class="example">
+        <p>You can have <strong>either</strong> tea <strong>or</strong> coffee.</p>
+        <p>তুমি হয় চা অথবা কফি নিতে পারো।</p>
+
+        <p><strong>Either</strong> Rahim <strong>or</strong> Karim will come.</p>
+        <p>হয় রহিম অথবা করিম আসবে।</p>
+    </div>
+
+    <h3>2. NEITHER ... NOR — না ... না</h3>
+
+    <p>দুটি বিষয়ই অস্বীকার করতে ব্যবহার করা হয়।</p>
+
+    <div class="example">
+        <p><strong>Neither</strong> Rahim <strong>nor</strong> Karim came.</p>
+        <p>রহিমও আসেনি, করিমও আসেনি।</p>
+
+        <p>She likes <strong>neither</strong> tea <strong>nor</strong> coffee.</p>
+        <p>সে চাও পছন্দ করে না, কফিও পছন্দ করে না।</p>
+    </div>
+
+    <h3>3. BOTH ... AND — উভয়ই ... এবং</h3>
+
+    <p>দুটি বিষয়ই সত্য বা প্রযোজ্য বোঝায়।</p>
+
+    <div class="example">
+        <p><strong>Both</strong> Rahim <strong>and</strong> Karim are students.</p>
+        <p>রহিম এবং করিম দুজনই শিক্ষার্থী।</p>
+
+        <p>She is <strong>both</strong> intelligent <strong>and</strong> hardworking.</p>
+        <p>সে বুদ্ধিমান এবং পরিশ্রমী—দুটিই।</p>
+    </div>
+
+    <h3>4. NOT ONLY ... BUT ALSO — শুধু ... নয়, বরং ...ও</h3>
+
+    <p>দুটি বিষয় যুক্ত করে দ্বিতীয় বিষয়টির ওপরও গুরুত্ব দেয়।</p>
+
+    <div class="example">
+        <p>He is <strong>not only</strong> smart <strong>but also</strong> kind.</p>
+        <p>সে শুধু বুদ্ধিমানই নয়, দয়ালুও।</p>
+
+        <p>She <strong>not only</strong> sings <strong>but also</strong> dances.</p>
+        <p>সে শুধু গানই গায় না, নাচেও।</p>
+    </div>
+
+    <h3>5. WHETHER ... OR — কি ... নাকি</h3>
+
+    <p>দুটি সম্ভাবনা বা বিকল্পের মধ্যে অনিশ্চয়তা বোঝায়।</p>
+
+    <div class="example">
+        <p>I don't know <strong>whether</strong> he will come <strong>or</strong> stay home.</p>
+        <p>আমি জানি না সে আসবে নাকি বাড়িতে থাকবে।</p>
+
+        <p>Tell me <strong>whether</strong> you agree <strong>or</strong> disagree.</p>
+        <p>তুমি একমত নাকি দ্বিমত, আমাকে বলো।</p>
+    </div>
+
+    <h3>6. AS ... AS — ততটা ... যতটা</h3>
+
+    <p>দুটি ব্যক্তি বা বিষয়ের সমান মাত্রা বোঝাতে ব্যবহৃত হয়।</p>
+
+    <div class="example">
+        <p>Rahim is <strong>as</strong> tall <strong>as</strong> Karim.</p>
+        <p>রহিম করিমের মতোই লম্বা।</p>
+
+        <p>This book is <strong>as</strong> interesting <strong>as</strong> that one.</p>
+        <p>এই বইটি ওই বইটির মতোই মজার।</p>
+    </div>
+
+    <h3>Parallel Structure — খুব গুরুত্বপূর্ণ নিয়ম</h3>
+
+    <p>
+        Correlative Conjunction-এর দুই পাশে একই ধরনের
+        Grammatical Structure রাখা উচিত।
+    </p>
+
+    <div class="example">
+        <p class="correct">
+            ✓ She likes both reading and writing.
+        </p>
+        <p>এখানে reading এবং writing দুটিই একই ধরনের -ing form।</p>
+
+        <p class="incorrect">
+            ✗ She likes both reading and to write.
+        </p>
+        <p>এখানে দুই পাশের Structure এক নয়।</p>
+
+        <p class="correct">
+            ✓ She likes both reading and writing.
+        </p>
+    </div>
+
+    <h3>Subject-Verb Agreement</h3>
+
+    <p>
+        Either ... or এবং Neither ... nor দিয়ে দুটি Subject
+        যুক্ত হলে সাধারণত Verb কাছের Subject অনুযায়ী বসে।
+    </p>
+
+    <div class="example">
+        <p>Either the teacher or the students <strong>are</strong> coming.</p>
+        <p>শিক্ষক অথবা শিক্ষার্থীরা আসছে।</p>
+
+        <p>Either the students or the teacher <strong>is</strong> coming.</p>
+        <p>শিক্ষার্থীরা অথবা শিক্ষক আসছেন।</p>
+    </div>
+
+    <div class="highlight">
+        মনে রাখবে: কাছের Subject অনুযায়ী Verb বসানোর নিয়মটি
+        Either ... or এবং Neither ... nor-এর ক্ষেত্রে গুরুত্বপূর্ণ।
+        Both ... and সাধারণত Plural Subject তৈরি করে।
+    </div>
+
+    <h3>Picture Description</h3>
+
+    <div class="scene">
+        <div style="font-size:55px;text-align:center;">
+            👦 📚 ✏️ 🎨
+        </div>
+        <p><strong>Scene:</strong> A student enjoys reading books and drawing pictures.</p>
+        <p><strong>বাংলা:</strong> একজন শিক্ষার্থী বই পড়তে এবং ছবি আঁকতে পছন্দ করে।</p>
+    </div>
+
+    <div class="example">
+        <p>He enjoys <strong>both</strong> reading <strong>and</strong> drawing.</p>
+        <p>সে বই পড়া এবং ছবি আঁকা—দুটিই উপভোগ করে।</p>
+    </div>
+
+    <h3>Correct vs Incorrect</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ Either you study and you play.</p>
+        <p class="correct">✓ Either you study or you play.</p>
+        <p>Either-এর সঙ্গে Or ব্যবহার করতে হবে।</p>
+
+        <p class="incorrect">✗ Both Rahim or Karim came.</p>
+        <p class="correct">✓ Both Rahim and Karim came.</p>
+        <p>Both-এর সঙ্গে And ব্যবহার করতে হবে।</p>
+    </div>
+
+    <h3>Quick Practice</h3>
+
+    <p>শূন্যস্থানে সঠিক শব্দ নির্বাচন করো:</p>
+
+    <div class="example">
+        <p>_____ Rahim and Karim are good friends.</p>
+
+        <label><input type="radio" name="q4" value="Both"> Both</label>
+        <label><input type="radio" name="q4" value="Either"> Either</label>
+        <label><input type="radio" name="q4" value="Neither"> Neither</label>
+        <label><input type="radio" name="q4" value="Whether"> Whether</label>
+
+        <p id="topic4Answer"></p>
+
+        <button onclick="
+            const a=document.querySelector('input[name=q4]:checked');
+            document.getElementById('topic4Answer').innerHTML =
+            !a ? 'আগে একটি উত্তর নির্বাচন করো।' :
+            a.value==='Both'
+            ? '<span class=correct>✓ সঠিক! Both-এর সঙ্গে And ব্যবহৃত হয়।</span>'
+            : '<span class=incorrect>✗ সঠিক উত্তর: Both</span>';
+        ">Check Answer</button>
+    </div>
+
+    <button class="topic-button" onclick="markTopic(4,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+
+  
+<!-- TOPIC 5: FANBOYS SENTENCE STRUCTURE AND COMMA RULES -->
+<section class="card" id="topic5">
+
+    <h2>5. FANBOYS: Sentence Structure & Comma Rules</h2>
+
+    <h3>প্রথমে Independent Clause বুঝি</h3>
+
+    <p>
+        Independent Clause হলো এমন একটি বাক্যের অংশ,
+        যেখানে Subject ও Verb থাকে এবং এটি একা সম্পূর্ণ অর্থ প্রকাশ করে।
+    </p>
+
+    <div class="example">
+        <p><strong>Rahim plays football.</strong></p>
+        <p>Subject = Rahim</p>
+        <p>Verb = plays</p>
+        <p>Object = football</p>
+        <p>এটি একা সম্পূর্ণ বাক্য।</p>
+    </div>
+
+    <h3>দুটি Independent Clause যুক্ত করা</h3>
+
+    <div class="example">
+        <p>Clause 1: I was hungry.</p>
+        <p>Clause 2: I ate some food.</p>
+
+        <p><strong>Combined:</strong></p>
+        <p>I was hungry, <strong>so</strong> I ate some food.</p>
+        <p>আমার ক্ষুধা লেগেছিল, তাই আমি কিছু খাবার খেয়েছিলাম।</p>
+    </div>
+
+    <div class="highlight">
+        <strong>Basic Rule:</strong>
+        দুটি Independent Clause-কে FANBOYS দিয়ে যুক্ত করলে
+        সাধারণত FANBOYS-এর আগে Comma বসে।
+    </div>
+
+    <h3>FANBOYS দিয়ে ৭টি Sentence Structure</h3>
+
+    <div class="example">
+        <h3>1. FOR</h3>
+        <p>She went to bed, <strong>for</strong> she was tired.</p>
+        <p>সে ঘুমাতে গেল, কারণ সে ক্লান্ত ছিল।</p>
+        <p>Clause 1: She went to bed.</p>
+        <p>Clause 2: She was tired.</p>
+    </div>
+
+    <div class="example">
+        <h3>2. AND</h3>
+        <p>I finished my homework, <strong>and</strong> I watched TV.</p>
+        <p>আমি বাড়ির কাজ শেষ করলাম এবং টিভি দেখলাম।</p>
+    </div>
+
+    <div class="example">
+        <h3>3. NOR</h3>
+        <p>He did not call me, <strong>nor</strong> did he send a message.</p>
+        <p>সে আমাকে ফোন করেনি, এমনকি কোনো বার্তাও পাঠায়নি।</p>
+        <p>Nor-এর পরে এখানে did subject-এর আগে এসেছে।</p>
+    </div>
+
+    <div class="example">
+        <h3>4. BUT</h3>
+        <p>I wanted to go, <strong>but</strong> I was busy.</p>
+        <p>আমি যেতে চেয়েছিলাম, কিন্তু ব্যস্ত ছিলাম।</p>
+    </div>
+
+    <div class="example">
+        <h3>5. OR</h3>
+        <p>Hurry up, <strong>or</strong> you will miss the bus.</p>
+        <p>তাড়াতাড়ি করো, নইলে বাস মিস করবে।</p>
+    </div>
+
+    <div class="example">
+        <h3>6. YET</h3>
+        <p>He was tired, <strong>yet</strong> he continued working.</p>
+        <p>সে ক্লান্ত ছিল, তবুও কাজ চালিয়ে গেল।</p>
+    </div>
+
+    <div class="example">
+        <h3>7. SO</h3>
+        <p>It was cold, <strong>so</strong> I wore a jacket.</p>
+        <p>ঠান্ডা ছিল, তাই আমি একটি জ্যাকেট পরেছিলাম।</p>
+    </div>
+
+    <h3>Comma কখন বসবে?</h3>
+
+    <div class="example">
+        <h3>Rule 1: দুটি সম্পূর্ণ Clause</h3>
+        <p class="correct">✓ I was sick, so I stayed home.</p>
+        <p>এখানে দুটি Independent Clause আছে। তাই Comma বসেছে।</p>
+    </div>
+
+    <div class="example">
+        <h3>Rule 2: শুধু দুটি শব্দ যুক্ত করলে</h3>
+        <p class="correct">✓ I bought apples and oranges.</p>
+        <p>এখানে দুটি শব্দ যুক্ত হয়েছে। সাধারণত Comma লাগে না।</p>
+    </div>
+
+    <div class="example">
+        <h3>Rule 3: দুটি ছোট Phrase যুক্ত করলে</h3>
+        <p class="correct">✓ She likes reading and writing.</p>
+        <p>এখানে দুটি Phrase যুক্ত হয়েছে। সাধারণত Comma লাগে না।</p>
+    </div>
+
+    <h3>Comma Splice কী?</h3>
+
+    <p>
+        দুটি Independent Clause-কে শুধু Comma দিয়ে যুক্ত করা
+        একটি সাধারণ Grammar Mistake।
+    </p>
+
+    <div class="example">
+        <p class="incorrect">✗ I was tired, I went to bed.</p>
+        <p class="correct">✓ I was tired, so I went to bed.</p>
+        <p class="correct">✓ I was tired. I went to bed.</p>
+        <p>
+            প্রথম বাক্যে শুধু Comma দিয়ে দুটি সম্পূর্ণ Clause
+            যুক্ত করা হয়েছে। তাই এটি ভুল।
+        </p>
+    </div>
+
+    <h3>Picture Description</h3>
+
+    <div class="scene">
+        <div style="font-size:55px;text-align:center;">
+            👦 📚 🕒 😴
+        </div>
+        <p><strong>Scene:</strong> A boy finishes his homework and then goes to sleep because he is tired.</p>
+        <p><strong>বাংলা:</strong> একটি ছেলে বাড়ির কাজ শেষ করে ঘুমাতে যায়, কারণ সে ক্লান্ত।</p>
+    </div>
+
+    <div class="example">
+        <p>He finished his homework, <strong>and</strong> he went to sleep.</p>
+        <p>He was tired, <strong>so</strong> he went to sleep.</p>
+    </div>
+
+    <h3>Practice: Comma সঠিক জায়গায় বসাও</h3>
+
+    <div class="example">
+        <p>I wanted to play ____ but it was raining.</p>
+
+        <label><input type="radio" name="q5" value="comma"> Comma ( , )</label>
+        <label><input type="radio" name="q5" value="fullstop"> Full Stop ( . )</label>
+        <label><input type="radio" name="q5" value="none"> কিছুই লাগবে না</label>
+
+        <p id="topic5Answer"></p>
+
+        <button onclick="
+            const a=document.querySelector('input[name=q5]:checked');
+            document.getElementById('topic5Answer').innerHTML =
+            !a ? 'আগে একটি উত্তর নির্বাচন করো।' :
+            a.value==='comma'
+            ? '<span class=correct>✓ সঠিক! দুটি Independent Clause যুক্ত হয়েছে।</span>'
+            : '<span class=incorrect>✗ সঠিক উত্তর: Comma (,)</span>';
+        ">Check Answer</button>
+    </div>
+
+    <button class="topic-button" onclick="markTopic(5,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+
+  
+<!-- TOPIC 6: FUNCTIONS AND RELATIONSHIPS OF CONJUNCTIONS -->
+<section class="card" id="topic6">
+
+    <h2>6. Functions & Relationships of Conjunctions</h2>
+
+    <h3>Conjunction কেন ব্যবহার করি?</h3>
+
+    <p>
+        Conjunction শুধু শব্দ বা বাক্য যুক্ত করে না।
+        এটি দুটি ধারণার মধ্যে সম্পর্কও তৈরি করে।
+        নিচে গুরুত্বপূর্ণ ৭টি সম্পর্ক শেখানো হলো।
+    </p>
+
+    <h3>1. Addition — অতিরিক্ত তথ্য যোগ করা</h3>
+
+    <p>ব্যবহৃত Conjunction: And, Both...and, Not only...but also</p>
+
+    <div class="example">
+        <p>She is intelligent <strong>and</strong> hardworking.</p>
+        <p>সে বুদ্ধিমান এবং পরিশ্রমী।</p>
+
+        <p><strong>Both</strong> Rahim <strong>and</strong> Karim play football.</p>
+        <p>রহিম ও করিম দুজনই ফুটবল খেলে।</p>
+    </div>
+
+    <h3>2. Contrast — বিপরীত ধারণা প্রকাশ</h3>
+
+    <p>ব্যবহৃত Conjunction: But, Yet, Although, Even though, While</p>
+
+    <div class="example">
+        <p>He is poor, <strong>but</strong> he is honest.</p>
+        <p>সে গরিব, কিন্তু সৎ।</p>
+
+        <p><strong>Although</strong> it was raining, we played.</p>
+        <p>যদিও বৃষ্টি হচ্ছিল, আমরা খেলেছিলাম।</p>
+    </div>
+
+    <h3>3. Reason — কারণ প্রকাশ</h3>
+
+    <p>ব্যবহৃত Conjunction: Because, Since, As, For</p>
+
+    <div class="example">
+        <p>I stayed home <strong>because</strong> I was sick.</p>
+        <p>আমি অসুস্থ ছিলাম বলে বাড়িতে ছিলাম।</p>
+
+        <p><strong>Since</strong> it was late, we went home.</p>
+        <p>যেহেতু অনেক রাত হয়েছিল, আমরা বাড়ি চলে গেলাম।</p>
+    </div>
+
+    <h3>4. Result — ফলাফল প্রকাশ</h3>
+
+    <p>ব্যবহৃত Conjunction: So</p>
+
+    <div class="example">
+        <p>It was very hot, <strong>so</strong> we drank water.</p>
+        <p>অনেক গরম ছিল, তাই আমরা পানি পান করেছিলাম।</p>
+
+        <p>He worked hard, <strong>so</strong> he succeeded.</p>
+        <p>সে কঠোর পরিশ্রম করেছিল, তাই সফল হয়েছিল।</p>
+    </div>
+
+    <h3>5. Condition — শর্ত প্রকাশ</h3>
+
+    <p>ব্যবহৃত Conjunction: If, Unless</p>
+
+    <div class="example">
+        <p><strong>If</strong> you study regularly, you will improve.</p>
+        <p>যদি নিয়মিত পড়াশোনা করো, তাহলে উন্নতি করবে।</p>
+
+        <p>You will not succeed <strong>unless</strong> you try.</p>
+        <p>চেষ্টা না করলে তুমি সফল হবে না।</p>
+    </div>
+
+    <h3>6. Time — সময় প্রকাশ</h3>
+
+    <p>ব্যবহৃত Conjunction: When, While, Before, After, Until, As soon as</p>
+
+    <div class="example">
+        <p>Call me <strong>when</strong> you arrive.</p>
+        <p>তুমি পৌঁছালে আমাকে ফোন করো।</p>
+
+        <p>Wash your hands <strong>before</strong> you eat.</p>
+        <p>খাওয়ার আগে হাত ধুয়ে নাও।</p>
+
+        <p>I waited <strong>until</strong> he came.</p>
+        <p>সে আসা পর্যন্ত আমি অপেক্ষা করেছিলাম।</p>
+
+        <p><strong>As soon as</strong> I reached home, I called him.</p>
+        <p>বাড়িতে পৌঁছানোর সঙ্গে সঙ্গেই আমি তাকে ফোন করেছিলাম।</p>
+    </div>
+
+    <h3>7. Choice — বিকল্প বা পছন্দ প্রকাশ</h3>
+
+    <p>ব্যবহৃত Conjunction: Or, Either...or, Whether...or</p>
+
+    <div class="example">
+        <p>Would you like tea <strong>or</strong> coffee?</p>
+        <p>তুমি কি চা নাকি কফি চাইবে?</p>
+
+        <p>You can <strong>either</strong> walk <strong>or</strong> take a bus.</p>
+        <p>তুমি হয় হেঁটে যেতে পারো অথবা বাসে যেতে পারো।</p>
+    </div>
+
+    <h3>Picture-Based Learning</h3>
+
+    <div class="scene">
+        <div style="font-size:55px;text-align:center;">
+            🌧️ 👦 ☂️ 🏫
+        </div>
+        <p><strong>Scene:</strong> A boy takes an umbrella because it is raining. He walks to school.</p>
+        <p><strong>বাংলা:</strong> বৃষ্টি হচ্ছে বলে একটি ছেলে ছাতা নিয়ে স্কুলে যাচ্ছে।</p>
+    </div>
+
+    <div class="example">
+        <p><strong>Reason:</strong> He takes an umbrella <strong>because</strong> it is raining.</p>
+        <p><strong>Result:</strong> It is raining, <strong>so</strong> he takes an umbrella.</p>
+        <p><strong>Time:</strong> He takes his umbrella <strong>before</strong> he leaves home.</p>
+    </div>
+
+    <h3>একই ঘটনা, বিভিন্ন Conjunction</h3>
+
+    <div class="example">
+        <p>It was raining, <strong>but</strong> he went outside.</p>
+        <p>বৃষ্টি হচ্ছিল, কিন্তু সে বাইরে গেল।</p>
+
+        <p>He went outside <strong>because</strong> he needed food.</p>
+        <p>তার খাবার প্রয়োজন ছিল বলে সে বাইরে গেল।</p>
+
+        <p><strong>If</strong> the rain stops, he will play.</p>
+        <p>বৃষ্টি থামলে সে খেলবে।</p>
+    </div>
+
+    <h3>Quick Practice</h3>
+
+    <p>নিচের বাক্যটি কোন সম্পর্ক প্রকাশ করছে?</p>
+
+    <div class="example">
+        <p>Although he was tired, he continued studying.</p>
+
+        <label><input type="radio" name="q6" value="reason"> Reason (কারণ)</label>
+        <label><input type="radio" name="q6" value="contrast"> Contrast (বিপরীত ধারণা)</label>
+        <label><input type="radio" name="q6" value="time"> Time (সময়)</label>
+        <label><input type="radio" name="q6" value="choice"> Choice (বিকল্প)</label>
+
+        <p id="topic6Answer"></p>
+
+        <button onclick="
+            const a=document.querySelector('input[name=q6]:checked');
+            document.getElementById('topic6Answer').innerHTML =
+            !a ? 'আগে একটি উত্তর নির্বাচন করো।' :
+            a.value==='contrast'
+            ? '<span class=correct>✓ সঠিক! Although বিপরীত ধারণা প্রকাশ করেছে।</span>'
+            : '<span class=incorrect>✗ সঠিক উত্তর: Contrast</span>';
+        ">Check Answer</button>
+    </div>
+
+    <button class="topic-button" onclick="markTopic(6,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+
+  
+<!-- TOPIC 7: CONJUNCTION VS PREPOSITION VS ADVERB -->
+<section class="card" id="topic7">
+
+    <h2>7. Conjunction vs Preposition vs Adverb</h2>
+
+    <h3>তিনটির কাজ কী?</h3>
+
+    <div class="example">
+        <h3>1. Conjunction</h3>
+        <p>একটি Clause-কে অন্য Clause-এর সঙ্গে যুক্ত করে।</p>
+        <p>I waited <strong>until</strong> he arrived.</p>
+        <p>সে না আসা পর্যন্ত আমি অপেক্ষা করেছিলাম।</p>
+    </div>
+
+    <div class="example">
+        <h3>2. Preposition</h3>
+        <p>Noun বা Pronoun-এর সঙ্গে অন্য শব্দের সম্পর্ক প্রকাশ করে।</p>
+        <p>I waited <strong>until</strong> midnight.</p>
+        <p>আমি মধ্যরাত পর্যন্ত অপেক্ষা করেছিলাম।</p>
+    </div>
+
+    <div class="example">
+        <h3>3. Adverb</h3>
+        <p>Verb, Adjective বা অন্য Adverb সম্পর্কে অতিরিক্ত তথ্য দেয়।</p>
+        <p>I had seen him <strong>before</strong>.</p>
+        <p>আমি তাকে আগেও দেখেছিলাম।</p>
+    </div>
+
+    <h3>একই শব্দের ভিন্ন ব্যবহার</h3>
+
+    <h3>A. BEFORE</h3>
+
+    <div class="example">
+        <p><strong>Conjunction:</strong></p>
+        <p>Wash your hands <strong>before</strong> you eat.</p>
+        <p>খাওয়ার আগে হাত ধুয়ে নাও।</p>
+        <p>এখানে before-এর পরে Subject + Verb আছে।</p>
+
+        <p><strong>Preposition:</strong></p>
+        <p>Wash your hands <strong>before</strong> lunch.</p>
+        <p>দুপুরের খাবারের আগে হাত ধুয়ে নাও।</p>
+        <p>এখানে before-এর পরে Noun আছে।</p>
+
+        <p><strong>Adverb:</strong></p>
+        <p>I have seen this movie <strong>before</strong>.</p>
+        <p>আমি এই সিনেমাটি আগেও দেখেছি।</p>
+        <p>এখানে before কোনো Object ছাড়াই সময়ের তথ্য দিচ্ছে।</p>
+    </div>
+
+    <h3>B. AFTER</h3>
+
+    <div class="example">
+        <p><strong>Conjunction:</strong></p>
+        <p>We went home <strong>after</strong> the class ended.</p>
+        <p>ক্লাস শেষ হওয়ার পরে আমরা বাড়ি গিয়েছিলাম।</p>
+
+        <p><strong>Preposition:</strong></p>
+        <p>We went home <strong>after</strong> class.</p>
+        <p>ক্লাসের পরে আমরা বাড়ি গিয়েছিলাম।</p>
+
+        <p><strong>Adverb:</strong></p>
+        <p>He arrived soon <strong>after</strong>.</p>
+        <p>এর কিছুক্ষণ পরেই সে পৌঁছেছিল।</p>
+    </div>
+
+    <h3>C. SINCE</h3>
+
+    <div class="example">
+        <p><strong>Conjunction:</strong></p>
+        <p><strong>Since</strong> I was tired, I went to bed.</p>
+        <p>যেহেতু আমি ক্লান্ত ছিলাম, তাই ঘুমাতে গেলাম।</p>
+
+        <p><strong>Preposition:</strong></p>
+        <p>I have lived here <strong>since</strong> 2020.</p>
+        <p>আমি ২০২০ সাল থেকে এখানে বাস করছি।</p>
+
+        <p><strong>Adverb:</strong></p>
+        <p>He left last year and has not returned <strong>since</strong>.</p>
+        <p>সে গত বছর চলে গেছে এবং তারপর থেকে আর ফেরেনি।</p>
+    </div>
+
+    <h3>D. UNTIL</h3>
+
+    <div class="example">
+        <p><strong>Conjunction:</strong></p>
+        <p>Wait here <strong>until</strong> I return.</p>
+        <p>আমি ফিরে আসা পর্যন্ত এখানে অপেক্ষা করো।</p>
+
+        <p><strong>Preposition:</strong></p>
+        <p>Wait here <strong>until</strong> Monday.</p>
+        <p>সোমবার পর্যন্ত এখানে অপেক্ষা করো।</p>
+    </div>
+
+    <h3>কীভাবে সহজে চিনবে?</h3>
+
+    <div class="highlight">
+        <p><strong>Conjunction:</strong> শব্দটির পরে Subject + Verb দিয়ে Clause আসতে পারে।</p>
+        <p><strong>Preposition:</strong> সাধারণত Noun, Pronoun বা Noun Phrase-এর সঙ্গে সম্পর্ক তৈরি করে।</p>
+        <p><strong>Adverb:</strong> কোনো Clause বা Noun-এর সঙ্গে যুক্ত না হয়ে বাক্যে সময়, স্থান, পদ্ধতি ইত্যাদির তথ্য দিতে পারে।</p>
+    </div>
+
+    <h3>আরও কিছু গুরুত্বপূর্ণ উদাহরণ</h3>
+
+    <div class="example">
+        <p><strong>While — Conjunction:</strong></p>
+        <p>I listened while she was speaking.</p>
+        <p>সে কথা বলার সময় আমি শুনছিলাম।</p>
+
+        <p><strong>While — Noun:</strong></p>
+        <p>Stay here for a while.</p>
+        <p>কিছুক্ষণ এখানে থাকো।</p>
+
+        <p><strong>As — Conjunction:</strong></p>
+        <p>As I was walking, it started raining.</p>
+        <p>আমি হাঁটার সময় বৃষ্টি শুরু হয়েছিল।</p>
+
+        <p><strong>As — Preposition:</strong></p>
+        <p>She works as a teacher.</p>
+        <p>সে একজন শিক্ষক হিসেবে কাজ করে।</p>
+    </div>
+
+    <h3>Picture-Based Learning</h3>
+
+    <div class="scene">
+        <div style="font-size:55px;text-align:center;">
+            🕒 👦 🏫 📚
+        </div>
+        <p><strong>Scene:</strong> A boy studies before school and reviews his lessons after class.</p>
+        <p><strong>বাংলা:</strong> একটি ছেলে স্কুলের আগে পড়ে এবং ক্লাসের পরে তার পড়া পুনরায় দেখে।</p>
+    </div>
+
+    <div class="example">
+        <p>He studies <strong>before</strong> school.</p>
+        <p>এখানে before = Preposition (এর পরে school Noun)।</p>
+
+        <p>He studies <strong>before</strong> he goes to school.</p>
+        <p>এখানে before = Conjunction (এর পরে he goes Clause)।</p>
+    </div>
+
+    <h3>Quick Practice</h3>
+
+    <p>নিচের বাক্যে Before কোন Parts of Speech হিসেবে ব্যবহৃত হয়েছে?</p>
+
+    <div class="example">
+        <p>I brush my teeth before breakfast.</p>
+
+        <label><input type="radio" name="q7" value="conjunction"> Conjunction</label>
+        <label><input type="radio" name="q7" value="preposition"> Preposition</label>
+        <label><input type="radio" name="q7" value="adverb"> Adverb</label>
+
+        <p id="topic7Answer"></p>
+
+        <button onclick="
+            const a=document.querySelector('input[name=q7]:checked');
+            document.getElementById('topic7Answer').innerHTML =
+            !a ? 'আগে একটি উত্তর নির্বাচন করো।' :
+            a.value==='preposition'
+            ? '<span class=correct>✓ সঠিক! Before-এর পরে Breakfast Noun এসেছে।</span>'
+            : '<span class=incorrect>✗ সঠিক উত্তর: Preposition</span>';
+        ">Check Answer</button>
+    </div>
+
+    <button class="topic-button" onclick="markTopic(7,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+
+  
+<!-- TOPIC 8: COMMON CONJUNCTION MISTAKES -->
+<section class="card" id="topic8">
+
+    <h2>8. Common Conjunction Mistakes</h2>
+
+    <p>
+        Conjunction ব্যবহার করতে গিয়ে কিছু ভুল প্রায়ই দেখা যায়।
+        নিচে ভুল বাক্য, সঠিক বাক্য এবং বাংলা ব্যাখ্যা দেওয়া হলো।
+    </p>
+
+    <h3>1. Because + So একসঙ্গে ব্যবহার</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ Because I was sick, so I stayed home.</p>
+        <p class="correct">✓ Because I was sick, I stayed home.</p>
+        <p class="correct">✓ I was sick, so I stayed home.</p>
+        <p>
+            ব্যাখ্যা: সাধারণ কারণ-ফলাফলের বাক্যে Because এবং So
+            একসঙ্গে ব্যবহার করবে না। যেকোনো একটি ব্যবহার করো।
+        </p>
+    </div>
+
+    <h3>2. Although + But একসঙ্গে ব্যবহার</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ Although he was tired, but he worked.</p>
+        <p class="correct">✓ Although he was tired, he worked.</p>
+        <p class="correct">✓ He was tired, but he worked.</p>
+        <p>
+            ব্যাখ্যা: Although এবং But একই বাক্য কাঠামোয়
+            এভাবে একসঙ্গে ব্যবহার করা হয় না।
+        </p>
+    </div>
+
+    <h3>3. Either + And ব্যবহার</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ Either Rahim and Karim will come.</p>
+        <p class="correct">✓ Either Rahim or Karim will come.</p>
+        <p>
+            ব্যাখ্যা: Either-এর সঙ্গে Or ব্যবহার করতে হয়।
+        </p>
+    </div>
+
+    <h3>4. Neither + Or ব্যবহার</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ Neither Rahim or Karim came.</p>
+        <p class="correct">✓ Neither Rahim nor Karim came.</p>
+        <p>
+            ব্যাখ্যা: Neither-এর সঙ্গে Nor ব্যবহার করতে হয়।
+        </p>
+    </div>
+
+    <h3>5. Both + Or ব্যবহার</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ Both Rina or Mina are students.</p>
+        <p class="correct">✓ Both Rina and Mina are students.</p>
+        <p>
+            ব্যাখ্যা: Both-এর সঙ্গে And ব্যবহার করতে হয়।
+        </p>
+    </div>
+
+    <h3>6. Subject-Verb Agreement ভুল</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ Both Rahim and Karim is playing.</p>
+        <p class="correct">✓ Both Rahim and Karim are playing.</p>
+        <p>
+            ব্যাখ্যা: Both ... and দুটি Subject যুক্ত করে।
+            তাই সাধারণত Plural Verb ব্যবহার হয়।
+        </p>
+    </div>
+
+    <h3>7. Comma Splice</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ I was hungry, I ate rice.</p>
+        <p class="correct">✓ I was hungry, so I ate rice.</p>
+        <p class="correct">✓ I was hungry. I ate rice.</p>
+        <p>
+            ব্যাখ্যা: দুটি সম্পূর্ণ বাক্যকে শুধু Comma দিয়ে
+            যুক্ত করা ঠিক নয়।
+        </p>
+    </div>
+
+    <h3>8. ভুল Correlative Structure</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ She likes both reading and to write.</p>
+        <p class="correct">✓ She likes both reading and writing.</p>
+        <p>
+            ব্যাখ্যা: Both ... and-এর দুই পাশে একই ধরনের
+            Grammatical Structure রাখবে।
+        </p>
+    </div>
+
+    <h3>9. Unless-এর সঙ্গে অপ্রয়োজনীয় Not</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ Unless you don't study, you won't pass.</p>
+        <p class="correct">✓ Unless you study, you won't pass.</p>
+        <p>
+            ব্যাখ্যা: Unless-এর অর্থই হলো If ... not।
+            তাই সাধারণত একই শর্তে আবার Don't বসানোর প্রয়োজন নেই।
+        </p>
+    </div>
+
+    <h3>10. Nor-এর পরে Word Order ভুল</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ He doesn't sing, nor he dances.</p>
+        <p class="correct">✓ He doesn't sing, nor does he dance.</p>
+        <p>
+            ব্যাখ্যা: এই ধরনের Negative Clause-এ Nor-এর পরে
+            Auxiliary Verb Subject-এর আগে আসে।
+        </p>
+    </div>
+
+    <h3>11. FANBOYS-এর আগে ভুল জায়গায় Comma</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ I bought apples, and oranges.</p>
+        <p class="correct">✓ I bought apples and oranges.</p>
+        <p>
+            ব্যাখ্যা: শুধু দুটি শব্দ যুক্ত করলে সাধারণত
+            And-এর আগে Comma লাগে না।
+        </p>
+    </div>
+
+    <h3>12. Correlative Conjunction-এর একটি অংশ বাদ দেওয়া</h3>
+
+    <div class="example">
+        <p class="incorrect">✗ You can either walk take a bus.</p>
+        <p class="correct">✓ You can either walk or take a bus.</p>
+        <p>
+            ব্যাখ্যা: Either ... or জোড়ার দুটি অংশই
+            সঠিকভাবে ব্যবহার করতে হবে।
+        </p>
+    </div>
+
+    <h3>Picture-Based Error Correction</h3>
+
+    <div class="scene">
+        <div style="font-size:55px;text-align:center;">
+            👦 🌧️ 🏠 📖
+        </div>
+        <p><strong>Scene:</strong> A boy is reading at home because it is raining outside.</p>
+        <p><strong>বাংলা:</strong> বাইরে বৃষ্টি হচ্ছে বলে একটি ছেলে বাড়িতে বই পড়ছে।</p>
+    </div>
+
+    <div class="example">
+        <p class="incorrect">✗ Because it is raining, so he reads.</p>
+        <p class="correct">✓ Because it is raining, he reads.</p>
+        <p class="correct">✓ It is raining, so he reads.</p>
+    </div>
+
+    <h3>Practice: ভুল বাক্যটি ঠিক করো</h3>
+
+    <div class="example">
+        <p>কোন বাক্যটি সঠিক?</p>
+
+        <label>
+            <input type="radio" name="q8" value="a">
+            Because I was tired, so I slept.
+        </label>
+
+        <label>
+            <input type="radio" name="q8" value="b">
+            Although he was poor, he was honest.
+        </label>
+
+        <label>
+            <input type="radio" name="q8" value="c">
+            Neither Rahim or Karim came.
+        </label>
+
+        <label>
+            <input type="radio" name="q8" value="d">
+            Both Rina or Mina are happy.
+        </label>
+
+        <p id="topic8Answer"></p>
+
+        <button onclick="
+            const a=document.querySelector('input[name=q8]:checked');
+            document.getElementById('topic8Answer').innerHTML =
+            !a ? 'আগে একটি উত্তর নির্বাচন করো।' :
+            a.value==='b'
+            ? '<span class=correct>✓ সঠিক! Although-এর সঙ্গে But ব্যবহার করা হয়নি।</span>'
+            : '<span class=incorrect>✗ সঠিক উত্তর: Although he was poor, he was honest.</span>';
+        ">Check Answer</button>
+    </div>
+
+    <button class="topic-button" onclick="markTopic(8,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+
+  
+<!-- TOPIC 9: PICTURE BASED GRAMMAR LEARNING -->
+<section class="card" id="topic9">
+
+    <h2>9. Picture-Based Grammar Learning</h2>
+
+    <p>
+        ছবি বা Scene দেখে কী ঘটছে বুঝবে, তারপর
+        সঠিক Conjunction ব্যবহার করে ইংরেজি বাক্য তৈরি করবে।
+    </p>
+
+    <h3>Scene 1: Rainy Day</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">🌧️ ☂️ 👦 🏠</div>
+        <p><strong>English Description:</strong></p>
+        <p>A boy wants to go outside, but it is raining. So he stays at home.</p>
+        <p><strong>বাংলা:</strong> একটি ছেলে বাইরে যেতে চায়, কিন্তু বৃষ্টি হচ্ছে। তাই সে বাড়িতে থাকে।</p>
+    </div>
+
+    <div class="example">
+        <p>Sentence 1: He wants to go outside, <strong>but</strong> it is raining.</p>
+        <p>Sentence 2: It is raining, <strong>so</strong> he stays at home.</p>
+        <p>Sentence 3: He stays home <strong>because</strong> it is raining.</p>
+        <p><strong>Conjunctions:</strong> But, So, Because</p>
+    </div>
+
+    <h3>Scene 2: A Student Studying</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">👦 📚 ✏️ 🏆</div>
+        <p><strong>English Description:</strong></p>
+        <p>A student studies hard because he wants to do well in his exam.</p>
+        <p><strong>বাংলা:</strong> একজন শিক্ষার্থী মন দিয়ে পড়াশোনা করে, কারণ সে পরীক্ষায় ভালো করতে চায়।</p>
+    </div>
+
+    <div class="example">
+        <p>He studies hard <strong>because</strong> he wants to improve.</p>
+        <p><strong>If</strong> he studies regularly, he will learn more.</p>
+        <p>He reads <strong>and</strong> writes every day.</p>
+        <p><strong>Conjunctions:</strong> Because, If, And</p>
+    </div>
+
+    <h3>Scene 3: Two Friends</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">👦 🤝 👦 ⚽</div>
+        <p><strong>English Description:</strong></p>
+        <p>Two friends are playing football together. Both enjoy the game.</p>
+        <p><strong>বাংলা:</strong> দুই বন্ধু একসঙ্গে ফুটবল খেলছে। দুজনই খেলাটি উপভোগ করছে।</p>
+    </div>
+
+    <div class="example">
+        <p><strong>Both</strong> Rahim <strong>and</strong> Karim enjoy football.</p>
+        <p>They play together <strong>because</strong> they are friends.</p>
+        <p>One plays well, <strong>but</strong> the other is still learning.</p>
+        <p><strong>Conjunctions:</strong> Both...and, Because, But</p>
+    </div>
+
+    <h3>Scene 4: Choosing Food</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">🍎 🍌 🍊 👧</div>
+        <p><strong>English Description:</strong></p>
+        <p>A girl is choosing between an apple and a banana.</p>
+        <p><strong>বাংলা:</strong> একটি মেয়ে আপেল অথবা কলার মধ্যে একটি বেছে নিচ্ছে।</p>
+    </div>
+
+    <div class="example">
+        <p>She can choose <strong>either</strong> an apple <strong>or</strong> a banana.</p>
+        <p>She likes apples <strong>and</strong> bananas.</p>
+        <p><strong>Conjunctions:</strong> Either...or, And</p>
+    </div>
+
+    <h3>Scene 5: Helping Someone</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">👧 🤝 👵 🛍️</div>
+        <p><strong>English Description:</strong></p>
+        <p>A girl helps an elderly woman carry her shopping bags.</p>
+        <p><strong>বাংলা:</strong> একটি মেয়ে একজন বয়স্ক মহিলাকে বাজারের ব্যাগ বহন করতে সাহায্য করছে।</p>
+    </div>
+
+    <div class="example">
+        <p>She helps the woman <strong>because</strong> she needs help.</p>
+        <p><strong>Although</strong> the bags are heavy, she carries them.</p>
+        <p>She is <strong>both</strong> kind <strong>and</strong> helpful.</p>
+        <p><strong>Conjunctions:</strong> Because, Although, Both...and</p>
+    </div>
+
+    <h3>Scene 6: Morning Routine</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">🌅 🪥 🍳 🎒</div>
+        <p><strong>English Description:</strong></p>
+        <p>A student wakes up, brushes his teeth, eats breakfast, and prepares for school.</p>
+        <p><strong>বাংলা:</strong> একজন শিক্ষার্থী ঘুম থেকে উঠে দাঁত মাজে, নাশতা করে এবং স্কুলের জন্য প্রস্তুতি নেয়।</p>
+    </div>
+
+    <div class="example">
+        <p>He brushes his teeth <strong>before</strong> he eats breakfast.</p>
+        <p>He eats breakfast <strong>and</strong> prepares his bag.</p>
+        <p>He leaves home <strong>after</strong> he gets ready.</p>
+        <p><strong>Conjunctions:</strong> Before, And, After</p>
+    </div>
+
+    <h3>Scene 7: A Busy Day</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">👨‍💻 📱 📚 🕒</div>
+        <p><strong>English Description:</strong></p>
+        <p>A person is busy working and studying, but still manages his time.</p>
+        <p><strong>বাংলা:</strong> একজন মানুষ কাজ ও পড়াশোনায় ব্যস্ত, কিন্তু তারপরও সময় ঠিকভাবে পরিচালনা করছে।</p>
+    </div>
+
+    <div class="example">
+        <p>He is busy, <strong>yet</strong> he finds time to study.</p>
+        <p>He works <strong>and</strong> studies every day.</p>
+        <p>He takes a break <strong>when</strong> he feels tired.</p>
+        <p><strong>Conjunctions:</strong> Yet, And, When</p>
+    </div>
+
+    <h3>Scene 8: Learning Together</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">👩‍🏫 👧 👦 📖</div>
+        <p><strong>English Description:</strong></p>
+        <p>A teacher explains a lesson while students listen carefully.</p>
+        <p><strong>বাংলা:</strong> একজন শিক্ষক পাঠ বুঝিয়ে দিচ্ছেন, আর শিক্ষার্থীরা মনোযোগ দিয়ে শুনছে।</p>
+    </div>
+
+    <div class="example">
+        <p>The students listen <strong>while</strong> the teacher explains.</p>
+        <p>They ask questions <strong>because</strong> they want to understand.</p>
+        <p><strong>If</strong> they practise, they will improve.</p>
+        <p><strong>Conjunctions:</strong> While, Because, If</p>
+    </div>
+
+    <h3>What Did You Learn?</h3>
+
+    <div class="highlight">
+        <p>ছবি দেখে Conjunction ব্যবহার করার সময়:</p>
+        <ol>
+            <li>প্রথমে ছবিতে কী ঘটছে তা বোঝো।</li>
+            <li>দুটি কাজ বা ঘটনার মধ্যে সম্পর্ক খুঁজে বের করো।</li>
+            <li>কারণ হলে Because ব্যবহার করো।</li>
+            <li>বিপরীত ধারণা হলে But বা Although ব্যবহার করো।</li>
+            <li>ফলাফল হলে So ব্যবহার করো।</li>
+            <li>শর্ত হলে If ব্যবহার করো।</li>
+            <li>সময় বোঝালে When, Before বা After ব্যবহার করো।</li>
+        </ol>
+    </div>
+
+    <h3>Quick Practice</h3>
+
+    <p>Scene: বাইরে বৃষ্টি হচ্ছে। একটি ছেলে বাড়িতে থাকে।</p>
+
+    <div class="scene">
+        <div style="font-size:55px;text-align:center;">🌧️ 👦 🏠</div>
+    </div>
+
+    <p>সঠিক বাক্যটি নির্বাচন করো:</p>
+
+    <div class="example">
+        <label>
+            <input type="radio" name="q9" value="a">
+            He stays home because it is raining.
+        </label>
+
+        <label>
+            <input type="radio" name="q9" value="b">
+            He stays home although it is raining because.
+        </label>
+
+        <label>
+            <input type="radio" name="q9" value="c">
+            He stays home and because raining.
+        </label>
+
+        <p id="topic9Answer"></p>
+
+        <button onclick="
+            const a=document.querySelector('input[name=q9]:checked');
+            document.getElementById('topic9Answer').innerHTML =
+            !a ? 'আগে একটি উত্তর নির্বাচন করো।' :
+            a.value==='a'
+            ? '<span class=correct>✓ সঠিক! Because কারণ প্রকাশ করেছে।</span>'
+            : '<span class=incorrect>✗ সঠিক উত্তর: He stays home because it is raining.</span>';
+        ">Check Answer</button>
+    </div>
+
+    <button class="topic-button" onclick="markTopic(9,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+
+
+  
+<!-- TOPIC 10: PICTURE BASED PRACTICE -->
+<section class="card" id="topic10">
+
+    <h2>10. Picture-Based Practice</h2>
+
+    <p>
+        এবার প্রতিটি Scene দেখে নিজে সঠিক Conjunction দিয়ে বাক্য তৈরি করবে।
+        প্রথমে প্রশ্নের উত্তর দাও, তারপর Check Answer চাপো।
+    </p>
+
+    <!-- PRACTICE 1 -->
+    <h3>Practice 1: Rainy Weather</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">🌧️ ☂️ 👧</div>
+        <p>It is raining. The girl takes an umbrella.</p>
+        <p>বাংলা: বৃষ্টি হচ্ছে। মেয়েটি একটি ছাতা নেয়।</p>
+    </div>
+
+    <p>Choose the correct conjunction:</p>
+
+    <div class="example">
+        <label><input type="radio" name="q10a" value="a"> Because</label>
+        <label><input type="radio" name="q10a" value="b"> Although</label>
+        <label><input type="radio" name="q10a" value="c"> Or</label>
+        <p id="answer10a"></p>
+        <button onclick="
+            const a=document.querySelector('input[name=q10a]:checked');
+            document.getElementById('answer10a').innerHTML=
+            !a?'একটি উত্তর নির্বাচন করো।':
+            a.value==='a'
+            ?'<span class=correct>✓ সঠিক! She takes an umbrella because it is raining.</span>'
+            :'<span class=incorrect>✗ সঠিক উত্তর: Because. এটি কারণ প্রকাশ করে।</span>';
+        ">Check Answer</button>
+    </div>
+
+    <!-- PRACTICE 2 -->
+    <h3>Practice 2: Two Friends</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">👦 ⚽ 👦</div>
+        <p>Rahim plays football. Karim plays football too.</p>
+        <p>বাংলা: রহিম ফুটবল খেলে। করিমও ফুটবল খেলে।</p>
+    </div>
+
+    <p>Which sentence is correct?</p>
+
+    <div class="example">
+        <label><input type="radio" name="q10b" value="a"> Both Rahim or Karim play football.</label>
+        <label><input type="radio" name="q10b" value="b"> Both Rahim and Karim play football.</label>
+        <label><input type="radio" name="q10b" value="c"> Both Rahim but Karim play football.</label>
+        <p id="answer10b"></p>
+        <button onclick="
+            const a=document.querySelector('input[name=q10b]:checked');
+            document.getElementById('answer10b').innerHTML=
+            !a?'একটি উত্তর নির্বাচন করো।':
+            a.value==='b'
+            ?'<span class=correct>✓ সঠিক! Both...and একসঙ্গে দুটি বিষয় বোঝায়।</span>'
+            :'<span class=incorrect>✗ সঠিক উত্তর: Both Rahim and Karim play football.</span>';
+        ">Check Answer</button>
+    </div>
+
+    <!-- PRACTICE 3 -->
+    <h3>Practice 3: Studying</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">👩‍🎓 📚 ✏️</div>
+        <p>A student studies hard. She wants to get good results.</p>
+        <p>বাংলা: একজন শিক্ষার্থী মন দিয়ে পড়ে। সে ভালো ফলাফল করতে চায়।</p>
+    </div>
+
+    <p>Complete the sentence: She studies hard _____ she wants good results.</p>
+
+    <div class="example">
+        <label><input type="radio" name="q10c" value="a"> because</label>
+        <label><input type="radio" name="q10c" value="b"> but</label>
+        <label><input type="radio" name="q10c" value="c"> or</label>
+        <p id="answer10c"></p>
+        <button onclick="
+            const a=document.querySelector('input[name=q10c]:checked');
+            document.getElementById('answer10c').innerHTML=
+            !a?'একটি উত্তর নির্বাচন করো।':
+            a.value==='a'
+            ?'<span class=correct>✓ সঠিক! Because কারণ প্রকাশ করে।</span>'
+            :'<span class=incorrect>✗ সঠিক উত্তর: because.</span>';
+        ">Check Answer</button>
+    </div>
+
+    <!-- PRACTICE 4 -->
+    <h3>Practice 4: Choosing a Drink</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">🥛 🧃 👦</div>
+        <p>A boy can drink milk or juice. He must choose one.</p>
+        <p>বাংলা: একটি ছেলে দুধ অথবা জুস পান করতে পারে। তাকে একটি বেছে নিতে হবে।</p>
+    </div>
+
+    <p>Complete the sentence:</p>
+
+    <div class="example">
+        <p>He can drink _____ milk _____ juice.</p>
+        <label><input type="radio" name="q10d" value="a"> both...and</label>
+        <label><input type="radio" name="q10d" value="b"> either...or</label>
+        <label><input type="radio" name="q10d" value="c"> neither...nor</label>
+        <p id="answer10d"></p>
+        <button onclick="
+            const a=document.querySelector('input[name=q10d]:checked');
+            document.getElementById('answer10d').innerHTML=
+            !a?'একটি উত্তর নির্বাচন করো।':
+            a.value==='b'
+            ?'<span class=correct>✓ সঠিক! Either...or দুটি বিকল্পের একটি বোঝায়।</span>'
+            :'<span class=incorrect>✗ সঠিক উত্তর: either...or.</span>';
+        ">Check Answer</button>
+    </div>
+
+    <!-- PRACTICE 5 -->
+    <h3>Practice 5: Feeling Tired</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">😴 📖 🛏️</div>
+        <p>The boy feels tired. He continues reading.</p>
+        <p>বাংলা: ছেলেটির ক্লান্ত লাগছে। তারপরও সে পড়তে থাকে।</p>
+    </div>
+
+    <p>Which conjunction shows contrast?</p>
+
+    <div class="example">
+        <label><input type="radio" name="q10e" value="a"> And</label>
+        <label><input type="radio" name="q10e" value="b"> Because</label>
+        <label><input type="radio" name="q10e" value="c"> Although</label>
+        <p id="answer10e"></p>
+        <button onclick="
+            const a=document.querySelector('input[name=q10e]:checked');
+            document.getElementById('answer10e').innerHTML=
+            !a?'একটি উত্তর নির্বাচন করো।':
+            a.value==='c'
+            ?'<span class=correct>✓ সঠিক! Although বিপরীত ধারণা প্রকাশ করে।</span>'
+            :'<span class=incorrect>✗ সঠিক উত্তর: Although.</span>';
+        ">Check Answer</button>
+    </div>
+
+    <!-- PRACTICE 6 -->
+    <h3>Practice 6: Morning Routine</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">🌅 🪥 🍳</div>
+        <p>The boy brushes his teeth. Then he eats breakfast.</p>
+        <p>বাংলা: ছেলেটি দাঁত মাজে। তারপর নাশতা করে।</p>
+    </div>
+
+    <p>Complete the sentence: He eats breakfast _____ he brushes his teeth.</p>
+
+    <div class="example">
+        <label><input type="radio" name="q10f" value="a"> after</label>
+        <label><input type="radio" name="q10f" value="b"> although</label>
+        <label><input type="radio" name="q10f" value="c"> unless</label>
+        <p id="answer10f"></p>
+        <button onclick="
+            const a=document.querySelector('input[name=q10f]:checked');
+            document.getElementById('answer10f').innerHTML=
+            !a?'একটি উত্তর নির্বাচন করো।':
+            a.value==='a'
+            ?'<span class=correct>✓ সঠিক! After সময়ের ক্রম বোঝায়।</span>'
+            :'<span class=incorrect>✗ সঠিক উত্তর: after.</span>';
+        ">Check Answer</button>
+    </div>
+
+    <!-- PRACTICE 7 -->
+    <h3>Practice 7: Learning English</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">📖 🧠 ✍️</div>
+        <p>You practise English every day. Your English improves.</p>
+        <p>বাংলা: তুমি প্রতিদিন ইংরেজি অনুশীলন করো। তোমার ইংরেজি উন্নত হয়।</p>
+    </div>
+
+    <p>Complete the sentence: _____ you practise every day, you will improve.</p>
+
+    <div class="example">
+        <label><input type="radio" name="q10g" value="a"> If</label>
+        <label><input type="radio" name="q10g" value="b"> But</label>
+        <label><input type="radio" name="q10g" value="c"> Nor</label>
+        <p id="answer10g"></p>
+        <button onclick="
+            const a=document.querySelector('input[name=q10g]:checked');
+            document.getElementById('answer10g').innerHTML=
+            !a?'একটি উত্তর নির্বাচন করো।':
+            a.value==='a'
+            ?'<span class=correct>✓ সঠিক! If শর্ত প্রকাশ করে।</span>'
+            :'<span class=incorrect>✗ সঠিক উত্তর: If.</span>';
+        ">Check Answer</button>
+    </div>
+
+    <!-- PRACTICE 8 -->
+    <h3>Practice 8: A Helpful Person</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">🤝 👵 🛍️</div>
+        <p>A girl helps an elderly woman. She is kind and helpful.</p>
+        <p>বাংলা: একটি মেয়ে একজন বয়স্ক মহিলাকে সাহায্য করে। সে দয়ালু ও সাহায্যকারী।</p>
+    </div>
+
+    <p>Complete the sentence: She is _____ kind _____ helpful.</p>
+
+    <div class="example">
+        <label><input type="radio" name="q10h" value="a"> neither...nor</label>
+        <label><input type="radio" name="q10h" value="b"> both...and</label>
+        <label><input type="radio" name="q10h" value="c"> either...or</label>
+        <p id="answer10h"></p>
+        <button onclick="
+            const a=document.querySelector('input[name=q10h]:checked');
+            document.getElementById('answer10h').innerHTML=
+            !a?'একটি উত্তর নির্বাচন করো।':
+            a.value==='b'
+            ?'<span class=correct>✓ সঠিক! Both...and দুটি গুণ একসঙ্গে প্রকাশ করে।</span>'
+            :'<span class=incorrect>✗ সঠিক উত্তর: both...and.</span>';
+        ">Check Answer</button>
+    </div>
+
+    <h3>Your Own Picture Description</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">🌳 🐦 👧 🌞</div>
+        <p>একটি মেয়ে গাছের নিচে বসে আছে। একটি পাখি গান গাইছে। আবহাওয়া সুন্দর।</p>
+    </div>
+
+    <p>
+        এই Scene দেখে ইংরেজিতে কমপক্ষে ৩টি বাক্য লেখো।
+        প্রতিটি বাক্যে সম্ভব হলে আলাদা Conjunction ব্যবহার করো।
+    </p>
+
+    <textarea id="pictureWriting"
+        rows="5"
+        placeholder="Write your 3 English sentences here..."></textarea>
+
+    <button onclick="
+        const value=document.getElementById('pictureWriting').value.trim();
+        document.getElementById('pictureWritingFeedback').textContent=
+        !value?'আগে তোমার বাক্যগুলো লেখো।':
+        'তোমার লেখা সংরক্ষিত থাকবে না। নিজে পড়ে দেখো: অন্তত ৩টি সম্পূর্ণ বাক্য লিখেছ কি না এবং Conjunction সঠিকভাবে ব্যবহার করেছ কি না।';
+    ">Check My Writing</button>
+
+    <p id="pictureWritingFeedback"></p>
+
+    <button class="topic-button" onclick="markTopic(10,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+
+  
+<!-- TOPIC 11: INTERACTIVE SENTENCE BUILDER -->
+<section class="card" id="topic11">
+
+    <h2>11. Interactive Sentence Builder</h2>
+
+    <p>
+        এবার নিজে Conjunction নির্বাচন করে বাক্য তৈরি করো।
+        প্রতিটি বাক্যের বাংলা অর্থও দেওয়া আছে।
+    </p>
+
+    <h3>Part A: Choose the Correct Conjunction</h3>
+
+    <div class="example">
+        <p><strong>Example 1:</strong></p>
+        <p>I was hungry _____ I ate some food.</p>
+        <p>বাংলা: আমার ক্ষুধা লেগেছিল, তাই আমি কিছু খাবার খেয়েছিলাম।</p>
+
+        <select id="builder1">
+            <option value="">Select a conjunction</option>
+            <option value="and">And</option>
+            <option value="so">So</option>
+            <option value="although">Although</option>
+            <option value="or">Or</option>
+        </select>
+
+        <p id="builderAnswer1"></p>
+        <button onclick="
+            const a=document.getElementById('builder1').value;
+            document.getElementById('builderAnswer1').innerHTML=
+            !a?'একটি Conjunction নির্বাচন করো।':
+            a==='so'
+            ?'<span class=correct>✓ Correct! I was hungry, so I ate some food.</span>'
+            :'<span class=incorrect>✗ Correct answer: So. এটি ফলাফল বোঝায়।</span>';
+        ">Check</button>
+    </div>
+
+    <div class="example">
+        <p><strong>Example 2:</strong></p>
+        <p>She is poor _____ she is honest.</p>
+        <p>বাংলা: সে দরিদ্র, কিন্তু সে সৎ।</p>
+
+        <select id="builder2">
+            <option value="">Select a conjunction</option>
+            <option value="because">Because</option>
+            <option value="but">But</option>
+            <option value="so">So</option>
+            <option value="and">And</option>
+        </select>
+
+        <p id="builderAnswer2"></p>
+        <button onclick="
+            const a=document.getElementById('builder2').value;
+            document.getElementById('builderAnswer2').innerHTML=
+            !a?'একটি Conjunction নির্বাচন করো।':
+            a==='but'
+            ?'<span class=correct>✓ Correct! But বিপরীত ধারণা প্রকাশ করে।</span>'
+            :'<span class=incorrect>✗ Correct answer: But.</span>';
+        ">Check</button>
+    </div>
+
+    <div class="example">
+        <p><strong>Example 3:</strong></p>
+        <p>_____ you work hard, you can succeed.</p>
+        <p>বাংলা: তুমি যদি কঠোর পরিশ্রম করো, তাহলে সফল হতে পারবে।</p>
+
+        <select id="builder3">
+            <option value="">Select a conjunction</option>
+            <option value="if">If</option>
+            <option value="but">But</option>
+            <option value="or">Or</option>
+            <option value="yet">Yet</option>
+        </select>
+
+        <p id="builderAnswer3"></p>
+        <button onclick="
+            const a=document.getElementById('builder3').value;
+            document.getElementById('builderAnswer3').innerHTML=
+            !a?'একটি Conjunction নির্বাচন করো।':
+            a==='if'
+            ?'<span class=correct>✓ Correct! If শর্ত প্রকাশ করে।</span>'
+            :'<span class=incorrect>✗ Correct answer: If.</span>';
+        ">Check</button>
+    </div>
+
+    <div class="example">
+        <p><strong>Example 4:</strong></p>
+        <p>She was tired, _____ she continued working.</p>
+        <p>বাংলা: সে ক্লান্ত ছিল, তবুও কাজ চালিয়ে গিয়েছিল।</p>
+
+        <select id="builder4">
+            <option value="">Select a conjunction</option>
+            <option value="because">Because</option>
+            <option value="yet">Yet</option>
+            <option value="so">So</option>
+            <option value="or">Or</option>
+        </select>
+
+        <p id="builderAnswer4"></p>
+        <button onclick="
+            const a=document.getElementById('builder4').value;
+            document.getElementById('builderAnswer4').innerHTML=
+            !a?'একটি Conjunction নির্বাচন করো।':
+            a==='yet'
+            ?'<span class=correct>✓ Correct! Yet বিপরীত পরিস্থিতি বোঝায়।</span>'
+            :'<span class=incorrect>✗ Correct answer: Yet.</span>';
+        ">Check</button>
+    </div>
+
+    <h3>Part B: Build Your Own Sentence</h3>
+
+    <p>
+        নিচের শব্দগুলো ব্যবহার করে একটি বাক্য তৈরি করো।
+        শব্দগুলো তোমাকে সাহায্য করবে।
+    </p>
+
+    <div class="highlight">
+        <p><strong>Words:</strong></p>
+        <p>I / study / hard / because / I / want / to / learn / English</p>
+        <p><strong>বাংলা:</strong> আমি কঠোর পরিশ্রম করে পড়াশোনা করি, কারণ আমি ইংরেজি শিখতে চাই।</p>
+    </div>
+
+    <textarea id="builderSentence"
+        rows="3"
+        placeholder="Write your English sentence here..."></textarea>
+
+    <button onclick="
+        const s=document.getElementById('builderSentence').value.trim();
+        const f=document.getElementById('builderSentenceFeedback');
+        if(!s){
+            f.textContent='আগে একটি বাক্য লেখো।';
+        }else if(!/[.!?]$/.test(s)){
+            f.textContent='বাক্যের শেষে Full Stop, Question Mark অথবা Exclamation Mark দাও।';
+        }else if(!/\bbecause\b/i.test(s)){
+            f.textContent='এই অনুশীলনে Because ব্যবহার করে বাক্যটি লেখার চেষ্টা করো।';
+        }else{
+            f.textContent='ভালো চেষ্টা! তোমার বাক্যে Because আছে এবং শেষের punctuation-ও আছে। এবার নিজে অর্থ ও grammar মিলিয়ে দেখো।';
+        }
+    ">Check My Sentence</button>
+
+    <p id="builderSentenceFeedback"></p>
+
+    <h3>Part C: Create Sentences Using Different Conjunctions</h3>
+
+    <p>প্রতিটি Conjunction দিয়ে নিজের একটি করে বাক্য লেখো।</p>
+
+    <div class="example">
+        <label for="sentenceAnd">1. AND — এবং</label>
+        <input id="sentenceAnd" placeholder="Write a sentence using AND">
+
+        <label for="sentenceBut">2. BUT — কিন্তু</label>
+        <input id="sentenceBut" placeholder="Write a sentence using BUT">
+
+        <label for="sentenceBecause">3. BECAUSE — কারণ</label>
+        <input id="sentenceBecause" placeholder="Write a sentence using BECAUSE">
+
+        <label for="sentenceAlthough">4. ALTHOUGH — যদিও</label>
+        <input id="sentenceAlthough" placeholder="Write a sentence using ALTHOUGH">
+
+        <label for="sentenceIf">5. IF — যদি</label>
+        <input id="sentenceIf" placeholder="Write a sentence using IF">
+
+        <label for="sentenceOr">6. OR — অথবা</label>
+        <input id="sentenceOr" placeholder="Write a sentence using OR">
+
+        <button onclick="
+            const ids=['sentenceAnd','sentenceBut','sentenceBecause','sentenceAlthough','sentenceIf','sentenceOr'];
+            const filled=ids.filter(id=>document.getElementById(id).value.trim()).length;
+            document.getElementById('sentenceSetFeedback').textContent=
+            'তুমি '+filled+' / 6 টি বাক্য লিখেছ। '+(filled===6?'সবগুলো লিখেছ! এবার প্রতিটি বাক্যের Grammar ও অর্থ যাচাই করো।':'বাকি বাক্যগুলোও লেখার চেষ্টা করো।');
+        ">Check Progress</button>
+
+        <p id="sentenceSetFeedback"></p>
+    </div>
+
+    <div class="highlight">
+        <h3>Remember</h3>
+        <ul>
+            <li>And = দুটি বিষয় যোগ করে।</li>
+            <li>But = বিপরীত ধারণা প্রকাশ করে।</li>
+            <li>Because = কারণ প্রকাশ করে।</li>
+            <li>Although = যদিও বোঝায়।</li>
+            <li>If = শর্ত প্রকাশ করে।</li>
+            <li>Or = বিকল্প বোঝায়।</li>
+        </ul>
+    </div>
+
+    <button class="topic-button" onclick="markTopic(11,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+  
+<!-- TOPIC 12: WRITING PRACTICE -->
+<section class="card" id="topic12">
+
+    <h2>12. Writing Practice</h2>
+
+    <p>
+        Conjunction ব্যবহার করে সুন্দর ও অর্থপূর্ণ ইংরেজি বাক্য এবং Paragraph
+        লেখার অনুশীলন করবে।
+    </p>
+
+    <h3>Part A: Learn How to Connect Sentences</h3>
+
+    <div class="example">
+        <p><strong>Without Conjunction:</strong></p>
+        <p>I was tired. I went to bed.</p>
+
+        <p><strong>With Conjunction:</strong></p>
+        <p>I was tired, so I went to bed.</p>
+
+        <p><strong>বাংলা:</strong> আমি ক্লান্ত ছিলাম, তাই ঘুমাতে গিয়েছিলাম।</p>
+    </div>
+
+    <div class="example">
+        <p><strong>Without Conjunction:</strong></p>
+        <p>He is young. He is very responsible.</p>
+
+        <p><strong>With Conjunction:</strong></p>
+        <p>Although he is young, he is very responsible.</p>
+
+        <p><strong>বাংলা:</strong> সে তরুণ হলেও অনেক দায়িত্বশীল।</p>
+    </div>
+
+    <div class="example">
+        <p><strong>Without Conjunction:</strong></p>
+        <p>Study regularly. You will improve.</p>
+
+        <p><strong>With Conjunction:</strong></p>
+        <p>If you study regularly, you will improve.</p>
+
+        <p><strong>বাংলা:</strong> তুমি নিয়মিত পড়াশোনা করলে উন্নতি করবে।</p>
+    </div>
+
+    <h3>Part B: Join the Sentences</h3>
+
+    <p>দুটি বাক্যকে সঠিক Conjunction দিয়ে যুক্ত করো।</p>
+
+    <div class="example">
+        <p><strong>1.</strong> I like tea. I like coffee.</p>
+        <p>Hint: And</p>
+        <input id="join1" placeholder="Write the combined sentence">
+        <p id="joinFeedback1"></p>
+        <button onclick="
+            const v=document.getElementById('join1').value.trim().toLowerCase();
+            document.getElementById('joinFeedback1').innerHTML=
+            !v?'আগে উত্তর লেখো।':
+            v==='i like tea and coffee.'||v==='i like tea and i like coffee.'
+            ?'<span class=correct>✓ সঠিক বাক্য!</span>'
+            :'<span class=incorrect>উদাহরণ: I like tea and coffee.</span>';
+        ">Check</button>
+    </div>
+
+    <div class="example">
+        <p><strong>2.</strong> She was ill. She went to school.</p>
+        <p>Hint: Although</p>
+        <input id="join2" placeholder="Write the combined sentence">
+        <p id="joinFeedback2"></p>
+        <button onclick="
+            const v=document.getElementById('join2').value.trim().toLowerCase();
+            document.getElementById('joinFeedback2').innerHTML=
+            !v?'আগে উত্তর লেখো।':
+            v==='although she was ill, she went to school.'||
+            v==='she went to school although she was ill.'
+            ?'<span class=correct>✓ সঠিক বাক্য!</span>'
+            :'<span class=incorrect>উদাহরণ: Although she was ill, she went to school.</span>';
+        ">Check</button>
+    </div>
+
+    <div class="example">
+        <p><strong>3.</strong> He worked hard. He passed the exam.</p>
+        <p>Hint: So</p>
+        <input id="join3" placeholder="Write the combined sentence">
+        <p id="joinFeedback3"></p>
+        <button onclick="
+            const v=document.getElementById('join3').value.trim().toLowerCase();
+            document.getElementById('joinFeedback3').innerHTML=
+            !v?'আগে উত্তর লেখো।':
+            v==='he worked hard, so he passed the exam.'
+            ?'<span class=correct>✓ সঠিক বাক্য!</span>'
+            :'<span class=incorrect>উদাহরণ: He worked hard, so he passed the exam.</span>';
+        ">Check</button>
+    </div>
+
+    <div class="example">
+        <p><strong>4.</strong> You hurry. You will miss the bus.</p>
+        <p>Hint: Unless</p>
+        <input id="join4" placeholder="Write the combined sentence">
+        <p id="joinFeedback4"></p>
+        <button onclick="
+            const v=document.getElementById('join4').value.trim().toLowerCase();
+            document.getElementById('joinFeedback4').innerHTML=
+            !v?'আগে উত্তর লেখো।':
+            v==='unless you hurry, you will miss the bus.'||
+            v==='you will miss the bus unless you hurry.'
+            ?'<span class=correct>✓ সঠিক বাক্য!</span>'
+            :'<span class=incorrect>উদাহরণ: Unless you hurry, you will miss the bus.</span>';
+        ">Check</button>
+    </div>
+
+    <h3>Part C: Write a Paragraph</h3>
+
+    <div class="scene">
+        <div style="font-size:65px;text-align:center;">🌅 🏫 📚 👩‍🎓</div>
+        <p><strong>Topic: My Daily Routine</strong></p>
+        <p>
+            একজন শিক্ষার্থীর প্রতিদিনের জীবন নিয়ে একটি Paragraph লেখো।
+            তোমার Paragraph-এ অন্তত ৫টি Conjunction ব্যবহার করার চেষ্টা করো।
+        </p>
+    </div>
+
+    <div class="highlight">
+        <p><strong>Helpful Words:</strong></p>
+        <p>Every day, wake up, breakfast, school, study, homework, play, sleep.</p>
+
+        <p><strong>Useful Conjunctions:</strong></p>
+        <p>And, But, Because, When, Before, After, If, So.</p>
+
+        <p><strong>Example Beginning:</strong></p>
+        <p>I wake up early every morning. After I wake up, I brush my teeth and take breakfast.</p>
+    </div>
+
+    <textarea id="paragraphWriting"
+        rows="9"
+        placeholder="Write your paragraph about My Daily Routine..."></textarea>
+
+    <button onclick="
+        const value=document.getElementById('paragraphWriting').value.trim();
+        const words=value?value.split(/\s+/).length:0;
+        const sentences=value?value.split(/[.!?]+/).filter(s=>s.trim()).length:0;
+        const conjunctions=['and','but','because','although','if','or','so','when','while','before','after','unless','yet','nor'];
+        const found=conjunctions.filter(w=>new RegExp('\\\\b'+w+'\\\\b','i').test(value));
+        document.getElementById('paragraphFeedback').innerHTML=
+        !value?'আগে Paragraph লেখো.':
+        '<strong>Writing Report:</strong><br>Words: '+words+
+        '<br>Sentences: '+sentences+
+        '<br>Different conjunctions found: '+found.length+
+        '<br>Found: '+(found.length?found.join(', '):'None')+
+        '<br><br>এটি শুধু শব্দ, বাক্য ও Conjunction-এর উপস্থিতি গুনেছে। Grammar-এর সম্পূর্ণ সঠিকতা যাচাই করেনি।';
+    ">Check My Paragraph</button>
+
+    <div id="paragraphFeedback" class="example"></div>
+
+    <h3>Part D: Correct the Mistakes</h3>
+
+    <div class="example">
+        <p><strong>1. Wrong:</strong> Because I was tired, so I slept.</p>
+        <p><strong>Correct:</strong> Because I was tired, I slept.</p>
+        <p>অথবা: I was tired, so I slept.</p>
+    </div>
+
+    <div class="example">
+        <p><strong>2. Wrong:</strong> Although he was sick, but he came.</p>
+        <p><strong>Correct:</strong> Although he was sick, he came.</p>
+    </div>
+
+    <div class="example">
+        <p><strong>3. Wrong:</strong> Either you study and you practise.</p>
+        <p><strong>Correct:</strong> Either you study or you practise.</p>
+    </div>
+
+    <div class="example">
+        <p><strong>4. Wrong:</strong> Both Rahim or Karim are students.</p>
+        <p><strong>Correct:</strong> Both Rahim and Karim are students.</p>
+    </div>
+
+    <div class="highlight">
+        <h3>Writing Checklist</h3>
+        <ul>
+            <li>প্রতিটি বাক্যের অর্থ পরিষ্কার কি না দেখো।</li>
+            <li>Conjunction সঠিক জায়গায় ব্যবহার করেছ কি না দেখো।</li>
+            <li>Subject ও Verb মিলেছে কি না দেখো।</li>
+            <li>Capital Letter ও punctuation ঠিক আছে কি না দেখো।</li>
+            <li>একই বাক্যে অপ্রয়োজনীয় Conjunction ব্যবহার কোরো না।</li>
+        </ul>
+    </div>
+
+    <button class="topic-button" onclick="markTopic(12,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+
+  
+<!-- TOPIC 13: SPEAKING PRACTICE -->
+<section class="card" id="topic13">
+
+    <h2>13. Speaking Practice</h2>
+
+    <p>
+        এবার Conjunction ব্যবহার করে ইংরেজিতে কথা বলার অনুশীলন করবে।
+        প্রতিটি Conversation প্রথমে পড়বে, তারপর নিজে জোরে জোরে বলবে।
+    </p>
+
+    <h3>Part A: Daily Conversation</h3>
+
+    <div class="example">
+        <h4>Conversation 1: Talking About School</h4>
+
+        <p><strong>Rahim:</strong> Do you like your school?</p>
+        <p><strong>Karim:</strong> Yes, I like my school because my teachers are helpful.</p>
+        <p><strong>Rahim:</strong> Do you like English?</p>
+        <p><strong>Karim:</strong> Yes, but English grammar is sometimes difficult.</p>
+
+        <p><strong>বাংলা অর্থ:</strong></p>
+        <p>রহিম: তুমি কি তোমার স্কুল পছন্দ করো?</p>
+        <p>করিম: হ্যাঁ, আমি আমার স্কুল পছন্দ করি, কারণ আমার শিক্ষকরা সাহায্যকারী।</p>
+        <p>রহিম: তুমি কি ইংরেজি পছন্দ করো?</p>
+        <p>করিম: হ্যাঁ, কিন্তু ইংরেজি Grammar মাঝে মাঝে কঠিন।</p>
+
+        <p><strong>Conjunctions:</strong> Because, But</p>
+    </div>
+
+    <div class="example">
+        <h4>Conversation 2: Making Plans</h4>
+
+        <p><strong>Rafi:</strong> Shall we play football or cricket?</p>
+        <p><strong>Hasan:</strong> We can play football if the weather is good.</p>
+        <p><strong>Rafi:</strong> What if it rains?</p>
+        <p><strong>Hasan:</strong> Then we can stay home and watch a movie.</p>
+
+        <p><strong>বাংলা অর্থ:</strong></p>
+        <p>রাফি: আমরা ফুটবল নাকি ক্রিকেট খেলব?</p>
+        <p>হাসান: আবহাওয়া ভালো থাকলে আমরা ফুটবল খেলতে পারি।</p>
+        <p>রাফি: যদি বৃষ্টি হয়?</p>
+        <p>হাসান: তাহলে আমরা বাড়িতে থেকে একটি সিনেমা দেখতে পারি।</p>
+
+        <p><strong>Conjunctions:</strong> Or, If, And</p>
+    </div>
+
+    <div class="example">
+        <h4>Conversation 3: Talking About Health</h4>
+
+        <p><strong>Mother:</strong> Why are you not playing outside?</p>
+        <p><strong>Son:</strong> I am tired, so I want to rest.</p>
+        <p><strong>Mother:</strong> You can play after you finish your homework.</p>
+        <p><strong>Son:</strong> Okay, I will play when I finish it.</p>
+
+        <p><strong>বাংলা অর্থ:</strong></p>
+        <p>মা: তুমি বাইরে খেলছ না কেন?</p>
+        <p>ছেলে: আমি ক্লান্ত, তাই বিশ্রাম নিতে চাই।</p>
+        <p>মা: বাড়ির কাজ শেষ করার পর তুমি খেলতে পারবে।</p>
+        <p>ছেলে: ঠিক আছে, কাজ শেষ হলে খেলব।</p>
+
+        <p><strong>Conjunctions:</strong> So, After, When</p>
+    </div>
+
+    <h3>Part B: Speak Using These Sentences</h3>
+
+    <div class="highlight">
+        <p>১. I like English because it is useful.</p>
+        <p>২. I am tired, but I want to study.</p>
+        <p>৩. If I practise every day, I will improve.</p>
+        <p>৪. I read books and write stories.</p>
+        <p>৫. Although English is difficult, I enjoy learning it.</p>
+        <p>৬. I will call you when I reach home.</p>
+        <p>৭. You can have tea or coffee.</p>
+        <p>৮. I finished my homework, so I can play.</p>
+    </div>
+
+    <p>
+        প্রতিটি বাক্য কমপক্ষে ৩ বার জোরে বলার চেষ্টা করো।
+        তারপর বই বা স্ক্রিন না দেখে বলার চেষ্টা করো।
+    </p>
+
+    <h3>Part C: Complete the Conversation</h3>
+
+    <p>সঠিক Conjunction নির্বাচন করে Conversation সম্পূর্ণ করো।</p>
+
+    <div class="example">
+        <p><strong>Question 1</strong></p>
+        <p>A: Why do you study English?</p>
+        <p>B: _____ I want to communicate with people.</p>
+
+        <select id="speak1">
+            <option value="">Choose</option>
+            <option value="because">Because</option>
+            <option value="but">But</option>
+            <option value="or">Or</option>
+        </select>
+
+        <p id="speakAnswer1"></p>
+
+        <button onclick="
+            const a=document.getElementById('speak1').value;
+            document.getElementById('speakAnswer1').innerHTML=
+            !a?'একটি উত্তর নির্বাচন করো।':
+            a==='because'
+            ?'<span class=correct>✓ Correct!</span>'
+            :'<span class=incorrect>✗ Correct answer: Because.</span>';
+        ">Check</button>
+    </div>
+
+    <div class="example">
+        <p><strong>Question 2</strong></p>
+        <p>A: Will you walk _____ take a bus?</p>
+
+        <select id="speak2">
+            <option value="">Choose</option>
+            <option value="because">Because</option>
+            <option value="or">Or</option>
+            <option value="although">Although</option>
+        </select>
+
+        <p id="speakAnswer2"></p>
+
+        <button onclick="
+            const a=document.getElementById('speak2').value;
+            document.getElementById('speakAnswer2').innerHTML=
+            !a?'একটি উত্তর নির্বাচন করো।':
+            a==='or'
+            ?'<span class=correct>✓ Correct!</span>'
+            :'<span class=incorrect>✗ Correct answer: Or.</span>';
+        ">Check</button>
+    </div>
+
+    <div class="example">
+        <p><strong>Question 3</strong></p>
+        <p>A: What will you do _____ you finish studying?</p>
+
+        <select id="speak3">
+            <option value="">Choose</option>
+            <option value="after">After</option>
+            <option value="but">But</option>
+            <option value="nor">Nor</option>
+        </select>
+
+        <p id="speakAnswer3"></p>
+
+        <button onclick="
+            const a=document.getElementById('speak3').value;
+            document.getElementById('speakAnswer3').innerHTML=
+            !a?'একটি উত্তর নির্বাচন করো।':
+            a==='after'
+            ?'<span class=correct>✓ Correct!</span>'
+            :'<span class=incorrect>✗ Correct answer: After.</span>';
+        ">Check</button>
+    </div>
+
+    <h3>Part D: Speak About Yourself</h3>
+
+    <p>নিচের প্রশ্নগুলোর উত্তর ইংরেজিতে বলার চেষ্টা করো।</p>
+
+    <div class="example">
+        <p><strong>1.</strong> Why do you want to learn English?</p>
+        <p><strong>2.</strong> What do you do when you have free time?</p>
+        <p><strong>3.</strong> Do you like reading or writing?</p>
+        <p><strong>4.</strong> What will you do if you have a holiday?</p>
+        <p><strong>5.</strong> What do you do before you go to bed?</p>
+    </div>
+
+    <h3>Part E: Your Speaking Script</h3>
+
+    <p>
+        নিজের সম্পর্কে ৫–৮টি ইংরেজি বাক্য লেখো।
+        অন্তত ৪টি আলাদা Conjunction ব্যবহার করার চেষ্টা করো।
+        তারপর লেখাটি দেখে জোরে জোরে বলো।
+    </p>
+
+    <textarea id="speakingScript"
+        rows="7"
+        placeholder="Hello! My name is... I like English because..."></textarea>
+
+    <button onclick="
+        const value=document.getElementById('speakingScript').value.trim();
+        const words=value?value.split(/\s+/).length:0;
+        const conjunctions=['and','but','because','although','if','or','so','when','while','before','after','unless','yet'];
+        const found=conjunctions.filter(w=>new RegExp('\\\\b'+w+'\\\\b','i').test(value));
+        document.getElementById('speakingFeedback').innerHTML=
+        !value?'আগে তোমার Speaking Script লেখো।':
+        'Words: '+words+
+        '<br>Conjunctions found: '+found.length+
+        '<br>Found: '+(found.length?found.join(', '):'None')+
+        '<br><br>এবার লেখাটি না দেখে বলার অনুশীলন করো। এই পরীক্ষা উচ্চারণ বা Grammar-এর সম্পূর্ণ সঠিকতা যাচাই করে না।';
+    ">Check My Script</button>
+
+    <div id="speakingFeedback" class="example"></div>
+
+    <div class="highlight">
+        <h3>Speaking Tips</h3>
+        <ul>
+            <li>ধীরে ধীরে এবং পরিষ্কারভাবে কথা বলো।</li>
+            <li>প্রতিটি বাক্যের অর্থ বুঝে বলো।</li>
+            <li>একটি Conjunction দিয়ে একাধিক বাক্য তৈরি করো।</li>
+            <li>ভুল হলে আবার চেষ্টা করো।</li>
+            <li>প্রতিদিন কিছু সময় Speaking Practice করো।</li>
+        </ul>
+    </div>
+
+    <button class="topic-button" onclick="markTopic(13,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+
+  
+<!-- TOPIC 14: REVISION AND UNLIMITED QUIZ -->
+<section class="card" id="topic14">
+
+    <h2>14. Revision & Unlimited Quiz</h2>
+
+    <p>
+        পুরো Conjunction Lesson আবার Revision করো।
+        তারপর Unlimited Quiz দিয়ে নিজের শেখা যাচাই করো।
+    </p>
+
+    <h3>Part A: Complete Revision</h3>
+
+    <div class="example">
+        <h4>1. What is a Conjunction?</h4>
+        <p>
+            Conjunction হলো এমন Word যা Words, Phrases অথবা Clauses
+            যুক্ত করে।
+        </p>
+        <p>Example: I like tea and coffee.</p>
+    </div>
+
+    <div class="example">
+        <h4>2. Coordinating Conjunctions (FANBOYS)</h4>
+        <ul>
+            <li>F — For</li>
+            <li>A — And</li>
+            <li>N — Nor</li>
+            <li>B — But</li>
+            <li>O — Or</li>
+            <li>Y — Yet</li>
+            <li>S — So</li>
+        </ul>
+    </div>
+
+    <div class="example">
+        <h4>3. Subordinating Conjunctions</h4>
+        <p>
+            Because, Although, If, When, While, Since, Unless,
+            Before, After, Until, Even though ইত্যাদি।
+        </p>
+        <p>Example: I stayed home because it was raining.</p>
+    </div>
+
+    <div class="example">
+        <h4>4. Correlative Conjunctions</h4>
+        <ul>
+            <li>Either...or</li>
+            <li>Neither...nor</li>
+            <li>Both...and</li>
+            <li>Not only...but also</li>
+            <li>Whether...or</li>
+            <li>As...as</li>
+        </ul>
+    </div>
+
+    <div class="example">
+        <h4>5. Important Grammar Rules</h4>
+        <ul>
+            <li>দুটি Independent Clause-কে FANBOYS দিয়ে যুক্ত করলে সাধারণত Conjunction-এর আগে Comma বসে।</li>
+            <li>Dependent Clause আগে এলে সাধারণত Comma বসে।</li>
+            <li>একই সাধারণ Cause-Effect বাক্যে Because এবং So একসঙ্গে ব্যবহার করবে না।</li>
+            <li>একই সাধারণ বাক্য কাঠামোয় Although এবং But একসঙ্গে ব্যবহার করবে না।</li>
+            <li>Correlative Conjunction-এর দুই পাশের Structure সমান্তরাল রাখবে।</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <h3>Quick Memory Chart</h3>
+        <p><strong>And</strong> = এবং / যোগ</p>
+        <p><strong>But / Yet</strong> = কিন্তু / তবুও</p>
+        <p><strong>Because / For</strong> = কারণ</p>
+        <p><strong>So</strong> = তাই / ফলাফল</p>
+        <p><strong>If / Unless</strong> = যদি / যদি না</p>
+        <p><strong>When / Before / After</strong> = যখন / আগে / পরে</p>
+        <p><strong>Or</strong> = অথবা</p>
+        <p><strong>Although / Even though</strong> = যদিও</p>
+    </div>
+
+    <h3>Part B: Unlimited Conjunction Quiz</h3>
+
+    <p>
+        এখানে কোনো প্রশ্নের সংখ্যা বা Attempt Limit নেই।
+        প্রতিবার উত্তর দেওয়ার পর নতুন প্রশ্ন আসবে।
+    </p>
+
+    <div class="highlight">
+        <p><strong>Quiz Rules:</strong></p>
+        <ul>
+            <li>প্রতিটি সঠিক উত্তরে ১ পয়েন্ট।</li>
+            <li>প্রতিটি প্রশ্নে ৪টি Option থাকবে।</li>
+            <li>উত্তর দেওয়ার পর সঠিক উত্তর ও Explanation দেখাবে।</li>
+            <li>Next Question চাপলে নতুন প্রশ্ন আসবে।</li>
+            <li>Question Bank-এর সব প্রশ্ন শেষ হলে আবার নতুন Cycle শুরু হবে।</li>
+            <li>Stop Quiz চাপলে Quiz বন্ধ হবে এবং Result দেখাবে।</li>
+            <li>New Quiz চাপলে Score শূন্য থেকে শুরু হবে।</li>
+        </ul>
+    </div>
+
+    <div id="conjunctionQuiz">
+
+        <div id="quizStartBox">
+
+            <div class="scene">
+                <div style="font-size:65px;text-align:center;">📝 🎯 📚</div>
+                <h3 style="text-align:center;">Unlimited Conjunction Quiz</h3>
+                <p style="text-align:center;">
+                    Unlimited Questions | No Attempt Limit
+                </p>
+            </div>
+
+            <button type="button" onclick="startConjunctionQuiz()">
+                Start Unlimited Quiz
+            </button>
+
+        </div>
+
+        <div id="quizQuestionBox" style="display:none;">
+
+            <div class="example">
+
+                <p id="quizProgress"></p>
+
+              <p>Score: <span id="quizScore">0</span></p>
+
+                <p>
+                    <strong>Score:</strong>
+                    <span id="quizScore">0</span>
+                </p>
+
+                <div style="height:9px;background:var(--border);border-radius:20px;overflow:hidden;">
+                    <div id="quizProgressBar"
+                         style="height:100%;width:0%;background:var(--primary);">
+                    </div>
+                </div>
+
+                <h3 id="quizQuestion"></h3>
+
+                <div id="quizOptions"></div>
+
+                <p id="quizFeedback" aria-live="polite"></p>
+
+                <button type="button"
+                        id="quizSubmitButton"
+                        onclick="submitConjunctionAnswer()">
+                    Submit Answer
+                </button>
+
+                <button type="button"
+                        id="quizNextButton"
+                        onclick="nextConjunctionQuestion()"
+                        style="display:none;">
+                    Next Question
+                </button>
+
+                <button type="button"
+                        id="quizStopButton"
+                        onclick="stopConjunctionQuiz()">
+                    Stop Quiz
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="quizResultBox" style="display:none;">
+
+            <div class="scene">
+                <div style="font-size:65px;text-align:center;">🏆 🎉 📖</div>
+
+                <h3 style="text-align:center;">Quiz Result</h3>
+
+                <h2 id="quizFinalScore" style="text-align:center;"></h2>
+
+                <p id="quizResultMessage" style="text-align:center;"></p>
+            </div>
+
+            <div class="example">
+                <h3>Quiz Summary</h3>
+                <p id="quizTotalAnswered"></p>
+                <p id="quizCorrectAnswers"></p>
+                <p id="quizWrongAnswers"></p>
+                <p id="quizAccuracy"></p>
+            </div>
+
+            <button type="button" onclick="startConjunctionQuiz()">
+                Start New Quiz
+            </button>
+
+        </div>
+
+    </div>
+
+    <h3>Part C: Lesson Completion</h3>
+
+    <div class="highlight">
+        <p>Lesson সম্পূর্ণ করতে:</p>
+        <ul>
+            <li>Conjunction-এর Definition ও Types বুঝে নাও।</li>
+            <li>FANBOYS-এর ব্যবহার শিখো।</li>
+            <li>Subordinating ও Correlative Conjunction অনুশীলন করো।</li>
+            <li>Picture-Based Practice শেষ করো।</li>
+            <li>নিজে English Sentence ও Paragraph লেখো।</li>
+            <li>Speaking Practice করো।</li>
+            <li>Unlimited Quiz দিয়ে নিজের জ্ঞান যাচাই করো।</li>
+        </ul>
+    </div>
+
+    <button class="topic-button" onclick="markTopic(14,this)">
+        ✓ Mark as Learned
+    </button>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+const conjunctionQuestions = [
+    {q:"I like tea ___ coffee.",options:["But","And","Because","Although"],answer:1,explanation:"And দুটি বিষয় যুক্ত করে।"},
+    {q:"I was tired, ___ I finished my homework.",options:["But","Because","If","Or"],answer:0,explanation:"But বিপরীত ভাব প্রকাশ করে।"},
+    {q:"She stayed home ___ she was sick.",options:["Or","But","Because","Yet"],answer:2,explanation:"Because কারণ প্রকাশ করে।"},
+    {q:"Hurry up, ___ you will miss the bus.",options:["And","Or","Because","Although"],answer:1,explanation:"Or বিকল্প বা সতর্কতা বোঝায়।"},
+    {q:"I will call you ___ I arrive.",options:["When","But","Nor","Yet"],answer:0,explanation:"When সময় বোঝায়।"},
+    {q:"___ it was raining, we went outside.",options:["Because","Although","So","And"],answer:1,explanation:"Although বিপরীত পরিস্থিতি বোঝায়।"},
+    {q:"You cannot pass ___ you study.",options:["Unless","And","But","Or"],answer:0,explanation:"Unless অর্থ যদি না।"},
+    {q:"Both Rahim ___ Karim are students.",options:["Or","Nor","And","But"],answer:2,explanation:"Both-এর সঙ্গে And বসে।"},
+    {q:"Either you ___ your brother must go.",options:["And","Or","But","So"],answer:1,explanation:"Either-এর সঙ্গে Or বসে।"},
+    {q:"Neither he ___ I was ready.",options:["Or","And","Nor","But"],answer:2,explanation:"Neither-এর সঙ্গে Nor বসে।"},
+    {q:"Wait here ___ I return.",options:["Until","But","Or","Yet"],answer:0,explanation:"Until সময়সীমা বোঝায়।"},
+    {q:"Wash your hands ___ you eat.",options:["After","Before","Because","Although"],answer:1,explanation:"Before আগে বোঝায়।"},
+    {q:"I will go ___ you come with me.",options:["If","But","Nor","Yet"],answer:0,explanation:"If শর্ত বোঝায়।"},
+    {q:"She is not only intelligent ___ also kind.",options:["And","Or","But","Nor"],answer:2,explanation:"Not only-এর সঙ্গে But also বসে।"},
+    {q:"I was cooking ___ my mother was reading.",options:["While","Because","Unless","Or"],answer:0,explanation:"While একই সময়ে দুটি কাজ বোঝায়।"},
+    {q:"You may have tea ___ coffee.",options:["Because","Or","Although","So"],answer:1,explanation:"Or বিকল্প বোঝায়।"},
+    {q:"He was ill, ___ he went to school.",options:["Yet","Because","So","And"],answer:0,explanation:"Yet বিপরীত ভাব বোঝায়।"},
+    {q:"___ he is young, he is wise.",options:["Although","Because","So","And"],answer:0,explanation:"Although বিপরীত ভাব বোঝায়।"},
+    {q:"She smiled ___ she saw me.",options:["When","But","Nor","Or"],answer:0,explanation:"When সময় নির্দেশ করে।"},
+    {q:"I do not know ___ he will come.",options:["Whether","And","But","So"],answer:0,explanation:"Whether অনিশ্চয়তা বোঝায়।"},
+    {q:"He is as tall ___ his brother.",options:["Than","As","But","Or"],answer:1,explanation:"As...as সমতা বোঝায়।"},
+    {q:"She studied hard, ___ she passed.",options:["So","Although","Nor","But"],answer:0,explanation:"So ফলাফল বোঝায়।"},
+    {q:"He came ___ I was sleeping.",options:["While","Or","Nor","So"],answer:0,explanation:"While একই সময় বোঝায়।"},
+    {q:"Both the teacher ___ the students were happy.",options:["Or","And","Nor","But"],answer:1,explanation:"Both...and একসঙ্গে দুটি বিষয় যুক্ত করে।"},
+    {q:"Neither the boy ___ the girl was late.",options:["And","Or","Nor","But"],answer:2,explanation:"Neither...nor নেতিবাচক জোড়া।"},
+    {q:"Finish your homework ___ you go out.",options:["Before","Because","But","Nor"],answer:0,explanation:"Before সময়ের ক্রম বোঝায়।"},
+    {q:"I will wait ___ you return.",options:["Until","Because","But","And"],answer:0,explanation:"Until অপেক্ষার শেষ সময় বোঝায়।"},
+    {q:"He ran fast, ___ he missed the bus.",options:["Yet","Because","And","So"],answer:0,explanation:"Yet অপ্রত্যাশিত বিপরীত ফল বোঝায়।"},
+    {q:"You can go ___ you finish your work.",options:["After","But","Nor","Yet"],answer:0,explanation:"After পরে বোঝায়।"},
+    {q:"I like him ___ he is honest.",options:["Because","But","Or","Nor"],answer:0,explanation:"Because কারণ প্রকাশ করে।"}
+];
+
+let quizUsedQuestions = [];
+let quizCurrentQuestion = null;
+let quizQuestionCount = 0;
+let quizCorrectCount = 0;
+let quizWrongCount = 0;
+let quizAnswered = false;
+
+function startConjunctionQuiz() {
+    quizUsedQuestions = [];
+    quizQuestionCount = 0;
+    quizCorrectCount = 0;
+    quizWrongCount = 0;
+
+    document.getElementById("quizStartBox").style.display = "none";
+    document.getElementById("quizResultBox").style.display = "none";
+    document.getElementById("quizQuestionBox").style.display = "block";
+    document.getElementById("quizScore").textContent = "0";
+
+    nextConjunctionQuestion();
+}
+
+function nextConjunctionQuestion() {
+    quizAnswered = false;
+
+    if (quizUsedQuestions.length === conjunctionQuestions.length) {
+        quizUsedQuestions = [];
+    }
+
+    let available = conjunctionQuestions
+        .map((q, i) => i)
+        .filter(i => !quizUsedQuestions.includes(i));
+
+    let index = available[Math.floor(Math.random() * available.length)];
+
+    quizUsedQuestions.push(index);
+    quizCurrentQuestion = conjunctionQuestions[index];
+    quizQuestionCount++;
+
+    document.getElementById("quizProgress").textContent =
+        "Question: " + quizQuestionCount +
+        " | Correct: " + quizCorrectCount +
+        " | Wrong: " + quizWrongCount;
+
+    document.getElementById("quizScore").textContent = quizCorrectCount;
+
+    document.getElementById("quizProgressBar").style.width =
+        (quizUsedQuestions.length / conjunctionQuestions.length * 100) + "%";
+
+    document.getElementById("quizQuestion").textContent =
+        quizQuestionCount + ". " + quizCurrentQuestion.q;
+
+    const box = document.getElementById("quizOptions");
+    box.innerHTML = "";
+
+    quizCurrentQuestion.options.forEach((option, i) => {
+        const label = document.createElement("label");
+        label.style.display = "block";
+        label.style.padding = "12px";
+        label.style.margin = "8px 0";
+        label.style.border = "1px solid var(--border)";
+        label.style.borderRadius = "8px";
+        label.style.cursor = "pointer";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "conjunctionAnswer";
+        radio.value = i;
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(" " + option));
+        box.appendChild(label);
+    });
+
+    document.getElementById("quizFeedback").textContent = "";
+    document.getElementById("quizSubmitButton").style.display = "inline-block";
+    document.getElementById("quizNextButton").style.display = "none";
+}
+
+function submitConjunctionAnswer() {
+    if (quizAnswered) return;
+
+    const selected = document.querySelector(
+        'input[name="conjunctionAnswer"]:checked'
+    );
+
+    if (!selected) {
+        document.getElementById("quizFeedback").textContent =
+            "একটি উত্তর নির্বাচন করো।";
+        return;
+    }
+
+    quizAnswered = true;
+
+    const answer = Number(selected.value);
+    const correct = answer === quizCurrentQuestion.answer;
+
+    if (correct) {
+        quizCorrectCount++;
+    } else {
+        quizWrongCount++;
+    }
+
+    document.getElementById("quizScore").textContent = quizCorrectCount;
+
+    document.getElementById("quizProgress").textContent =
+        "Question: " + quizQuestionCount +
+        " | Correct: " + quizCorrectCount +
+        " | Wrong: " + quizWrongCount;
+
+    if (correct) {
+        document.getElementById("quizFeedback").textContent =
+            "✅ Correct! " + quizCurrentQuestion.explanation;
+    } else {
+        document.getElementById("quizFeedback").textContent =
+            "❌ Incorrect! Correct Answer: " +
+            quizCurrentQuestion.options[quizCurrentQuestion.answer] +
+            ". " + quizCurrentQuestion.explanation;
+    }
+
+    document.querySelectorAll('input[name="conjunctionAnswer"]')
+        .forEach(input => input.disabled = true);
+
+    document.getElementById("quizSubmitButton").style.display = "none";
+    document.getElementById("quizNextButton").style.display = "inline-block";
+}
+
+function stopConjunctionQuiz() {
+    if (quizQuestionCount === 0) {
+        document.getElementById("quizQuestionBox").style.display = "none";
+        document.getElementById("quizStartBox").style.display = "block";
+        return;
+    }
+
+    document.getElementById("quizQuestionBox").style.display = "none";
+    document.getElementById("quizResultBox").style.display = "block";
+
+    const accuracy = Math.round(
+        quizCorrectCount / quizQuestionCount * 100
+    );
+
+    document.getElementById("quizFinalScore").textContent =
+        quizCorrectCount + " / " + quizQuestionCount;
+
+    document.getElementById("quizResultMessage").textContent =
+        accuracy >= 80
+            ? "Excellent! তোমার Grammar খুব ভালো!"
+            : accuracy >= 50
+                ? "Good effort! আরও Practice করো।"
+                : "আরও Revision করে আবার চেষ্টা করো।";
+
+    document.getElementById("quizTotalAnswered").textContent =
+        "Total Questions: " + quizQuestionCount;
+
+    document.getElementById("quizCorrectAnswers").textContent =
+        "Correct Answers: " + quizCorrectCount;
+
+    document.getElementById("quizWrongAnswers").textContent =
+        "Wrong Answers: " + quizWrongCount;
+
+    document.getElementById("quizAccuracy").textContent =
+        "Accuracy: " + accuracy + "%";
+}
+</script>
+
+</body>
+</html>
+
+  
