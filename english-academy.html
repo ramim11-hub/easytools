@@ -411,16 +411,19 @@ body.dark .lesson-card .badge {
     color: #a5e6dc;
 }
 
-.lesson-card button {
-    margin-top: auto;
+.lesson-card .lesson-link {
+    display: inline-block;
+    margin-top: 14px;
     padding: 9px 15px;
     background: var(--primary);
     color: white;
-    border: 0;
     border-radius: 7px;
     font-weight: bold;
     font-size: 13px;
-    margin-top: 14px;
+}
+
+.lesson-card:hover .lesson-link {
+    background: var(--primary-dark);
 }
 
 .no-results {
@@ -896,133 +899,149 @@ footer p {
 
         <div class="grid lesson-grid" id="lessonGrid">
 
-            <div class="card lesson-card" data-level="beginner">
-                <span class="badge">Beginner</span>
+            <a class="card lesson-card" data-level="beginner" href="english-alphabet.html">
+                <span class="badge">Lesson 1</span>
                 <div class="card-icon">🔤</div>
                 <h3>English Alphabet A–Z</h3>
-                <p>Learn all 26 English letters and their names.</p>
-                <button onclick="openLesson('alphabet')">Start Lesson →</button>
-            </div>
+                <p>Learn the 26 English letters, their names and examples.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
-            <div class="card lesson-card" data-level="beginner">
-                <span class="badge">Beginner</span>
+            <a class="card lesson-card" data-level="beginner" href="english-capital-small.html">
+                <span class="badge">Lesson 2</span>
+                <div class="card-icon">🔠</div>
+                <h3>Capital & Small Letters</h3>
+                <p>Recognize and practise uppercase and lowercase letters.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
+
+            <a class="card lesson-card" data-level="beginner" href="english-phonics.html">
+                <span class="badge">Lesson 3</span>
                 <div class="card-icon">🔊</div>
-                <h3>Phonics & Sounds</h3>
-                <p>Understand basic English letter sounds.</p>
-                <button onclick="openLesson('phonics')">Start Lesson →</button>
-            </div>
+                <h3>Phonics & Pronunciation</h3>
+                <p>Learn basic letter sounds and pronunciation examples.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
-            <div class="card lesson-card" data-level="beginner">
-                <span class="badge">Beginner</span>
-                <div class="card-icon">🔢</div>
-                <h3>Numbers</h3>
-                <p>Learn English numbers from 1 onwards.</p>
-                <button onclick="openLesson('numbers')">Start Lesson →</button>
-            </div>
-
-            <div class="card lesson-card" data-level="beginner">
-                <span class="badge">Beginner</span>
-                <div class="card-icon">🎨</div>
-                <h3>Colors & Shapes</h3>
-                <p>Learn colors and different shapes.</p>
-                <button onclick="openLesson('colors')">Start Lesson →</button>
-            </div>
-
-            <div class="card lesson-card" data-level="beginner">
-                <span class="badge">Beginner</span>
+            <a class="card lesson-card" data-level="beginner" href="english-vocabulary.html">
+                <span class="badge">Lesson 4</span>
                 <div class="card-icon">🍎</div>
-                <h3>Everyday Vocabulary</h3>
-                <p>Learn common English words with Bangla meanings.</p>
-                <button onclick="openLesson('vocabulary')">Start Lesson →</button>
-            </div>
+                <h3>Basic English Vocabulary</h3>
+                <p>Learn everyday English words with Bangla meanings.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
-            <div class="card lesson-card" data-level="beginner">
-                <span class="badge">Beginner</span>
+            <a class="card lesson-card" data-level="beginner" href="english-numbers.html">
+                <span class="badge">Lesson 5</span>
+                <div class="card-icon">🔢</div>
+                <h3>Numbers & Counting</h3>
+                <p>Learn number names, counting and ordinal numbers.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
+
+            <a class="card lesson-card" data-level="beginner" href="english-days-months-time.html">
+                <span class="badge">Lesson 6</span>
+                <div class="card-icon">📅</div>
+                <h3>Days, Months, Dates & Time</h3>
+                <p>Learn calendar words, dates and telling the time.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
+
+            <a class="card lesson-card" data-level="beginner" href="english-colors-shapes-sizes.html">
+                <span class="badge">Lesson 7</span>
+                <div class="card-icon">🎨</div>
+                <h3>Colors, Shapes & Sizes</h3>
+                <p>Learn colors, shapes, size words and comparisons.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
+
+            <a class="card lesson-card" data-level="beginner" href="english-family-relationships.html">
+                <span class="badge">Lesson 8</span>
                 <div class="card-icon">👨‍👩‍👧</div>
-                <h3>Family Members</h3>
-                <p>Learn family-related English vocabulary.</p>
-                <button onclick="openLesson('family')">Start Lesson →</button>
-            </div>
+                <h3>Family & Relationships</h3>
+                <p>Learn family members, relationships and people words.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
-            <div class="card lesson-card" data-level="beginner">
-                <span class="badge">Beginner</span>
-                <div class="card-icon">💬</div>
-                <h3>Basic Sentences</h3>
-                <p>Learn how to make simple English sentences.</p>
-                <button onclick="openLesson('sentences')">Start Lesson →</button>
-            </div>
+            <a class="card lesson-card" data-level="beginner" href="english-daily-activities.html">
+                <span class="badge">Lesson 9</span>
+                <div class="card-icon">⏰</div>
+                <h3>Daily Activities & Routine</h3>
+                <p>Learn daily activities, routine words and useful sentences.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
-            <div class="card lesson-card" data-level="intermediate">
-                <span class="badge">Intermediate</span>
-                <div class="card-icon">📘</div>
-                <h3>Parts of Speech</h3>
-                <p>Understand nouns, verbs, adjectives and more.</p>
-                <button onclick="openLesson('parts')">Start Lesson →</button>
-            </div>
+            <a class="card lesson-card" data-level="beginner" href="english-food-drinks.html">
+                <span class="badge">Lesson 10</span>
+                <div class="card-icon">🍽️</div>
+                <h3>Food, Drinks & Meals</h3>
+                <p>Learn food vocabulary, meal names and useful expressions.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
-            <div class="card lesson-card" data-level="intermediate">
-                <span class="badge">Intermediate</span>
-                <div class="card-icon">⏳</div>
-                <h3>English Tense</h3>
-                <p>Learn present, past and future tense.</p>
-                <button onclick="openLesson('tense')">Start Lesson →</button>
-            </div>
+            <a class="card lesson-card" data-level="beginner" href="english-clothes-shopping.html">
+                <span class="badge">Lesson 11</span>
+                <div class="card-icon">👕</div>
+                <h3>Clothes & Shopping</h3>
+                <p>Learn clothing, accessories, sizes and shopping phrases.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
-            <div class="card lesson-card" data-level="intermediate">
-                <span class="badge">Intermediate</span>
-                <div class="card-icon">📗</div>
-                <h3>Articles & Prepositions</h3>
-                <p>Learn a, an, the and common prepositions.</p>
-                <button onclick="openLesson('articles')">Start Lesson →</button>
-            </div>
+            <a class="card lesson-card" data-level="beginner" href="english-house-rooms-furniture.html">
+                <span class="badge">Lesson 12</span>
+                <div class="card-icon">🏠</div>
+                <h3>House, Rooms & Furniture</h3>
+                <p>Learn room names, furniture and things around the home.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
-            <div class="card lesson-card" data-level="intermediate">
-                <span class="badge">Intermediate</span>
-                <div class="card-icon">🗣️</div>
-                <h3>Daily Conversation</h3>
-                <p>Practice common daily conversations.</p>
-                <button onclick="openLesson('conversation')">Start Lesson →</button>
-            </div>
+            <a class="card lesson-card" data-level="beginner" href="english-school-education.html">
+                <span class="badge">Lesson 13</span>
+                <div class="card-icon">🏫</div>
+                <h3>School & Education</h3>
+                <p>Learn classroom vocabulary, subjects and school expressions.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
-            <div class="card lesson-card" data-level="intermediate">
-                <span class="badge">Intermediate</span>
-                <div class="card-icon">📄</div>
-                <h3>Paragraph Writing</h3>
-                <p>Learn to write simple English paragraphs.</p>
-                <button onclick="openLesson('paragraph')">Start Lesson →</button>
-            </div>
+            <a class="card lesson-card" data-level="beginner" href="english-transport-travel.html">
+                <span class="badge">Lesson 14</span>
+                <div class="card-icon">🚌</div>
+                <h3>Transport, Travel & Directions</h3>
+                <p>Learn vehicles, travel words and asking for directions.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
-            <div class="card lesson-card" data-level="advanced">
-                <span class="badge">Advanced</span>
-                <div class="card-icon">🎓</div>
-                <h3>Advanced Grammar</h3>
-                <p>Improve your grammar and sentence structure.</p>
-                <button onclick="openLesson('advanced-grammar')">Start Lesson →</button>
-            </div>
+            <a class="card lesson-card" data-level="beginner" href="english-weather-seasons-nature.html">
+                <span class="badge">Lesson 15</span>
+                <div class="card-icon">🌦️</div>
+                <h3>Weather, Seasons & Nature</h3>
+                <p>Learn weather conditions, seasons and nature vocabulary.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
-            <div class="card lesson-card" data-level="advanced">
-                <span class="badge">Advanced</span>
-                <div class="card-icon">💼</div>
-                <h3>Professional English</h3>
-                <p>Learn English for professional environments.</p>
-                <button onclick="openLesson('professional')">Start Lesson →</button>
-            </div>
+            <a class="card lesson-card" data-level="beginner" href="english-animals-birds-insects.html">
+                <span class="badge">Lesson 16</span>
+                <div class="card-icon">🐾</div>
+                <h3>Animals, Birds & Insects</h3>
+                <p>Learn animal names, birds, insects and related words.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
-            <div class="card lesson-card" data-level="advanced">
-                <span class="badge">Advanced</span>
-                <div class="card-icon">✍️</div>
-                <h3>Essay & Report Writing</h3>
-                <p>Improve advanced writing skills.</p>
-                <button onclick="openLesson('essay')">Start Lesson →</button>
-            </div>
+            <a class="card lesson-card" data-level="beginner" href="english-places-town-community.html">
+                <span class="badge">Lesson 17</span>
+                <div class="card-icon">🏙️</div>
+                <h3>Places in Town & Community</h3>
+                <p>Learn public places, buildings, shops and community words.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
-            <div class="card lesson-card" data-level="advanced">
-                <span class="badge">Advanced</span>
-                <div class="card-icon">🎤</div>
-                <h3>Public Speaking</h3>
-                <p>Develop presentation and speaking skills.</p>
-                <button onclick="openLesson('speaking')">Start Lesson →</button>
-            </div>
+            <a class="card lesson-card" data-level="beginner" href="english-jobs-workplaces-occupations.html">
+                <span class="badge">Lesson 18</span>
+                <div class="card-icon">👩‍💼</div>
+                <h3>Jobs & Occupations</h3>
+                <p>Learn job names, workplaces and work-related vocabulary.</p>
+                <span class="lesson-link">Start Lesson →</span>
+            </a>
 
         </div>
 
@@ -1228,140 +1247,6 @@ filterButtons.forEach(button => {
     });
 
 });
-
-
-/* LESSON PREVIEW */
-
-const lessonData = {
-
-    alphabet: {
-        title: "English Alphabet A–Z",
-        text: "English has 26 letters. There are 5 vowel letters: A, E, I, O, U. The remaining 21 letters are consonants.",
-        example: "A - Apple | B - Ball | C - Cat",
-        bangla: "ইংরেজি বর্ণমালায় মোট ২৬টি অক্ষর রয়েছে।"
-    },
-
-    phonics: {
-        title: "Phonics & Sounds",
-        text: "Phonics helps you understand how letters and groups of letters represent sounds.",
-        example: "Cat = /k/ /æ/ /t/",
-        bangla: "Phonics শেখার মাধ্যমে অক্ষরের শব্দ ও উচ্চারণ বোঝা যায়।"
-    },
-
-    numbers: {
-        title: "English Numbers",
-        text: "Learn English number names step by step.",
-        example: "One = 1 | Two = 2 | Three = 3 | Four = 4",
-        bangla: "One অর্থ এক, Two অর্থ দুই, Three অর্থ তিন।"
-    },
-
-    colors: {
-        title: "Colors & Shapes",
-        text: "Learn the names of common colors and shapes.",
-        example: "Red = লাল | Blue = নীল | Circle = বৃত্ত",
-        bangla: "রং ও আকৃতির ইংরেজি নাম শিখুন।"
-    },
-
-    vocabulary: {
-        title: "Everyday Vocabulary",
-        text: "Learn common words that you use in daily life.",
-        example: "Book = বই | Water = পানি | House = বাড়ি",
-        bangla: "প্রতিদিন ব্যবহৃত ইংরেজি শব্দ ও অর্থ শিখুন।"
-    },
-
-    family: {
-        title: "Family Members",
-        text: "Learn English words related to family members.",
-        example: "Father = বাবা | Mother = মা | Brother = ভাই",
-        bangla: "পরিবারের সদস্যদের ইংরেজি নাম শিখুন।"
-    },
-
-    sentences: {
-        title: "Basic Sentences",
-        text: "A simple sentence expresses a complete thought.",
-        example: "I am a student. = আমি একজন শিক্ষার্থী।",
-        bangla: "সহজ ইংরেজি বাক্য তৈরি করতে শিখুন।"
-    },
-
-    parts: {
-        title: "Parts of Speech",
-        text: "The main parts of speech include nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions and interjections.",
-        example: "Book = Noun | Run = Verb | Beautiful = Adjective",
-        bangla: "ইংরেজি শব্দের কাজ ও শ্রেণি বুঝতে শিখুন।"
-    },
-
-    tense: {
-        title: "English Tense",
-        text: "Tense tells us when an action happens: present, past or future.",
-        example: "I eat. | I ate. | I will eat.",
-        bangla: "বর্তমান, অতীত ও ভবিষ্যৎ সময়ের বাক্য শিখুন।"
-    },
-
-    articles: {
-        title: "Articles & Prepositions",
-        text: "Articles include a, an and the. Prepositions show relationships between words.",
-        example: "A book | An apple | The sun | In the room",
-        bangla: "Article ও Preposition-এর ব্যবহার শিখুন।"
-    },
-
-    conversation: {
-        title: "Daily Conversation",
-        text: "Practice common conversations used in everyday situations.",
-        example: "Hello! How are you? | I am fine, thank you.",
-        bangla: "প্রতিদিনের কথোপকথনে ইংরেজি ব্যবহার শিখুন।"
-    },
-
-    paragraph: {
-        title: "Paragraph Writing",
-        text: "A paragraph is a group of related sentences about one main idea.",
-        example: "My name is Rahim. I am a student. I like reading books.",
-        bangla: "একটি বিষয় নিয়ে ধারাবাহিক বাক্য লিখতে শিখুন।"
-    },
-
-    "advanced-grammar": {
-        title: "Advanced Grammar",
-        text: "Explore complex grammar structures, clauses, conditionals and sentence patterns.",
-        example: "If I had known, I would have helped.",
-        bangla: "উন্নত ইংরেজি Grammar শিখুন।"
-    },
-
-    professional: {
-        title: "Professional English",
-        text: "Learn English for meetings, workplace communication and professional writing.",
-        example: "Could you please clarify this point?",
-        bangla: "কর্মক্ষেত্রে প্রয়োজনীয় ইংরেজি শিখুন।"
-    },
-
-    essay: {
-        title: "Essay & Report Writing",
-        text: "Learn how to organize ideas and write structured essays and reports.",
-        example: "Introduction → Main Body → Conclusion",
-        bangla: "Essay ও Report লেখার নিয়ম শিখুন।"
-    },
-
-    speaking: {
-        title: "Public Speaking",
-        text: "Practice organizing your ideas and presenting them clearly to an audience.",
-        example: "Good morning everyone. Today I will talk about...",
-        bangla: "সবার সামনে আত্মবিশ্বাসের সঙ্গে ইংরেজিতে কথা বলুন।"
-    }
-
-};
-
-function openLesson(id) {
-
-    const lesson = lessonData[id];
-
-    if (!lesson) return;
-
-    alert(
-        lesson.title + "\n\n" +
-        lesson.text + "\n\n" +
-        "Example:\n" + lesson.example + "\n\n" +
-        "বাংলা ব্যাখ্যা:\n" + lesson.bangla +
-        "\n\nসম্পূর্ণ Lesson শীঘ্রই যুক্ত করা হবে।"
-    );
-}
 
 
 /* QUICK QUIZ */
@@ -1573,4 +1458,3 @@ document.getElementById("year").textContent =
 
 </body>
 </html>
-
