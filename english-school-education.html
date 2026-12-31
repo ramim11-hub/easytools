@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1e40af">
+<title>Lesson 13 - School & Education | English Academy</title>
+
+<style>
+:root{
+ --bg:#f1f5f9;--panel:#fff;--text:#172554;--muted:#64748b;
+ --primary:#2563eb;--border:#dbe4f0;--soft:#dbeafe;
+ --green:#15803d;--red:#dc2626;--shadow:0 7px 24px rgba(15,23,42,.07)
+}
+body.dark{
+ --bg:#0f172a;--panel:#1e293b;--text:#e2e8f0;--muted:#94a3b8;
+ --primary:#60a5fa;--border:#334155;--soft:#1e3a5f;
+ --green:#4ade80;--red:#f87171;--shadow:0 7px 24px rgba(0,0,0,.2)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;text-align:center;padding:26px 15px}
+header h1{margin:0 0 5px;font-size:27px}
+header p{margin:0;color:#dbeafe}
+.top-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+button,a.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}
+button:hover,a.btn:hover{opacity:.88}
+.btn-primary{background:var(--primary);color:white}
+.btn-light{background:white;color:#1e40af}
+.btn-soft{background:var(--soft);color:var(--text)}
+.container{max-width:1100px;margin:22px auto;padding:0 15px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:20px;margin-bottom:20px;box-shadow:var(--shadow)}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:17px;margin:12px 0 8px}
+.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--soft);padding:14px;border-radius:11px;text-align:center}
+.stat strong{display:block;font-size:23px}
+.stat span{font-size:13px;color:var(--muted)}
+.progress-track{height:12px;background:var(--border);border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#22c55e);transition:.3s}
+.progress-info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--text);font-size:15px}
+.search-row input{flex:2;min-width:190px}
+.search-row select{flex:1;min-width:140px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tab{background:var(--soft);color:var(--text)}
+.tab.active{background:var(--primary);color:white}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.word-card{padding:14px;border:1px solid var(--border);border-radius:12px}
+.word-top{display:flex;align-items:center;gap:10px}
+.emoji{font-size:30px}
+.word-card h3{margin:0}
+.word-card p{margin:3px 0;color:var(--muted)}
+.word-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.word-actions button{font-size:12px;padding:8px 10px}
+.learned{background:#dcfce7!important;color:#166534!important}
+body.dark .learned{background:#14532d!important;color:#dcfce7!important}
+.empty{grid-column:1/-1;text-align:center;padding:25px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.example{background:var(--soft);border-left:4px solid var(--primary);padding:12px;border-radius:8px;margin:10px 0}
+.lesson-list{padding-left:22px}
+.lesson-list li{margin:7px 0}
+.chat{background:var(--soft);padding:12px;border-radius:10px;margin:9px 0}
+.chat strong{color:var(--primary)}
+.quiz-question{font-size:18px;font-weight:bold;margin:16px 0}
+.quiz-options{display:grid;gap:9px}
+.quiz-option{background:var(--soft);color:var(--text);border:1px solid var(--border);text-align:left}
+.quiz-option.correct{background:#dcfce7;color:#166534;border-color:#16a34a}
+.quiz-option.wrong{background:#fee2e2;color:#991b1b;border-color:#dc2626}
+.feedback{font-weight:bold;margin-top:12px}
+.quiz-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px}
+.practice-box{background:var(--soft);padding:14px;border-radius:10px;margin:10px 0}
+footer{text-align:center;padding:25px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+@media(max-width:650px){header h1{font-size:22px}.stats,.two-col{grid-template-columns:1fr}.panel{padding:15px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏫 School, Education & Classroom English</h1>
+<p>English Academy | Lesson 13</p>
+<div class="top-actions">
+<a class="btn btn-light" href="english-academy.html">← English Academy</a>
+<button class="btn btn-light" onclick="toggleTheme()">🌙 Theme</button>
+</div>
+</header>
+
+<main class="container">
+
+<section class="panel">
+<h2>📚 Lesson Overview</h2>
+<p>এই Lesson-এ স্কুল, শ্রেণিকক্ষ, পড়াশোনা, শিক্ষক, শিক্ষার্থী এবং শিক্ষা-সম্পর্কিত ইংরেজি শিখবে।</p>
+<div class="stats">
+<div class="stat"><strong id="totalWords">0</strong><span>Total Vocabulary</span></div>
+<div class="stat"><strong id="learnedWords">0</strong><span>Learned Words</span></div>
+<div class="stat"><strong id="progressPercent">0%</strong><span>Completion</span></div>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+<div class="progress-info">
+<span id="progressText">0 of 0 words learned</span>
+<button class="btn btn-soft" onclick="resetProgress()">Reset Progress</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>1. 🏫 School & Education Vocabulary</h2>
+<p class="muted">শব্দের বাংলা অর্থ শেখো এবং ইংরেজি উচ্চারণ শোনো।</p>
+<div class="search-row">
+<input id="searchInput" type="search" placeholder="Search English or বাংলা..." oninput="renderVocabulary()">
+<select id="sortSelect" onchange="renderVocabulary()">
+<option value="az">A to Z</option>
+<option value="za">Z to A</option>
+</select>
+</div>
+<div class="tabs" id="categoryTabs"></div>
+<div class="vocab-grid" id="vocabGrid"></div>
+</section>
+
+<section class="panel">
+<h2>2. 📖 School Subjects</h2>
+<div class="vocab-grid">
+<div class="word-card"><h3>📐 Mathematics</h3><p>গণিত</p></div>
+<div class="word-card"><h3>🔬 Science</h3><p>বিজ্ঞান</p></div>
+<div class="word-card"><h3>🌍 Geography</h3><p>ভূগোল</p></div>
+<div class="word-card"><h3>📜 History</h3><p>ইতিহাস</p></div>
+<div class="word-card"><h3>📝 English</h3><p>ইংরেজি</p></div>
+<div class="word-card"><h3>🇧🇩 Bengali</h3><p>বাংলা</p></div>
+<div class="word-card"><h3>💻 Computer Science</h3><p>কম্পিউটার বিজ্ঞান</p></div>
+<div class="word-card"><h3>🎨 Art</h3><p>চারুকলা</p></div>
+<div class="word-card"><h3>⚽ Physical Education</h3><p>শারীরিক শিক্ষা</p></div>
+<div class="word-card"><h3>🧪 Chemistry</h3><p>রসায়ন</p></div>
+<div class="word-card"><h3>🧬 Biology</h3><p>জীববিজ্ঞান</p></div>
+<div class="word-card"><h3>⚡ Physics</h3><p>পদার্থবিজ্ঞান</p></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>3. ✏️ Classroom Objects</h2>
+<div class="two-col">
+<div>
+<h3>Study Materials</h3>
+<ul class="lesson-list">
+<li>Book — বই</li>
+<li>Notebook — খাতা</li>
+<li>Pen — কলম</li>
+<li>Pencil — পেন্সিল</li>
+<li>Eraser — রাবার</li>
+<li>Ruler — স্কেল</li>
+<li>Sharpener — কাটার</li>
+<li>School bag — স্কুল ব্যাগ</li>
+<li>Marker — মার্কার</li>
+<li>Highlighter — হাইলাইটার</li>
+<li>Paper — কাগজ</li>
+<li>Dictionary — অভিধান</li>
+</ul>
+</div>
+<div>
+<h3>Classroom Furniture</h3>
+<ul class="lesson-list">
+<li>Desk — পড়ার ডেস্ক</li>
+<li>Bench — বেঞ্চ</li>
+<li>Chair — চেয়ার</li>
+<li>Whiteboard — সাদা বোর্ড</li>
+<li>Blackboard — কালো বোর্ড</li>
+<li>Chalk — চক</li>
+<li>Duster — ডাস্টার</li>
+<li>Projector — প্রজেক্টর</li>
+<li>Clock — ঘড়ি</li>
+<li>Notice board — নোটিশ বোর্ড</li>
+<li>Map — মানচিত্র</li>
+<li>Globe — পৃথিবীর মডেল</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>4. 👨‍🏫 People in Education</h2>
+<div class="vocab-grid">
+<div class="word-card"><h3>Teacher</h3><p>শিক্ষক</p></div>
+<div class="word-card"><h3>Student</h3><p>শিক্ষার্থী</p></div>
+<div class="word-card"><h3>Headteacher</h3><p>প্রধান শিক্ষক</p></div>
+<div class="word-card"><h3>Principal</h3><p>অধ্যক্ষ / প্রধান</p></div>
+<div class="word-card"><h3>Classmate</h3><p>সহপাঠী</p></div>
+<div class="word-card"><h3>Monitor</h3><p>শ্রেণি প্রতিনিধি</p></div>
+<div class="word-card"><h3>Librarian</h3><p>গ্রন্থাগারিক</p></div>
+<div class="word-card"><h3>Professor</h3><p>অধ্যাপক</p></div>
+<div class="word-card"><h3>Lecturer</h3><p>প্রভাষক</p></div>
+<div class="word-card"><h3>Graduate</h3><p>স্নাতক</p></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>5. 📝 School Rules & Classroom Instructions</h2>
+<div id="instructions"></div>
+</section>
+
+<section class="panel">
+<h2>6. 🗣️ Useful English Sentences</h2>
+<div id="sentences"></div>
+</section>
+
+<section class="panel">
+<h2>7. 💬 Classroom Conversation</h2>
+<div id="conversation"></div>
+<button class="btn btn-primary" onclick="speakConversation()">🔊 Listen to Conversation</button>
+</section>
+
+<section class="panel">
+<h2>8. ✍️ Writing Practice</h2>
+<div class="practice-box">
+<strong>বাংলা:</strong> আমি প্রতিদিন স্কুলে যাই।<br>
+<strong>English:</strong> I go to school every day.
+</div>
+<div class="practice-box">
+<strong>বাংলা:</strong> আমার প্রিয় বিষয় ইংরেজি।<br>
+<strong>English:</strong> My favourite subject is English.
+</div>
+<div class="practice-box">
+<strong>বাংলা:</strong> শিক্ষক আমাদের ইংরেজি শেখান।<br>
+<strong>English:</strong> The teacher teaches us English.
+</div>
+<div class="practice-box">
+<strong>বাংলা:</strong> আমি আমার বাড়ির কাজ শেষ করেছি।<br>
+<strong>English:</strong> I have finished my homework.
+</div>
+<h3>Write Your Own Sentences</h3>
+<textarea id="writingArea" rows="6" placeholder="Write your English sentences here..."></textarea>
+<div class="word-actions">
+<button class="btn btn-primary" onclick="saveWriting()">💾 Save</button>
+<button class="btn btn-soft" onclick="loadWriting()">📂 Load</button>
+<button class="btn btn-soft" onclick="speakWriting()">🔊 Listen</button>
+</div>
+<p class="muted" id="writingStatus"></p>
+</section>
+
+<section class="panel">
+<h2>9. 🧠 Vocabulary Quiz</h2>
+<p>প্রতি রাউন্ডে ১০টি প্রশ্ন থাকবে। প্রশ্ন শেষ হলে পরবর্তী রাউন্ড শুরু করতে পারবে।</p>
+<div class="progress-info">
+<span id="quizRound">Round 1</span>
+<span id="quizCount">Question 1 of 10</span>
+<span id="quizScore">Score: 0</span>
+</div>
+<div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
+<div id="quizArea">
+<div class="quiz-question" id="questionText"></div>
+<div class="quiz-options" id="quizOptions"></div>
+<div class="feedback" id="quizFeedback"></div>
+<div class="quiz-footer">
+<button class="btn btn-soft" onclick="speakQuestion()">🔊 Listen</button>
+<button class="btn btn-primary" id="nextQuestionBtn" onclick="nextQuestion()" disabled>Next →</button>
+</div>
+</div>
+<div id="quizResult" style="display:none">
+<h3>🎉 Round Completed!</h3>
+<p id="resultText"></p>
+<button class="btn btn-primary" onclick="startNextRound()">Start Next Round →</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>10. 🎯 Quick Revision</h2>
+<div class="example">
+<strong>Remember these words:</strong>
+<ul class="lesson-list">
+<li>Education — শিক্ষা</li>
+<li>Knowledge — জ্ঞান</li>
+<li>Learning — শেখা</li>
+<li>Homework — বাড়ির কাজ</li>
+<li>Examination — পরীক্ষা</li>
+<li>Result — ফলাফল</li>
+<li>Certificate — সনদ</li>
+<li>Scholarship — বৃত্তি</li>
+<li>Attendance — উপস্থিতি</li>
+<li>Timetable — সময়সূচি</li>
+</ul>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>English Academy | Lesson 13</p>
+<p>Keep Learning, Keep Improving! 🌟</p>
+</footer>
+
+<script>
+/* VOCABULARY DATA */
+
+const vocabulary=[
+{word:"School",bn:"বিদ্যালয়",emoji:"🏫",cat:"School"},
+{word:"College",bn:"কলেজ",emoji:"🏛️",cat:"School"},
+{word:"University",bn:"বিশ্ববিদ্যালয়",emoji:"🎓",cat:"School"},
+{word:"Academy",bn:"শিক্ষাপ্রতিষ্ঠান",emoji:"🏫",cat:"School"},
+{word:"Classroom",bn:"শ্রেণিকক্ষ",emoji:"🏫",cat:"School"},
+{word:"Library",bn:"গ্রন্থাগার",emoji:"📚",cat:"School"},
+{word:"Laboratory",bn:"পরীক্ষাগার",emoji:"🔬",cat:"School"},
+{word:"Playground",bn:"খেলার মাঠ",emoji:"⚽",cat:"School"},
+{word:"Canteen",bn:"ক্যান্টিন",emoji:"🍽️",cat:"School"},
+{word:"Office",bn:"অফিস",emoji:"🏢",cat:"School"},
+{word:"Hall",bn:"হলঘর",emoji:"🏛️",cat:"School"},
+{word:"Entrance",bn:"প্রবেশপথ",emoji:"🚪",cat:"School"},
+{word:"Teacher",bn:"শিক্ষক",emoji:"👨‍🏫",cat:"People"},
+{word:"Student",bn:"শিক্ষার্থী",emoji:"🧑‍🎓",cat:"People"},
+{word:"Headteacher",bn:"প্রধান শিক্ষক",emoji:"👨‍🏫",cat:"People"},
+{word:"Principal",bn:"অধ্যক্ষ",emoji:"👩‍💼",cat:"People"},
+{word:"Classmate",bn:"সহপাঠী",emoji:"🧑‍🤝‍🧑",cat:"People"},
+{word:"Monitor",bn:"শ্রেণি প্রতিনিধি",emoji:"⭐",cat:"People"},
+{word:"Librarian",bn:"গ্রন্থাগারিক",emoji:"📚",cat:"People"},
+{word:"Professor",bn:"অধ্যাপক",emoji:"👨‍🏫",cat:"People"},
+{word:"Lecturer",bn:"প্রভাষক",emoji:"👩‍🏫",cat:"People"},
+{word:"Graduate",bn:"স্নাতক",emoji:"🎓",cat:"People"},
+{word:"Book",bn:"বই",emoji:"📖",cat:"Stationery"},
+{word:"Notebook",bn:"খাতা",emoji:"📓",cat:"Stationery"},
+{word:"Pen",bn:"কলম",emoji:"🖊️",cat:"Stationery"},
+{word:"Pencil",bn:"পেন্সিল",emoji:"✏️",cat:"Stationery"},
+{word:"Eraser",bn:"রাবার",emoji:"🧽",cat:"Stationery"},
+{word:"Ruler",bn:"স্কেল",emoji:"📏",cat:"Stationery"},
+{word:"Sharpener",bn:"কাটার",emoji:"🔪",cat:"Stationery"},
+{word:"School bag",bn:"স্কুল ব্যাগ",emoji:"🎒",cat:"Stationery"},
+{word:"Marker",bn:"মার্কার",emoji:"🖍️",cat:"Stationery"},
+{word:"Highlighter",bn:"হাইলাইটার",emoji:"🖍️",cat:"Stationery"},
+{word:"Paper",bn:"কাগজ",emoji:"📄",cat:"Stationery"},
+{word:"Dictionary",bn:"অভিধান",emoji:"📕",cat:"Stationery"},
+{word:"Desk",bn:"পড়ার ডেস্ক",emoji:"🪑",cat:"Classroom"},
+{word:"Bench",bn:"বেঞ্চ",emoji:"🪑",cat:"Classroom"},
+{word:"Chair",bn:"চেয়ার",emoji:"🪑",cat:"Classroom"},
+{word:"Whiteboard",bn:"সাদা বোর্ড",emoji:"⬜",cat:"Classroom"},
+{word:"Blackboard",bn:"কালো বোর্ড",emoji:"⬛",cat:"Classroom"},
+{word:"Chalk",bn:"চক",emoji:"🖍️",cat:"Classroom"},
+{word:"Duster",bn:"ডাস্টার",emoji:"🧽",cat:"Classroom"},
+{word:"Projector",bn:"প্রজেক্টর",emoji:"📽️",cat:"Classroom"},
+{word:"Clock",bn:"ঘড়ি",emoji:"🕒",cat:"Classroom"},
+{word:"Notice board",bn:"নোটিশ বোর্ড",emoji:"📋",cat:"Classroom"},
+{word:"Map",bn:"মানচিত্র",emoji:"🗺️",cat:"Classroom"},
+{word:"Globe",bn:"পৃথিবীর মডেল",emoji:"🌍",cat:"Classroom"},
+{word:"Homework",bn:"বাড়ির কাজ",emoji:"📝",cat:"Education"},
+{word:"Examination",bn:"পরীক্ষা",emoji:"📝",cat:"Education"},
+{word:"Result",bn:"ফলাফল",emoji:"📊",cat:"Education"},
+{word:"Certificate",bn:"সনদ",emoji:"📜",cat:"Education"},
+{word:"Scholarship",bn:"বৃত্তি",emoji:"🏅",cat:"Education"},
+{word:"Attendance",bn:"উপস্থিতি",emoji:"📋",cat:"Education"},
+{word:"Timetable",bn:"সময়সূচি",emoji:"🗓️",cat:"Education"},
+{word:"Lesson",bn:"পাঠ",emoji:"📖",cat:"Education"},
+{word:"Chapter",bn:"অধ্যায়",emoji:"📚",cat:"Education"},
+{word:"Subject",bn:"বিষয়",emoji:"📘",cat:"Education"},
+{word:"Knowledge",bn:"জ্ঞান",emoji:"🧠",cat:"Education"},
+{word:"Education",bn:"শিক্ষা",emoji:"🎓",cat:"Education"},
+{word:"Learning",bn:"শেখা",emoji:"💡",cat:"Education"},
+{word:"Assignment",bn:"নির্ধারিত কাজ",emoji:"📝",cat:"Education"},
+{word:"Project",bn:"প্রকল্প",emoji:"📂",cat:"Education"},
+{word:"Mathematics",bn:"গণিত",emoji:"➗",cat:"Subjects"},
+{word:"Science",bn:"বিজ্ঞান",emoji:"🔬",cat:"Subjects"},
+{word:"Geography",bn:"ভূগোল",emoji:"🌍",cat:"Subjects"},
+{word:"History",bn:"ইতিহাস",emoji:"📜",cat:"Subjects"},
+{word:"English",bn:"ইংরেজি",emoji:"🔤",cat:"Subjects"},
+{word:"Bengali",bn:"বাংলা",emoji:"📖",cat:"Subjects"},
+{word:"Computer Science",bn:"কম্পিউটার বিজ্ঞান",emoji:"💻",cat:"Subjects"},
+{word:"Art",bn:"চারুকলা",emoji:"🎨",cat:"Subjects"},
+{word:"Physics",bn:"পদার্থবিজ্ঞান",emoji:"⚡",cat:"Subjects"},
+{word:"Chemistry",bn:"রসায়ন",emoji:"🧪",cat:"Subjects"},
+{word:"Biology",bn:"জীববিজ্ঞান",emoji:"🧬",cat:"Subjects"},
+{word:"Physical Education",bn:"শারীরিক শিক্ষা",emoji:"⚽",cat:"Subjects"}
+];
+
+const STORAGE_KEY="englishAcademyLesson13Learned";
+const THEME_KEY="englishAcademyTheme";
+let activeCategory="All";
+let learned=new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"));
+
+/* THEME */
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem(THEME_KEY,document.body.classList.contains("dark")?"dark":"light");
+}
+if(localStorage.getItem(THEME_KEY)==="dark")document.body.classList.add("dark");
+
+/* SPEECH */
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("Your browser does not support text-to-speech.");return;
+ }
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="en-US";
+ utterance.rate=.85;
+ speechSynthesis.speak(utterance);
+}
+
+/* VOCABULARY */
+
+function createTabs(){
+ const categories=["All",...new Set(vocabulary.map(x=>x.cat))];
+ document.getElementById("categoryTabs").innerHTML=categories.map(cat=>`
+ <button class="tab ${cat===activeCategory?"active":""}" onclick="selectCategory('${cat}')">${cat}</button>
+ `).join("");
+}
+
+function selectCategory(cat){
+ activeCategory=cat;createTabs();renderVocabulary();
+}
+
+function renderVocabulary(){
+ const search=document.getElementById("searchInput").value.trim().toLowerCase();
+ const sort=document.getElementById("sortSelect").value;
+ let items=vocabulary.filter(item=>{
+  const categoryMatch=activeCategory==="All"||item.cat===activeCategory;
+  const searchMatch=item.word.toLowerCase().includes(search)||item.bn.toLowerCase().includes(search);
+  return categoryMatch&&searchMatch;
+ });
+ items.sort((a,b)=>sort==="az"?a.word.localeCompare(b.word):b.word.localeCompare(a.word));
+ const grid=document.getElementById("vocabGrid");
+ if(!items.length){grid.innerHTML='<div class="empty">No vocabulary found.</div>';return;}
+
+ grid.innerHTML=items.map(item=>{
+  const done=learned.has(item.word);
+  return `
+  <div class="word-card">
+   <div class="word-top"><span class="emoji">${item.emoji}</span><div><h3>${item.word}</h3><p>${item.bn}</p></div></div>
+   <p class="muted">${item.cat}</p>
+   <div class="word-actions">
+    <button class="btn btn-soft" onclick="speak(${JSON.stringify(item.word)})">🔊 Listen</button>
+    <button class="btn ${done?"learned":"btn-primary"}" onclick="toggleLearned(${JSON.stringify(item.word)})">${done?"✓ Learned":"Mark Learned"}</button>
+   </div>
+  </div>`;
+ }).join("");
+}
+
+function toggleLearned(word){
+ if(learned.has(word))learned.delete(word);else learned.add(word);
+ localStorage.setItem(STORAGE_KEY,JSON.stringify([...learned]));
+ renderVocabulary();updateProgress();
+}
+
+function updateProgress(){
+ const total=vocabulary.length,count=learned.size;
+ const percent=Math.round(count/total*100);
+ document.getElementById("totalWords").textContent=total;
+ document.getElementById("learnedWords").textContent=count;
+ document.getElementById("progressPercent").textContent=percent+"%";
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("progressText").textContent=`${count} of ${total} words learned`;
+}
+
+function resetProgress(){
+ if(!confirm("Reset Lesson 13 progress?"))return;
+ learned.clear();localStorage.removeItem(STORAGE_KEY);
+ renderVocabulary();updateProgress();
+}
+
+/* INSTRUCTIONS */
+
+const instructions=[
+ ["Open your book.","তোমার বই খোলো।"],
+ ["Close your book.","তোমার বই বন্ধ করো।"],
+ ["Listen carefully.","মনোযোগ দিয়ে শোনো।"],
+ ["Raise your hand.","তোমার হাত তোলো।"],
+ ["Stand up.","দাঁড়াও।"],
+ ["Sit down.","বসো।"],
+ ["Write the answer.","উত্তর লেখো।"],
+ ["Read the paragraph.","অনুচ্ছেদটি পড়ো।"],
+ ["Keep quiet, please.","দয়া করে চুপ থাকো।"],
+ ["Do your homework.","তোমার বাড়ির কাজ করো।"],
+ ["Work in pairs.","জোড়ায় কাজ করো।"],
+ ["Submit your assignment.","তোমার নির্ধারিত কাজ জমা দাও।"]
+];
+
+document.getElementById("instructions").innerHTML=instructions.map((x,i)=>`
+ <div class="example"><strong>${i+1}. ${x[0]}</strong><br>${x[1]}<br>
+ <button class="btn btn-soft" onclick="speak(${JSON.stringify(x[0])})">🔊 Listen</button></div>
+`).join("");
+
+/* SENTENCES */
+
+const sentences=[
+ ["I go to school every day.","আমি প্রতিদিন স্কুলে যাই।"],
+ ["My favourite subject is English.","আমার প্রিয় বিষয় ইংরেজি।"],
+ ["The teacher teaches us English.","শিক্ষক আমাদের ইংরেজি শেখান।"],
+ ["I have finished my homework.","আমি আমার বাড়ির কাজ শেষ করেছি।"],
+ ["May I come in?","আমি কি ভিতরে আসতে পারি?"],
+ ["May I ask a question?","আমি কি একটি প্রশ্ন করতে পারি?"],
+ ["I do not understand this lesson.","আমি এই পাঠটি বুঝতে পারছি না।"],
+ ["Could you explain it again?","আপনি কি এটি আবার বুঝিয়ে দেবেন?"],
+ ["When is the examination?","পরীক্ষা কবে?"],
+ ["I want to improve my English.","আমি আমার ইংরেজি উন্নত করতে চাই।"],
+ ["Please check my answer.","দয়া করে আমার উত্তরটি দেখুন।"],
+ ["I was absent yesterday.","আমি গতকাল অনুপস্থিত ছিলাম।"]
+];
+
+document.getElementById("sentences").innerHTML=sentences.map((x,i)=>`
+ <div class="example"><strong>${i+1}. ${x[0]}</strong><br>${x[1]}<br>
+ <button class="btn btn-soft" onclick="speak(${JSON.stringify(x[0])})">🔊 Listen</button></div>
+`).join("");
+
+/* CONVERSATION */
+
+const conversation=[
+ ["Student","Good morning, teacher.","শুভ সকাল, শিক্ষক।"],
+ ["Teacher","Good morning. How are you today?","শুভ সকাল। আজ তুমি কেমন আছো?"],
+ ["Student","I am fine, thank you.","আমি ভালো আছি, ধন্যবাদ।"],
+ ["Teacher","Did you complete your homework?","তুমি কি বাড়ির কাজ শেষ করেছ?"],
+ ["Student","Yes, I have completed it.","হ্যাঁ, আমি এটি শেষ করেছি।"],
+ ["Teacher","Excellent. Please open your English book.","চমৎকার। তোমার ইংরেজি বই খোলো।"],
+ ["Student","Which page should I open?","আমি কোন পৃষ্ঠা খুলব?"],
+ ["Teacher","Please open page twenty.","দয়া করে বিশ নম্বর পৃষ্ঠা খোলো।"],
+ ["Student","May I ask a question?","আমি কি একটি প্রশ্ন করতে পারি?"],
+ ["Teacher","Of course. Go ahead.","অবশ্যই। বলো।"]
+];
+
+document.getElementById("conversation").innerHTML=conversation.map(x=>`
+ <div class="chat"><strong>${x[0]}:</strong> ${x[1]}<br><span class="muted">${x[2]}</span></div>
+`).join("");
+
+function speakConversation(){
+ speak(conversation.map(x=>x[0]+": "+x[1]).join(". "));
+}
+
+/* WRITING */
+
+function saveWriting(){
+ localStorage.setItem("lesson13Writing",document.getElementById("writingArea").value);
+ document.getElementById("writingStatus").textContent="✓ Writing saved on this browser.";
+}
+function loadWriting(){
+ document.getElementById("writingArea").value=localStorage.getItem("lesson13Writing")||"";
+ document.getElementById("writingStatus").textContent="Writing loaded.";
+}
+function speakWriting(){
+ const value=document.getElementById("writingArea").value.trim();
+ if(!value){alert("Please write something first.");return;}
+ speak(value);
+}
+
+/* QUIZ */
+
+let questionBank=[],currentRound=[],questionIndex=0,score=0,roundNumber=1,answered=false;
+
+function shuffle(array){
+ const result=[...array];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
+
+function makeOptions(correct,all){
+ const wrong=shuffle([...new Set(all.filter(x=>x!==correct))]).slice(0,3);
+ return shuffle([correct,...wrong]);
+}
+
+function buildQuestionBank(){
+ const bank=[];
+ const words=vocabulary.map(x=>x.word);
+ const meanings=vocabulary.map(x=>x.bn);
+
+ vocabulary.forEach(item=>{
+  bank.push({
+   question:`What is the Bangla meaning of "${item.word}"?`,
+   correct:item.bn,
+   options:makeOptions(item.bn,meanings)
+  });
+  bank.push({
+   question:`Which English word means "${item.bn}"?`,
+   correct:item.word,
+   options:makeOptions(item.word,words)
+  });
+ });
+
+ const extra=[
+ ["Where do students study?","School",["School","Hospital","Market","Airport"]],
+ ["Where can you borrow books?","Library",["Kitchen","Library","Garage","Garden"]],
+ ["Who teaches students?","Teacher",["Driver","Teacher","Farmer","Chef"]],
+ ["What does 'Homework' mean?","বাড়ির কাজ",["পরীক্ষা","বাড়ির কাজ","খেলা","ছুটি"]],
+ ["Which subject studies numbers?","Mathematics",["History","Mathematics","Art","English"]],
+ ["Which item is used for writing?","Pen",["Plate","Pen","Spoon","Cup"]],
+ ["What does 'Examination' mean?","পরীক্ষা",["বই","পরীক্ষা","শিক্ষক","খাতা"]],
+ ["What does 'Attendance' mean?","উপস্থিতি",["উপস্থিতি","ছুটি","বই","পরীক্ষা"]],
+ ["Which one is a classroom object?","Whiteboard",["Refrigerator","Whiteboard","Sofa","Pillow"]],
+ ["What does 'Scholarship' mean?","বৃত্তি",["সনদ","বৃত্তি","ফলাফল","খাতা"]],
+ ["What does 'Classmate' mean?","সহপাঠী",["শিক্ষক","সহপাঠী","অধ্যক্ষ","গ্রন্থাগারিক"]],
+ ["Which subject studies living things?","Biology",["Physics","Biology","History","Geography"]],
+ ["Which subject studies the past?","History",["History","Mathematics","Art","Science"]],
+ ["What does 'Dictionary' mean?","অভিধান",["অভিধান","খাতা","কলম","স্কেল"]],
+ ["Which one is used to erase pencil marks?","Eraser",["Ruler","Eraser","Marker","Pen"]],
+ ["What does 'Timetable' mean?","সময়সূচি",["সময়সূচি","ফলাফল","প্রকল্প","সনদ"]],
+ ["May I ___ a question?","ask",["eat","ask","run","sleep"]],
+ ["Please ___ your book.","open",["open","drink","play","cook"]],
+ ["I go ___ school every day.","to",["at","to","under","behind"]],
+ ["The teacher ___ us English.","teaches",["teach","teaches","teaching","taught"]],
+ ["What does 'Knowledge' mean?","জ্ঞান",["শিক্ষা","জ্ঞান","পরীক্ষা","বই"]],
+ ["What does 'Assignment' mean?","নির্ধারিত কাজ",["নির্ধারিত কাজ","ছুটি","শ্রেণিকক্ষ","বিষয়"]],
+ ["Who manages a library?","Librarian",["Librarian","Student","Monitor","Driver"]],
+ ["What does 'Graduate' mean?","স্নাতক",["স্নাতক","শিক্ষক","সহপাঠী","প্রধান শিক্ষক"]],
+ ["Which one is a science subject?","Chemistry",["Geography","Chemistry","History","Art"]],
+ ["What is a 'Chapter'?","অধ্যায়",["অধ্যায়","কলম","পরীক্ষা","স্কুল"]],
+ ["What does 'Principal' mean?","অধ্যক্ষ",["শিক্ষার্থী","অধ্যক্ষ","সহপাঠী","গ্রন্থাগারিক"]],
+ ["Which one is used to measure length?","Ruler",["Ruler","Eraser","Book","Bag"]],
+ ["What does 'Project' mean?","প্রকল্প",["প্রকল্প","শিক্ষক","কলম","খাতা"]],
+ ["What does 'Result' mean?","ফলাফল",["ফলাফল","বৃত্তি","অধ্যায়","জ্ঞান"]]
+ ];
+
+ extra.forEach(x=>bank.push({
+  question:x[0],correct:x[1],options:makeOptions(x[1],x[2])
+ }));
+
+ return shuffle(bank);
+}
+
+function startQuiz(){
+ questionBank=buildQuestionBank();
+ roundNumber=1;
+ startNextRound();
+}
+
+function startNextRound(){
+ if(questionBank.length<10)questionBank=buildQuestionBank();
+ currentRound=questionBank.splice(0,10);
+ questionIndex=0;score=0;answered=false;
+ document.getElementById("quizArea").style.display="block";
+ document.getElementById("quizResult").style.display="none";
+ showQuestion();
+}
+
+function showQuestion(){
+ const q=currentRound[questionIndex];
+ answered=false;
+ document.getElementById("quizRound").textContent="Round "+roundNumber;
+ document.getElementById("quizCount").textContent=`Question ${questionIndex+1} of 10`;
+ document.getElementById("quizScore").textContent="Score: "+score;
+ document.getElementById("quizProgress").style.width=(questionIndex/10*100)+"%";
+ document.getElementById("questionText").textContent=q.question;
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("nextQuestionBtn").disabled=true;
+ document.getElementById("nextQuestionBtn").textContent=questionIndex===9?"Finish Round →":"Next →";
+
+ document.getElementById("quizOptions").innerHTML=q.options.map(option=>`
+  <button class="quiz-option" onclick="checkAnswer(this,${JSON.stringify(option)})">${option}</button>
+ `).join("");
+}
+
+function checkAnswer(button,selected){
+ if(answered)return;
+ answered=true;
+ const q=currentRound[questionIndex];
+
+ document.querySelectorAll(".quiz-option").forEach(btn=>{
+  btn.disabled=true;
+  if(btn.textContent.trim()===q.correct)btn.classList.add("correct");
+ });
+
+ if(selected===q.correct){
+  score++;
+  document.getElementById("quizFeedback").textContent="✓ Correct answer! Well done.";
+  document.getElementById("quizFeedback").style.color="var(--green)";
+ }else{
+  button.classList.add("wrong");
+  document.getElementById("quizFeedback").textContent="✗ Incorrect. Correct answer: "+q.correct;
+  document.getElementById("quizFeedback").style.color="var(--red)";
+ }
+ document.getElementById("quizScore").textContent="Score: "+score;
+ document.getElementById("nextQuestionBtn").disabled=false;
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ if(questionIndex<9){questionIndex++;showQuestion();}
+ else finishRound();
+}
+
+function finishRound(){
+ document.getElementById("quizArea").style.display="none";
+ document.getElementById("quizResult").style.display="block";
+ document.getElementById("quizProgress").style.width="100%";
+ const message=score===10?"Perfect! Excellent work!":score>=7?"Very good! Keep practising.":score>=5?"Good effort! Revise and try again.":"Keep learning. You can improve!";
+ document.getElementById("resultText").textContent=`Your score: ${score}/10. ${message}`;
+ roundNumber++;
+}
+
+function speakQuestion(){
+ const q=currentRound[questionIndex];
+ if(q)speak(q.question);
+}
+
+/* INITIALIZE */
+
+createTabs();
+renderVocabulary();
+updateProgress();
+startQuiz();
+</script>
+</body>
+</html>
