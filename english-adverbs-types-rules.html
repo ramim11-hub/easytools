@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e54">
+<title>Adverbs | English Academy</title>
+<style>
+:root{
+ --bg:#f3f7f6;--card:#fff;--text:#18332e;--muted:#647873;
+ --primary:#087e6b;--border:#dce8e4;--soft:#e8f5f1;
+ --green:#16834b;--red:#d33d3d;--shadow:0 5px 22px #0000000d;
+}
+body.dark{
+ --bg:#101b19;--card:#1b2a27;--text:#e7f3ef;--muted:#a5b8b1;
+ --primary:#42c5a5;--border:#344640;--soft:#243c35;
+ --green:#50d18a;--red:#ff7777;--shadow:0 5px 22px #0003;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#075e54,#0b9b7e);color:white;text-align:center;padding:30px 15px}
+header h1{margin:8px 0;font-size:clamp(25px,5vw,38px)}
+header p{margin:0;color:#e0fff6}
+.container{max-width:1050px;margin:auto;padding:12px 15px 40px}
+.top{max-width:1050px;margin:14px auto;padding:0 15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+button,.btn{border:0;background:var(--primary);color:white;padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:bold;font-size:14px}
+button:disabled{opacity:.5;cursor:not-allowed}
+a{color:var(--primary);text-decoration:none}
+.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}
+h2{font-size:23px;margin:0 0 13px}
+h3{font-size:18px;margin:17px 0 8px}
+.muted{color:var(--muted)}
+.badge{display:inline-block;background:var(--soft);color:var(--primary);border-radius:20px;padding:4px 10px;font-size:12px;font-weight:bold;margin:3px}
+.example{background:var(--soft);border-left:4px solid var(--primary);border-radius:7px;padding:12px 14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.mini{background:var(--soft);border-radius:10px;padding:13px}
+.word{font-size:19px;font-weight:bold;color:var(--primary)}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:var(--soft)}
+.correct{color:var(--green);font-weight:bold}
+.wrong{color:var(--red);font-weight:bold}
+.progress-track{height:10px;background:var(--border);border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:var(--primary);width:0;transition:.3s}
+.topic{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)}
+.topic input{margin-top:7px;width:17px;height:17px}
+.topic label{flex:1;cursor:pointer}
+input[type=text]{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:15px;margin:5px 0 12px}
+.quiz-option{display:block;width:100%;text-align:left;margin:9px 0;background:var(--soft);color:var(--text);border:1px solid var(--border);font-weight:normal}
+.quiz-option.correct-answer{border:2px solid var(--green)}
+.quiz-option.wrong-answer{border:2px solid var(--red)}
+.feedback{background:var(--soft);padding:12px;border-radius:9px;margin:12px 0}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:600px){.card{padding:15px}th,td{font-size:13px;padding:7px}}
+</style>
+</head>
+<body>
+
+<header>
+ <span class="badge" style="background:#ffffff22;color:white">ENGLISH ACADEMY · LESSON 26</span>
+ <h1>Adverbs: Types, Rules & Usage</h1>
+ <p>Adverb-এর গুরুত্বপূর্ণ নিয়ম বাংলা ও ইংরেজিতে শিখি</p>
+</header>
+
+<div class="top">
+ <a class="btn" href="english-academy.html">← English Academy</a>
+ <button id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+</div>
+
+<main class="container">
+
+<section class="card">
+<h2>📚 Lesson Overview</h2>
+<div class="grid">
+ <div class="mini">1. What is an Adverb?</div>
+ <div class="mini">2. Adverb of Manner</div>
+ <div class="mini">3. Adverb of Time</div>
+ <div class="mini">4. Adverb of Place</div>
+ <div class="mini">5. Adverb of Frequency</div>
+ <div class="mini">6. Adverb of Degree</div>
+ <div class="mini">7. Affirmation & Negation</div>
+ <div class="mini">8. Formation of Adverbs</div>
+ <div class="mini">9. Position of Adverbs</div>
+ <div class="mini">10. Adjective vs Adverb</div>
+ <div class="mini">11. Common Mistakes</div>
+ <div class="mini">12. Sentence Practice</div>
+</div>
+</section>
+
+<section class="card">
+<h2>1. What is an Adverb?</h2>
+<p><b>English:</b> An adverb is a word that modifies a verb, an adjective, or another adverb.</p>
+<p><b>বাংলা:</b> যে Word কোনো Verb, Adjective অথবা অন্য Adverb সম্পর্কে অতিরিক্ত তথ্য দেয়, তাকে Adverb বলে।</p>
+
+<div class="example">
+ <b>He walks slowly.</b><br>
+ সে ধীরে হাঁটে।<br>
+ Slowly বলছে সে কীভাবে হাঁটে।<br><br>
+ <b>She is very beautiful.</b><br>
+ সে খুব সুন্দর।<br>
+ Very, Beautiful Adjective-কে বর্ণনা করছে।<br><br>
+ <b>He runs very quickly.</b><br>
+ সে খুব দ্রুত দৌড়ায়।<br>
+ Very, Quickly Adverb-কে বর্ণনা করছে।
+</div>
+
+<h3>Adverb কী সম্পর্কে তথ্য দেয়?</h3>
+<div class="grid">
+ <div class="mini"><b>Verb</b><br>He runs quickly.</div>
+ <div class="mini"><b>Adjective</b><br>Very beautiful.</div>
+ <div class="mini"><b>Adverb</b><br>Very slowly.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>2. Adverb of Manner</h2>
+<p>কোনো কাজ কীভাবে সম্পন্ন হয় তা বোঝায়।</p>
+<p><b>বাংলা:</b> কীভাবে? (How?)</p>
+<table>
+<tr><th>Adverb</th><th>বাংলা অর্থ</th><th>Example</th></tr>
+<tr><td>Slowly</td><td>ধীরে</td><td>Walk slowly.</td></tr>
+<tr><td>Quickly</td><td>দ্রুত</td><td>Run quickly.</td></tr>
+<tr><td>Carefully</td><td>সাবধানে</td><td>Drive carefully.</td></tr>
+<tr><td>Beautifully</td><td>সুন্দরভাবে</td><td>She sings beautifully.</td></tr>
+<tr><td>Happily</td><td>আনন্দের সঙ্গে</td><td>They played happily.</td></tr>
+<tr><td>Quietly</td><td>নীরবে</td><td>Speak quietly.</td></tr>
+<tr><td>Badly</td><td>খারাপভাবে</td><td>He played badly.</td></tr>
+<tr><td>Politely</td><td>ভদ্রভাবে</td><td>She speaks politely.</td></tr>
+<tr><td>Clearly</td><td>স্পষ্টভাবে</td><td>Explain clearly.</td></tr>
+<tr><td>Bravely</td><td>সাহসের সঙ্গে</td><td>He acted bravely.</td></tr>
+</table>
+<div class="example">
+He speaks politely. = সে ভদ্রভাবে কথা বলে।<br>
+The students listened carefully. = শিক্ষার্থীরা মনোযোগ দিয়ে শুনেছিল।
+</div>
+</section>
+
+<section class="card">
+<h2>3. Adverb of Time</h2>
+<p>কোনো কাজ কখন হয় তা বোঝায়।</p>
+<p><b>বাংলা:</b> কখন? (When?)</p>
+<table>
+<tr><th>Adverb</th><th>বাংলা অর্থ</th><th>Example</th></tr>
+<tr><td>Today</td><td>আজ</td><td>I will go today.</td></tr>
+<tr><td>Yesterday</td><td>গতকাল</td><td>He came yesterday.</td></tr>
+<tr><td>Tomorrow</td><td>আগামীকাল</td><td>She will come tomorrow.</td></tr>
+<tr><td>Now</td><td>এখন</td><td>Do it now.</td></tr>
+<tr><td>Soon</td><td>শীঘ্রই</td><td>See you soon.</td></tr>
+<tr><td>Later</td><td>পরে</td><td>I will call later.</td></tr>
+<tr><td>Already</td><td>ইতোমধ্যে</td><td>He has already left.</td></tr>
+<tr><td>Recently</td><td>সম্প্রতি</td><td>I recently moved.</td></tr>
+<tr><td>Early</td><td>আগে / তাড়াতাড়ি</td><td>She arrived early.</td></tr>
+<tr><td>Late</td><td>দেরিতে</td><td>He came late.</td></tr>
+</table>
+<div class="example">
+I am studying now. = আমি এখন পড়াশোনা করছি।<br>
+We will meet tomorrow. = আমরা আগামীকাল দেখা করব।
+</div>
+</section>
+
+<section class="card">
+<h2>4. Adverb of Place</h2>
+<p>কোনো কাজ কোথায় হয় তা বোঝায়।</p>
+<p><b>বাংলা:</b> কোথায়? (Where?)</p>
+<table>
+<tr><th>Adverb</th><th>বাংলা অর্থ</th><th>Example</th></tr>
+<tr><td>Here</td><td>এখানে</td><td>Come here.</td></tr>
+<tr><td>There</td><td>সেখানে</td><td>Go there.</td></tr>
+<tr><td>Everywhere</td><td>সর্বত্র</td><td>I looked everywhere.</td></tr>
+<tr><td>Somewhere</td><td>কোথাও</td><td>He lives somewhere nearby.</td></tr>
+<tr><td>Nowhere</td><td>কোথাও না</td><td>There is nowhere to sit.</td></tr>
+<tr><td>Outside</td><td>বাইরে</td><td>Wait outside.</td></tr>
+<tr><td>Inside</td><td>ভেতরে</td><td>Come inside.</td></tr>
+<tr><td>Nearby</td><td>কাছাকাছি</td><td>She lives nearby.</td></tr>
+<tr><td>Upstairs</td><td>ওপরের তলায়</td><td>He went upstairs.</td></tr>
+<tr><td>Downstairs</td><td>নিচের তলায়</td><td>She is downstairs.</td></tr>
+</table>
+<div class="example">
+The children are playing outside.<br>
+শিশুরা বাইরে খেলছে।
+</div>
+</section>
+
+<section class="card">
+<h2>5. Adverb of Frequency</h2>
+<p>কোনো কাজ কতবার বা কত ঘন ঘন হয় তা বোঝায়।</p>
+<p><b>বাংলা:</b> কতবার? (How often?)</p>
+
+<table>
+<tr><th>Adverb</th><th>বাংলা অর্থ</th><th>সাধারণ ধারণা</th></tr>
+<tr><td>Always</td><td>সবসময়</td><td>প্রায় ১০০%</td></tr>
+<tr><td>Usually</td><td>সাধারণত</td><td>প্রায় ৮০-৯০%</td></tr>
+<tr><td>Often</td><td>প্রায়ই</td><td>ঘন ঘন</td></tr>
+<tr><td>Sometimes</td><td>মাঝেমধ্যে</td><td>কিছু সময়</td></tr>
+<tr><td>Occasionally</td><td>মাঝে মাঝে</td><td>অনিয়মিতভাবে</td></tr>
+<tr><td>Rarely</td><td>কদাচিৎ</td><td>খুব কম</td></tr>
+<tr><td>Seldom</td><td>কদাচিৎ</td><td>খুব কম</td></tr>
+<tr><td>Never</td><td>কখনোই না</td><td>০%</td></tr>
+</table>
+
+<h3>Position Rule</h3>
+<p>সাধারণত Main Verb-এর আগে Frequency Adverb বসে। Be Verb-এর পরে বসে।</p>
+<div class="example">
+I always study English.<br>
+আমি সবসময় ইংরেজি পড়ি।<br><br>
+She often reads books.<br>
+সে প্রায়ই বই পড়ে।<br><br>
+He is always happy.<br>
+সে সবসময় খুশি থাকে।<br><br>
+They never smoke.<br>
+তারা কখনো ধূমপান করে না।
+</div>
+</section>
+
+<section class="card">
+<h2>6. Adverb of Degree</h2>
+<p>কোনো কাজ, গুণ বা অবস্থার মাত্রা কতটুকু তা বোঝায়।</p>
+<p><b>বাংলা:</b> কতটা? (To what extent?)</p>
+<table>
+<tr><th>Adverb</th><th>বাংলা অর্থ</th><th>Example</th></tr>
+<tr><td>Very</td><td>খুব</td><td>Very beautiful</td></tr>
+<tr><td>Too</td><td>অতিরিক্ত</td><td>Too hot</td></tr>
+<tr><td>Quite</td><td>বেশ / যথেষ্ট</td><td>Quite good</td></tr>
+<tr><td>Almost</td><td>প্রায়</td><td>Almost finished</td></tr>
+<tr><td>Nearly</td><td>প্রায়</td><td>Nearly ready</td></tr>
+<tr><td>Extremely</td><td>অত্যন্ত</td><td>Extremely important</td></tr>
+<tr><td>Enough</td><td>যথেষ্ট</td><td>Good enough</td></tr>
+<tr><td>Rather</td><td>বেশ / কিছুটা</td><td>Rather difficult</td></tr>
+</table>
+<div class="example">
+She is very intelligent.<br>
+সে খুব বুদ্ধিমান।<br><br>
+The tea is too hot.<br>
+চা অতিরিক্ত গরম।<br><br>
+He is old enough to understand.<br>
+সে বোঝার মতো যথেষ্ট বয়সী।
+</div>
+<p><b>Rule:</b> Enough সাধারণত Adjective বা Adverb-এর পরে বসে।</p>
+<div class="example">
+Correct: He runs fast enough.<br>
+Wrong: He runs enough fast.
+</div>
+</section>
+
+<section class="card">
+<h2>7. Adverbs of Affirmation & Negation</h2>
+<h3>A. Affirmation</h3>
+<p>কোনো বক্তব্যকে নিশ্চিত বা স্বীকার করে।</p>
+<table>
+<tr><th>Adverb</th><th>বাংলা অর্থ</th></tr>
+<tr><td>Certainly</td><td>নিশ্চয়ই</td></tr>
+<tr><td>Definitely</td><td>অবশ্যই</td></tr>
+<tr><td>Surely</td><td>নিশ্চিতভাবে</td></tr>
+<tr><td>Indeed</td><td>সত্যিই</td></tr>
+</table>
+<div class="example">
+I will certainly help you.<br>
+আমি অবশ্যই তোমাকে সাহায্য করব।
+</div>
+
+<h3>B. Negation</h3>
+<p>কোনো বক্তব্যকে অস্বীকার বা না-বোধক করে।</p>
+<table>
+<tr><th>Adverb</th><th>বাংলা অর্থ</th></tr>
+<tr><td>Not</td><td>না</td></tr>
+<tr><td>Never</td><td>কখনোই না</td></tr>
+<tr><td>Nowhere</td><td>কোথাও না</td></tr>
+<tr><td>Hardly</td><td>প্রায় না</td></tr>
+</table>
+<div class="example">
+I never tell lies.<br>
+আমি কখনো মিথ্যা বলি না।<br><br>
+She is not ready.<br>
+সে প্রস্তুত নয়।
+</div>
+<p class="muted">Hardly-এর অর্থ প্রায় না; এটি নিজেই negative meaning প্রকাশ করে। তাই সাধারণত এর সঙ্গে আরেকটি not ব্যবহার করা হয় না।</p>
+</section>
+
+<section class="card">
+<h2>8. Formation of Adverbs</h2>
+<p>অনেক Adverb তৈরি হয় Adjective-এর সঙ্গে -ly যোগ করে। তবে সব Adverb এভাবে তৈরি হয় না।</p>
+
+<table>
+<tr><th>Adjective</th><th>Adverb</th><th>Rule</th></tr>
+<tr><td>Quick</td><td>Quickly</td><td>+ ly</td></tr>
+<tr><td>Slow</td><td>Slowly</td><td>+ ly</td></tr>
+<tr><td>Careful</td><td>Carefully</td><td>+ ly</td></tr>
+<tr><td>Beautiful</td><td>Beautifully</td><td>+ ly</td></tr>
+<tr><td>Happy</td><td>Happily</td><td>y → ily</td></tr>
+<tr><td>Easy</td><td>Easily</td><td>y → ily</td></tr>
+<tr><td>Terrible</td><td>Terribly</td><td>le → ly</td></tr>
+<tr><td>Gentle</td><td>Gently</td><td>le → ly</td></tr>
+<tr><td>True</td><td>Truly</td><td>Special spelling</td></tr>
+<tr><td>Basic</td><td>Basically</td><td>+ ally</td></tr>
+</table>
+
+<h3>Important Exceptions</h3>
+<table>
+<tr><th>Word</th><th>ব্যবহার</th></tr>
+<tr><td>Fast</td><td>He runs fast.</td></tr>
+<tr><td>Hard</td><td>She works hard.</td></tr>
+<tr><td>Late</td><td>He arrived late.</td></tr>
+<tr><td>Early</td><td>She woke up early.</td></tr>
+<tr><td>Good → Well</td><td>He plays well.</td></tr>
+</table>
+
+<div class="example">
+<b>Hard vs Hardly</b><br>
+He works hard. = সে কঠোর পরিশ্রম করে।<br>
+He hardly works. = সে প্রায় কাজই করে না।<br><br>
+<b>Late vs Lately</b><br>
+He arrived late. = সে দেরিতে এসেছে।<br>
+I haven't seen him lately. = সম্প্রতি তার সঙ্গে দেখা হয়নি।
+</div>
+</section>
+
+<section class="card">
+<h2>9. Position of Adverbs</h2>
+
+<h3>A. Before the Main Verb</h3>
+<div class="example">
+I always brush my teeth.<br>
+আমি সবসময় দাঁত ব্রাশ করি।
+</div>
+
+<h3>B. After the Be Verb</h3>
+<div class="example">
+She is always punctual.<br>
+সে সবসময় সময়নিষ্ঠ।
+</div>
+
+<h3>C. After the Object (Manner)</h3>
+<div class="example">
+He completed the work carefully.<br>
+সে কাজটি সাবধানে সম্পন্ন করেছে।
+</div>
+
+<h3>D. Beginning or End of a Sentence</h3>
+<div class="example">
+Yesterday, I visited my uncle.<br>
+গতকাল আমি আমার চাচার বাড়ি গিয়েছিলাম।<br><br>
+I will call you tomorrow.<br>
+আমি তোমাকে আগামীকাল ফোন করব।
+</div>
+
+<h3>E. Adverb of Degree Before the Word It Modifies</h3>
+<div class="example">
+She is very intelligent.<br>
+সে খুব বুদ্ধিমান।
+</div>
+</section>
+
+<section class="card">
+<h2>10. Adjective vs Adverb</h2>
+<p>এই দুইটির মধ্যে পার্থক্য বোঝা খুব জরুরি।</p>
+<table>
+<tr><th>Adjective</th><th>Adverb</th></tr>
+<tr><td>Noun/Pronoun বর্ণনা করে</td><td>Verb/Adjective/Adverb বর্ণনা করে</td></tr>
+<tr><td>He is a careful driver.</td><td>He drives carefully.</td></tr>
+<tr><td>She is beautiful.</td><td>She sings beautifully.</td></tr>
+<tr><td>He is a good player.</td><td>He plays well.</td></tr>
+<tr><td>It is a fast car.</td><td>The car moves fast.</td></tr>
+</table>
+
+<div class="example">
+<b>Compare:</b><br>
+1. He is a slow runner. (Slow = Adjective)<br>
+2. He runs slowly. (Slowly = Adverb)<br><br>
+3. She is a good student. (Good = Adjective)<br>
+4. She studies well. (Well = Adverb)
+</div>
+</section>
+
+<section class="card">
+<h2>11. Common Grammar Mistakes</h2>
+<table>
+<tr><th>❌ Wrong</th><th>✅ Correct</th></tr>
+<tr><td>He runs quick.</td><td>He runs quickly.</td></tr>
+<tr><td>She sings beautiful.</td><td>She sings beautifully.</td></tr>
+<tr><td>He is a carefully driver.</td><td>He is a careful driver.</td></tr>
+<tr><td>She speaks very good.</td><td>She speaks very well.</td></tr>
+<tr><td>He works hardly.</td><td>He works hard.</td></tr>
+<tr><td>She is enough tall.</td><td>She is tall enough.</td></tr>
+<tr><td>I go always to school.</td><td>I always go to school.</td></tr>
+</table>
+<p class="muted">কিছু Adverb-এর অবস্থান বাক্যের গঠন ও অর্থের ওপর নির্ভর করে। তাই প্রতিটি নিয়মকে সব বাক্যের জন্য একইভাবে প্রয়োগ করবে না।</p>
+</section>
+
+<section class="card">
+<h2>12. Bangla to English Practice</h2>
+<p>নিচের বাক্যগুলো ইংরেজিতে লেখো।</p>
+
+<div class="example">
+1. সে ধীরে হাঁটে।<br>
+2. আমি প্রতিদিন ইংরেজি পড়ি।<br>
+3. সে খুব সুন্দর গান গায়।<br>
+4. আমি গতকাল স্কুলে গিয়েছিলাম।<br>
+5. শিশুরা বাইরে খেলছে।
+</div>
+
+<label>1. সে ধীরে হাঁটে।</label>
+<input type="text" id="w1" placeholder="Write in English">
+<label>2. আমি প্রতিদিন ইংরেজি পড়ি।</label>
+<input type="text" id="w2" placeholder="Write in English">
+<label>3. সে খুব সুন্দর গান গায়।</label>
+<input type="text" id="w3" placeholder="Write in English">
+<label>4. আমি গতকাল স্কুলে গিয়েছিলাম।</label>
+<input type="text" id="w4" placeholder="Write in English">
+<label>5. শিশুরা বাইরে খেলছে।</label>
+<input type="text" id="w5" placeholder="Write in English">
+
+<button onclick="checkWriting()">Check Writing</button>
+<div id="writingResult" class="feedback" style="display:none"></div>
+</section>
+
+<section class="card">
+<h2>13. Lesson Progress</h2>
+<p class="muted">প্রতিটি Topic ভালোভাবে শেষ করলে টিক চিহ্ন দাও।</p>
+<div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+<p id="progressText">0 of 12 topics completed</p>
+<div id="topicList"></div>
+</section>
+
+<section class="card">
+<h2>14. Quiz Challenge</h2>
+<span class="badge">10 Questions per Round</span>
+<span class="badge">Random Questions</span>
+<span class="badge">Instant Feedback</span>
+<div id="quizArea" style="margin-top:15px">
+ <p>তোমার শেখা যাচাই করতে Quiz শুরু করো।</p>
+ <button onclick="startQuiz()">Start Quiz</button>
+</div>
+</section>
+
+<section class="card">
+<h2>🎯 Final Revision</h2>
+<div class="example">
+<b>Adverb:</b> Verb, Adjective অথবা অন্য Adverb-কে বর্ণনা করে।<br><br>
+<b>Manner:</b> How? — Slowly, Carefully<br>
+<b>Time:</b> When? — Today, Yesterday<br>
+<b>Place:</b> Where? — Here, There<br>
+<b>Frequency:</b> How often? — Always, Never<br>
+<b>Degree:</b> To what extent? — Very, Too<br>
+<b>Affirmation:</b> Certainly, Definitely<br>
+<b>Negation:</b> Not, Never<br><br>
+<b>Remember:</b><br>
+Good → Well<br>
+Quick → Quickly<br>
+Happy → Happily<br>
+Fast → Fast
+</div>
+<p>প্রতিটি Adverb দিয়ে নিজের মতো করে ইংরেজি বাক্য তৈরি করো।</p>
+</section>
+
+</main>
+
+<footer>
+<p>English Academy | EasyTools</p>
+<p>Lesson 26 – Adverbs: Types, Rules & Usage</p>
+</footer>
+
+<script>
+const TOPICS=[
+"Adverb-এর পরিচিতি",
+"Adverb of Manner",
+"Adverb of Time",
+"Adverb of Place",
+"Adverb of Frequency",
+"Adverb of Degree",
+"Affirmation & Negation",
+"Formation of Adverbs",
+"Position of Adverbs",
+"Adjective vs Adverb",
+"Common Grammar Mistakes",
+"Sentence Formation"
+];
+
+const KEY="ea26_topics";
+const THEME="ea26_theme";
+let completed=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function renderTopics(){
+ const box=document.getElementById("topicList");
+ box.innerHTML="";
+ TOPICS.forEach((topic,i)=>{
+  const row=document.createElement("div");
+  row.className="topic";
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.id="topic"+i;
+  check.checked=completed.includes(i);
+  check.addEventListener("change",()=>{
+   if(check.checked&&!completed.includes(i))completed.push(i);
+   else completed=completed.filter(x=>x!==i);
+   localStorage.setItem(KEY,JSON.stringify(completed));
+   updateProgress();
+  });
+  const label=document.createElement("label");
+  label.htmlFor=check.id;
+  label.textContent=topic;
+  row.append(check,label);
+  box.appendChild(row);
+ });
+ updateProgress();
+}
+
+function updateProgress(){
+ const percent=Math.round(completed.length/TOPICS.length*100);
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("progressText").textContent=
+ completed.length+" of "+TOPICS.length+" topics completed ("+percent+"%)";
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ const dark=document.body.classList.contains("dark");
+ localStorage.setItem(THEME,dark?"dark":"light");
+ document.getElementById("themeBtn").textContent=
+ dark?"☀️ Light Mode":"🌙 Dark Mode";
+}
+
+if(localStorage.getItem(THEME)==="dark"){
+ document.body.classList.add("dark");
+ document.getElementById("themeBtn").textContent="☀️ Light Mode";
+}
+
+function normalize(s){
+ return s.trim().toLowerCase().replace(/[.!?]/g,"").replace(/\s+/g," ");
+}
+
+function checkWriting(){
+ const accepted=[
+  ["he walks slowly","she walks slowly"],
+  ["i study english every day","i study english daily"],
+  ["she sings very beautifully","he sings very beautifully"],
+  ["i went to school yesterday"],
+  ["the children are playing outside"]
+ ];
+ let score=0,html="";
+ accepted.forEach((answers,i)=>{
+  const value=normalize(document.getElementById("w"+(i+1)).value);
+  if(answers.includes(value)){
+   score++;
+   html+=`<p class="correct">${i+1}. Correct ✓</p>`;
+  }else{
+   html+=`<p class="wrong">${i+1}. Suggested answer: ${answers[0]}.</p>`;
+  }
+ });
+ const box=document.getElementById("writingResult");
+ box.style.display="block";
+ box.innerHTML=`<h3>Score: ${score}/5</h3>${html}`;
+}
+
+const QUESTIONS=[
+{q:"What is an adverb?",o:["A word that modifies a verb, adjective or another adverb","A word that names a person","A word that joins nouns","A word that replaces a noun"],a:0,e:"Adverb Verb, Adjective বা অন্য Adverb-কে বর্ণনা করে।"},
+{q:"Which is an adverb of manner?",o:["Yesterday","Slowly","Here","Always"],a:1,e:"Slowly কাজ কীভাবে হয় তা বোঝায়।"},
+{q:"Which is an adverb of time?",o:["Outside","Quickly","Yesterday","Often"],a:2,e:"Yesterday সময় বোঝায়।"},
+{q:"Which is an adverb of place?",o:["Very","There","Never","Soon"],a:1,e:"There স্থান বোঝায়।"},
+{q:"Which is an adverb of frequency?",o:["Beautifully","Tomorrow","Always","Outside"],a:2,e:"Always কাজ কতবার হয় তা বোঝায়।"},
+{q:"Which is an adverb of degree?",o:["Very","Yesterday","Here","Slowly"],a:0,e:"Very কোনো গুণের মাত্রা বোঝায়।"},
+{q:"Choose the correct adverb of Quick.",o:["Quickness","Quicker","Quickly","Quickest"],a:2,e:"Quick-এর Adverb হলো Quickly."},
+{q:"What is the adverb of Happy?",o:["Happyly","Happily","Happier","Happiness"],a:1,e:"Happy থেকে Happily হয়।"},
+{q:"What is the adverb of Good?",o:["Goodly","Better","Well","Best"],a:2,e:"Good-এর Adverb হলো Well."},
+{q:"Choose the correct sentence.",o:["He runs quick.","He runs quickly.","He quickly runner.","He is quickly."],a:1,e:"Runs Verb-কে বর্ণনা করতে Quickly ব্যবহৃত হয়েছে।"},
+{q:"Choose the correct phrase.",o:["A carefully driver","A careful driver","A carefully driving","A care driver"],a:1,e:"Driver একটি Noun; তাই Careful Adjective।"},
+{q:"Complete: I ______ study English.",o:["always","yesterday","outside","beautifully"],a:0,e:"Always Frequency Adverb."},
+{q:"Complete: She is ______ happy.",o:["very","yesterday","outside","neverly"],a:0,e:"Very Degree Adverb হিসেবে Happy-কে বর্ণনা করে।"},
+{q:"Which is an adverb of negation?",o:["Certainly","Never","Quickly","Today"],a:1,e:"Never না-বোধক অর্থ প্রকাশ করে।"},
+{q:"Which is an adverb of affirmation?",o:["Nowhere","Hardly","Certainly","Never"],a:2,e:"Certainly নিশ্চয়তা প্রকাশ করে।"},
+{q:"Choose the correct sentence.",o:["He works hardly.","He works hard.","He hardly works hard always.","He is hard works."],a:1,e:"Hard মানে কঠোর পরিশ্রম করে।"},
+{q:"What does Hardly mean?",o:["Very hard","Almost not","Quickly","Always"],a:1,e:"Hardly অর্থ প্রায় না।"},
+{q:"Complete: She sings ______.",o:["beautiful","beautifully","beauty","more beautiful"],a:1,e:"Sings Verb-এর বর্ণনায় Beautifully ব্যবহৃত হয়েছে।"},
+{q:"Where does a frequency adverb usually go with a main verb?",o:["Before the main verb","After every object","Before the subject always","At the end always"],a:0,e:"I always study. এখানে Always Main Verb-এর আগে।"},
+{q:"Choose the correct sentence.",o:["He is always late.","He always is late.","He late always is.","He is late always never."],a:0,e:"Be Verb-এর পরে Always বসেছে।"},
+{q:"Which word means 'কখন'?",o:["Where","How","When","Why"],a:2,e:"When মানে কখন।"},
+{q:"Which word means 'কোথায়'?",o:["Where","When","How often","How much"],a:0,e:"Where মানে কোথায়।"},
+{q:"Which question asks about manner?",o:["When?","How?","Where?","How often?"],a:1,e:"How প্রশ্নের উত্তর Adverb of Manner দিতে পারে।"},
+{q:"Which is an adverb of time?",o:["Soon","Nearby","Carefully","Always"],a:0,e:"Soon সময় বোঝায়।"},
+{q:"Which is an adverb of place?",o:["Politely","Upstairs","Often","Almost"],a:1,e:"Upstairs স্থান বোঝায়।"},
+{q:"Which is an adverb of frequency?",o:["Rarely","Outside","Yesterday","Beautifully"],a:0,e:"Rarely অর্থ কদাচিৎ।"},
+{q:"Choose the correct phrase.",o:["Enough tall","Tall enough","Enough taller","Taller enough than"],a:1,e:"Enough সাধারণত Adjective-এর পরে বসে।"},
+{q:"Choose the correct phrase.",o:["Very quickly","Quickly very","Quickly enough very","Very quickness"],a:0,e:"Very Adverb Quickly-কে modify করছে।"},
+{q:"Which sentence uses an adverb?",o:["She is a beautiful girl.","She sings beautifully.","She is beautiful.","A beautiful flower."],a:1,e:"Beautifully হলো Adverb."},
+{q:"What is the adverb of Careful?",o:["Carefully","Carefuly","Carefulness","Carefuller"],a:0,e:"Careful-এর Adverb Carefully."},
+{q:"What is the adverb of Easy?",o:["Easyly","Easily","Easier","Easiest"],a:1,e:"Easy-এর Y পরিবর্তিত হয়ে ILY হয়।"},
+{q:"Which word is an adverb in 'He speaks softly'?",o:["He","Speaks","Softly","None"],a:2,e:"Softly বলছে সে কীভাবে কথা বলে।"},
+{q:"Which word is an adjective?",o:["Quickly","Slowly","Careful","Happily"],a:2,e:"Careful একটি Adjective."},
+{q:"Which word is an adverb?",o:["Good","Well","Beautiful","Kind"],a:1,e:"Well একটি Adverb হিসেবে কাজ করতে পারে।"},
+{q:"Choose the correct sentence.",o:["I went yesterday to school.","Yesterday I went to school.","I yesterday went school to.","Yesterday went I school."],a:1,e:"Yesterday বাক্যের শুরুতে সময় বোঝাচ্ছে।"},
+{q:"Which is the correct adverb of Late?",o:["Lately","Later","Late","Latest"],a:2,e:"Late নিজেই Adverb হিসেবে ব্যবহৃত হয়।"},
+{q:"What does Lately usually mean?",o:["Late at night","Recently","Never","Quickly"],a:1,e:"Lately মানে সম্প্রতি।"},
+{q:"Choose the correct sentence.",o:["The food tastes well.","The food tastes good.","The food tastes goodly.","The food taste goodly."],a:1,e:"Tastes Linking Verb; তাই এখানে Good Adjective."},
+{q:"Which word modifies an adjective in 'very tall'?",o:["Tall","Very","Both","None"],a:1,e:"Very, Tall Adjective-কে modify করছে।"},
+{q:"Choose the correct sentence.",o:["She speaks polite.","She speaks politely.","She polite speaks.","She is politely girl."],a:1,e:"Politely হলো Adverb of Manner."}
+];
+
+let quizQuestions=[];
+let current=0;
+let score=0;
+let answered=false;
+
+function shuffle(arr){
+ const copy=[...arr];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
+}
+
+function startQuiz(){
+ quizQuestions=shuffle(QUESTIONS).slice(0,10);
+ current=0;
+ score=0;
+ answered=false;
+ showQuestion();
+}
+
+function showQuestion(){
+ const item=quizQuestions[current];
+ const area=document.getElementById("quizArea");
+ answered=false;
+ area.innerHTML=`
+  <p><b>Question ${current+1} of 10</b></p>
+  <div class="progress-track"><div class="progress-fill" style="width:${current*10}%"></div></div>
+  <h3>${item.q}</h3>
+  <div id="options"></div>
+  <div id="quizFeedback"></div>
+  <button id="nextBtn" disabled onclick="nextQuestion()">${current===9?"See Result":"Next Question →"}</button>
+ `;
+ const box=document.getElementById("options");
+ item.o.forEach((option,index)=>{
+  const btn=document.createElement("button");
+  btn.className="quiz-option";
+  btn.textContent=String.fromCharCode(65+index)+". "+option;
+  btn.onclick=()=>selectAnswer(index,btn);
+  box.appendChild(btn);
+ });
+}
+
+function selectAnswer(index,button){
+ if(answered)return;
+ answered=true;
+ const item=quizQuestions[current];
+ document.querySelectorAll(".quiz-option").forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===item.a)btn.classList.add("correct-answer");
+ });
+ if(index===item.a){
+  score++;
+  document.getElementById("quizFeedback").innerHTML=
+   `<div class="feedback correct">✓ Correct! ${item.e}</div>`;
+ }else{
+  button.classList.add("wrong-answer");
+  document.getElementById("quizFeedback").innerHTML=
+   `<div class="feedback wrong">✗ Incorrect. ${item.e}</div>`;
+ }
+ document.getElementById("nextBtn").disabled=false;
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ current++;
+ if(current<10)showQuestion();
+ else showResult();
+}
+
+function showResult(){
+ let message="আরও অনুশীলন করো।";
+ if(score>=9)message="Excellent! অসাধারণ!";
+ else if(score>=7)message="Very Good! ভালো হয়েছে!";
+ else if(score>=5)message="Good! আরও অনুশীলন করো।";
+
+ document.getElementById("quizArea").innerHTML=`
+  <div class="feedback">
+   <h2>Quiz Completed!</h2>
+   <h1 style="color:var(--primary)">${score}/10</h1>
+   <p>${score*10}% Score</p>
+   <h3>${message}</h3>
+   <button onclick="startQuiz()">Play Another Round ↻</button>
+  </div>
+ `;
+}
+
+renderTopics();
+</script>
+</body>
+</html>
