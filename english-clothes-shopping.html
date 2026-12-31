@@ -1,0 +1,1181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#164e63">
+<title>Lesson 11 - Clothes & Shopping | English Academy</title>
+
+<style>
+:root {
+    --bg:#f1f5f9;
+    --panel:#ffffff;
+    --text:#172b3a;
+    --muted:#64748b;
+    --primary:#0e7490;
+    --primary2:#155e75;
+    --border:#dbe4ec;
+    --soft:#e0f2fe;
+    --green:#15803d;
+    --red:#dc2626;
+    --shadow:0 8px 25px rgba(15,23,42,.07);
+}
+body.dark {
+    --bg:#0f172a;
+    --panel:#1e293b;
+    --text:#e2e8f0;
+    --muted:#94a3b8;
+    --primary:#22d3ee;
+    --primary2:#0891b2;
+    --border:#334155;
+    --soft:#164e63;
+    --green:#4ade80;
+    --red:#f87171;
+    --shadow:0 8px 25px rgba(0,0,0,.2);
+}
+* {box-sizing:border-box}
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    line-height:1.6;
+    transition:.2s;
+}
+header {
+    background:linear-gradient(135deg,#164e63,#0e7490);
+    color:white;
+    padding:25px 16px;
+    text-align:center;
+}
+header h1 {margin:0 0 5px;font-size:27px}
+header p {margin:0;color:#dbeafe}
+.top-actions {
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:16px;
+}
+button,a.btn {
+    border:0;
+    border-radius:9px;
+    padding:10px 15px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    text-decoration:none;
+    transition:.2s;
+}
+button:hover,a.btn:hover {transform:translateY(-1px);opacity:.9}
+.btn-primary {background:var(--primary);color:white}
+.btn-light {background:white;color:#164e63}
+.btn-soft {background:var(--soft);color:var(--text)}
+.btn-danger {background:#fee2e2;color:#991b1b}
+.container {
+    max-width:1100px;
+    margin:22px auto;
+    padding:0 15px;
+}
+.panel {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow);
+}
+h2 {font-size:21px;margin:0 0 13px}
+h3 {font-size:17px;margin:15px 0 8px}
+.muted {color:var(--muted)}
+.progress-track {
+    height:12px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+}
+.progress-fill {
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#06b6d4,#16a34a);
+    transition:.3s;
+}
+.progress-info {
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    font-size:14px;
+}
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+.stat {
+    background:var(--soft);
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+}
+.stat strong {display:block;font-size:23px}
+.stat span {font-size:13px;color:var(--muted)}
+.search-row {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:12px 0;
+}
+input,select,textarea {
+    width:100%;
+    padding:11px 12px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    border-radius:9px;
+    font-size:15px;
+    outline:none;
+}
+input:focus,select:focus,textarea:focus {
+    border-color:var(--primary);
+}
+.search-row input {flex:2;min-width:190px}
+.search-row select {flex:1;min-width:150px}
+.tabs {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:12px 0;
+}
+.tab {
+    background:var(--soft);
+    color:var(--text);
+}
+.tab.active {background:var(--primary);color:white}
+.vocab-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:12px;
+}
+.word-card {
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px;
+    background:var(--panel);
+}
+.word-top {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.word-emoji {font-size:30px}
+.word-card h3 {margin:0;font-size:17px}
+.word-card p {margin:3px 0;color:var(--muted)}
+.word-actions {
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+    margin-top:12px;
+}
+.word-actions button {font-size:12px;padding:8px 10px}
+.learned {
+    background:#dcfce7!important;
+    color:#166534!important;
+}
+body.dark .learned {
+    background:#14532d!important;
+    color:#dcfce7!important;
+}
+.empty {
+    padding:25px;
+    text-align:center;
+    color:var(--muted);
+    grid-column:1/-1;
+}
+.two-col {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+.lesson-list {
+    padding-left:22px;
+}
+.lesson-list li {margin:7px 0}
+.example {
+    background:var(--soft);
+    border-left:4px solid var(--primary);
+    padding:12px;
+    border-radius:8px;
+    margin:10px 0;
+}
+.conversation {
+    display:grid;
+    gap:10px;
+}
+.chat {
+    padding:12px;
+    border-radius:10px;
+    background:var(--soft);
+}
+.chat strong {color:var(--primary)}
+.quiz-question {
+    font-size:18px;
+    font-weight:bold;
+    margin:15px 0;
+}
+.quiz-options {
+    display:grid;
+    gap:9px;
+}
+.quiz-option {
+    text-align:left;
+    background:var(--soft);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+.quiz-option.correct {
+    background:#dcfce7;
+    color:#166534;
+    border-color:#16a34a;
+}
+.quiz-option.wrong {
+    background:#fee2e2;
+    color:#991b1b;
+    border-color:#dc2626;
+}
+.feedback {
+    margin-top:12px;
+    font-weight:bold;
+}
+.quiz-footer {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+.practice-box {
+    background:var(--soft);
+    padding:15px;
+    border-radius:12px;
+    margin:12px 0;
+}
+footer {
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
+}
+hr {border:0;border-top:1px solid var(--border);margin:18px 0}
+@media(max-width:650px) {
+    header h1 {font-size:22px}
+    .stats {grid-template-columns:1fr}
+    .two-col {grid-template-columns:1fr}
+    .panel {padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>👕 Clothes, Clothing & Shopping</h1>
+    <p>English Academy | Lesson 11</p>
+
+    <div class="top-actions">
+        <a class="btn btn-light" href="english-academy.html">← English Academy</a>
+        <button class="btn btn-light" onclick="toggleTheme()">🌙 Theme</button>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="panel">
+    <h2>📚 Lesson Overview</h2>
+    <p>এই Lesson-এ তুমি পোশাকের নাম, কাপড়ের ধরন, Size, Color এবং দোকানে কেনাকাটার সময় প্রয়োজনীয় English শিখবে।</p>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="totalWords">0</strong>
+            <span>Total Vocabulary</span>
+        </div>
+        <div class="stat">
+            <strong id="learnedWords">0</strong>
+            <span>Learned Words</span>
+        </div>
+        <div class="stat">
+            <strong id="progressPercent">0%</strong>
+            <span>Completion</span>
+        </div>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <div class="progress-info">
+        <span id="progressText">0 of 0 words learned</span>
+        <button class="btn btn-soft" onclick="resetProgress()">Reset Progress</button>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>1. 👚 Clothes & Clothing Vocabulary</h2>
+    <p class="muted">শব্দ শিখো, বাংলা অর্থ দেখো এবং উচ্চারণ শোনো।</p>
+
+    <div class="search-row">
+        <input id="searchInput" type="search"
+               placeholder="Search English or বাংলা..."
+               oninput="renderVocabulary()">
+
+        <select id="sortSelect" onchange="renderVocabulary()">
+            <option value="az">A to Z</option>
+            <option value="za">Z to A</option>
+        </select>
+    </div>
+
+    <div class="tabs" id="categoryTabs"></div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+</section>
+
+<section class="panel">
+    <h2>2. 🎨 Colors, Sizes & Patterns</h2>
+
+    <div class="two-col">
+        <div>
+            <h3>Common Colors</h3>
+            <ul class="lesson-list">
+                <li>Red — লাল</li>
+                <li>Blue — নীল</li>
+                <li>Black — কালো</li>
+                <li>White — সাদা</li>
+                <li>Green — সবুজ</li>
+                <li>Yellow — হলুদ</li>
+                <li>Pink — গোলাপি</li>
+                <li>Purple — বেগুনি</li>
+                <li>Brown — বাদামি</li>
+                <li>Grey — ধূসর</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Clothing Sizes</h3>
+            <ul class="lesson-list">
+                <li>Small (S) — ছোট</li>
+                <li>Medium (M) — মাঝারি</li>
+                <li>Large (L) — বড়</li>
+                <li>Extra Large (XL) — অতিরিক্ত বড়</li>
+                <li>Loose — ঢিলেঢালা</li>
+                <li>Tight — আঁটসাঁট</li>
+                <li>Regular Fit — স্বাভাবিক মাপ</li>
+            </ul>
+        </div>
+    </div>
+
+    <hr>
+
+    <h3>Common Patterns</h3>
+    <div class="vocab-grid">
+        <div class="word-card">🔵 <strong>Striped</strong><p>ডোরাকাটা</p></div>
+        <div class="word-card">⚫ <strong>Polka-dotted</strong><p>গোল গোল ছাপযুক্ত</p></div>
+        <div class="word-card">🟫 <strong>Checked</strong><p>চেক ডিজাইন</p></div>
+        <div class="word-card">🌸 <strong>Floral</strong><p>ফুলের নকশা</p></div>
+        <div class="word-card">⬜ <strong>Plain</strong><p>এক রঙের / নকশাবিহীন</p></div>
+        <div class="word-card">🎨 <strong>Printed</strong><p>ছাপযুক্ত</p></div>
+    </div>
+
+    <div class="example">
+        <strong>Example:</strong><br>
+        I want a blue shirt in medium size.<br>
+        আমি মাঝারি মাপের একটি নীল শার্ট চাই।
+        <button class="btn btn-soft" onclick="speak('I want a blue shirt in medium size.')">🔊 Listen</button>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>3. 🛍️ Shopping English</h2>
+    <p>দোকানে কেনাকাটার সময় এই বাক্যগুলো কাজে লাগবে।</p>
+
+    <div id="shoppingSentences"></div>
+</section>
+
+<section class="panel">
+    <h2>4. 💬 Shopping Conversation</h2>
+    <p class="muted">Customer এবং Shopkeeper-এর কথোপকথন।</p>
+
+    <div class="conversation" id="conversation"></div>
+
+    <button class="btn btn-primary" onclick="speakConversation()">🔊 Listen to Full Conversation</button>
+</section>
+
+<section class="panel">
+    <h2>5. ✍️ Writing Practice</h2>
+    <p>নিচের বাক্যগুলো ইংরেজিতে লেখার চেষ্টা করো। তোমার উত্তর এখানে লিখতে পারো।</p>
+
+    <div class="practice-box">
+        <strong>বাংলা:</strong> আমি একটি নতুন শার্ট কিনতে চাই।<br>
+        <strong>English:</strong> I want to buy a new shirt.
+    </div>
+
+    <div class="practice-box">
+        <strong>বাংলা:</strong> এই জামাটির দাম কত?<br>
+        <strong>English:</strong> How much is this dress?
+    </div>
+
+    <div class="practice-box">
+        <strong>বাংলা:</strong> আমার একটি বড় সাইজ দরকার।<br>
+        <strong>English:</strong> I need a large size.
+    </div>
+
+    <div class="practice-box">
+        <strong>বাংলা:</strong> আমি কি এটি চেষ্টা করে দেখতে পারি?<br>
+        <strong>English:</strong> Can I try this on?
+    </div>
+
+    <h3>নিজে বাক্য লেখো</h3>
+    <textarea id="writingArea" rows="6"
+        placeholder="Write your English sentences here..."></textarea>
+
+    <div class="word-actions">
+        <button class="btn btn-primary" onclick="saveWriting()">💾 Save Writing</button>
+        <button class="btn btn-soft" onclick="loadWriting()">📂 Load Writing</button>
+        <button class="btn btn-soft" onclick="speakWriting()">🔊 Listen</button>
+    </div>
+    <p class="muted" id="writingStatus"></p>
+</section>
+
+<section class="panel">
+    <h2>6. 🧠 Vocabulary Quiz</h2>
+    <p>প্রতি রাউন্ডে ১০টি প্রশ্ন থাকবে। প্রশ্ন শেষ হলে নতুন রাউন্ড শুরু করতে পারবে। সব প্রশ্ন শেষ হলে প্রশ্নগুলো আবার মিশিয়ে দেওয়া হবে।</p>
+
+    <div class="progress-info">
+        <span id="quizRound">Round 1</span>
+        <span id="quizCount">Question 1 of 10</span>
+        <span id="quizScore">Score: 0</span>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="quizProgress"></div>
+    </div>
+
+    <div id="quizArea">
+        <div class="quiz-question" id="questionText"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="feedback" id="quizFeedback"></div>
+
+        <div class="quiz-footer">
+            <button class="btn btn-soft" onclick="speakQuestion()">🔊 Listen</button>
+            <button class="btn btn-primary" id="nextQuestionBtn"
+                    onclick="nextQuestion()" disabled>Next Question →</button>
+        </div>
+    </div>
+
+    <div id="quizResult" style="display:none">
+        <h3>🎉 Round Completed!</h3>
+        <p id="resultText"></p>
+        <button class="btn btn-primary" onclick="startNextRound()">Start Next Round →</button>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>7. 🎯 Quick Revision</h2>
+
+    <div class="example">
+        <strong>Remember:</strong>
+        <ul class="lesson-list">
+            <li>Clothes — পোশাক</li>
+            <li>Clothing store — পোশাকের দোকান</li>
+            <li>Price — দাম</li>
+            <li>Discount — ছাড়</li>
+            <li>Size — মাপ</li>
+            <li>Fitting room — পোশাক পরখ করার ঘর</li>
+            <li>Cash — নগদ টাকা</li>
+            <li>Receipt — রসিদ</li>
+            <li>Customer — ক্রেতা</li>
+            <li>Shopkeeper — দোকানদার</li>
+        </ul>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>English Academy | Lesson 11</p>
+    <p>Keep Learning, Keep Improving! 🌟</p>
+</footer>
+
+<script>
+/* =========================
+   VOCABULARY DATA
+========================= */
+
+const vocabulary = [
+    // Upper body
+    {word:"Shirt",bn:"শার্ট",emoji:"👔",cat:"Upper Body"},
+    {word:"T-shirt",bn:"টি-শার্ট",emoji:"👕",cat:"Upper Body"},
+    {word:"Polo shirt",bn:"পোলো শার্ট",emoji:"👕",cat:"Upper Body"},
+    {word:"Blouse",bn:"ব্লাউজ",emoji:"👚",cat:"Upper Body"},
+    {word:"Sweater",bn:"সোয়েটার",emoji:"🧥",cat:"Upper Body"},
+    {word:"Hoodie",bn:"হুডি",emoji:"🧥",cat:"Upper Body"},
+    {word:"Jacket",bn:"জ্যাকেট",emoji:"🧥",cat:"Upper Body"},
+    {word:"Coat",bn:"কোট",emoji:"🧥",cat:"Upper Body"},
+    {word:"Suit",bn:"স্যুট",emoji:"🤵",cat:"Upper Body"},
+    {word:"Vest",bn:"ভেস্ট",emoji:"🦺",cat:"Upper Body"},
+    {word:"Cardigan",bn:"কার্ডিগান",emoji:"🧥",cat:"Upper Body"},
+    {word:"Uniform",bn:"ইউনিফর্ম",emoji:"👔",cat:"Upper Body"},
+
+    // Lower body
+    {word:"Trousers",bn:"প্যান্ট",emoji:"👖",cat:"Lower Body"},
+    {word:"Jeans",bn:"জিন্স",emoji:"👖",cat:"Lower Body"},
+    {word:"Shorts",bn:"হাফ প্যান্ট",emoji:"🩳",cat:"Lower Body"},
+    {word:"Skirt",bn:"স্কার্ট",emoji:"👗",cat:"Lower Body"},
+    {word:"Leggings",bn:"লেগিংস",emoji:"👖",cat:"Lower Body"},
+    {word:"Track pants",bn:"ট্র্যাক প্যান্ট",emoji:"👖",cat:"Lower Body"},
+    {word:"Pajamas",bn:"ঘুমানোর পোশাক",emoji:"🌙",cat:"Lower Body"},
+
+    // Full clothing
+    {word:"Dress",bn:"ড্রেস",emoji:"👗",cat:"Full Clothing"},
+    {word:"Saree",bn:"শাড়ি",emoji:"🥻",cat:"Full Clothing"},
+    {word:"Salwar kameez",bn:"সালোয়ার কামিজ",emoji:"👘",cat:"Full Clothing"},
+    {word:"Kurta",bn:"কুর্তা",emoji:"👘",cat:"Full Clothing"},
+    {word:"Panjabi",bn:"পাঞ্জাবি",emoji:"👔",cat:"Full Clothing"},
+    {word:"Gown",bn:"গাউন",emoji:"👗",cat:"Full Clothing"},
+    {word:"Raincoat",bn:"রেইনকোট",emoji:"🌧️",cat:"Full Clothing"},
+    {word:"Nightwear",bn:"রাতের পোশাক",emoji:"🌙",cat:"Full Clothing"},
+
+    // Footwear
+    {word:"Shoes",bn:"জুতা",emoji:"👞",cat:"Footwear"},
+    {word:"Sneakers",bn:"স্পোর্টস জুতা",emoji:"👟",cat:"Footwear"},
+    {word:"Sandals",bn:"স্যান্ডেল",emoji:"🩴",cat:"Footwear"},
+    {word:"Slippers",bn:"চপ্পল",emoji:"🩴",cat:"Footwear"},
+    {word:"Boots",bn:"বুট",emoji:"🥾",cat:"Footwear"},
+    {word:"Heels",bn:"হাই হিল জুতা",emoji:"👠",cat:"Footwear"},
+    {word:"Socks",bn:"মোজা",emoji:"🧦",cat:"Footwear"},
+
+    // Accessories
+    {word:"Cap",bn:"ক্যাপ",emoji:"🧢",cat:"Accessories"},
+    {word:"Hat",bn:"টুপি",emoji:"🎩",cat:"Accessories"},
+    {word:"Scarf",bn:"স্কার্ফ",emoji:"🧣",cat:"Accessories"},
+    {word:"Gloves",bn:"হাতমোজা",emoji:"🧤",cat:"Accessories"},
+    {word:"Belt",bn:"বেল্ট",emoji:"🪢",cat:"Accessories"},
+    {word:"Tie",bn:"টাই",emoji:"👔",cat:"Accessories"},
+    {word:"Watch",bn:"ঘড়ি",emoji:"⌚",cat:"Accessories"},
+    {word:"Sunglasses",bn:"সানগ্লাস",emoji:"🕶️",cat:"Accessories"},
+    {word:"Handbag",bn:"হ্যান্ডব্যাগ",emoji:"👜",cat:"Accessories"},
+    {word:"Wallet",bn:"মানিব্যাগ",emoji:"👛",cat:"Accessories"},
+    {word:"Umbrella",bn:"ছাতা",emoji:"☂️",cat:"Accessories"},
+
+    // Materials
+    {word:"Cotton",bn:"তুলা / সুতি কাপড়",emoji:"☁️",cat:"Materials"},
+    {word:"Silk",bn:"রেশম",emoji:"🧵",cat:"Materials"},
+    {word:"Wool",bn:"উল",emoji:"🐑",cat:"Materials"},
+    {word:"Leather",bn:"চামড়া",emoji:"👜",cat:"Materials"},
+    {word:"Denim",bn:"ডেনিম কাপড়",emoji:"👖",cat:"Materials"},
+    {word:"Linen",bn:"লিনেন কাপড়",emoji:"🧵",cat:"Materials"},
+    {word:"Polyester",bn:"পলিয়েস্টার",emoji:"🧶",cat:"Materials"},
+
+    // Shopping
+    {word:"Shop",bn:"দোকান",emoji:"🏪",cat:"Shopping"},
+    {word:"Customer",bn:"ক্রেতা",emoji:"🧑",cat:"Shopping"},
+    {word:"Shopkeeper",bn:"দোকানদার",emoji:"🧑‍💼",cat:"Shopping"},
+    {word:"Price",bn:"দাম",emoji:"💰",cat:"Shopping"},
+    {word:"Discount",bn:"ছাড়",emoji:"🏷️",cat:"Shopping"},
+    {word:"Sale",bn:"বিক্রয় / ছাড়ের অফার",emoji:"🛍️",cat:"Shopping"},
+    {word:"Receipt",bn:"রসিদ",emoji:"🧾",cat:"Shopping"},
+    {word:"Cash",bn:"নগদ টাকা",emoji:"💵",cat:"Shopping"},
+    {word:"Change",bn:"ফেরত টাকা",emoji:"🪙",cat:"Shopping"},
+    {word:"Fitting room",bn:"পোশাক পরখ করার ঘর",emoji:"🚪",cat:"Shopping"},
+    {word:"Shopping bag",bn:"কেনাকাটার ব্যাগ",emoji:"🛍️",cat:"Shopping"},
+    {word:"Exchange",bn:"বদল করা",emoji:"🔄",cat:"Shopping"},
+    {word:"Return",bn:"ফেরত দেওয়া",emoji:"↩️",cat:"Shopping"},
+    {word:"Expensive",bn:"দামি",emoji:"💎",cat:"Shopping"},
+    {word:"Cheap",bn:"সস্তা",emoji:"💵",cat:"Shopping"}
+];
+
+const STORAGE_KEY = "englishAcademyLesson11Learned";
+const THEME_KEY = "englishAcademyTheme";
+
+let activeCategory = "All";
+let learned = new Set(
+    JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")
+);
+
+/* =========================
+   THEME
+========================= */
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+    localStorage.setItem(
+        THEME_KEY,
+        document.body.classList.contains("dark") ? "dark" : "light"
+    );
+}
+
+if (localStorage.getItem(THEME_KEY) === "dark") {
+    document.body.classList.add("dark");
+}
+
+/* =========================
+   SPEECH
+========================= */
+
+function speak(text) {
+    if (!("speechSynthesis" in window)) {
+        alert("Your browser does not support text-to-speech.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.85;
+    speechSynthesis.speak(utterance);
+}
+
+/* =========================
+   VOCABULARY
+========================= */
+
+function createTabs() {
+    const categories = [
+        "All",
+        ...new Set(vocabulary.map(item => item.cat))
+    ];
+
+    document.getElementById("categoryTabs").innerHTML =
+        categories.map(cat => `
+            <button class="tab ${cat === activeCategory ? "active" : ""}"
+                onclick="selectCategory('${cat}')">
+                ${cat}
+            </button>
+        `).join("");
+}
+
+function selectCategory(cat) {
+    activeCategory = cat;
+    createTabs();
+    renderVocabulary();
+}
+
+function renderVocabulary() {
+    const search = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const sort = document.getElementById("sortSelect").value;
+
+    let items = vocabulary.filter(item => {
+        const matchesCategory =
+            activeCategory === "All" || item.cat === activeCategory;
+
+        const matchesSearch =
+            item.word.toLowerCase().includes(search) ||
+            item.bn.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    items.sort((a,b) => {
+        return sort === "az"
+            ? a.word.localeCompare(b.word)
+            : b.word.localeCompare(a.word);
+    });
+
+    const grid = document.getElementById("vocabGrid");
+
+    if (!items.length) {
+        grid.innerHTML = `<div class="empty">No vocabulary found.</div>`;
+        return;
+    }
+
+    grid.innerHTML = items.map(item => {
+        const done = learned.has(item.word);
+
+        return `
+        <div class="word-card">
+            <div class="word-top">
+                <span class="word-emoji">${item.emoji}</span>
+                <div>
+                    <h3>${item.word}</h3>
+                    <p>${item.bn}</p>
+                </div>
+            </div>
+
+            <p class="muted">${item.cat}</p>
+
+            <div class="word-actions">
+                <button class="btn btn-soft"
+                    onclick="speak('${item.word.replace(/'/g,"\\'")}')">
+                    🔊 Listen
+                </button>
+
+                <button class="btn ${done ? "learned" : "btn-primary"}"
+                    onclick="toggleLearned('${item.word.replace(/'/g,"\\'")}')">
+                    ${done ? "✓ Learned" : "Mark Learned"}
+                </button>
+            </div>
+        </div>`;
+    }).join("");
+}
+
+function toggleLearned(word) {
+    if (learned.has(word)) {
+        learned.delete(word);
+    } else {
+        learned.add(word);
+    }
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...learned]));
+    renderVocabulary();
+    updateProgress();
+}
+
+function updateProgress() {
+    const total = vocabulary.length;
+    const count = learned.size;
+    const percent = Math.round(count / total * 100);
+
+    document.getElementById("totalWords").textContent = total;
+    document.getElementById("learnedWords").textContent = count;
+    document.getElementById("progressPercent").textContent = percent + "%";
+    document.getElementById("progressBar").style.width = percent + "%";
+    document.getElementById("progressText").textContent =
+        `${count} of ${total} words learned`;
+}
+
+function resetProgress() {
+    if (!confirm("Are you sure you want to reset Lesson 11 progress?")) return;
+
+    learned.clear();
+    localStorage.removeItem(STORAGE_KEY);
+    renderVocabulary();
+    updateProgress();
+}
+
+/* =========================
+   SHOPPING SENTENCES
+========================= */
+
+const sentences = [
+    ["I am looking for a shirt.","আমি একটি শার্ট খুঁজছি।"],
+    ["How much is this?","এটার দাম কত?"],
+    ["Do you have this in blue?","এটি কি নীল রঙে আছে?"],
+    ["Do you have a larger size?","আপনাদের কাছে কি আরও বড় সাইজ আছে?"],
+    ["Can I try this on?","আমি কি এটি পরে দেখতে পারি?"],
+    ["Where is the fitting room?","পোশাক পরখ করার ঘর কোথায়?"],
+    ["It is too expensive.","এটি অনেক দামি।"],
+    ["Can you give me a discount?","আপনি কি আমাকে ছাড় দিতে পারবেন?"],
+    ["I will take it.","আমি এটি নেব।"],
+    ["Can I pay by card?","আমি কি কার্ড দিয়ে টাকা দিতে পারি?"],
+    ["Please give me a receipt.","দয়া করে আমাকে একটি রসিদ দিন।"],
+    ["I would like to exchange this.","আমি এটি বদল করতে চাই।"]
+];
+
+function renderSentences() {
+    document.getElementById("shoppingSentences").innerHTML =
+        sentences.map((item,index) => `
+        <div class="example">
+            <strong>${index+1}. ${item[0]}</strong><br>
+            ${item[1]}<br>
+            <button class="btn btn-soft"
+                onclick="speak('${item[0].replace(/'/g,"\\'")}')">
+                🔊 Listen
+            </button>
+        </div>
+    `).join("");
+}
+
+/* =========================
+   CONVERSATION
+========================= */
+
+const conversation = [
+    ["Customer","Hello. I am looking for a shirt.","হ্যালো। আমি একটি শার্ট খুঁজছি।"],
+    ["Shopkeeper","Welcome! What color would you like?","স্বাগতম! আপনি কোন রঙের শার্ট চান?"],
+    ["Customer","I would like a blue shirt.","আমি একটি নীল শার্ট চাই।"],
+    ["Shopkeeper","What size do you need?","আপনার কোন সাইজ দরকার?"],
+    ["Customer","Medium size, please.","মাঝারি সাইজ, দয়া করে।"],
+    ["Shopkeeper","Here you are. Would you like to try it on?","এই নিন। আপনি কি এটি পরে দেখতে চান?"],
+    ["Customer","Yes, where is the fitting room?","হ্যাঁ, পোশাক পরখ করার ঘর কোথায়?"],
+    ["Shopkeeper","It is over there.","ওখানে।"],
+    ["Customer","How much is it?","এটির দাম কত?"],
+    ["Shopkeeper","It is 800 taka.","এটির দাম ৮০০ টাকা।"],
+    ["Customer","Can you give me a discount?","আপনি কি আমাকে ছাড় দিতে পারবেন?"],
+    ["Shopkeeper","I can give you a 10% discount.","আমি আপনাকে ১০% ছাড় দিতে পারি।"],
+    ["Customer","Great! I will take it.","দারুণ! আমি এটি নেব।"],
+    ["Shopkeeper","Thank you. Have a nice day!","ধন্যবাদ। আপনার দিনটি ভালো কাটুক!"]
+];
+
+function renderConversation() {
+    document.getElementById("conversation").innerHTML =
+        conversation.map(item => `
+            <div class="chat">
+                <strong>${item[0]}:</strong> ${item[1]}<br>
+                <span class="muted">${item[2]}</span>
+            </div>
+        `).join("");
+}
+
+function speakConversation() {
+    speak(conversation.map(item => item[0] + ": " + item[1]).join(". "));
+}
+
+/* =========================
+   WRITING PRACTICE
+========================= */
+
+function saveWriting() {
+    const value = document.getElementById("writingArea").value;
+    localStorage.setItem("lesson11Writing", value);
+    document.getElementById("writingStatus").textContent =
+        "✓ Your writing has been saved on this browser.";
+}
+
+function loadWriting() {
+    document.getElementById("writingArea").value =
+        localStorage.getItem("lesson11Writing") || "";
+
+    document.getElementById("writingStatus").textContent =
+        "Writing loaded.";
+}
+
+function speakWriting() {
+    const value = document.getElementById("writingArea").value.trim();
+
+    if (!value) {
+        alert("Please write something first.");
+        return;
+    }
+
+    speak(value);
+}
+
+/* =========================
+   QUIZ QUESTION BANK
+========================= */
+
+let questionBank = [];
+let currentRound = [];
+let questionIndex = 0;
+let score = 0;
+let roundNumber = 1;
+let answered = false;
+
+function shuffle(array) {
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+    }
+
+    return result;
+}
+
+function makeOptions(correct, allOptions) {
+    const wrong = shuffle(
+        [...new Set(allOptions.filter(x => x !== correct))]
+    ).slice(0,3);
+
+    return shuffle([correct, ...wrong]);
+}
+
+function buildQuestionBank() {
+    const bank = [];
+    const words = vocabulary.map(item => item.word);
+
+    vocabulary.forEach(item => {
+        bank.push({
+            question:`What is the Bangla meaning of "${item.word}"?`,
+            correct:item.bn,
+            options:makeOptions(
+                item.bn,
+                vocabulary.map(x => x.bn)
+            )
+        });
+
+        bank.push({
+            question:`Which English word means "${item.bn}"?`,
+            correct:item.word,
+            options:makeOptions(item.word,words)
+        });
+    });
+
+    const extra = [
+        {
+            question:"What does 'Discount' mean?",
+            correct:"ছাড়",
+            all:["দাম","ছাড়","রসিদ","দোকান"]
+        },
+        {
+            question:"What does 'Receipt' mean?",
+            correct:"রসিদ",
+            all:["জুতা","রসিদ","ব্যাগ","টুপি"]
+        },
+        {
+            question:"Where can you try on clothes?",
+            correct:"Fitting room",
+            all:["Kitchen","Fitting room","Classroom","Garden"]
+        },
+        {
+            question:"What does 'Expensive' mean?",
+            correct:"দামি",
+            all:["সস্তা","দামি","নতুন","পুরোনো"]
+        },
+        {
+            question:"What does 'Cheap' mean?",
+            correct:"সস্তা",
+            all:["দামি","সস্তা","লম্বা","ছোট"]
+        },
+        {
+            question:"Which word means পোশাক?",
+            correct:"Clothes",
+            all:["Shoes","Clothes","Receipt","Cash"]
+        },
+        {
+            question:"What does 'Customer' mean?",
+            correct:"ক্রেতা",
+            all:["দোকানদার","ক্রেতা","শিক্ষক","চালক"]
+        },
+        {
+            question:"What does 'Exchange' mean?",
+            correct:"বদল করা",
+            all:["কেনা","বদল করা","বিক্রি করা","শোনা"]
+        },
+        {
+            question:"Which sentence asks about price?",
+            correct:"How much is this?",
+            all:[
+                "How are you?",
+                "How much is this?",
+                "Where are you?",
+                "What is your name?"
+            ]
+        },
+        {
+            question:"Which sentence asks for a larger size?",
+            correct:"Do you have a larger size?",
+            all:[
+                "Do you have a larger size?",
+                "Where is the shop?",
+                "What is your name?",
+                "How old are you?"
+            ]
+        },
+        {
+            question:"What does 'Medium' mean?",
+            correct:"মাঝারি",
+            all:["ছোট","মাঝারি","বড়","লম্বা"]
+        },
+        {
+            question:"What does 'Cotton' mean?",
+            correct:"তুলা / সুতি কাপড়",
+            all:["চামড়া","রেশম","তুলা / সুতি কাপড়","উল"]
+        },
+        {
+            question:"Which one is footwear?",
+            correct:"Sneakers",
+            all:["Sweater","Sneakers","Scarf","Blouse"]
+        },
+        {
+            question:"Which one is an accessory?",
+            correct:"Belt",
+            all:["Trousers","Belt","Dress","Skirt"]
+        },
+        {
+            question:"What does 'Striped' mean?",
+            correct:"ডোরাকাটা",
+            all:["ফুলের নকশা","ডোরাকাটা","এক রঙের","চেক ডিজাইন"]
+        },
+        {
+            question:"What does 'Floral' mean?",
+            correct:"ফুলের নকশা",
+            all:["ডোরাকাটা","ফুলের নকশা","চেক ডিজাইন","নকশাবিহীন"]
+        },
+        {
+            question:"What is the English word for জুতা?",
+            correct:"Shoes",
+            all:["Socks","Shoes","Gloves","Cap"]
+        },
+        {
+            question:"What is the English word for মোজা?",
+            correct:"Socks",
+            all:["Socks","Boots","Scarf","Hat"]
+        },
+        {
+            question:"What is the English word for দোকানদার?",
+            correct:"Shopkeeper",
+            all:["Customer","Shopkeeper","Tailor","Driver"]
+        },
+        {
+            question:"What is the English word for রসিদ?",
+            correct:"Receipt",
+            all:["Price","Receipt","Cash","Sale"]
+        }
+    ];
+
+    extra.forEach(item => {
+        bank.push({
+            question:item.question,
+            correct:item.correct,
+            options:makeOptions(item.correct,item.all)
+        });
+    });
+
+    return shuffle(bank);
+}
+
+/* =========================
+   QUIZ CONTROLS
+========================= */
+
+function startQuiz() {
+    questionBank = buildQuestionBank();
+    roundNumber = 1;
+    startNextRound();
+}
+
+function startNextRound() {
+    if (questionBank.length < 10) {
+        questionBank = buildQuestionBank();
+    }
+
+    currentRound = questionBank.splice(0,10);
+    questionIndex = 0;
+    score = 0;
+    answered = false;
+
+    document.getElementById("quizArea").style.display = "block";
+    document.getElementById("quizResult").style.display = "none";
+
+    showQuestion();
+}
+
+function showQuestion() {
+    const q = currentRound[questionIndex];
+
+    answered = false;
+
+    document.getElementById("quizRound").textContent =
+        "Round " + roundNumber;
+
+    document.getElementById("quizCount").textContent =
+        `Question ${questionIndex+1} of 10`;
+
+    document.getElementById("quizScore").textContent =
+        "Score: " + score;
+
+    document.getElementById("quizProgress").style.width =
+        ((questionIndex / 10) * 100) + "%";
+
+    document.getElementById("questionText").textContent = q.question;
+
+    document.getElementById("quizFeedback").textContent = "";
+
+    document.getElementById("nextQuestionBtn").disabled = true;
+
+    document.getElementById("nextQuestionBtn").textContent =
+        questionIndex === 9 ? "Finish Round →" : "Next Question →";
+
+    document.getElementById("quizOptions").innerHTML =
+        q.options.map(option => `
+            <button class="quiz-option"
+                onclick="checkAnswer(this,${JSON.stringify(option).replace(/"/g,"&quot;")})">
+                ${option}
+            </button>
+        `).join("");
+}
+
+function checkAnswer(button, selected) {
+    if (answered) return;
+
+    answered = true;
+
+    const q = currentRound[questionIndex];
+    const buttons = document.querySelectorAll(".quiz-option");
+
+    buttons.forEach(btn => {
+        btn.disabled = true;
+
+        if (btn.textContent.trim() === q.correct) {
+            btn.classList.add("correct");
+        }
+    });
+
+    if (selected === q.correct) {
+        score++;
+        document.getElementById("quizFeedback").textContent =
+            "✓ Correct answer! Well done.";
+        document.getElementById("quizFeedback").style.color =
+            "var(--green)";
+    } else {
+        button.classList.add("wrong");
+        document.getElementById("quizFeedback").textContent =
+            "✗ Incorrect. Correct answer: " + q.correct;
+        document.getElementById("quizFeedback").style.color =
+            "var(--red)";
+    }
+
+    document.getElementById("quizScore").textContent =
+        "Score: " + score;
+
+    document.getElementById("nextQuestionBtn").disabled = false;
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    if (questionIndex < 9) {
+        questionIndex++;
+        showQuestion();
+    } else {
+        finishRound();
+    }
+}
+
+function finishRound() {
+    document.getElementById("quizArea").style.display = "none";
+    document.getElementById("quizResult").style.display = "block";
+
+    document.getElementById("quizProgress").style.width = "100%";
+
+    let message = "";
+
+    if (score === 10) {
+        message = "Perfect! Excellent work!";
+    } else if (score >= 7) {
+        message = "Very good! Keep practising.";
+    } else if (score >= 5) {
+        message = "Good effort! Revise and try again.";
+    } else {
+        message = "Keep learning. You can improve!";
+    }
+
+    document.getElementById("resultText").textContent =
+        `Your score: ${score}/10. ${message}`;
+
+    roundNumber++;
+}
+
+function speakQuestion() {
+    const q = currentRound[questionIndex];
+    if (q) speak(q.question);
+}
+
+/* =========================
+   INITIALIZE
+========================= */
+
+createTabs();
+renderVocabulary();
+updateProgress();
+renderSentences();
+renderConversation();
+startQuiz();
+
+</script>
+
+</body>
+</html>
