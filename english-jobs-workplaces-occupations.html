@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4f46e5">
+<title>Lesson 18 | Jobs & Occupations - English Academy</title>
+
+<style>
+:root{
+  --bg:#f1f5f9;--panel:#fff;--text:#172033;
+  --muted:#64748b;--primary:#4f46e5;--soft:#eef2ff;
+  --border:#dbe3ed;--success:#15803d;
+}
+body.dark{
+  --bg:#0f172a;--panel:#1e293b;--text:#f1f5f9;
+  --muted:#a8b4c5;--primary:#818cf8;--soft:#29335a;
+  --border:#334155;--success:#4ade80;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;line-height:1.6;
+}
+header{
+  background:linear-gradient(135deg,#3730a3,#6366f1);
+  color:white;text-align:center;padding:27px 15px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;color:#e0e7ff}
+.container{max-width:1100px;margin:auto;padding:17px}
+.topbar,.controls,.actions{
+  display:flex;gap:9px;flex-wrap:wrap;align-items:center;
+}
+.topbar{justify-content:space-between;margin-bottom:15px}
+button{
+  border:0;border-radius:9px;padding:10px 14px;
+  background:var(--primary);color:white;
+  cursor:pointer;font-size:14px;font-weight:bold;
+}
+button:hover{opacity:.86}
+button:disabled{opacity:.55;cursor:not-allowed}
+.secondary{background:var(--soft);color:var(--text)}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:18px;margin:15px 0;
+  box-shadow:0 5px 20px rgba(15,23,42,.05);
+}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:17px;margin:8px 0}
+.muted{color:var(--muted)}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{
+  flex:1;min-width:120px;text-align:center;
+  background:var(--soft);padding:12px;border-radius:10px;
+}
+.stat strong{display:block;font-size:23px}
+.progress-track{
+  height:11px;background:var(--border);
+  border-radius:20px;overflow:hidden;margin:12px 0;
+}
+.progress-fill{
+  height:100%;width:0;background:#16a34a;transition:.2s;
+}
+input,select,textarea{
+  padding:11px;border:1px solid var(--border);
+  border-radius:9px;background:var(--panel);
+  color:var(--text);font-size:15px;max-width:100%;
+}
+input{flex:1;min-width:180px}
+select{min-width:150px}
+.word-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:12px;margin-top:15px;
+}
+.word-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:14px;
+}
+.word-card.learned{border:2px solid var(--success)}
+.word-emoji{font-size:30px}
+.word-name{font-size:18px;font-weight:bold}
+.bangla{color:var(--muted);margin:3px 0 9px}
+.tag{
+  display:inline-block;background:var(--soft);
+  padding:3px 9px;border-radius:20px;
+  font-size:11px;margin-bottom:7px;
+}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap}
+.card-actions button{font-size:12px;padding:8px 10px}
+.section-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+.info-card{background:var(--soft);padding:14px;border-radius:11px}
+.info-card p{margin:5px 0}
+.example{padding:12px 0;border-bottom:1px solid var(--border)}
+.example:last-child{border-bottom:0}
+.quiz-box{text-align:center}
+.quiz-question{font-size:21px;font-weight:bold;margin:18px 0}
+.quiz-options{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;max-width:650px;margin:15px auto;
+}
+.quiz-options button{
+  background:var(--soft);color:var(--text);
+  border:1px solid var(--border);
+}
+.feedback{font-weight:bold;min-height:25px;margin:12px}
+textarea{width:100%;min-height:115px;resize:vertical}
+footer{text-align:center;padding:20px;color:var(--muted)}
+@media(max-width:520px){
+  header h1{font-size:22px}
+  .container{padding:11px}
+  .panel{padding:14px}
+  .quiz-options{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>👨‍💼 English Academy</h1>
+  <p>Lesson 18: Jobs, Workplaces & Occupations</p>
+</header>
+
+<main class="container">
+
+<div class="topbar">
+  <button class="secondary" onclick="goBack()">← Back to Academy</button>
+  <button class="secondary" id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+</div>
+
+<section class="panel">
+  <h2>📊 Your Learning Progress</h2>
+  <div class="stats">
+    <div class="stat"><strong id="totalWords">0</strong>Total Words</div>
+    <div class="stat"><strong id="learnedWords">0</strong>Learned</div>
+    <div class="stat"><strong id="progressPercent">0%</strong>Progress</div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressBar"></div>
+  </div>
+  <p class="muted" id="progressText">Start learning new words!</p>
+</section>
+
+<section class="panel">
+  <h2>📚 Jobs & Occupations Vocabulary</h2>
+  <p class="muted">প্রতিটি পেশার নাম, বাংলা অর্থ এবং ইংরেজি উচ্চারণ শেখো।</p>
+
+  <div class="controls">
+    <input id="searchInput" placeholder="Search English or Bangla..." oninput="renderWords()">
+    <select id="categoryFilter" onchange="renderWords()">
+      <option value="all">All Categories</option>
+      <option>Education</option>
+      <option>Healthcare</option>
+      <option>Engineering & Technology</option>
+      <option>Business & Office</option>
+      <option>Public Service</option>
+      <option>Creative Jobs</option>
+      <option>Service & Skilled Jobs</option>
+      <option>Science & Other Jobs</option>
+    </select>
+    <select id="sortFilter" onchange="renderWords()">
+      <option value="default">Default Order</option>
+      <option value="az">A to Z</option>
+      <option value="za">Z to A</option>
+    </select>
+  </div>
+
+  <div class="word-grid" id="wordGrid"></div>
+</section>
+
+<section class="panel">
+  <h2>🏢 Jobs and Their Workplaces</h2>
+  <div class="section-grid">
+    <div class="info-card">
+      <h3>👨‍🏫 Teacher — School</h3>
+      <p>Teachers teach students.</p>
+      <p class="muted">শিক্ষক শিক্ষার্থীদের পড়ান।</p>
+    </div>
+    <div class="info-card">
+      <h3>👨‍⚕️ Doctor — Hospital</h3>
+      <p>Doctors examine and treat patients.</p>
+      <p class="muted">ডাক্তার রোগীদের পরীক্ষা ও চিকিৎসা করেন।</p>
+    </div>
+    <div class="info-card">
+      <h3>👨‍💻 Programmer — Office</h3>
+      <p>Programmers write and maintain software.</p>
+      <p class="muted">প্রোগ্রামার সফটওয়্যার তৈরি ও রক্ষণাবেক্ষণ করেন।</p>
+    </div>
+    <div class="info-card">
+      <h3>👮 Police Officer — Police Station</h3>
+      <p>Police officers help maintain public safety.</p>
+      <p class="muted">পুলিশ কর্মকর্তা জননিরাপত্তায় কাজ করেন।</p>
+    </div>
+    <div class="info-card">
+      <h3>👨‍🍳 Chef — Restaurant</h3>
+      <p>Chefs prepare food.</p>
+      <p class="muted">শেফ খাবার তৈরি করেন।</p>
+    </div>
+    <div class="info-card">
+      <h3>👩‍🔬 Scientist — Laboratory</h3>
+      <p>Scientists conduct research and experiments.</p>
+      <p class="muted">বিজ্ঞানীরা গবেষণা ও পরীক্ষা করেন।</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>📝 Important Work Vocabulary</h2>
+  <div class="section-grid">
+    <div class="info-card">
+      <h3>Workplace</h3>
+      <p>কর্মস্থল</p>
+      <p>My workplace is near my home.</p>
+    </div>
+    <div class="info-card">
+      <h3>Salary</h3>
+      <p>বেতন</p>
+      <p>She receives her salary every month.</p>
+    </div>
+    <div class="info-card">
+      <h3>Colleague</h3>
+      <p>সহকর্মী</p>
+      <p>He is my colleague.</p>
+    </div>
+    <div class="info-card">
+      <h3>Employer</h3>
+      <p>নিয়োগকর্তা</p>
+      <p>The employer hired a new worker.</p>
+    </div>
+    <div class="info-card">
+      <h3>Employee</h3>
+      <p>কর্মচারী</p>
+      <p>Every employee has responsibilities.</p>
+    </div>
+    <div class="info-card">
+      <h3>Experience</h3>
+      <p>অভিজ্ঞতা</p>
+      <p>Experience can help us learn.</p>
+    </div>
+    <div class="info-card">
+      <h3>Interview</h3>
+      <p>সাক্ষাৎকার</p>
+      <p>She has a job interview.</p>
+    </div>
+    <div class="info-card">
+      <h3>Responsibility</h3>
+      <p>দায়িত্ব</p>
+      <p>Doing your work well is important.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>💬 Useful English Sentences</h2>
+  <div id="sentenceList"></div>
+</section>
+
+<section class="panel">
+  <h2>🗣️ Conversation: Talking About Jobs</h2>
+  <div class="example">
+    <strong>A:</strong> What do you do?
+    <p class="muted">আপনি কী কাজ করেন?</p>
+  </div>
+  <div class="example">
+    <strong>B:</strong> I am a teacher.
+    <p class="muted">আমি একজন শিক্ষক।</p>
+  </div>
+  <div class="example">
+    <strong>A:</strong> Where do you work?
+    <p class="muted">আপনি কোথায় কাজ করেন?</p>
+  </div>
+  <div class="example">
+    <strong>B:</strong> I work at a school.
+    <p class="muted">আমি একটি স্কুলে কাজ করি।</p>
+  </div>
+  <div class="example">
+    <strong>A:</strong> Do you enjoy your job?
+    <p class="muted">আপনি কি আপনার কাজ উপভোগ করেন?</p>
+  </div>
+  <div class="example">
+    <strong>B:</strong> Yes, I enjoy teaching students.
+    <p class="muted">হ্যাঁ, আমি শিক্ষার্থীদের পড়াতে ভালোবাসি।</p>
+  </div>
+  <button onclick="speak('What do you do? I am a teacher. Where do you work? I work at a school. Do you enjoy your job? Yes, I enjoy teaching students.')">🔊 Listen to Conversation</button>
+</section>
+
+<section class="panel">
+  <h2>🎤 Basic Job Interview English</h2>
+  <div class="example">
+    <strong>Question:</strong> Can you introduce yourself?
+    <p class="muted">নিজের পরিচয় দিতে পারবেন?</p>
+    <strong>Example:</strong> My name is Alex. I am a student.
+  </div>
+  <div class="example">
+    <strong>Question:</strong> What are your strengths?
+    <p class="muted">আপনার ভালো গুণগুলো কী?</p>
+    <strong>Example:</strong> I am responsible and hardworking.
+  </div>
+  <div class="example">
+    <strong>Question:</strong> Why are you interested in this job?
+    <p class="muted">এই কাজের প্রতি আপনার আগ্রহ কেন?</p>
+    <strong>Example:</strong> I want to learn and develop my skills.
+  </div>
+  <div class="example">
+    <strong>Question:</strong> Do you work well in a team?
+    <p class="muted">আপনি কি দলের সঙ্গে ভালোভাবে কাজ করতে পারেন?</p>
+    <strong>Example:</strong> Yes, I enjoy working with others.
+  </div>
+  <button onclick="speak('Can you introduce yourself? My name is Alex. I am a student. What are your strengths? I am responsible and hardworking. Why are you interested in this job? I want to learn and develop my skills.')">🔊 Listen</button>
+</section>
+
+<section class="panel">
+  <h2>✍️ Writing Practice</h2>
+  <p>নিচের প্রশ্নগুলোর উত্তর ইংরেজিতে লেখার চেষ্টা করো।</p>
+  <ol>
+    <li>What do you want to be in the future?</li>
+    <li>Where does a teacher work?</li>
+    <li>What does a doctor do?</li>
+    <li>Which job do you find interesting?</li>
+    <li>Why is every job important?</li>
+  </ol>
+  <textarea id="writingArea" placeholder="Write your answers here..."></textarea>
+  <div class="actions">
+    <button onclick="checkWriting()">Check Writing</button>
+    <button class="secondary" onclick="clearWriting()">Clear</button>
+  </div>
+  <p id="writingFeedback" class="muted"></p>
+  <p class="muted">এটি শুধু লেখা ও বাক্যের সংখ্যা যাচাই করে; grammar বা বানান স্বয়ংক্রিয়ভাবে সংশোধন করে না।</p>
+</section>
+
+<section class="panel quiz-box">
+  <h2>🧠 Practice Quiz</h2>
+  <p class="muted">প্রতি রাউন্ডে ১০টি প্রশ্ন থাকবে।</p>
+  <div class="stats">
+    <div class="stat"><strong id="quizNumber">0/10</strong>Question</div>
+    <div class="stat"><strong id="quizScore">0</strong>Correct Answers</div>
+  </div>
+  <div id="quizArea">
+    <p class="quiz-question">Ready to test your knowledge?</p>
+    <button onclick="startQuiz()">Start Quiz</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>🎯 Learning Tips</h2>
+  <ul>
+    <li>প্রতিদিন অন্তত ৫টি পেশার নাম শেখো।</li>
+    <li>প্রতিটি পেশার কাজ ইংরেজিতে বলার চেষ্টা করো।</li>
+    <li>নিজের পছন্দের পেশা নিয়ে ৫টি বাক্য লেখো।</li>
+    <li>কথোপকথনগুলো জোরে জোরে পড়ো।</li>
+    <li>Quiz দিয়ে নিজের শেখা যাচাই করো।</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>English Academy · Lesson 18 · EasyTools</footer>
+
+<script>
+const words = [
+["👨‍🏫","Teacher","শিক্ষক","Education"],
+["👩‍🏫","Headteacher","প্রধান শিক্ষক","Education"],
+["🎓","Professor","অধ্যাপক","Education"],
+["📖","Tutor","গৃহশিক্ষক","Education"],
+["🧑‍🏫","Instructor","প্রশিক্ষক","Education"],
+["📝","Examiner","পরীক্ষক","Education"],
+["📚","Librarian","গ্রন্থাগারিক","Education"],
+["🔬","Researcher","গবেষক","Education"],
+["👨‍⚕️","Doctor","ডাক্তার","Healthcare"],
+["👩‍⚕️","Nurse","নার্স","Healthcare"],
+["💊","Pharmacist","ঔষধবিদ","Healthcare"],
+["🦷","Dentist","দন্ত চিকিৎসক","Healthcare"],
+["🧠","Psychologist","মনোবিজ্ঞানী","Healthcare"],
+["🩺","Surgeon","শল্যচিকিৎসক","Healthcare"],
+["🧑‍⚕️","Veterinarian","পশু চিকিৎসক","Healthcare"],
+["🥗","Nutritionist","পুষ্টিবিদ","Healthcare"],
+["🚑","Paramedic","জরুরি চিকিৎসা সহকারী","Healthcare"],
+["👓","Optometrist","চক্ষু পরীক্ষা বিশেষজ্ঞ","Healthcare"],
+["💻","Programmer","প্রোগ্রামার","Engineering & Technology"],
+["🖥️","Software Developer","সফটওয়্যার ডেভেলপার","Engineering & Technology"],
+["🌐","Web Developer","ওয়েব ডেভেলপার","Engineering & Technology"],
+["📱","App Developer","অ্যাপ ডেভেলপার","Engineering & Technology"],
+["🔐","Cybersecurity Analyst","সাইবার নিরাপত্তা বিশ্লেষক","Engineering & Technology"],
+["📊","Data Analyst","ডেটা বিশ্লেষক","Engineering & Technology"],
+["🤖","Robotics Engineer","রোবটিক্স প্রকৌশলী","Engineering & Technology"],
+["⚙️","Mechanical Engineer","যন্ত্র প্রকৌশলী","Engineering & Technology"],
+["🏗️","Civil Engineer","পুরকৌশলী","Engineering & Technology"],
+["⚡","Electrical Engineer","তড়িৎ প্রকৌশলী","Engineering & Technology"],
+["🧪","Chemical Engineer","রাসায়নিক প্রকৌশলী","Engineering & Technology"],
+["📐","Architect","স্থপতি","Engineering & Technology"],
+["🎨","Graphic Designer","গ্রাফিক ডিজাইনার","Engineering & Technology"],
+["💼","Manager","ব্যবস্থাপক","Business & Office"],
+["📋","Accountant","হিসাবরক্ষক","Business & Office"],
+["🏢","Office Assistant","অফিস সহকারী","Business & Office"],
+["📞","Receptionist","অভ্যর্থনাকারী","Business & Office"],
+["📈","Business Analyst","ব্যবসা বিশ্লেষক","Business & Office"],
+["🛒","Salesperson","বিক্রয়কর্মী","Business & Office"],
+["📣","Marketing Executive","মার্কেটিং কর্মকর্তা","Business & Office"],
+["👔","Business Owner","ব্যবসার মালিক","Business & Office"],
+["🧾","Auditor","নিরীক্ষক","Business & Office"],
+["💰","Banker","ব্যাংকার","Business & Office"],
+["📦","Entrepreneur","উদ্যোক্তা","Business & Office"],
+["🧑‍💼","Human Resources Officer","মানবসম্পদ কর্মকর্তা","Business & Office"],
+["⚖️","Lawyer","আইনজীবী","Public Service"],
+["👮","Police Officer","পুলিশ কর্মকর্তা","Public Service"],
+["🚒","Firefighter","অগ্নিনির্বাপণ কর্মী","Public Service"],
+["🏛️","Government Officer","সরকারি কর্মকর্তা","Public Service"],
+["🧑‍⚖️","Judge","বিচারক","Public Service"],
+["🪖","Soldier","সৈনিক","Public Service"],
+["🕵️","Detective","গোয়েন্দা","Public Service"],
+["🗳️","Politician","রাজনীতিবিদ","Public Service"],
+["🚑","Rescue Worker","উদ্ধারকর্মী","Public Service"],
+["📰","Journalist","সাংবাদিক","Creative Jobs"],
+["✍️","Writer","লেখক","Creative Jobs"],
+["📚","Author","গ্রন্থকার","Creative Jobs"],
+["📷","Photographer","আলোকচিত্রী","Creative Jobs"],
+["🎬","Film Director","চলচ্চিত্র পরিচালক","Creative Jobs"],
+["🎭","Actor","অভিনেতা","Creative Jobs"],
+["🎤","Singer","গায়ক বা গায়িকা","Creative Jobs"],
+["🎨","Painter","চিত্রশিল্পী","Creative Jobs"],
+["🎵","Musician","সংগীতশিল্পী","Creative Jobs"],
+["🎞️","Video Editor","ভিডিও সম্পাদক","Creative Jobs"],
+["🧵","Fashion Designer","ফ্যাশন ডিজাইনার","Creative Jobs"],
+["🖌️","Animator","অ্যানিমেটর","Creative Jobs"],
+["🍳","Chef","শেফ","Service & Skilled Jobs"],
+["🥖","Baker","রুটি ও পেস্ট্রি প্রস্তুতকারক","Service & Skilled Jobs"],
+["💇","Hairdresser","চুল কাটার কারিগর","Service & Skilled Jobs"],
+["🔧","Mechanic","মেকানিক","Service & Skilled Jobs"],
+["🔌","Electrician","ইলেকট্রিশিয়ান","Service & Skilled Jobs"],
+["🚰","Plumber","প্লাম্বার","Service & Skilled Jobs"],
+["🪚","Carpenter","কাঠমিস্ত্রি","Service & Skilled Jobs"],
+["🧱","Mason","রাজমিস্ত্রি","Service & Skilled Jobs"],
+["🧹","Cleaner","পরিচ্ছন্নতাকর্মী","Service & Skilled Jobs"],
+["🚗","Driver","চালক","Service & Skilled Jobs"],
+["✈️","Pilot","বিমানচালক","Service & Skilled Jobs"],
+["🚆","Train Driver","ট্রেন চালক","Service & Skilled Jobs"],
+["🛫","Flight Attendant","বিমানবালা বা বিমানকর্মী","Service & Skilled Jobs"],
+["🧑‍🍳","Waiter","খাবার পরিবেশনকারী","Service & Skilled Jobs"],
+["🧵","Tailor","দর্জি","Service & Skilled Jobs"],
+["🌱","Farmer","কৃষক","Science & Other Jobs"],
+["🐟","Fisherman","জেলে","Science & Other Jobs"],
+["🔭","Astronomer","জ্যোতির্বিজ্ঞানী","Science & Other Jobs"],
+["🧬","Biologist","জীববিজ্ঞানী","Science & Other Jobs"],
+["⚗️","Chemist","রসায়নবিদ","Science & Other Jobs"],
+["🌦️","Meteorologist","আবহাওয়াবিদ","Science & Other Jobs"],
+["🗺️","Geographer","ভূগোলবিদ","Science & Other Jobs"],
+["🧮","Statistician","পরিসংখ্যানবিদ","Science & Other Jobs"],
+["🐾","Zoologist","প্রাণিবিজ্ঞানী","Science & Other Jobs"],
+["🌳","Environmental Scientist","পরিবেশবিজ্ঞানী","Science & Other Jobs"],
+["🏞️","Park Ranger","উদ্যান তত্ত্বাবধায়ক","Science & Other Jobs"],
+["🛫","Air Traffic Controller","বিমান চলাচল নিয়ন্ত্রক","Science & Other Jobs"]
+];
+
+const sentences=[
+["My father is a teacher.","আমার বাবা একজন শিক্ষক।"],
+["My sister wants to become a doctor.","আমার বোন ডাক্তার হতে চায়।"],
+["A pilot flies an airplane.","একজন পাইলট বিমান চালান।"],
+["A farmer grows crops.","একজন কৃষক ফসল ফলান।"],
+["A chef prepares delicious food.","একজন শেফ সুস্বাদু খাবার তৈরি করেন।"],
+["A journalist reports the news.","একজন সাংবাদিক সংবাদ পরিবেশন করেন।"],
+["An engineer designs and builds things.","একজন প্রকৌশলী বিভিন্ন জিনিস নকশা ও নির্মাণ করেন।"],
+["A librarian works in a library.","একজন গ্রন্থাগারিক লাইব্রেরিতে কাজ করেন।"],
+["A mechanic repairs vehicles.","একজন মেকানিক যানবাহন মেরামত করেন।"],
+["I want to become a software developer.","আমি একজন সফটওয়্যার ডেভেলপার হতে চাই।"],
+["Every profession has its own responsibilities.","প্রতিটি পেশার নিজস্ব দায়িত্ব রয়েছে।"],
+["People choose different careers.","মানুষ বিভিন্ন পেশা বেছে নেয়।"]
+];
+
+const storageKey="ea_lesson18_learned";
+let learned=loadLearned();
+
+function loadLearned(){
+  try{
+    const data=JSON.parse(localStorage.getItem(storageKey)||"[]");
+    return Array.isArray(data)?data.filter(n=>Number.isInteger(n)&&n>=0&&n<words.length):[];
+  }catch(e){return [];}
+}
+function saveLearned(){
+  localStorage.setItem(storageKey,JSON.stringify(learned));
+}
+function updateProgress(){
+  const total=words.length;
+  const count=learned.length;
+  const percent=Math.round(count/total*100);
+  document.getElementById("totalWords").textContent=total;
+  document.getElementById("learnedWords").textContent=count;
+  document.getElementById("progressPercent").textContent=percent+"%";
+  document.getElementById("progressBar").style.width=percent+"%";
+  document.getElementById("progressText").textContent=
+    count===total?"Excellent! You learned every word!":
+    `${count} of ${total} words learned. Keep going!`;
+}
+function renderWords(){
+  const search=document.getElementById("searchInput").value.trim().toLowerCase();
+  const category=document.getElementById("categoryFilter").value;
+  const sort=document.getElementById("sortFilter").value;
+
+  let filtered=words.map((w,i)=>({w,i})).filter(({w})=>{
+    return (category==="all"||w[3]===category)&&
+    (w[1].toLowerCase().includes(search)||w[2].toLowerCase().includes(search));
+  });
+
+  if(sort==="az")filtered.sort((a,b)=>a.w[1].localeCompare(b.w[1]));
+  if(sort==="za")filtered.sort((a,b)=>b.w[1].localeCompare(a.w[1]));
+
+  const grid=document.getElementById("wordGrid");
+  grid.innerHTML="";
+
+  if(!filtered.length){
+    grid.textContent="No matching words found.";
+    return;
+  }
+
+  filtered.forEach(({w,i})=>{
+    const isLearned=learned.includes(i);
+    const card=document.createElement("div");
+    card.className="word-card"+(isLearned?" learned":"");
+
+    const tag=document.createElement("span");
+    tag.className="tag";
+    tag.textContent=w[3];
+
+    const emoji=document.createElement("div");
+    emoji.className="word-emoji";
+    emoji.textContent=w[0];
+
+    const name=document.createElement("div");
+    name.className="word-name";
+    name.textContent=w[1];
+
+    const meaning=document.createElement("div");
+    meaning.className="bangla";
+    meaning.textContent=w[2];
+
+    const actions=document.createElement("div");
+    actions.className="card-actions";
+
+    const listen=document.createElement("button");
+    listen.textContent="🔊 Listen";
+    listen.onclick=()=>speak(w[1]);
+
+    const mark=document.createElement("button");
+    mark.className="secondary";
+    mark.textContent=isLearned?"✓ Learned":"Mark Learned";
+    mark.onclick=()=>toggleLearned(i);
+
+    actions.append(listen,mark);
+    card.append(tag,emoji,name,meaning,actions);
+    grid.appendChild(card);
+  });
+}
+function toggleLearned(index){
+  if(learned.includes(index)){
+    learned=learned.filter(x=>x!==index);
+  }else{
+    learned.push(index);
+  }
+  saveLearned();
+  updateProgress();
+  renderWords();
+}
+function speak(text){
+  if(!("speechSynthesis" in window)){
+    alert("Your browser does not support text-to-speech.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang="en-US";
+  utterance.rate=.85;
+  speechSynthesis.speak(utterance);
+}
+function renderSentences(){
+  const list=document.getElementById("sentenceList");
+  sentences.forEach(([english,bangla])=>{
+    const div=document.createElement("div");
+    div.className="example";
+
+    const strong=document.createElement("strong");
+    strong.textContent=english;
+
+    const meaning=document.createElement("p");
+    meaning.className="muted";
+    meaning.textContent=bangla;
+
+    const btn=document.createElement("button");
+    btn.className="secondary";
+    btn.textContent="🔊 Listen";
+    btn.onclick=()=>speak(english);
+
+    div.append(strong,meaning,btn);
+    list.appendChild(div);
+  });
+}
+function checkWriting(){
+  const value=document.getElementById("writingArea").value.trim();
+  const feedback=document.getElementById("writingFeedback");
+  if(!value){
+    feedback.textContent="Please write something first.";
+    return;
+  }
+  const count=value.split(/[.!?]+/).filter(s=>s.trim()).length;
+  const wordsCount=value.split(/\s+/).filter(Boolean).length;
+  feedback.textContent=`Good practice! You wrote approximately ${count} sentence(s) and ${wordsCount} word(s). Check your spelling and grammar.`;
+}
+function clearWriting(){
+  document.getElementById("writingArea").value="";
+  document.getElementById("writingFeedback").textContent="";
+}
+function goBack(){
+  window.location.href="english-academy.html";
+}
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+  const dark=document.body.classList.contains("dark");
+  document.getElementById("themeBtn").textContent=dark?"☀️ Light Mode":"🌙 Dark Mode";
+  localStorage.setItem("ea_lesson18_theme",dark?"dark":"light");
+}
+if(localStorage.getItem("ea_lesson18_theme")==="dark"){
+  document.body.classList.add("dark");
+  document.getElementById("themeBtn").textContent="☀️ Light Mode";
+}
+
+/* QUIZ SYSTEM */
+let quizQuestions=[];
+let currentQuestion=0;
+let score=0;
+let answered=false;
+
+function shuffle(array){
+  const result=[...array];
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+}
+function makeQuizBank(){
+  const bank=[];
+
+  words.forEach(w=>{
+    bank.push({
+      question:`What is the Bangla meaning of "${w[1]}"?`,
+      correct:w[2],
+      options:shuffle([
+        w[2],
+        ...shuffle(words.filter(x=>x[2]!==w[2]).map(x=>x[2])).slice(0,3)
+      ])
+    });
+    bank.push({
+      question:`Which English word means "${w[2]}"?`,
+      correct:w[1],
+      options:shuffle([
+        w[1],
+        ...shuffle(words.filter(x=>x[1]!==w[1]).map(x=>x[1])).slice(0,3)
+      ])
+    });
+  });
+
+  const extras=[
+    ["Who teaches students?","Teacher",["Teacher","Doctor","Farmer","Pilot"]],
+    ["Who treats patients?","Doctor",["Doctor","Writer","Driver","Chef"]],
+    ["Who flies an airplane?","Pilot",["Pilot","Mechanic","Lawyer","Artist"]],
+    ["Who repairs vehicles?","Mechanic",["Mechanic","Teacher","Singer","Nurse"]],
+    ["Who grows crops?","Farmer",["Farmer","Actor","Judge","Dentist"]],
+    ["Who prepares food in a restaurant?","Chef",["Chef","Pilot","Scientist","Librarian"]],
+    ["Where does a librarian work?","Library",["Library","Airport","Factory","Farm"]],
+    ["What is the meaning of Salary?","বেতন",["বেতন","ছুটি","অভিজ্ঞতা","দায়িত্ব"]],
+    ["What is the meaning of Colleague?","সহকর্মী",["সহকর্মী","নিয়োগকর্তা","গ্রাহক","শিক্ষার্থী"]],
+    ["What is the meaning of Interview?","সাক্ষাৎকার",["সাক্ষাৎকার","পরীক্ষাগার","কর্মস্থল","বেতন"]],
+    ["Who reports news?","Journalist",["Journalist","Baker","Plumber","Farmer"]],
+    ["Who designs buildings?","Architect",["Architect","Dentist","Driver","Waiter"]],
+    ["Who studies stars and space?","Astronomer",["Astronomer","Accountant","Tailor","Nurse"]],
+    ["Who works with electrical systems?","Electrician",["Electrician","Librarian","Writer","Chef"]],
+    ["Who helps maintain public safety?","Police Officer",["Police Officer","Painter","Baker","Tutor"]]
+  ];
+
+  extras.forEach(([question,correct,options])=>{
+    bank.push({question,correct,options:shuffle(options)});
+  });
+
+  return shuffle(bank);
+}
+function startQuiz(){
+  quizQuestions=makeQuizBank();
+  currentQuestion=0;
+  score=0;
+  document.getElementById("quizScore").textContent=score;
+  showQuestion();
+}
+function showQuestion(){
+  answered=false;
+  const area=document.getElementById("quizArea");
+
+  if(currentQuestion>=10){
+    area.innerHTML="";
+    const title=document.createElement("h3");
+    title.textContent="🎉 Round Completed!";
+
+    const result=document.createElement("p");
+    result.textContent=`You got ${score} out of 10 correct answers.`;
+
+    const again=document.createElement("button");
+    again.textContent="Start Another Round";
+    again.onclick=startQuiz;
+
+    area.append(title,result,again);
+    document.getElementById("quizNumber").textContent="10/10";
+    return;
+  }
+
+  const q=quizQuestions[currentQuestion];
+  document.getElementById("quizNumber").textContent=(currentQuestion+1)+"/10";
+  area.innerHTML="";
+
+  const question=document.createElement("div");
+  question.className="quiz-question";
+  question.textContent=q.question;
+
+  const options=document.createElement("div");
+  options.className="quiz-options";
+
+  const feedback=document.createElement("div");
+  feedback.className="feedback";
+
+  q.options.forEach(option=>{
+    const btn=document.createElement("button");
+    btn.textContent=option;
+    btn.onclick=()=>answerQuestion(option,options,feedback,q.correct);
+    options.appendChild(btn);
+  });
+
+  area.append(question,options,feedback);
+}
+function answerQuestion(option,options,feedback,correct){
+  if(answered)return;
+  answered=true;
+
+  if(option===correct){
+    score++;
+    feedback.textContent="✓ Correct answer!";
+    feedback.style.color="var(--success)";
+  }else{
+    feedback.textContent="✗ Correct answer: "+correct;
+    feedback.style.color="#dc2626";
+  }
+
+  document.getElementById("quizScore").textContent=score;
+  [...options.children].forEach(btn=>btn.disabled=true);
+
+  const next=document.createElement("button");
+  next.textContent=currentQuestion===9?"See Result":"Next Question →";
+  next.onclick=()=>{
+    currentQuestion++;
+    showQuestion();
+  };
+  feedback.after(next);
+}
+
+updateProgress();
+renderWords();
+renderSentences();
+</script>
+</body>
+</html>
