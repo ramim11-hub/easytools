@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e54">
+<title>Lesson 21 - Articles | English Academy</title>
+
+<style>
+:root{
+ --bg:#f2f7f5;--card:#fff;--text:#19332e;--muted:#647873;
+ --primary:#087f69;--border:#dce9e4;--soft:#e8f5f0;
+ --good:#16834b;--bad:#d43d3d;
+}
+body.dark{
+ --bg:#101b19;--card:#192824;--text:#e8f5ef;--muted:#a6bbb2;
+ --primary:#35c49d;--border:#30443d;--soft:#203a31;
+ --good:#4bd58a;--bad:#ff7777;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#075e54,#079b78);color:white;text-align:center;padding:30px 15px}
+header h1{margin:0;font-size:28px}
+.container{max-width:1050px;margin:auto;padding:20px 15px 45px}
+.topbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+button,.btn{border:0;border-radius:9px;background:var(--primary);color:white;padding:10px 15px;cursor:pointer;font-size:14px;font-weight:600;text-decoration:none;display:inline-block}
+button:disabled{opacity:.6;cursor:not-allowed}
+.secondary{background:#647873}
+.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:20px;margin-bottom:18px;box-shadow:0 5px 20px rgba(0,0,0,.05)}
+h2{font-size:22px;margin:0 0 12px}
+h3{font-size:18px;margin:14px 0 8px}
+.muted{color:var(--muted)}
+.highlight{background:var(--soft);border-left:4px solid var(--primary);padding:13px;border-radius:8px;margin:12px 0}
+.formula{text-align:center;font-size:21px;font-weight:bold;padding:15px;background:var(--soft);color:var(--primary);border-radius:10px;margin:12px 0}
+.example{padding:12px;border:1px solid var(--border);border-radius:9px;margin:9px 0}
+.example strong{color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.mini{background:var(--soft);padding:14px;border-radius:10px}
+.mini h3{color:var(--primary);margin-top:0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:var(--soft)}
+.progress-track{height:10px;background:var(--border);border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--primary);transition:.3s}
+.progress-info{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:15px;margin:7px 0}
+.option{display:block;width:100%;text-align:left;margin:8px 0;background:var(--soft);color:var(--text);border:1px solid var(--border)}
+.option.correct{background:#d9f5e4;color:#126b3c;border-color:var(--good)}
+.option.wrong{background:#ffe3e3;color:#a52b2b;border-color:var(--bad)}
+body.dark .option.correct{background:#194a32;color:#a5f3c4}
+body.dark .option.wrong{background:#542b2b;color:#ffb4b4}
+.answer-box{padding:12px;border-radius:8px;background:var(--soft);margin-top:12px}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:600px){header h1{font-size:23px}.card{padding:15px}h2{font-size:19px}table{font-size:13px}th,td{padding:7px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📘 English Academy</h1>
+<p>Lesson 21: Articles – A, An & The</p>
+<p>ইংরেজি ব্যাকরণ – আর্টিকেল</p>
+</header>
+
+<div class="container">
+
+<div class="topbar">
+<a class="btn" href="english-academy.html">← Back to Academy</a>
+<button class="secondary" onclick="toggleTheme()">🌙 Theme</button>
+</div>
+
+<div class="card">
+<h2>📊 Learning Progress</h2>
+<div class="progress-info">
+<span>Topics completed</span>
+<span id="progressText">0 / 9</span>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+<p class="muted" id="progressMessage">Start learning to track your progress.</p>
+</div>
+
+<!-- INTRODUCTION -->
+<section class="card">
+<h2>1. What are Articles? (Article কী?)</h2>
+
+<p><strong>English:</strong> Articles are words used before nouns to indicate whether we are talking about something general or specific.</p>
+<p><strong>বাংলা:</strong> Noun-এর আগে বসে কোনো ব্যক্তি, বস্তু বা বিষয় সাধারণভাবে নাকি নির্দিষ্টভাবে বোঝানো হচ্ছে তা প্রকাশ করে যে শব্দ, তাকে Article বলে।</p>
+
+<div class="formula">A | An | The</div>
+
+<p>English has three main articles: A, An and The.</p>
+<p>ইংরেজিতে তিনটি প্রধান Article রয়েছে: A, An এবং The।</p>
+
+<div class="example">
+<strong>I have a book.</strong><br>
+আমার একটি বই আছে।
+</div>
+<div class="example">
+<strong>She ate an apple.</strong><br>
+সে একটি আপেল খেয়েছে।
+</div>
+<div class="example">
+<strong>The sun is bright.</strong><br>
+সূর্য উজ্জ্বল।
+</div>
+
+<div class="highlight">
+<strong>Remember:</strong> A and An are indefinite articles. The is a definite article.<br>
+মনে রাখবে: A ও An অনির্দিষ্ট Article, আর The নির্দিষ্ট Article।
+</div>
+
+<button onclick="markTopic(1)">✓ Mark as Learned</button>
+</section>
+
+<!-- A -->
+<section class="card">
+<h2>2. Use of A (A-এর ব্যবহার)</h2>
+
+<p><strong>English:</strong> Use A before a singular countable noun that begins with a consonant sound.</p>
+<p><strong>বাংলা:</strong> একবচন গণনাযোগ্য Noun-এর শুরুতে Consonant Sound থাকলে সাধারণত A বসে।</p>
+
+<div class="formula">A + Singular Countable Noun</div>
+
+<h3>Examples (উদাহরণ)</h3>
+<div class="grid">
+<div class="mini"><h3>A book</h3>একটি বই</div>
+<div class="mini"><h3>A cat</h3>একটি বিড়াল</div>
+<div class="mini"><h3>A pen</h3>একটি কলম</div>
+<div class="mini"><h3>A boy</h3>একটি ছেলে</div>
+<div class="mini"><h3>A car</h3>একটি গাড়ি</div>
+<div class="mini"><h3>A teacher</h3>একজন শিক্ষক</div>
+</div>
+
+<h3>Sentence Examples</h3>
+<div class="example"><strong>He is a student.</strong><br>সে একজন শিক্ষার্থী।</div>
+<div class="example"><strong>I need a pen.</strong><br>আমার একটি কলম দরকার।</div>
+<div class="example"><strong>She has a cat.</strong><br>তার একটি বিড়াল আছে।</div>
+
+<h3>Special Examples</h3>
+<p>A-এর ব্যবহার শুধু প্রথম অক্ষরের ওপর নির্ভর করে না, শব্দের প্রথম উচ্চারণের ওপর নির্ভর করে।</p>
+<div class="example"><strong>A university</strong> — একটি বিশ্ববিদ্যালয় (শুরুতে /ইউ/ ধ্বনি)</div>
+<div class="example"><strong>A European country</strong> — একটি ইউরোপীয় দেশ</div>
+<div class="example"><strong>A one-way road</strong> — একমুখী রাস্তা (শুরুতে /ওয়ান/ ধ্বনি)</div>
+
+<button onclick="markTopic(2)">✓ Mark as Learned</button>
+</section>
+
+<!-- AN -->
+<section class="card">
+<h2>3. Use of An (An-এর ব্যবহার)</h2>
+
+<p><strong>English:</strong> Use An before a singular countable noun that begins with a vowel sound.</p>
+<p><strong>বাংলা:</strong> একবচন গণনাযোগ্য Noun-এর শুরুতে Vowel Sound থাকলে সাধারণত An বসে।</p>
+
+<div class="formula">An + Singular Countable Noun</div>
+
+<h3>Examples</h3>
+<div class="grid">
+<div class="mini"><h3>An apple</h3>একটি আপেল</div>
+<div class="mini"><h3>An egg</h3>একটি ডিম</div>
+<div class="mini"><h3>An orange</h3>একটি কমলা</div>
+<div class="mini"><h3>An umbrella</h3>একটি ছাতা</div>
+<div class="mini"><h3>An elephant</h3>একটি হাতি</div>
+<div class="mini"><h3>An idea</h3>একটি ধারণা</div>
+</div>
+
+<h3>Sentence Examples</h3>
+<div class="example"><strong>I ate an apple.</strong><br>আমি একটি আপেল খেয়েছি।</div>
+<div class="example"><strong>She has an umbrella.</strong><br>তার একটি ছাতা আছে।</div>
+<div class="example"><strong>He is an artist.</strong><br>সে একজন শিল্পী।</div>
+
+<h3>Special Examples</h3>
+<div class="example"><strong>An hour</strong> — এক ঘণ্টা (H উচ্চারিত হয় না)</div>
+<div class="example"><strong>An honest person</strong> — একজন সৎ ব্যক্তি (H উচ্চারিত হয় না)</div>
+<div class="example"><strong>An MBA student</strong> — একজন MBA শিক্ষার্থী (M-এর নামের উচ্চারণ /এম/)</div>
+
+<div class="highlight">
+<strong>Important:</strong> Choose A or An by sound, not just spelling.<br>
+গুরুত্বপূর্ণ: শুধু বানান দেখে নয়, শব্দের প্রথম উচ্চারণ শুনে A অথবা An নির্বাচন করতে হবে।
+</div>
+
+<button onclick="markTopic(3)">✓ Mark as Learned</button>
+</section>
+
+<!-- THE -->
+<section class="card">
+<h2>4. Use of The (The-এর ব্যবহার)</h2>
+
+<p><strong>English:</strong> The is used when we refer to a specific or already known person or thing.</p>
+<p><strong>বাংলা:</strong> কোনো নির্দিষ্ট ব্যক্তি, বস্তু বা বিষয় বোঝাতে The ব্যবহার করা হয়।</p>
+
+<div class="formula">The + Specific Noun</div>
+
+<h3>Examples</h3>
+<div class="example">
+<strong>I saw a dog. The dog was black.</strong><br>
+আমি একটি কুকুর দেখেছিলাম। কুকুরটি কালো ছিল।<br>
+প্রথমবার A dog, পরে নির্দিষ্ট সেই কুকুর বোঝাতে The dog।
+</div>
+
+<div class="example">
+<strong>Please close the door.</strong><br>
+দয়া করে দরজাটি বন্ধ করো।
+</div>
+
+<div class="example">
+<strong>The moon looks beautiful.</strong><br>
+চাঁদ সুন্দর দেখায়।
+</div>
+
+<h3>More Uses of The</h3>
+<ul>
+<li>Unique things: The sun, the moon — অনন্য বস্তু।</li>
+<li>Superlative: The best, the tallest — সর্বোচ্চ মাত্রা।</li>
+<li>Ordinals: The first, the second — ক্রমবাচক সংখ্যা।</li>
+<li>Rivers: The Padma, the Nile — নদীর নামের আগে সাধারণত The।</li>
+<li>Oceans: The Pacific Ocean — মহাসাগরের নামের আগে The।</li>
+<li>Specific objects: The book on the table — নির্দিষ্ট বই।</li>
+</ul>
+
+<h3>Examples in Sentences</h3>
+<div class="example"><strong>He is the best student in the class.</strong><br>সে ক্লাসের সেরা শিক্ষার্থী।</div>
+<div class="example"><strong>The first day was wonderful.</strong><br>প্রথম দিনটি চমৎকার ছিল।</div>
+<div class="example"><strong>The Padma is a famous river.</strong><br>পদ্মা একটি বিখ্যাত নদী।</div>
+
+<button onclick="markTopic(4)">✓ Mark as Learned</button>
+</section>
+
+<!-- VOWEL SOUND -->
+<section class="card">
+<h2>5. Vowel & Consonant Sounds (স্বরধ্বনি ও ব্যঞ্জনধ্বনি)</h2>
+
+<p>English has five main vowel letters: A, E, I, O, U. But A or An depends on the first sound of the word, not simply its first letter.</p>
+<p>ইংরেজিতে A, E, I, O, U হলো পাঁচটি প্রধান Vowel Letter। তবে A অথবা An ব্যবহারের ক্ষেত্রে প্রথম অক্ষরের চেয়ে প্রথম উচ্চারণ গুরুত্বপূর্ণ।</p>
+
+<table>
+<tr><th>Word</th><th>Correct Article</th><th>Reason</th></tr>
+<tr><td>Apple</td><td>An apple</td><td>Vowel sound</td></tr>
+<tr><td>Book</td><td>A book</td><td>Consonant sound</td></tr>
+<tr><td>Hour</td><td>An hour</td><td>Silent H</td></tr>
+<tr><td>University</td><td>A university</td><td>Starts with /y/ sound</td></tr>
+<tr><td>Umbrella</td><td>An umbrella</td><td>Vowel sound</td></tr>
+<tr><td>European</td><td>A European</td><td>Starts with /y/ sound</td></tr>
+<tr><td>Honest</td><td>An honest person</td><td>Silent H</td></tr>
+<tr><td>Useful</td><td>A useful tool</td><td>Starts with /y/ sound</td></tr>
+</table>
+
+<div class="highlight">
+<strong>Easy Trick:</strong><br>
+Vowel sound হলে An। Consonant sound হলে A।<br>
+তবে শব্দের উচ্চারণ বুঝে নির্বাচন করবে।
+</div>
+
+<button onclick="markTopic(5)">✓ Mark as Learned</button>
+</section>
+
+<!-- DIFFERENCE -->
+<section class="card">
+<h2>6. Difference Between A, An & The</h2>
+
+<table>
+<tr><th>Article</th><th>ব্যবহার</th><th>Example</th></tr>
+<tr><td>A</td><td>অনির্দিষ্ট, consonant sound</td><td>A boy</td></tr>
+<tr><td>An</td><td>অনির্দিষ্ট, vowel sound</td><td>An egg</td></tr>
+<tr><td>The</td><td>নির্দিষ্ট ব্যক্তি বা বস্তু</td><td>The boy</td></tr>
+</table>
+
+<h3>Compare These Sentences</h3>
+<div class="example">
+<strong>I want a phone.</strong><br>
+আমি একটি ফোন চাই। (যেকোনো একটি ফোন)
+</div>
+<div class="example">
+<strong>I want an orange phone.</strong><br>
+আমি একটি কমলা রঙের ফোন চাই। (Orange এখানে Adjective, vowel sound)
+</div>
+<div class="example">
+<strong>I want the phone on the table.</strong><br>
+আমি টেবিলের ওপর থাকা নির্দিষ্ট ফোনটি চাই।
+</div>
+
+<button onclick="markTopic(6)">✓ Mark as Learned</button>
+</section>
+
+<!-- ZERO ARTICLE -->
+<section class="card">
+<h2>7. Zero Article (কখন Article বসে না?)</h2>
+
+<p><strong>English:</strong> Sometimes we use no article before a noun. This is called Zero Article.</p>
+<p><strong>বাংলা:</strong> কিছু ক্ষেত্রে Noun-এর আগে A, An বা The কোনোটিই বসে না। একে Zero Article বলে।</p>
+
+<h3>Common Rules</h3>
+
+<div class="example">
+<strong>1. General Plural Nouns</strong><br>
+Books are useful.<br>
+বই উপকারী।
+</div>
+
+<div class="example">
+<strong>2. General Uncountable Nouns</strong><br>
+Water is important.<br>
+পানি গুরুত্বপূর্ণ।
+</div>
+
+<div class="example">
+<strong>3. Languages</strong><br>
+I speak English.<br>
+আমি ইংরেজি বলি।
+</div>
+
+<div class="example">
+<strong>4. School Subjects</strong><br>
+I study Mathematics.<br>
+আমি গণিত পড়ি।
+</div>
+
+<div class="example">
+<strong>5. Most Personal Names</strong><br>
+Rahim is my friend.<br>
+রহিম আমার বন্ধু।
+</div>
+
+<div class="example">
+<strong>6. Meals in General</strong><br>
+We have breakfast at 8.<br>
+আমরা ৮টায় নাশতা করি।
+</div>
+
+<div class="highlight">
+<strong>Note:</strong> A noun may need an article when it becomes specific.<br>
+Noun নির্দিষ্ট হয়ে গেলে The বসতে পারে।<br><br>
+Water is important. — পানি গুরুত্বপূর্ণ।<br>
+The water in this bottle is cold. — এই বোতলের পানিটি ঠান্ডা।
+</div>
+
+<button onclick="markTopic(7)">✓ Mark as Learned</button>
+</section>
+
+<!-- COMMON MISTAKES -->
+<section class="card">
+<h2>8. Common Mistakes (সাধারণ ভুল)</h2>
+
+<table>
+<tr><th>❌ Incorrect</th><th>✅ Correct</th><th>বাংলা অর্থ</th></tr>
+<tr><td>An book</td><td>A book</td><td>একটি বই</td></tr>
+<tr><td>A apple</td><td>An apple</td><td>একটি আপেল</td></tr>
+<tr><td>An university</td><td>A university</td><td>একটি বিশ্ববিদ্যালয়</td></tr>
+<tr><td>A hour</td><td>An hour</td><td>এক ঘণ্টা</td></tr>
+<tr><td>He is teacher.</td><td>He is a teacher.</td><td>সে একজন শিক্ষক।</td></tr>
+<tr><td>I have an pen.</td><td>I have a pen.</td><td>আমার একটি কলম আছে।</td></tr>
+</table>
+
+<div class="highlight">
+<strong>Remember:</strong> Singular countable nouns usually need a determiner, such as A, An, The, My or This.<br>
+একবচন গণনাযোগ্য Noun-এর আগে সাধারণত কোনো Determiner প্রয়োজন হয়।
+</div>
+
+<button onclick="markTopic(8)">✓ Mark as Learned</button>
+</section>
+
+<!-- PRACTICE -->
+<section class="card">
+<h2>9. Practice Exercise (অনুশীলন)</h2>
+
+<p>শূন্যস্থানে সঠিক Article বসাও।</p>
+<p>Choose the correct article for each sentence.</p>
+
+<div class="example">1. I have ___ apple.</div>
+<select id="p1">
+<option value="">Choose</option><option value="a">A</option><option value="an">An</option><option value="the">The</option><option value="none">No article</option>
+</select>
+
+<div class="example">2. He is ___ teacher.</div>
+<select id="p2">
+<option value="">Choose</option><option value="a">A</option><option value="an">An</option><option value="the">The</option><option value="none">No article</option>
+</select>
+
+<div class="example">3. ___ sun rises in the east.</div>
+<select id="p3">
+<option value="">Choose</option><option value="a">A</option><option value="an">An</option><option value="the">The</option><option value="none">No article</option>
+</select>
+
+<div class="example">4. She studies ___ English.</div>
+<select id="p4">
+<option value="">Choose</option><option value="a">A</option><option value="an">An</option><option value="the">The</option><option value="none">No article</option>
+</select>
+
+<div class="example">5. It took ___ hour.</div>
+<select id="p5">
+<option value="">Choose</option><option value="a">A</option><option value="an">An</option><option value="the">The</option><option value="none">No article</option>
+</select>
+
+<button onclick="checkPractice()">Check Answers</button>
+<div id="practiceResult" class="answer-box" style="display:none"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="card" id="quiz">
+<h2>🧠 Lesson 21 – Articles Quiz</h2>
+<p>প্রতি রাউন্ডে ১০টি প্রশ্ন থাকবে। প্রশ্নগুলো প্রশ্নব্যাংক থেকে এলোমেলোভাবে আসবে।</p>
+
+<div class="progress-info">
+<span id="questionNumber">Question 1 / 10</span>
+<span id="quizScore">Score: 0</span>
+</div>
+<div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
+
+<h3 id="questionText">Question</h3>
+<div id="options"></div>
+<div id="quizFeedback"></div>
+
+<div class="action-row">
+<button id="nextBtn" onclick="nextQuestion()" style="display:none">Next Question →</button>
+<button id="restartBtn" class="secondary" onclick="startQuiz()" style="display:none">New Round ↻</button>
+</div>
+</section>
+
+<div class="card">
+<h2>🎉 Lesson 21 Completed!</h2>
+<p>আজ তুমি A, An, The এবং Zero Article-এর ব্যবহার শিখেছো।</p>
+<p>Today you learned the basic rules of English Articles.</p>
+<div class="highlight">
+প্রতিদিন বাক্য তৈরি করে অনুশীলন করো। Articles-এর নিয়ম বুঝে ব্যবহার করার চেষ্টা করো।
+</div>
+<a class="btn" href="english-academy.html">← Back to English Academy</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 English Academy | EasyTools</p>
+<p>Learn English Step by Step</p>
+</footer>
+
+<script>
+/* THEME */
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("ea21_theme",
+ document.body.classList.contains("dark")?"dark":"light");
+}
+if(localStorage.getItem("ea21_theme")==="dark"){
+ document.body.classList.add("dark");
+}
+
+/* PROGRESS */
+const TOTAL_TOPICS=9;
+let learnedTopics=JSON.parse(localStorage.getItem("ea21_topics")||"[]");
+
+function updateProgress(){
+ learnedTopics=[...new Set(learnedTopics)];
+ document.getElementById("progressText").textContent=
+ learnedTopics.length+" / "+TOTAL_TOPICS;
+ document.getElementById("progressBar").style.width=
+ Math.min(100,learnedTopics.length/TOTAL_TOPICS*100)+"%";
+ document.getElementById("progressMessage").textContent=
+ learnedTopics.length===TOTAL_TOPICS
+ ?"Excellent! All topics completed! 🎉"
+ :"আরও "+(TOTAL_TOPICS-learnedTopics.length)+"টি Topic শেখা বাকি।";
+
+ document.querySelectorAll("[data-topic]").forEach(btn=>{
+  const id=Number(btn.dataset.topic);
+  if(learnedTopics.includes(id)){
+   btn.textContent="✓ Learned";
+   btn.disabled=true;
+  }
+ });
+}
+function markTopic(id){
+ if(!learnedTopics.includes(id)){
+  learnedTopics.push(id);
+  localStorage.setItem("ea21_topics",JSON.stringify(learnedTopics));
+ }
+ updateProgress();
+}
+document.querySelectorAll("button[onclick^='markTopic']").forEach(btn=>{
+ const match=btn.getAttribute("onclick").match(/markTopic\((\d+)/);
+ if(match)btn.dataset.topic=match[1];
+});
+updateProgress();
+
+/* PRACTICE */
+function checkPractice(){
+ const answers=["an","a","the","none","an"];
+ let score=0,output="";
+ answers.forEach((answer,index)=>{
+  const selected=document.getElementById("p"+(index+1)).value;
+  if(selected===answer){
+   score++;
+   output+="<p>Question "+(index+1)+": ✅ Correct</p>";
+  }else{
+   const correct=answer==="none"?"No article":answer.toUpperCase();
+   output+="<p>Question "+(index+1)+": ❌ Correct answer: "+correct+"</p>";
+  }
+ });
+ const result=document.getElementById("practiceResult");
+ result.style.display="block";
+ result.innerHTML="<strong>Score: "+score+" / 5</strong>"+output;
+}
+
+/* QUIZ QUESTION BANK */
+const questionBank=[
+ {q:"Which are the three main English articles?",o:["A, An, The","Is, Am, Are","He, She, It","Do, Does, Did"],a:0,e:"The three main articles are A, An and The."},
+ {q:"Choose the correct phrase.",o:["An book","A book","The book (always)","A books"],a:1,e:"Book starts with a consonant sound, so A book."},
+ {q:"Choose the correct phrase.",o:["A apple","An apple","The apple (always)","An apples"],a:1,e:"Apple starts with a vowel sound."},
+ {q:"Which article is used before 'hour'?",o:["A","An","No article","Both A and An"],a:1,e:"The H in hour is silent, so use An."},
+ {q:"Which is correct?",o:["An university","A university","The university (always)","A universities"],a:1,e:"University starts with a /y/ consonant sound."},
+ {q:"Which article is used for a specific noun?",o:["A","An","The","None"],a:2,e:"The is the definite article."},
+ {q:"Choose the correct phrase.",o:["A honest man","An honest man","The honest man (always)","An honesty man"],a:1,e:"The H in honest is silent."},
+ {q:"Which sentence is correct?",o:["He is teacher.","He is a teacher.","He is an teacher.","He teacher is."],a:1,e:"Teacher is a singular countable noun, so it needs an article here."},
+ {q:"Which sentence uses Zero Article correctly?",o:["I speak the English.","I speak an English.","I speak English.","I speak a English."],a:2,e:"Language names generally take no article."},
+ {q:"Which article is correct before 'umbrella'?",o:["A","An","The (always)","No article"],a:1,e:"Umbrella begins with a vowel sound."},
+ {q:"Which is correct?",o:["A one-way street","An one-way street","The one-way street (always)","An one street"],a:0,e:"One begins with a /w/ consonant sound."},
+ {q:"Which article is commonly used before a superlative?",o:["A","An","The","None"],a:2,e:"We generally use The with superlatives, e.g. the best."},
+ {q:"Which is correct?",o:["A European country","An European country","An Europe country","A Europe"],a:0,e:"European begins with a /y/ consonant sound."},
+ {q:"Choose the correct phrase.",o:["An egg","A egg","The egg (always)","An eggs"],a:0,e:"Egg begins with a vowel sound."},
+ {q:"Which sentence is correct?",o:["The sun is bright.","A sun is bright.","An sun is bright.","Sun the is bright."],a:0,e:"The sun is a unique object in this context."},
+ {q:"What kind of article is 'A'?",o:["Definite","Indefinite","Possessive","Demonstrative"],a:1,e:"A is an indefinite article."},
+ {q:"What kind of article is 'The'?",o:["Indefinite","Definite","Personal","Reflexive"],a:1,e:"The is a definite article."},
+ {q:"Choose the correct phrase.",o:["An MBA student","A MBA student","An student MBA","A MBA students"],a:0,e:"M is pronounced /em/, which begins with a vowel sound."},
+ {q:"Which sentence is correct?",o:["Water is important.","A water is important.","An water is important.","The water is important (always)."],a:0,e:"Water used in a general sense is uncountable and takes no article."},
+ {q:"Choose the correct sentence.",o:["I saw a dog. The dog was black.","I saw an dog. A dog was black.","I saw the dog. A dog was black.","I saw dog. The a dog was black."],a:0,e:"Use A when first introducing a singular countable noun, then The when referring to the same known noun."},
+ {q:"Which article is used before 'orange' when it means a fruit?",o:["A","An","No article","Both"],a:1,e:"Orange starts with a vowel sound."},
+ {q:"Which is correct?",o:["A useful tool","An useful tool","An tool useful","A useful tools"],a:0,e:"Useful begins with a /y/ consonant sound."},
+ {q:"Which is generally correct before a person's name?",o:["A Rahim","An Rahim","No article","The Rahim"],a:2,e:"Personal names generally take no article."},
+ {q:"Which phrase is correct?",o:["The first day","A first day (always)","An first day","First the day"],a:0,e:"Ordinal numbers generally use The when identifying a particular position."},
+ {q:"Which sentence uses an article correctly?",o:["She bought a umbrella.","She bought an umbrella.","She bought an umbrellas.","She bought umbrella."],a:1,e:"Umbrella begins with a vowel sound and is singular countable."},
+ {q:"Which article goes before 'book'?",o:["A","An","No article always","Only The"],a:0,e:"A book is the usual indefinite form."},
+ {q:"Which sentence is correct?",o:["I have an idea.","I have a idea.","I have the idea (always).","I have ideas an."],a:0,e:"Idea begins with a vowel sound."},
+ {q:"Which article is used when the listener knows which item is meant?",o:["A","An","The","No article"],a:2,e:"Use The for a specific, identifiable item."},
+ {q:"Choose the correct phrase.",o:["An old house","A old house","An house old","A old houses"],a:0,e:"Old starts with a vowel sound."},
+ {q:"Which sentence is correct?",o:["Books are useful.","The books are useful (always).","A books are useful.","An books are useful."],a:0,e:"Books in a general plural sense take no article."}
+];
+
+let quizQuestions=[];
+let currentQuestion=0;
+let score=0;
+let answered=false;
+
+function shuffle(array){
+ const copy=[...array];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
+}
+
+function startQuiz(){
+ quizQuestions=shuffle(questionBank).slice(0,10);
+ currentQuestion=0;
+ score=0;
+ document.getElementById("restartBtn").style.display="none";
+ document.getElementById("nextBtn").style.display="none";
+ showQuestion();
+}
+
+function showQuestion(){
+ answered=false;
+ const q=quizQuestions[currentQuestion];
+ document.getElementById("questionNumber").textContent=
+ "Question "+(currentQuestion+1)+" / 10";
+ document.getElementById("quizScore").textContent="Score: "+score;
+ document.getElementById("quizProgress").style.width=
+ (currentQuestion/10*100)+"%";
+ document.getElementById("questionText").textContent=q.q;
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("nextBtn").style.display="none";
+
+ const options=document.getElementById("options");
+ options.innerHTML="";
+ q.o.forEach((option,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=String.fromCharCode(65+index)+". "+option;
+  btn.addEventListener("click",()=>checkAnswer(index,btn));
+  options.appendChild(btn);
+ });
+}
+
+function checkAnswer(selected,button){
+ if(answered)return;
+ answered=true;
+ const q=quizQuestions[currentQuestion];
+ const buttons=document.querySelectorAll("#options button");
+ buttons.forEach((btn,index)=>{
+  btn.disabled=true;
+  if(index===q.a)btn.classList.add("correct");
+ });
+
+ const feedback=document.getElementById("quizFeedback");
+ if(selected===q.a){
+  score++;
+  feedback.style.color="var(--good)";
+  feedback.textContent="✅ Correct! "+q.e;
+ }else{
+  button.classList.add("wrong");
+  feedback.style.color="var(--bad)";
+  feedback.textContent="❌ Incorrect. "+q.e;
+ }
+ document.getElementById("quizScore").textContent="Score: "+score;
+ document.getElementById("nextBtn").style.display="inline-block";
+ document.getElementById("nextBtn").textContent=
+ currentQuestion===9?"See Result":"Next Question →";
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ currentQuestion++;
+ if(currentQuestion>=10)showResult();
+ else showQuestion();
+}
+
+function showResult(){
+ document.getElementById("questionNumber").textContent="Quiz Completed";
+ document.getElementById("questionText").textContent="🎉 Your Final Result";
+ document.getElementById("quizProgress").style.width="100%";
+ document.getElementById("quizScore").textContent="Score: "+score+"/10";
+ document.getElementById("options").innerHTML="";
+ let message=score===10?"Excellent! Perfect score! 🏆":
+ score>=8?"Very good! Keep practicing! 🌟":
+ score>=5?"Good effort! Practice more. 👍":
+ "Keep learning. You can improve! 💪";
+ document.getElementById("quizFeedback").style.color="var(--primary)";
+ document.getElementById("quizFeedback").innerHTML=
+ "<h3>"+score+" / 10</h3><p>"+message+"</p>";
+ document.getElementById("nextBtn").style.display="none";
+ document.getElementById("restartBtn").style.display="inline-block";
+}
+
+startQuiz();
+</script>
+</body>
+</html>
