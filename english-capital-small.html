@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004d40">
+<title>Capital & Small Letters | English Academy</title>
+
+<style>
+:root {
+    --bg:#eef5f3;
+    --panel:#ffffff;
+    --text:#17332d;
+    --muted:#71817b;
+    --primary:#00796b;
+    --primary-dark:#004d40;
+    --border:#dce8e4;
+    --correct:#16834a;
+    --wrong:#d84343;
+}
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+header {
+    background:var(--primary-dark);
+    color:white;
+    padding:22px 15px;
+    text-align:center;
+}
+header h1 { margin:0 0 7px; }
+header p { margin:0; color:#c8e6df; }
+.container {
+    width:min(950px,94%);
+    margin:22px auto;
+}
+.top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+a.back {
+    color:var(--primary);
+    text-decoration:none;
+    font-weight:bold;
+}
+button {
+    border:0;
+    border-radius:10px;
+    padding:11px 16px;
+    background:var(--primary);
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+button:hover { opacity:.88; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+.card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:20px;
+    margin-bottom:18px;
+    box-shadow:0 4px 15px #17332d0b;
+}
+h2 { margin-top:0; }
+.progress {
+    background:#dce8e4;
+    height:12px;
+    border-radius:20px;
+    overflow:hidden;
+}
+.progress-fill {
+    height:100%;
+    width:0;
+    background:#16a085;
+    transition:.3s;
+}
+.progress-text {
+    color:var(--muted);
+    font-size:14px;
+    margin:8px 0 15px;
+}
+.letter-display {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:35px;
+    padding:20px;
+    flex-wrap:wrap;
+}
+.big-letter {
+    font-size:clamp(65px,15vw,115px);
+    font-weight:bold;
+    color:var(--primary);
+    text-align:center;
+}
+.letter-label {
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+}
+.letter-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(48px,1fr));
+    gap:8px;
+}
+.letter-btn {
+    background:#e6f3ef;
+    color:var(--primary-dark);
+    border:2px solid transparent;
+    padding:12px 4px;
+    font-size:19px;
+}
+.letter-btn.active {
+    background:var(--primary);
+    color:white;
+    border-color:var(--primary-dark);
+}
+.actions {
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+.info {
+    text-align:center;
+    line-height:1.7;
+    color:var(--muted);
+}
+.match-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+}
+.match-option {
+    background:#e9f4f1;
+    color:var(--text);
+    border:2px solid var(--border);
+    font-size:24px;
+    padding:18px;
+}
+.match-option.selected {
+    border-color:var(--primary);
+    background:#ccebe3;
+}
+.match-option.correct {
+    border-color:var(--correct);
+    background:#d9f5e5;
+}
+.match-option.wrong {
+    border-color:var(--wrong);
+    background:#ffe1e1;
+}
+.feedback {
+    min-height:25px;
+    text-align:center;
+    font-weight:bold;
+    margin-top:12px;
+}
+.quiz-question {
+    font-size:25px;
+    font-weight:bold;
+    text-align:center;
+    margin:20px 0;
+}
+.quiz-options {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+}
+.quiz-options button {
+    font-size:25px;
+    padding:17px;
+    background:#e7f3ef;
+    color:var(--text);
+    border:2px solid var(--border);
+}
+.quiz-options button:disabled { opacity:1; }
+.quiz-options button.correct { background:#d9f5e5; border-color:var(--correct); }
+.quiz-options button.wrong { background:#ffe1e1; border-color:var(--wrong); }
+.center { text-align:center; }
+.hidden { display:none; }
+footer {
+    text-align:center;
+    color:var(--muted);
+    padding:20px;
+    font-size:13px;
+}
+@media(max-width:500px) {
+    .card { padding:15px; }
+    .letter-display { gap:18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 English Academy</h1>
+    <p>Lesson 2: Capital & Small Letters</p>
+</header>
+
+<main class="container">
+
+    <div class="top">
+        <a class="back" href="english-academy.html">← Back to English Academy</a>
+        <strong id="learnedCount">Learned: 0 / 26</strong>
+    </div>
+
+    <section class="card">
+        <h2>📖 Learn the Letters</h2>
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">0% Completed</div>
+
+        <div class="letter-display">
+            <div>
+                <div class="big-letter" id="capitalLetter">A</div>
+                <div class="letter-label">CAPITAL LETTER</div>
+            </div>
+            <div>
+                <div class="big-letter" id="smallLetter">a</div>
+                <div class="letter-label">SMALL LETTER</div>
+            </div>
+        </div>
+
+        <div class="center">
+            <p class="info" id="letterInfo">A and a are the same letter.</p>
+            <button onclick="speakCurrent()">🔊 Listen</button>
+            <button onclick="markLearned()">✓ Mark as Learned</button>
+        </div>
+
+        <div class="actions">
+            <button onclick="previousLetter()">← Previous</button>
+            <button onclick="nextLetter()">Next →</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>🔤 Choose a Letter</h2>
+        <p class="info">Select any letter to learn its capital and small form.</p>
+        <div class="letter-grid" id="letterGrid"></div>
+    </section>
+
+    <section class="card">
+        <h2>🎮 Matching Game</h2>
+        <p class="info">Find the correct small letter for the capital letter.</p>
+        <div class="quiz-question" id="matchQuestion">A → ?</div>
+        <div class="match-grid" id="matchOptions"></div>
+        <div class="feedback" id="matchFeedback"></div>
+        <div class="actions">
+            <button onclick="newMatch()">New Question</button>
+        </div>
+        <p class="center" id="matchScore">Score: 0</p>
+    </section>
+
+    <section class="card">
+        <h2>📝 Practice Quiz</h2>
+        <p class="info">Choose the correct answer.</p>
+        <div id="quizArea">
+            <div class="quiz-question" id="quizQuestion">Which is the small letter of A?</div>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="feedback" id="quizFeedback"></div>
+            <p class="center" id="quizProgress">Question 1 / 10</p>
+        </div>
+        <div id="quizResult" class="hidden center">
+            <h2>🎉 Quiz Completed!</h2>
+            <div class="big-letter" id="finalScore">0/10</div>
+            <p id="resultMessage"></p>
+            <button onclick="startQuiz()">Play Again</button>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    English Academy | EasyTools
+</footer>
+
+<script>
+"use strict";
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+let currentIndex = 0;
+
+let learned = new Set();
+try {
+    const saved = JSON.parse(localStorage.getItem("ea_capital_small_learned") || "[]");
+    if (Array.isArray(saved)) {
+        learned = new Set(saved.filter(x => letters.includes(x)));
+    }
+} catch (error) {
+    learned = new Set();
+}
+
+const capitalLetter = document.getElementById("capitalLetter");
+const smallLetter = document.getElementById("smallLetter");
+const letterInfo = document.getElementById("letterInfo");
+const letterGrid = document.getElementById("letterGrid");
+
+function saveProgress() {
+    localStorage.setItem(
+        "ea_capital_small_learned",
+        JSON.stringify([...learned])
+    );
+}
+
+function updateProgress() {
+    const count = learned.size;
+    const percent = Math.round((count / 26) * 100);
+
+    document.getElementById("learnedCount").textContent =
+        `Learned: ${count} / 26`;
+
+    document.getElementById("progressFill").style.width = percent + "%";
+    document.getElementById("progressText").textContent =
+        percent + "% Completed";
+}
+
+function renderGrid() {
+    letterGrid.innerHTML = "";
+
+    letters.forEach((letter, index) => {
+        const btn = document.createElement("button");
+        btn.className = "letter-btn";
+        btn.textContent = letter;
+        btn.type = "button";
+
+        if (index === currentIndex) btn.classList.add("active");
+
+        if (learned.has(letter)) {
+            btn.textContent = letter + " ✓";
+        }
+
+        btn.addEventListener("click", () => {
+            currentIndex = index;
+            showLetter();
+        });
+
+        letterGrid.appendChild(btn);
+    });
+}
+
+function showLetter() {
+    const letter = letters[currentIndex];
+
+    capitalLetter.textContent = letter;
+    smallLetter.textContent = letter.toLowerCase();
+    letterInfo.textContent =
+        `${letter} and ${letter.toLowerCase()} are the same letter.`;
+
+    renderGrid();
+}
+
+function previousLetter() {
+    currentIndex = (currentIndex - 1 + 26) % 26;
+    showLetter();
+}
+
+function nextLetter() {
+    currentIndex = (currentIndex + 1) % 26;
+    showLetter();
+}
+
+function speakCurrent() {
+    if (!("speechSynthesis" in window)) {
+        alert("Audio is not supported in this browser.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const letter = letters[currentIndex];
+    const utterance = new SpeechSynthesisUtterance(
+        `Capital ${letter}. Small ${letter.toLowerCase()}.`
+    );
+
+    utterance.lang = "en-US";
+    utterance.rate = 0.8;
+    speechSynthesis.speak(utterance);
+}
+
+function markLearned() {
+    const letter = letters[currentIndex];
+
+    if (learned.has(letter)) {
+        learned.delete(letter);
+    } else {
+        learned.add(letter);
+    }
+
+    saveProgress();
+    updateProgress();
+    renderGrid();
+}
+
+let matchAnswer = "";
+let matchScore = 0;
+let matchLocked = false;
+
+function shuffle(array) {
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+    }
+
+    return result;
+}
+
+function newMatch() {
+    matchLocked = false;
+
+    const answer = letters[Math.floor(Math.random() * 26)];
+    matchAnswer = answer.toLowerCase();
+
+    document.getElementById("matchQuestion").textContent =
+        answer + " → ?";
+
+    const choices = shuffle([
+        matchAnswer,
+        ...shuffle(letters.filter(x => x !== answer))
+            .slice(0, 3)
+            .map(x => x.toLowerCase())
+    ]);
+
+    const area = document.getElementById("matchOptions");
+    area.innerHTML = "";
+
+    choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.className = "match-option";
+        btn.textContent = choice;
+        btn.type = "button";
+
+        btn.addEventListener("click", () => {
+            if (matchLocked) return;
+            matchLocked = true;
+
+            if (choice === matchAnswer) {
+                btn.classList.add("correct");
+                document.getElementById("matchFeedback").textContent =
+                    "✓ Correct! Well done!";
+                document.getElementById("matchFeedback").style.color =
+                    "var(--correct)";
+                matchScore++;
+            } else {
+                btn.classList.add("wrong");
+                document.getElementById("matchFeedback").textContent =
+                    "Not quite. Correct answer: " + matchAnswer;
+                document.getElementById("matchFeedback").style.color =
+                    "var(--wrong)";
+
+                [...area.children].forEach(option => {
+                    if (option.textContent === matchAnswer) {
+                        option.classList.add("correct");
+                    }
+                });
+            }
+
+            document.getElementById("matchScore").textContent =
+                "Score: " + matchScore;
+        });
+
+        area.appendChild(btn);
+    });
+
+    document.getElementById("matchFeedback").textContent = "";
+}
+
+let quizQuestions = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizLocked = false;
+
+function createQuizQuestion() {
+    const letter = letters[Math.floor(Math.random() * 26)];
+    const isSmallToCapital = Math.random() > 0.5;
+
+    return {
+        question: isSmallToCapital
+            ? `Which is the CAPITAL letter of ${letter.toLowerCase()}?`
+            : `Which is the small letter of ${letter}?`,
+        answer: isSmallToCapital ? letter : letter.toLowerCase(),
+        choices: shuffle([
+            isSmallToCapital ? letter : letter.toLowerCase(),
+            ...shuffle(letters.filter(x => x !== letter))
+                .slice(0, 3)
+                .map(x => isSmallToCapital ? x : x.toLowerCase())
+        ])
+    };
+}
+
+function startQuiz() {
+    quizQuestions = Array.from({ length: 10 }, createQuizQuestion);
+    quizIndex = 0;
+    quizScore = 0;
+    quizLocked = false;
+
+    document.getElementById("quizArea").classList.remove("hidden");
+    document.getElementById("quizResult").classList.add("hidden");
+
+    showQuizQuestion();
+}
+
+function showQuizQuestion() {
+    const q = quizQuestions[quizIndex];
+    quizLocked = false;
+
+    document.getElementById("quizQuestion").textContent = q.question;
+    document.getElementById("quizProgress").textContent =
+        `Question ${quizIndex + 1} / 10`;
+    document.getElementById("quizFeedback").textContent = "";
+
+    const area = document.getElementById("quizOptions");
+    area.innerHTML = "";
+
+    q.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = choice;
+
+        btn.addEventListener("click", () => answerQuiz(choice, btn));
+
+        area.appendChild(btn);
+    });
+}
+
+function answerQuiz(choice, selectedButton) {
+    if (quizLocked) return;
+    quizLocked = true;
+
+    const q = quizQuestions[quizIndex];
+    const buttons = [...document.getElementById("quizOptions").children];
+
+    buttons.forEach(btn => {
+        btn.disabled = true;
+
+        if (btn.textContent === q.answer) {
+            btn.classList.add("correct");
+        }
+    });
+
+    if (choice === q.answer) {
+        quizScore++;
+        document.getElementById("quizFeedback").textContent =
+            "✓ Correct answer!";
+        document.getElementById("quizFeedback").style.color =
+            "var(--correct)";
+    } else {
+        selectedButton.classList.add("wrong");
+        document.getElementById("quizFeedback").textContent =
+            "Correct answer: " + q.answer;
+        document.getElementById("quizFeedback").style.color =
+            "var(--wrong)";
+    }
+
+    setTimeout(() => {
+        quizIndex++;
+
+        if (quizIndex < quizQuestions.length) {
+            showQuizQuestion();
+        } else {
+            finishQuiz();
+        }
+    }, 1100);
+}
+
+function finishQuiz() {
+    document.getElementById("quizArea").classList.add("hidden");
+    document.getElementById("quizResult").classList.remove("hidden");
+
+    document.getElementById("finalScore").textContent =
+        `${quizScore}/10`;
+
+    document.getElementById("resultMessage").textContent =
+        quizScore >= 8
+            ? "Excellent! You did a great job!"
+            : quizScore >= 5
+                ? "Good effort! Keep practising."
+                : "Keep learning. You can do better!";
+}
+
+showLetter();
+updateProgress();
+newMatch();
+startQuiz();
+</script>
+
+</body>
+</html>
