@@ -1,0 +1,980 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004d40">
+<title>Colors, Shapes & Sizes | English Academy</title>
+
+<style>
+:root{
+    --bg:#eef4f2;
+    --panel:#fff;
+    --text:#18332d;
+    --muted:#71817b;
+    --accent:#008f72;
+    --border:#dce8e3;
+    --soft:#e3f5ef;
+    --shadow:0 5px 22px rgba(0,0,0,.06);
+}
+body.dark{
+    --bg:#101b19;
+    --panel:#192824;
+    --text:#e6f3ee;
+    --muted:#a1b5ac;
+    --accent:#36c9a2;
+    --border:#30463e;
+    --soft:#203d34;
+    --shadow:0 5px 22px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    line-height:1.6;
+}
+header{
+    background:linear-gradient(135deg,#004d40,#008f72);
+    color:white;
+    padding:25px 16px;
+}
+.header-inner{max-width:1100px;margin:auto}
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.back,.theme{
+    color:white;
+    text-decoration:none;
+    background:#ffffff20;
+    border:1px solid #ffffff50;
+    padding:9px 14px;
+    border-radius:9px;
+    cursor:pointer;
+}
+h1{margin:20px 0 5px;font-size:29px}
+.subtitle{margin:0;color:#e0fff5}
+.container{
+    max-width:1100px;
+    margin:22px auto;
+    padding:0 15px 40px;
+}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:19px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+}
+h2{font-size:21px;margin:0 0 13px}
+h3{font-size:17px;margin:0 0 9px}
+.muted{color:var(--muted);font-size:14px}
+.progress-track{
+    height:10px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:10px;
+}
+.progress-fill{
+    width:0;
+    height:100%;
+    background:var(--accent);
+    transition:.3s;
+}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:15px;
+}
+.stat{
+    background:var(--soft);
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+}
+.stat strong{
+    display:block;
+    font-size:22px;
+    color:var(--accent);
+}
+.controls{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin:12px 0;
+}
+input,select{
+    min-width:0;
+    padding:11px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    border-radius:9px;
+    font-size:15px;
+}
+input{flex:1}
+button{
+    border:0;
+    border-radius:9px;
+    padding:10px 14px;
+    background:var(--accent);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+button:hover{filter:brightness(.92)}
+button.secondary{
+    background:var(--soft);
+    color:var(--accent);
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+    gap:10px;
+}
+.item{
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:12px;
+    text-align:center;
+    background:var(--panel);
+}
+.item.learned{
+    background:var(--soft);
+    border-color:var(--accent);
+}
+.item strong{
+    display:block;
+    font-size:17px;
+    color:var(--accent);
+}
+.item small{color:var(--muted)}
+.item button{margin-top:9px;padding:7px 10px;font-size:12px}
+.color-swatch{
+    height:65px;
+    width:100%;
+    border-radius:8px;
+    margin-bottom:9px;
+    border:1px solid #00000020;
+}
+.shape-preview{
+    height:65px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:8px;
+}
+.shape-preview svg{max-width:65px;max-height:65px}
+.info-box{
+    background:var(--soft);
+    border-radius:11px;
+    padding:14px;
+    margin-bottom:10px;
+}
+.info-box p{margin:5px 0}
+.two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+.comparison{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+.compare-box{
+    background:var(--soft);
+    border-radius:10px;
+    padding:14px;
+    text-align:center;
+}
+.compare-box strong{
+    display:block;
+    color:var(--accent);
+    font-size:19px;
+}
+.mixer{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:15px 0;
+}
+.mix-swatch{
+    width:75px;
+    height:75px;
+    border-radius:12px;
+    border:1px solid var(--border);
+}
+.mix-result{
+    width:100px;
+    height:100px;
+    border-radius:12px;
+    border:1px solid var(--border);
+}
+.quiz-question{
+    font-size:19px;
+    font-weight:bold;
+    margin:15px 0;
+}
+.options{display:grid;gap:9px}
+.option{
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+    text-align:left;
+    font-weight:normal;
+}
+.option.correct{
+    background:#d7f5e4;
+    color:#145b32;
+    border-color:#35a76a;
+}
+.option.wrong{
+    background:#ffe1e1;
+    color:#8d2424;
+    border-color:#db7777;
+}
+.feedback{margin-top:12px;font-weight:bold;min-height:25px}
+.quiz-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+.result{text-align:center;padding:15px}
+.result strong{display:block;font-size:32px;color:var(--accent)}
+footer{
+    text-align:center;
+    padding:20px;
+    color:var(--muted);
+    font-size:13px;
+}
+@media(max-width:650px){
+    h1{font-size:24px}
+    .two-col{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .stat strong{font-size:18px}
+    .card{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+    <div class="top">
+        <a class="back" href="english-academy.html">← English Academy</a>
+        <button class="theme" id="themeBtn">🌙 Dark Mode</button>
+    </div>
+    <h1>🎨 Colors, Shapes & Sizes</h1>
+    <p class="subtitle">Lesson 7 · Learn colors, shapes and sizes in English</p>
+</div>
+</header>
+
+<main class="container">
+
+<section class="card">
+    <h2>📊 Your Learning Progress</h2>
+    <div id="progressText">0 of 50 topics learned</div>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="stats">
+        <div class="stat">
+            <strong id="learnedCount">0</strong>
+            <small>Learned</small>
+        </div>
+        <div class="stat">
+            <strong>50</strong>
+            <small>Total Topics</small>
+        </div>
+        <div class="stat">
+            <strong id="quizBest">0%</strong>
+            <small>Best Quiz</small>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🌈 Colors – রঙের নাম</h2>
+    <p class="muted">Learn colors with visual examples and pronunciation.</p>
+
+    <div class="controls">
+        <input type="search" id="colorSearch" placeholder="Search a color...">
+    </div>
+    <div class="grid" id="colorsGrid"></div>
+</section>
+
+<section class="card">
+    <h2>🔺 Shapes – আকৃতির নাম</h2>
+    <p class="muted">Learn common 2D and 3D shapes.</p>
+    <div class="grid" id="shapesGrid"></div>
+</section>
+
+<section class="card">
+    <h2>📏 Sizes – আকার ও মাপ</h2>
+    <div class="grid" id="sizesGrid"></div>
+</section>
+
+<section class="card">
+    <h2>⚖️ Comparisons – তুলনা করা</h2>
+    <p class="muted">Learn how to compare objects in English.</p>
+    <div class="grid" id="comparisonsGrid"></div>
+
+    <div class="info-box" style="margin-top:12px">
+        <h3>Example Sentences</h3>
+        <p>The elephant is bigger than the cat. – হাতি বিড়ালের চেয়ে বড়।</p>
+        <p>This box is smaller than that box. – এই বাক্সটি ওই বাক্সের চেয়ে ছোট।</p>
+        <p>My pencil is longer than yours. – আমার পেন্সিল তোমারটির চেয়ে লম্বা।</p>
+        <p>This building is taller than that one. – এই ভবনটি ওইটির চেয়ে উঁচু।</p>
+        <button onclick="speak('The elephant is bigger than the cat. This box is smaller than that box. My pencil is longer than yours. This building is taller than that one.')">🔊 Listen</button>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🎨 Color Mixing – রং মেশানো</h2>
+    <p class="muted">Choose two colors to see a simple color-mixing example.</p>
+
+    <div class="controls">
+        <select id="colorOne"></select>
+        <select id="colorTwo"></select>
+        <button onclick="mixColors()">Mix Colors</button>
+    </div>
+
+    <div class="mixer">
+        <div>
+            <div class="mix-swatch" id="mixOne"></div>
+            <small id="mixNameOne"></small>
+        </div>
+        <strong>+</strong>
+        <div>
+            <div class="mix-swatch" id="mixTwo"></div>
+            <small id="mixNameTwo"></small>
+        </div>
+        <strong>=</strong>
+        <div>
+            <div class="mix-result" id="mixResult"></div>
+            <small id="mixResultName">Result</small>
+        </div>
+    </div>
+    <p class="muted">Note: This is a simplified digital color-mixing demonstration. Real paint mixing can produce different shades.</p>
+</section>
+
+<section class="card">
+    <h2>🏠 Real-life Examples</h2>
+    <div class="grid">
+        <div class="info-box">
+            <h3>🍎 Apple</h3>
+            <p>Red – লাল</p>
+            <p>Round – গোলাকার</p>
+            <button onclick="speak('The apple is red and round.')">🔊 Listen</button>
+        </div>
+        <div class="info-box">
+            <h3>📦 Box</h3>
+            <p>Brown – বাদামি</p>
+            <p>Square – বর্গাকার</p>
+            <button onclick="speak('The box is brown and square.')">🔊 Listen</button>
+        </div>
+        <div class="info-box">
+            <h3>⚽ Ball</h3>
+            <p>Different colors – বিভিন্ন রং</p>
+            <p>Sphere – গোলক</p>
+            <button onclick="speak('The ball is a sphere.')">🔊 Listen</button>
+        </div>
+        <div class="info-box">
+            <h3>📕 Book</h3>
+            <p>Blue – নীল</p>
+            <p>Rectangle – আয়তক্ষেত্র</p>
+            <button onclick="speak('The book is blue and rectangular.')">🔊 Listen</button>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>✍️ Practice – Write the English Word</h2>
+    <p class="muted">Translate the Bangla word into English.</p>
+    <div class="info-box">
+        <h3 id="practiceQuestion">What is the English word?</h3>
+        <input id="practiceAnswer" type="text" placeholder="Write your answer...">
+        <div class="controls">
+            <button onclick="checkPractice()">Check Answer</button>
+            <button class="secondary" onclick="newPractice()">New Question</button>
+        </div>
+        <div class="feedback" id="practiceFeedback"></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🧠 Colors, Shapes & Sizes Quiz</h2>
+    <p class="muted">Answer 10 questions to test your learning.</p>
+
+    <div id="quizArea">
+        <div class="quiz-footer">
+            <span id="quizProgress">Question 1 of 10</span>
+            <span id="quizScore">Score: 0</span>
+        </div>
+        <div class="quiz-question" id="questionText"></div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="quizFeedback"></div>
+        <div class="quiz-footer">
+            <button id="nextBtn" onclick="nextQuestion()" disabled>Next Question →</button>
+        </div>
+    </div>
+
+    <div id="quizResult" class="result" style="display:none"></div>
+    <button class="secondary" onclick="restartQuiz()">↻ Restart Quiz</button>
+</section>
+
+</main>
+
+<footer>
+    English Academy · Learn English Step by Step
+</footer>
+
+<script>
+const STORAGE="ea_colors_shapes_sizes_v1";
+const BEST="ea_colors_shapes_sizes_best_v1";
+const THEME="ea_colors_shapes_sizes_theme_v1";
+
+const colors=[
+    ["Red","লাল","#ff0000"],
+    ["Blue","নীল","#0000ff"],
+    ["Green","সবুজ","#008000"],
+    ["Yellow","হলুদ","#ffff00"],
+    ["Orange","কমলা","#ff8c00"],
+    ["Purple","বেগুনি","#800080"],
+    ["Pink","গোলাপি","#ffc0cb"],
+    ["Black","কালো","#000000"],
+    ["White","সাদা","#ffffff"],
+    ["Brown","বাদামি","#8b4513"],
+    ["Gray / Grey","ধূসর","#808080"],
+    ["Violet","বেগুনি","#8f00ff"],
+    ["Indigo","নীলচে বেগুনি","#4b0082"],
+    ["Cyan","আকাশি","#00ffff"],
+    ["Magenta","গাঢ় গোলাপি","#ff00ff"],
+    ["Gold","সোনালি","#ffd700"],
+    ["Silver","রুপালি","#c0c0c0"],
+    ["Maroon","মেরুন","#800000"],
+    ["Navy","গাঢ় নীল","#000080"],
+    ["Teal","নীলাভ সবুজ","#008080"],
+    ["Lime","হলুদাভ সবুজ","#00ff00"],
+    ["Olive","জলপাই রং","#808000"],
+    ["Coral","প্রবাল রং","#ff7f50"],
+    ["Beige","হালকা বাদামি","#f5f5dc"],
+    ["Turquoise","নীলাভ সবুজ","#40e0d0"],
+    ["Lavender","হালকা বেগুনি","#e6e6fa"],
+    ["Peach","পিচ রং","#ffdab9"],
+    ["Cream","ক্রিম রং","#fffdd0"],
+    ["Sky Blue","আকাশি নীল","#87ceeb"],
+    ["Dark Green","গাঢ় সবুজ","#006400"],
+    ["Light Blue","হালকা নীল","#add8e6"],
+    ["Dark Red","গাঢ় লাল","#8b0000"]
+];
+
+const shapes=[
+    ["Circle","বৃত্ত","circle"],
+    ["Square","বর্গক্ষেত্র","square"],
+    ["Rectangle","আয়তক্ষেত্র","rectangle"],
+    ["Triangle","ত্রিভুজ","triangle"],
+    ["Oval","ডিম্বাকৃতি","oval"],
+    ["Star","তারা","star"],
+    ["Heart","হৃদয় আকৃতি","heart"],
+    ["Pentagon","পঞ্চভুজ","pentagon"],
+    ["Hexagon","ষড়ভুজ","hexagon"],
+    ["Octagon","অষ্টভুজ","octagon"],
+    ["Diamond","হীরক আকৃতি","diamond"],
+    ["Parallelogram","সামান্তরিক","parallelogram"],
+    ["Trapezoid","ট্রাপিজিয়াম","trapezoid"],
+    ["Cube","ঘনক","cube"],
+    ["Sphere","গোলক","sphere"],
+    ["Cylinder","বেলন","cylinder"],
+    ["Cone","শঙ্কু","cone"]
+];
+
+const sizes=[
+    ["Big","বড়"],
+    ["Small","ছোট"],
+    ["Large","বৃহৎ"],
+    ["Tiny","অতি ছোট"],
+    ["Huge","বিশাল"],
+    ["Giant","দৈত্যাকার"],
+    ["Medium","মাঝারি"],
+    ["Tall","লম্বা / উঁচু"],
+    ["Short","খাটো"],
+    ["Long","দীর্ঘ"],
+    ["Wide","চওড়া"],
+    ["Narrow","সরু"],
+    ["Thick","মোটা"],
+    ["Thin","পাতলা"],
+    ["Deep","গভীর"],
+    ["Shallow","অগভীর"]
+];
+
+const comparisons=[
+    ["Big","Bigger","Biggest","বড়"],
+    ["Small","Smaller","Smallest","ছোট"],
+    ["Tall","Taller","Tallest","উঁচু"],
+    ["Short","Shorter","Shortest","খাটো"],
+    ["Long","Longer","Longest","লম্বা"],
+    ["Wide","Wider","Widest","চওড়া"],
+    ["Large","Larger","Largest","বৃহৎ"],
+    ["Fast","Faster","Fastest","দ্রুত"],
+    ["High","Higher","Highest","উচ্চ"],
+    ["Thick","Thicker","Thickest","মোটা"]
+];
+
+const learned=new Set(JSON.parse(localStorage.getItem(STORAGE)||"[]"));
+
+function speak(text){
+    if(!("speechSynthesis" in window)){
+        alert("Your browser does not support speech.");
+        return;
+    }
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US";
+    u.rate=.85;
+    speechSynthesis.speak(u);
+}
+
+function saveProgress(){
+    localStorage.setItem(STORAGE,JSON.stringify([...learned]));
+    updateProgress();
+}
+
+function updateProgress(){
+    const count=learned.size;
+    const percent=count/50*100;
+    document.getElementById("learnedCount").textContent=count;
+    document.getElementById("progressText").textContent=
+        count+" of 50 topics learned ("+percent.toFixed(1)+"%)";
+    document.getElementById("progressFill").style.width=
+        Math.min(percent,100)+"%";
+    document.getElementById("quizBest").textContent=
+        (localStorage.getItem(BEST)||"0")+"%";
+}
+
+function createLearnButton(id){
+    const btn=document.createElement("button");
+    btn.className="secondary";
+    btn.textContent=learned.has(id)?"✓ Learned":"Mark Learned";
+
+    btn.onclick=()=>{
+        if(learned.has(id))learned.delete(id);
+        else learned.add(id);
+        saveProgress();
+        renderAll();
+    };
+    return btn;
+}
+
+function renderColors(){
+    const grid=document.getElementById("colorsGrid");
+    const query=document.getElementById("colorSearch").value.toLowerCase().trim();
+    grid.innerHTML="";
+
+    colors.forEach(([name,bangla,hex],index)=>{
+        if(!name.toLowerCase().includes(query)&&!bangla.includes(query))return;
+
+        const id="color"+index;
+        const item=document.createElement("div");
+        item.className="item"+(learned.has(id)?" learned":"");
+
+        const swatch=document.createElement("div");
+        swatch.className="color-swatch";
+        swatch.style.backgroundColor=hex;
+
+        const title=document.createElement("strong");
+        title.textContent=name;
+
+        const meaning=document.createElement("small");
+        meaning.textContent=bangla;
+
+        const listen=document.createElement("button");
+        listen.textContent="🔊 Listen";
+        listen.onclick=()=>speak(name);
+
+        item.append(swatch,title,meaning,document.createElement("br"),listen,createLearnButton(id));
+        grid.appendChild(item);
+    });
+
+    if(!grid.children.length){
+        grid.textContent="No colors found.";
+    }
+}
+
+function shapeSVG(type){
+    const common='fill="#20a985" stroke="#006b55" stroke-width="2"';
+    const svg={
+        circle:`<circle cx="40" cy="40" r="27" ${common}/>`,
+        square:`<rect x="14" y="14" width="52" height="52" ${common}/>`,
+        rectangle:`<rect x="7" y="21" width="66" height="38" ${common}/>`,
+        triangle:`<polygon points="40,9 72,68 8,68" ${common}/>`,
+        oval:`<ellipse cx="40" cy="40" rx="31" ry="21" ${common}/>`,
+        star:`<polygon points="40,5 49,30 76,30 54,46 62,73 40,57 18,73 26,46 4,30 31,30" ${common}/>`,
+        heart:`<path d="M40 69 C10 48 4 24 23 15 C34 10 40 20 40 20 C40 20 49 10 60 15 C78 24 70 48 40 69Z" ${common}/>`,
+        pentagon:`<polygon points="40,7 74,32 61,70 19,70 6,32" ${common}/>`,
+        hexagon:`<polygon points="20,10 60,10 76,40 60,70 20,70 4,40" ${common}/>`,
+        octagon:`<polygon points="25,5 55,5 75,25 75,55 55,75 25,75 5,55 5,25" ${common}/>`,
+        diamond:`<polygon points="40,5 73,40 40,75 7,40" ${common}/>`,
+        parallelogram:`<polygon points="25,13 75,13 55,67 5,67" ${common}/>`,
+        trapezoid:`<polygon points="22,13 58,13 75,67 5,67" ${common}/>`,
+        cube:`<path d="M12 25 L40 10 L68 25 L40 41 Z M12 25 V57 L40 73 V41 M68 25 V57 L40 73" ${common}/>`,
+        sphere:`<circle cx="40" cy="40" r="29" ${common}/><path d="M12 40 Q40 12 68 40 Q40 68 12 40" fill="none" stroke="#fff" stroke-width="2"/>`,
+        cylinder:`<path d="M13 20 C13 7 67 7 67 20 V60 C67 74 13 74 13 60 Z M13 20 C13 33 67 33 67 20" ${common}/>`,
+        cone:`<path d="M40 8 L70 69 Q40 80 10 69 Z" ${common}/>`
+    };
+    return `<svg viewBox="0 0 80 80" role="img" aria-label="${type}">${svg[type]||""}</svg>`;
+}
+
+function renderShapes(){
+    const grid=document.getElementById("shapesGrid");
+    grid.innerHTML="";
+
+    shapes.forEach(([name,bangla,type],index)=>{
+        const id="shape"+index;
+        const item=document.createElement("div");
+        item.className="item"+(learned.has(id)?" learned":"");
+
+        const preview=document.createElement("div");
+        preview.className="shape-preview";
+        preview.innerHTML=shapeSVG(type);
+
+        const title=document.createElement("strong");
+        title.textContent=name;
+
+        const meaning=document.createElement("small");
+        meaning.textContent=bangla;
+
+        const listen=document.createElement("button");
+        listen.textContent="🔊 Listen";
+        listen.onclick=()=>speak(name);
+
+        item.append(preview,title,meaning,document.createElement("br"),listen,createLearnButton(id));
+        grid.appendChild(item);
+    });
+}
+
+function renderSizes(){
+    const grid=document.getElementById("sizesGrid");
+    grid.innerHTML="";
+
+    sizes.forEach(([name,bangla],index)=>{
+        const id="size"+index;
+        const item=document.createElement("div");
+        item.className="item"+(learned.has(id)?" learned":"");
+
+        const title=document.createElement("strong");
+        title.textContent=name;
+
+        const meaning=document.createElement("small");
+        meaning.textContent=bangla;
+
+        const listen=document.createElement("button");
+        listen.textContent="🔊 Listen";
+        listen.onclick=()=>speak(name);
+
+        item.append(title,meaning,document.createElement("br"),listen,createLearnButton(id));
+        grid.appendChild(item);
+    });
+}
+
+function renderComparisons(){
+    const grid=document.getElementById("comparisonsGrid");
+    grid.innerHTML="";
+
+    comparisons.forEach(([base,comparative,superlative,bangla],index)=>{
+        const item=document.createElement("div");
+        item.className="info-box";
+
+        const title=document.createElement("h3");
+        title.textContent=base+" → "+comparative+" → "+superlative;
+
+        const meaning=document.createElement("p");
+        meaning.textContent=bangla;
+
+        const listen=document.createElement("button");
+        listen.textContent="🔊 Listen";
+        listen.onclick=()=>speak(base+", "+comparative+", "+superlative);
+
+        item.append(title,meaning,listen);
+        grid.appendChild(item);
+    });
+}
+
+function renderAll(){
+    renderColors();
+    renderShapes();
+    renderSizes();
+    renderComparisons();
+    updateProgress();
+}
+
+/* COLOR MIXING */
+
+const colorOne=document.getElementById("colorOne");
+const colorTwo=document.getElementById("colorTwo");
+
+colors.forEach(([name,bangla,hex],index)=>{
+    [colorOne,colorTwo].forEach(select=>{
+        const option=document.createElement("option");
+        option.value=index;
+        option.textContent=name;
+        select.appendChild(option);
+    });
+});
+
+colorOne.value=0;
+colorTwo.value=1;
+
+function mixColors(){
+    const first=colors[Number(colorOne.value)];
+    const second=colors[Number(colorTwo.value)];
+
+    document.getElementById("mixOne").style.background=first[2];
+    document.getElementById("mixTwo").style.background=second[2];
+
+    document.getElementById("mixNameOne").textContent=first[0];
+    document.getElementById("mixNameTwo").textContent=second[0];
+
+    const a=hexToRgb(first[2]);
+    const b=hexToRgb(second[2]);
+
+    const mixed={
+        r:Math.round((a.r+b.r)/2),
+        g:Math.round((a.g+b.g)/2),
+        b:Math.round((a.b+b.b)/2)
+    };
+
+    const hex=rgbToHex(mixed.r,mixed.g,mixed.b);
+    document.getElementById("mixResult").style.background=hex;
+    document.getElementById("mixResultName").textContent=hex;
+}
+
+function hexToRgb(hex){
+    const value=hex.replace("#","");
+    return {
+        r:parseInt(value.substring(0,2),16),
+        g:parseInt(value.substring(2,4),16),
+        b:parseInt(value.substring(4,6),16)
+    };
+}
+
+function rgbToHex(r,g,b){
+    return "#"+[r,g,b].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+
+/* PRACTICE */
+
+let currentPractice=null;
+
+function newPractice(){
+    const all=[
+        ...colors.map(x=>({bangla:x[1],answer:x[0]})),
+        ...shapes.map(x=>({bangla:x[1],answer:x[0]})),
+        ...sizes.map(x=>({bangla:x[1],answer:x[0]}))
+    ];
+
+    currentPractice=all[Math.floor(Math.random()*all.length)];
+
+    document.getElementById("practiceQuestion").textContent=
+        "What is the English word for: "+currentPractice.bangla;
+
+    document.getElementById("practiceAnswer").value="";
+    document.getElementById("practiceFeedback").textContent="";
+}
+
+function checkPractice(){
+    const answer=document.getElementById("practiceAnswer").value.trim().toLowerCase();
+    const feedback=document.getElementById("practiceFeedback");
+
+    if(!answer){
+        feedback.style.color="#d65b5b";
+        feedback.textContent="Please write an answer first.";
+        return;
+    }
+
+    const accepted=currentPractice.answer.split(" / ").map(x=>x.toLowerCase());
+
+    if(accepted.includes(answer)){
+        feedback.style.color="var(--accent)";
+        feedback.textContent="✓ Correct! Well done!";
+    }else{
+        feedback.style.color="#d65b5b";
+        feedback.textContent="Correct answer: "+currentPractice.answer;
+    }
+}
+
+/* QUIZ */
+
+const questions=[
+    {q:"Which color is the color of grass?",a:"Green",o:["Red","Green","Blue","Pink"]},
+    {q:"What is the Bangla meaning of Yellow?",a:"হলুদ",o:["লাল","নীল","হলুদ","কালো"]},
+    {q:"Which shape has three sides?",a:"Triangle",o:["Circle","Square","Triangle","Rectangle"]},
+    {q:"What is the shape of a ball?",a:"Sphere",o:["Cube","Sphere","Triangle","Square"]},
+    {q:"What is the opposite of Big?",a:"Small",o:["Huge","Large","Small","Tall"]},
+    {q:"What is the comparative form of Tall?",a:"Taller",o:["Tallest","Taller","Tall","Talling"]},
+    {q:"Which shape has four equal sides?",a:"Square",o:["Triangle","Circle","Square","Oval"]},
+    {q:"What is the Bangla meaning of Wide?",a:"চওড়া",o:["সরু","গভীর","চওড়া","পাতলা"]},
+    {q:"Which color is commonly associated with the sky on a clear day?",a:"Blue",o:["Brown","Blue","Black","Maroon"]},
+    {q:"What is the superlative form of Small?",a:"Smallest",o:["Smaller","Smallest","Small","More small"]}
+];
+
+let quizOrder=[];
+let quizIndex=0;
+let quizScore=0;
+let answered=false;
+
+function restartQuiz(){
+    quizOrder=[...questions].sort(()=>Math.random()-.5);
+    quizIndex=0;
+    quizScore=0;
+
+    document.getElementById("quizArea").style.display="block";
+    document.getElementById("quizResult").style.display="none";
+
+    renderQuestion();
+}
+
+function renderQuestion(){
+    const q=quizOrder[quizIndex];
+    answered=false;
+
+    document.getElementById("quizProgress").textContent=
+        "Question "+(quizIndex+1)+" of 10";
+    document.getElementById("quizScore").textContent="Score: "+quizScore;
+    document.getElementById("questionText").textContent=q.q;
+    document.getElementById("quizFeedback").textContent="";
+    document.getElementById("nextBtn").disabled=true;
+
+    const options=document.getElementById("options");
+    options.innerHTML="";
+
+    q.o.forEach(option=>{
+        const btn=document.createElement("button");
+        btn.className="option";
+        btn.textContent=option;
+
+        btn.onclick=()=>{
+            if(answered)return;
+            answered=true;
+
+            if(option===q.a){
+                quizScore++;
+                btn.classList.add("correct");
+                document.getElementById("quizFeedback").textContent="✓ Correct!";
+                document.getElementById("quizFeedback").style.color="var(--accent)";
+            }else{
+                btn.classList.add("wrong");
+                document.getElementById("quizFeedback").textContent=
+                    "Correct answer: "+q.a;
+                document.getElementById("quizFeedback").style.color="#d65b5b";
+
+                [...options.children].forEach(b=>{
+                    if(b.textContent===q.a)b.classList.add("correct");
+                });
+            }
+
+            document.getElementById("quizScore").textContent="Score: "+quizScore;
+            document.getElementById("nextBtn").disabled=false;
+        };
+
+        options.appendChild(btn);
+    });
+}
+
+function nextQuestion(){
+    if(!answered)return;
+    quizIndex++;
+
+    if(quizIndex<quizOrder.length){
+        renderQuestion();
+    }else{
+        finishQuiz();
+    }
+}
+
+function finishQuiz(){
+    document.getElementById("quizArea").style.display="none";
+
+    const percent=Math.round(quizScore/10*100);
+    const best=Number(localStorage.getItem(BEST)||0);
+
+    if(percent>best)localStorage.setItem(BEST,percent);
+
+    updateProgress();
+
+    const result=document.getElementById("quizResult");
+    result.style.display="block";
+
+    const heading=document.createElement("h3");
+    heading.textContent="🎉 Quiz Completed!";
+
+    const score=document.createElement("strong");
+    score.textContent=quizScore+"/10";
+
+    const message=document.createElement("p");
+    message.textContent="Your score: "+percent+"%";
+
+    const advice=document.createElement("p");
+    advice.textContent=percent>=80
+        ?"Excellent work!"
+        :percent>=50
+        ?"Good effort! Keep practicing."
+        :"Keep learning and try again!";
+
+    result.replaceChildren(heading,score,message,advice);
+}
+
+/* THEME */
+
+const themeBtn=document.getElementById("themeBtn");
+
+if(localStorage.getItem(THEME)==="dark"){
+    document.body.classList.add("dark");
+}
+
+function updateThemeButton(){
+    themeBtn.textContent=document.body.classList.contains("dark")
+        ?"☀️ Light Mode"
+        :"🌙 Dark Mode";
+}
+
+themeBtn.onclick=()=>{
+    document.body.classList.toggle("dark");
+    localStorage.setItem(
+        THEME,
+        document.body.classList.contains("dark")?"dark":"light"
+    );
+    updateThemeButton();
+};
+
+/* START */
+
+document.getElementById("colorSearch").addEventListener("input",renderColors);
+
+renderAll();
+mixColors();
+newPractice();
+restartQuiz();
+updateThemeButton();
+</script>
+
+</body>
+</html>
