@@ -12,11 +12,12 @@ h2{margin:8px 0 14px}
 .panel{max-width:850px;margin:12px auto;padding:14px;background:#252525;border-radius:12px}
 button,select{border:0;border-radius:8px;padding:11px 15px;margin:5px;background:#e4a84d;color:#17120b;font-weight:bold;font-size:14px;cursor:pointer}
 button:active{transform:scale(.97)}
+button:disabled{opacity:.35;cursor:not-allowed}
 select{background:#eee;color:#111}
 #gameArea{display:none}
 #gameArea.playing{position:fixed;inset:0;z-index:999;width:100%;height:100dvh;overflow:auto;background:#171717;display:flex;flex-direction:column;align-items:center;padding:4px 0 8px}
 #gameArea .panel{width:100%;max-width:900px;margin:3px auto;padding:7px;border-radius:8px}
-#boardWrap{width:min(100vw,calc(100dvh - 155px),900px);margin:4px auto;padding:5px;background:#9b592b;border-radius:10px;box-shadow:0 5px 18px #0008;flex-shrink:0}
+#boardWrap{width:min(100vw,calc(100dvh - 195px),900px);margin:4px auto;padding:5px;background:#9b592b;border-radius:10px;box-shadow:0 5px 18px #0008;flex-shrink:0}
 canvas{width:100%;height:auto;aspect-ratio:1;display:block;border-radius:5px;touch-action:none;background:#e7bd7e}
 #status{font-size:16px;font-weight:bold;margin:5px}
 #scoreBoard{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
@@ -25,13 +26,17 @@ canvas{width:100%;height:auto;aspect-ratio:1;display:block;border-radius:5px;tou
 #powerBar{height:7px;max-width:350px;margin:6px auto;background:#444;border-radius:10px;overflow:hidden}
 #powerFill{height:100%;width:0%;background:#e4a84d}
 #message{min-height:18px;color:#ffd27b;font-size:13px;font-weight:bold;margin:4px}
+#positionControls{display:flex;justify-content:center;align-items:center;gap:12px;margin:5px auto}
+#positionControls button{min-width:85px;margin:2px;background:#d99a3d}
 @media(max-height:600px){
 #gameArea.playing{padding:2px 0}
-#boardWrap{width:min(100vw,calc(100dvh - 125px));margin:2px auto}
+#boardWrap{width:min(100vw,calc(100dvh - 165px));margin:2px auto}
 #gameArea .panel{padding:4px;margin:2px auto}
 #gameArea button{padding:7px 10px;margin:2px;font-size:12px}
 #status{font-size:13px;margin:2px}
 #message{min-height:14px;margin:2px}
+#positionControls{margin:2px auto;gap:8px}
+#positionControls button{min-width:70px}
 }
 </style>
 </head>
@@ -76,10 +81,15 @@ canvas{width:100%;height:auto;aspect-ratio:1;display:block;border-radius:5px;tou
 </div>
 
 <div class="panel">
+<div id="positionControls">
+<button id="moveLeftBtn" onclick="moveStriker(-1)">⬅ Left</button>
+<button id="moveRightBtn" onclick="moveStriker(1)">Right ➡</button>
+</div>
+
 <button onclick="toggleSound()" id="soundBtn">🔊 Sound ON</button>
 <button onclick="restartGame()">🔄 Restart</button>
 <button onclick="backToMenu()">🏠 Main Menu</button>
-<p class="small">Drag the striker opposite to the direction you want to shoot.</p>
+<p class="small">Move the striker with the buttons, then drag it backwards to shoot.</p>
 </div>
 </div>
 
@@ -147,7 +157,7 @@ area.classList.add("playing");
 createCoins();
 setStriker();
 updateStatus();
-updateMessage("Drag the striker backwards and release to shoot.");
+updateMessage("Move the striker, then drag backwards to shoot.");
 draw();
 
 if(!running){
@@ -187,6 +197,7 @@ return ["bottom","left","top","right"][index];
 function setStriker(){
 const side=getSide(currentPlayer);
 let x=400,y=650;
+
 if(side==="top")y=150;
 if(side==="left"){x=150;y=400}
 if(side==="right"){x=650;y=400}
@@ -196,9 +207,54 @@ x,y,prevX:x,prevY:y,
 vx:0,vy:0,r:STRIKER_R,
 type:"striker",pocketed:false
 };
+
 dragging=false;
+updatePositionControls();
 }
 
+/* Striker position controls */
+function updatePositionControls(){
+const leftBtn=document.getElementById("moveLeftBtn");
+const rightBtn=document.getElementById("moveRightBtn");
+
+if(!leftBtn||!rightBtn)return;
+
+const side=players.length?getSide(currentPlayer):"bottom";
+const sidePlayer=side==="left"||side==="right";
+
+leftBtn.textContent=sidePlayer?"⬆ Up":"⬅ Left";
+rightBtn.textContent=sidePlayer?"⬇ Down":"Right ➡";
+
+const aiTurn=mode==="ai"&&currentPlayer===1;
+const disabled=!running||gameOver||turnMoving||dragging||aiTurn||!striker;
+
+leftBtn.disabled=disabled;
+rightBtn.disabled=disabled;
+}
+
+function moveStriker(direction){
+if(!striker||gameOver||turnMoving||dragging)return;
+if(mode==="ai"&&currentPlayer===1)return;
+
+const side=getSide(currentPlayer);
+const step=22;
+
+if(side==="bottom"||side==="top"){
+striker.x+=direction*step;
+striker.x=Math.max(205,Math.min(595,striker.x));
+}else{
+striker.y+=direction*step;
+striker.y=Math.max(205,Math.min(595,striker.y));
+}
+
+striker.prevX=striker.x;
+striker.prevY=striker.y;
+
+updatePositionControls();
+draw();
+}
+
+/* Scoreboard */
 function updateScore(){
 const box=document.getElementById("scoreBoard");
 box.innerHTML="";
@@ -216,6 +272,7 @@ box.appendChild(el);
 function updateStatus(){
 document.getElementById("status").textContent=players[currentPlayer].name+" Turn";
 updateScore();
+updatePositionControls();
 }
 
 function updateMessage(text){
@@ -446,7 +503,6 @@ b.x+=nx*correction*(ib/total);
 b.y+=ny*correction*(ib/total);
 }
 
-// Nearest point on the object's movement path to a pocket.
 function segmentDistance(px,py,x1,y1,x2,y2){
 const dx=x2-x1;
 const dy=y2-y1;
@@ -484,7 +540,6 @@ nearest=p;
 pathDistance=Math.min(pathDistance,swept);
 }
 
-// Capture if the coin crosses the pocket opening.
 if(nearestDistance<=POCKET_CAPTURE_R ||
 pathDistance<=POCKET_CAPTURE_R){
 
@@ -503,13 +558,10 @@ playSound();
 return true;
 }
 
-// Pocket attraction: gently pull nearby objects inward.
 if(nearestDistance<POCKET_PULL_R){
-
 const dx=nearest.x-o.x;
 const dy=nearest.y-o.y;
 const d=Math.max(nearestDistance,1);
-
 const strength=(POCKET_PULL_R-d)*.055;
 
 o.vx+=(dx/d)*strength;
@@ -588,6 +640,7 @@ if(striker&&distance(p,striker)<striker.r+22){
 dragging=true;
 dragX=p.x;
 dragY=p.y;
+updatePositionControls();
 canvas.setPointerCapture(e.pointerId);
 }
 });
@@ -632,12 +685,14 @@ updateMessage("💥 Powerful Strike!");
 updateMessage("Pull the striker further to shoot.");
 }
 
+updatePositionControls();
 draw();
 });
 
 canvas.addEventListener("pointercancel",()=>{
 dragging=false;
 document.getElementById("powerFill").style.width="0%";
+updatePositionControls();
 draw();
 });
 
@@ -673,6 +728,7 @@ if(p.score>winner.score)winner=p;
 
 updateMessage("🏆 "+winner.name+" Wins! Final Score: "+winner.score);
 document.getElementById("status").textContent="Game Over";
+updatePositionControls();
 return true;
 }
 
@@ -714,6 +770,7 @@ striker.vx=dx/len*power;
 striker.vy=dy/len*power;
 
 turnMoving=true;
+updatePositionControls();
 updateMessage("AI is shooting...");
 }
 
