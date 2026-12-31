@@ -2,736 +2,856 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Realistic Carrom | EasyTools</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carrom - EasyTools</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-}
-
-body {
-    margin: 0;
-    padding: 15px;
-    font-family: Arial, sans-serif;
-    background: #171717;
-    color: white;
-    text-align: center;
-}
-
-h1 {
-    margin: 8px 0 15px;
-    color: #f5c56b;
-}
-
-.menu, .game-info {
-    max-width: 600px;
-    margin: 12px auto;
-    padding: 14px;
-    background: #292929;
-    border-radius: 12px;
-}
-
-select, button {
-    padding: 11px 15px;
-    margin: 5px;
-    border: 0;
-    border-radius: 7px;
-    font-size: 15px;
-}
-
-button {
-    background: #e4a83d;
-    color: #171717;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:disabled {
-    opacity: .45;
-    cursor: not-allowed;
-}
-
-#boardWrap {
-    width: min(94vw, 650px);
-    margin: 15px auto;
-    position: relative;
-    touch-action: none;
-}
-
-canvas {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
-    box-shadow: 0 8px 30px #000;
-    touch-action: none;
-}
-
-#message {
-    min-height: 25px;
-    color: #f5c56b;
-    font-weight: bold;
-}
-
-.instructions {
-    max-width: 600px;
-    margin: 12px auto;
-    color: #ddd;
-    line-height: 1.6;
-    font-size: 14px;
-}
-
-.hidden {
-    display: none;
-}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:12px;background:#171717;color:white;font-family:Arial;text-align:center}
+h1{color:#f5c56b}
+.panel{max-width:600px;margin:12px auto;padding:14px;background:#292929;border-radius:12px}
+select,button{padding:12px;margin:5px;border:0;border-radius:7px;font-size:15px}
+button{background:#e4a83d;color:#171717;font-weight:bold}
+#gameArea{display:none}
+#boardWrap{width:min(94vw,650px);margin:15px auto;touch-action:none}
+canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 8px 25px #000;touch-action:none}
+#message{color:#f5c56b;min-height:24px}
+.hidden{display:none!important}
 </style>
 </head>
 
 <body>
 
-<h1>🎯 Realistic Carrom</h1>
+<h1>🎯 Carrom</h1>
 
-<div class="menu" id="menu">
+<div class="panel" id="menu">
+<h2>Game Setup</h2>
 
-    <h3>Choose Game Mode</h3>
+<p>Game Mode</p>
+<select id="mode">
+<option value="ai">Play vs AI</option>
+<option value="multi">Multiplayer</option>
+</select>
 
-    <select id="mode">
-        <option value="ai">Play vs AI</option>
-        <option value="multi">Multiplayer</option>
-    </select>
-
-    <select id="difficulty">
-        <option value="easy">Easy AI</option>
-        <option value="medium">Medium AI</option>
-        <option value="hard">Hard AI</option>
-    </select>
-
-    <select id="players" class="hidden">
-        <option value="2">2 Players</option>
-        <option value="3">3 Players</option>
-        <option value="4">4 Players</option>
-    </select>
-
-    <br>
-
-    <button onclick="startGame()">START GAME</button>
+<div id="aiOptions">
+<p>AI Difficulty</p>
+<select id="difficulty">
+<option value="easy">Easy</option>
+<option value="medium">Medium</option>
+<option value="hard">Hard</option>
+</select>
 </div>
 
-<div id="game" class="hidden">
-
-    <div class="game-info">
-        <h3 id="turnText">Player 1 Turn</h3>
-        <p id="scoreText">White: 0 | Black: 0</p>
-        <p id="message">Striker ধরে পিছনের দিকে টেনে ছেড়ে দাও।</p>
-    </div>
-
-    <div id="boardWrap">
-        <canvas id="board" width="800" height="800"></canvas>
-    </div>
-
-    <div class="menu">
-        <button onclick="restartGame()">RESTART</button>
-        <button onclick="backToMenu()">MAIN MENU</button>
-    </div>
-
+<div id="playerOptions" class="hidden">
+<p>Players</p>
+<select id="playerCount">
+<option value="2">2 Players</option>
+<option value="3">3 Players</option>
+<option value="4">4 Players</option>
+</select>
 </div>
 
-<div class="instructions">
-    <b>খেলার নিয়ম:</b><br>
-    ১. Striker-এর ওপর আঙুল চেপে ধরো।<br>
-    ২. যে দিকে মারতে চাও তার বিপরীত দিকে টানো।<br>
-    ৩. আঙুল ছেড়ে দিলে Shot হবে।<br>
-    ৪. বেশি টানলে Shot-এর Power বাড়বে।
+<button id="startBtn">START GAME</button>
+</div>
+
+<div id="gameArea">
+
+<div class="panel">
+<h3 id="turnText">Player 1 Turn</h3>
+<p id="scoreText"></p>
+<p id="message">স্ট্রাইকার সরাও অথবা শট নাও।</p>
+</div>
+
+<div id="boardWrap">
+<canvas id="board" width="800" height="800"></canvas>
+</div>
+
+<div class="panel">
+<button id="restartBtn">RESTART</button>
+<button id="menuBtn">MAIN MENU</button>
+</div>
+</div>
+
+<div class="panel">
+<b>Touch Control</b>
+<p>Position: নিজের পাশের স্ট্রাইকার ডানে-বামে অথবা ওপর-নিচে সরাও।</p>
+<p>Shot: নিজের পাশ থেকে স্ট্রাইকার ধরে বাইরের দিকে টেনে ছেড়ে দাও।</p>
 </div>
 
 <script>
-const canvas = document.getElementById("board");
-const ctx = canvas.getContext("2d");
+"use strict";
 
-const SIZE = 800;
-const CENTER = 400;
-const POCKET_RADIUS = 35;
-const COIN_RADIUS = 17;
-const STRIKER_RADIUS = 23;
+document.addEventListener("DOMContentLoaded",()=>{
 
-let coins = [];
-let striker;
-let currentPlayer = 0;
-let totalPlayers = 2;
-let gameMode = "ai";
-let difficulty = "easy";
-let scores = [0, 0, 0, 0];
-let moving = false;
-let gameOver = false;
-let dragging = false;
-let dragStart = null;
-let dragCurrent = null;
-let shotCount = 0;
-let aiTimer = null;
-let animationId = null;
+const canvas=document.getElementById("board");
+const ctx=canvas.getContext("2d");
+const SIZE=800;
 
-const pockets = [
-    {x: 70, y: 70},
-    {x: 730, y: 70},
-    {x: 70, y: 730},
-    {x: 730, y: 730}
+const pockets=[
+ {x:70,y:70},{x:730,y:70},
+ {x:70,y:730},{x:730,y:730}
 ];
 
-function randomBetween(min, max) {
-    return Math.random() * (max - min) + min;
+let coins=[];
+let striker=null;
+let scores=[0,0,0,0];
+
+let currentPlayer=0;
+let totalPlayers=2;
+let mode="ai";
+let difficulty="easy";
+
+let running=false;
+let moving=false;
+let gameOver=false;
+
+let dragging=false;
+let dragStart=null;
+let dragPoint=null;
+let dragType="";
+
+let animationId=null;
+let aiTimer=null;
+let lastTime=0;
+let accumulator=0;
+
+const menu=document.getElementById("menu");
+const gameArea=document.getElementById("gameArea");
+const modeSelect=document.getElementById("mode");
+
+function updateModeOptions(){
+ const ai=modeSelect.value==="ai";
+ document.getElementById("aiOptions").classList.toggle("hidden",!ai);
+ document.getElementById("playerOptions").classList.toggle("hidden",ai);
 }
 
-function startGame() {
-    gameMode = document.getElementById("mode").value;
-    difficulty = document.getElementById("difficulty").value;
+modeSelect.addEventListener("change",updateModeOptions);
+document.getElementById("startBtn").addEventListener("click",startGame);
+document.getElementById("restartBtn").addEventListener("click",restartGame);
+document.getElementById("menuBtn").addEventListener("click",backToMenu);
 
-    totalPlayers = gameMode === "ai"
-        ? 2
-        : Number(document.getElementById("players").value);
+function startGame(){
+ mode=modeSelect.value;
+ difficulty=document.getElementById("difficulty").value;
+ totalPlayers=mode==="ai"?2:Number(document.getElementById("playerCount").value);
 
-    document.getElementById("menu").classList.add("hidden");
-    document.getElementById("game").classList.remove("hidden");
-
-    restartGame();
+ menu.style.display="none";
+ gameArea.style.display="block";
+ restartGame();
 }
 
-function restartGame() {
-    clearTimeout(aiTimer);
+function getSide(player){
+ if(totalPlayers===2){
+  return player===0?"bottom":"top";
+ }
 
-    coins = [];
-    scores = [0, 0, 0, 0];
-    currentPlayer = 0;
-    shotCount = 0;
-    gameOver = false;
-    moving = false;
-    dragging = false;
+ if(totalPlayers===3){
+  return ["bottom","left","right"][player];
+ }
 
-    createCoins();
-    createStriker();
-
-    updateUI();
-    drawBoard();
+ return ["bottom","left","top","right"][player];
 }
 
-function createCoins() {
-    const positions = [];
-
-    for (let ring = 0; ring < 3; ring++) {
-        const count = ring === 0 ? 1 : ring === 1 ? 6 : 12;
-        const radius = ring === 0 ? 0 : ring === 1 ? 42 : 82;
-
-        for (let i = 0; i < count; i++) {
-            const angle = (Math.PI * 2 * i / count) +
-                (ring * 0.2);
-
-            positions.push({
-                x: CENTER + Math.cos(angle) * radius,
-                y: CENTER + Math.sin(angle) * radius
-            });
-        }
-    }
-
-    positions.forEach((p, i) => {
-        coins.push({
-            x: p.x,
-            y: p.y,
-            vx: 0,
-            vy: 0,
-            radius: COIN_RADIUS,
-            color: i === 0 ? "red" : (i % 2 === 0 ? "white" : "black"),
-            pocketed: false
-        });
-    });
+function getStrikerPosition(side,position=400){
+ if(side==="bottom")return {x:position,y:650};
+ if(side==="top")return {x:position,y:150};
+ if(side==="left")return {x:150,y:position};
+ return {x:650,y:position};
 }
 
-function createStriker() {
-    striker = {
-        x: 400,
-        y: 690,
-        vx: 0,
-        vy: 0,
-        radius: STRIKER_RADIUS,
-        pocketed: false
-    };
+function makeCoin(x,y,color,radius=17){
+ return {
+  x,y,vx:0,vy:0,color,radius,
+  originalRadius:radius,
+  pocketed:false,
+  pocketing:false,
+  pocketTarget:null,
+  pocketProgress:0
+ };
 }
 
-function getPointerPosition(event) {
-    const rect = canvas.getBoundingClientRect();
+function createCoins(){
+ coins=[];
+ coins.push(makeCoin(400,400,"red"));
 
-    return {
-        x: (event.clientX - rect.left) * SIZE / rect.width,
-        y: (event.clientY - rect.top) * SIZE / rect.height
-    };
+ for(let i=0;i<6;i++){
+  const a=i*Math.PI/3;
+  coins.push(makeCoin(
+   400+Math.cos(a)*40,
+   400+Math.sin(a)*40,
+   i%2?"black":"white"
+  ));
+ }
+
+ for(let i=0;i<12;i++){
+  const a=i*Math.PI/6;
+  coins.push(makeCoin(
+   400+Math.cos(a)*81,
+   400+Math.sin(a)*81,
+   i%2?"white":"black"
+  ));
+ }
 }
 
-function distance(a, b) {
-    return Math.hypot(a.x - b.x, a.y - b.y);
+function createStriker(){
+ const pos=getStrikerPosition(getSide(currentPlayer));
+ striker=makeCoin(pos.x,pos.y,"striker",23);
 }
 
-/* Direct touch / mouse control */
+function resetStriker(){
+ const pos=getStrikerPosition(getSide(currentPlayer));
 
-canvas.addEventListener("pointerdown", function(event) {
-    if (gameOver || moving || isAITurn()) return;
+ striker.x=pos.x;
+ striker.y=pos.y;
+ striker.vx=0;
+ striker.vy=0;
+ striker.pocketed=false;
+ striker.pocketing=false;
+ striker.pocketTarget=null;
+ striker.pocketProgress=0;
+ striker.radius=striker.originalRadius;
+}
 
-    const p = getPointerPosition(event);
+function restartGame(){
+ clearTimeout(aiTimer);
 
-    if (distance(p, striker) <= 65) {
-        dragging = true;
-        dragStart = {x: striker.x, y: striker.y};
-        dragCurrent = p;
+ if(animationId!==null)cancelAnimationFrame(animationId);
 
-        canvas.setPointerCapture(event.pointerId);
-        drawBoard();
-    }
+ animationId=null;
+ accumulator=0;
+ lastTime=0;
+
+ running=true;
+ moving=false;
+ gameOver=false;
+ dragging=false;
+ dragStart=null;
+ dragPoint=null;
+ dragType="";
+
+ currentPlayer=0;
+ scores=[0,0,0,0];
+
+ createCoins();
+ createStriker();
+ updateUI();
+
+ document.getElementById("message").textContent=
+ "স্ট্রাইকার নিজের পাশ থেকে সরাও অথবা শট নাও।";
+
+ drawBoard();
+}
+
+function backToMenu(){
+ clearTimeout(aiTimer);
+
+ if(animationId!==null)cancelAnimationFrame(animationId);
+
+ animationId=null;
+ running=false;
+ menu.style.display="block";
+ gameArea.style.display="none";
+}
+
+function distance(a,b){
+ return Math.hypot(a.x-b.x,a.y-b.y);
+}
+
+function pointerPosition(e){
+ const r=canvas.getBoundingClientRect();
+
+ return {
+  x:(e.clientX-r.left)*SIZE/r.width,
+  y:(e.clientY-r.top)*SIZE/r.height
+ };
+}
+
+function isAITurn(){
+ return mode==="ai"&&currentPlayer===1;
+}
+
+/* Player direction and movement axis */
+
+function getDirection(side){
+ if(side==="bottom"){
+  return {ox:0,oy:1,tx:1,ty:0};
+ }
+
+ if(side==="top"){
+  return {ox:0,oy:-1,tx:1,ty:0};
+ }
+
+ if(side==="left"){
+  return {ox:-1,oy:0,tx:0,ty:1};
+ }
+
+ return {ox:1,oy:0,tx:0,ty:1};
+}
+
+function updateStrikerPosition(tangent){
+ const side=getSide(currentPlayer);
+ const pos=getStrikerPosition(side);
+
+ const value=Math.max(225,Math.min(575,400+tangent));
+
+ if(side==="bottom"||side==="top"){
+  striker.x=value;
+  striker.y=pos.y;
+ }else{
+  striker.x=pos.x;
+  striker.y=value;
+ }
+}
+
+/*
+ Gesture:
+ - Tangential drag = position movement.
+ - Outward drag = shot.
+ - Gesture locks once selected.
+*/
+
+canvas.addEventListener("pointerdown",e=>{
+ if(!running||moving||gameOver||isAITurn())return;
+
+ const p=pointerPosition(e);
+
+ if(distance(p,striker)<=55){
+  dragging=true;
+
+  dragStart={
+   x:p.x,
+   y:p.y,
+   strikerX:striker.x,
+   strikerY:striker.y
+  };
+
+  dragPoint=p;
+  dragType="pending";
+
+  canvas.setPointerCapture(e.pointerId);
+  e.preventDefault();
+ }
 });
 
-canvas.addEventListener("pointermove", function(event) {
-    if (!dragging) return;
+canvas.addEventListener("pointermove",e=>{
+ if(!dragging)return;
 
-    dragCurrent = getPointerPosition(event);
-    drawBoard();
+ const p=pointerPosition(e);
+ const dx=p.x-dragStart.x;
+ const dy=p.y-dragStart.y;
+
+ const dir=getDirection(getSide(currentPlayer));
+
+ const tangent=dx*dir.tx+dy*dir.ty;
+ const outward=dx*dir.ox+dy*dir.oy;
+
+ if(dragType==="pending"){
+
+  if(Math.abs(tangent)>=14&&Math.abs(tangent)>Math.abs(outward)*1.35){
+   dragType="move";
+  }
+  else if(outward>=45&&outward>Math.abs(tangent)*1.35){
+   dragType="shoot";
+  }
+ }
+
+ if(dragType==="move"){
+  updateStrikerPosition(tangent);
+  dragPoint=p;
+ }
+ else if(dragType==="shoot"){
+  dragPoint=p;
+ }
+
+ drawBoard();
+ e.preventDefault();
 });
 
-canvas.addEventListener("pointerup", function(event) {
-    if (!dragging) return;
+canvas.addEventListener("pointerup",e=>{
+ if(!dragging)return;
 
-    dragCurrent = getPointerPosition(event);
-    dragging = false;
+ const p=pointerPosition(e);
+ const selectedType=dragType;
 
-    const dx = dragStart.x - dragCurrent.x;
-    const dy = dragStart.y - dragCurrent.y;
+ const dx=dragStart.x-p.x;
+ const dy=dragStart.y-p.y;
 
-    const pull = Math.hypot(dx, dy);
+ const dir=getDirection(getSide(currentPlayer));
+ const inward=dx*dir.ox+dy*dir.oy;
 
-    if (pull > 8) {
-        shoot(dx, dy);
-    }
+ dragging=false;
+ dragPoint=null;
+ dragType="";
 
-    dragStart = null;
-    dragCurrent = null;
+ if(selectedType==="shoot"&&inward<=-45){
+  shoot(dx,dy);
+ }else{
+  drawBoard();
+ }
 
-    drawBoard();
+ e.preventDefault();
 });
 
-canvas.addEventListener("pointercancel", function() {
-    dragging = false;
-    dragStart = null;
-    dragCurrent = null;
-    drawBoard();
+canvas.addEventListener("pointercancel",()=>{
+ dragging=false;
+ dragPoint=null;
+ dragType="";
+ drawBoard();
 });
 
-function shoot(dx, dy) {
-    if (moving || gameOver) return;
+function shoot(dx,dy){
+ if(moving||gameOver||!running)return;
 
-    const pull = Math.hypot(dx, dy);
+ const len=Math.hypot(dx,dy);
+ if(len<45)return;
 
-    if (pull < 8) return;
+ const power=Math.min(len*.15,25);
 
-    const maxPower = 24;
-    const power = Math.min(pull * 0.13, maxPower);
+ striker.vx=dx/len*power;
+ striker.vy=dy/len*power;
 
-    striker.vx = (dx / pull) * power;
-    striker.vy = (dy / pull) * power;
+ moving=true;
 
-    moving = true;
-    shotCount++;
-
-    updateUI();
-    gameLoop();
+ document.getElementById("message").textContent="Shot চলছে...";
+ startPhysics();
 }
 
-function drawBoard() {
-    ctx.clearRect(0, 0, SIZE, SIZE);
+function drawCoin(c){
+ if(c.pocketed)return;
 
-    // Wooden outer board
-    const wood = ctx.createLinearGradient(0, 0, 800, 800);
-    wood.addColorStop(0, "#6e3518");
-    wood.addColorStop(.5, "#bd8044");
-    wood.addColorStop(1, "#6e3518");
+ ctx.save();
+ ctx.shadowColor="#000";
+ ctx.shadowBlur=7;
+ ctx.shadowOffsetY=3;
 
-    ctx.fillStyle = wood;
-    ctx.fillRect(0, 0, SIZE, SIZE);
+ const g=ctx.createRadialGradient(
+  c.x-7,c.y-7,2,c.x,c.y,c.radius
+ );
 
-    // Inner playing surface
-    const surface = ctx.createLinearGradient(100, 100, 700, 700);
-    surface.addColorStop(0, "#f2d8a5");
-    surface.addColorStop(1, "#d7ad70");
+ if(c.color==="striker"){
+  g.addColorStop(0,"#fff");
+  g.addColorStop(.6,"#cbd6df");
+  g.addColorStop(1,"#536475");
+ }else if(c.color==="white"){
+  g.addColorStop(0,"#fff");
+  g.addColorStop(1,"#aaa18e");
+ }else if(c.color==="black"){
+  g.addColorStop(0,"#777");
+  g.addColorStop(1,"#080808");
+ }else{
+  g.addColorStop(0,"#ff7777");
+  g.addColorStop(1,"#740000");
+ }
 
-    ctx.fillStyle = surface;
-    ctx.fillRect(85, 85, 630, 630);
-
-    ctx.strokeStyle = "#6d351c";
-    ctx.lineWidth = 7;
-    ctx.strokeRect(85, 85, 630, 630);
-
-    // Center circles
-    ctx.beginPath();
-    ctx.arc(CENTER, CENTER, 105, 0, Math.PI * 2);
-    ctx.strokeStyle = "#873e24";
-    ctx.lineWidth = 4;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(CENTER, CENTER, 65, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(CENTER, CENTER, 12, 0, Math.PI * 2);
-    ctx.fillStyle = "#873e24";
-    ctx.fill();
-
-    // Baselines
-    ctx.strokeStyle = "#873e24";
-    ctx.lineWidth = 5;
-
-    ctx.beginPath();
-    ctx.moveTo(200, 660);
-    ctx.lineTo(600, 660);
-    ctx.moveTo(200, 140);
-    ctx.lineTo(600, 140);
-    ctx.stroke();
-
-    // Pockets
-    pockets.forEach(p => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, POCKET_RADIUS + 7, 0, Math.PI * 2);
-        ctx.fillStyle = "#4a2415";
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, POCKET_RADIUS, 0, Math.PI * 2);
-        ctx.fillStyle = "#080808";
-        ctx.fill();
-    });
-
-    // Coins
-    coins.forEach(coin => {
-        if (!coin.pocketed) drawCoin(coin);
-    });
-
-    if (!striker.pocketed) drawCoin(striker, true);
-
-    // Aim line
-    if (dragging && dragCurrent) {
-        const dx = dragStart.x - dragCurrent.x;
-        const dy = dragStart.y - dragCurrent.y;
-        const length = Math.hypot(dx, dy);
-
-        ctx.save();
-
-        ctx.strokeStyle = "#e74c3c";
-        ctx.lineWidth = 5;
-        ctx.setLineDash([12, 8]);
-
-        ctx.beginPath();
-        ctx.moveTo(striker.x, striker.y);
-        ctx.lineTo(
-            striker.x + dx * 2,
-            striker.y + dy * 2
-        );
-        ctx.stroke();
-
-        ctx.setLineDash([]);
-
-        ctx.fillStyle = "#e74c3c";
-        ctx.font = "bold 20px Arial";
-        ctx.fillText(
-            "POWER: " + Math.round(Math.min(length * 0.13, 24)),
-            300,
-            620
-        );
-
-        ctx.restore();
-    }
+ ctx.beginPath();
+ ctx.arc(c.x,c.y,c.radius,0,Math.PI*2);
+ ctx.fillStyle=g;
+ ctx.fill();
+ ctx.strokeStyle="#513a24";
+ ctx.lineWidth=2;
+ ctx.stroke();
+ ctx.restore();
 }
 
-function drawCoin(coin, isStriker = false) {
-    ctx.save();
+function drawBoard(){
+ ctx.clearRect(0,0,SIZE,SIZE);
 
-    ctx.shadowColor = "#000";
-    ctx.shadowBlur = 9;
-    ctx.shadowOffsetY = 4;
+ const wood=ctx.createLinearGradient(0,0,800,800);
+ wood.addColorStop(0,"#713817");
+ wood.addColorStop(.5,"#c18a4e");
+ wood.addColorStop(1,"#713817");
 
-    const gradient = ctx.createRadialGradient(
-        coin.x - 7,
-        coin.y - 8,
-        2,
-        coin.x,
-        coin.y,
-        coin.radius
-    );
+ ctx.fillStyle=wood;
+ ctx.fillRect(0,0,800,800);
 
-    if (isStriker) {
-        gradient.addColorStop(0, "#ffffff");
-        gradient.addColorStop(.5, "#c9d2dc");
-        gradient.addColorStop(1, "#52616f");
-    } else if (coin.color === "white") {
-        gradient.addColorStop(0, "#ffffff");
-        gradient.addColorStop(.7, "#eee7d8");
-        gradient.addColorStop(1, "#a89c88");
-    } else if (coin.color === "black") {
-        gradient.addColorStop(0, "#777777");
-        gradient.addColorStop(.5, "#252525");
-        gradient.addColorStop(1, "#050505");
-    } else {
-        gradient.addColorStop(0, "#ff7777");
-        gradient.addColorStop(.6, "#c71919");
-        gradient.addColorStop(1, "#650000");
-    }
+ const surface=ctx.createLinearGradient(100,100,700,700);
+ surface.addColorStop(0,"#f5dfb2");
+ surface.addColorStop(1,"#d4aa6b");
 
-    ctx.beginPath();
-    ctx.arc(coin.x, coin.y, coin.radius, 0, Math.PI * 2);
-    ctx.fillStyle = gradient;
-    ctx.fill();
+ ctx.fillStyle=surface;
+ ctx.fillRect(85,85,630,630);
 
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetY = 0;
+ ctx.strokeStyle="#773c20";
+ ctx.lineWidth=7;
+ ctx.strokeRect(85,85,630,630);
 
-    ctx.strokeStyle = isStriker ? "#333" : "#7a5a36";
-    ctx.lineWidth = 2;
-    ctx.stroke();
+ ctx.lineWidth=4;
 
-    ctx.restore();
+ ctx.beginPath();
+ ctx.arc(400,400,105,0,Math.PI*2);
+ ctx.stroke();
+
+ ctx.beginPath();
+ ctx.arc(400,400,65,0,Math.PI*2);
+ ctx.stroke();
+
+ ctx.fillStyle="#773c20";
+ ctx.beginPath();
+ ctx.arc(400,400,10,0,Math.PI*2);
+ ctx.fill();
+
+ // Four striker baselines
+ ctx.lineWidth=5;
+ ctx.beginPath();
+ ctx.moveTo(200,650);
+ ctx.lineTo(600,650);
+ ctx.moveTo(200,150);
+ ctx.lineTo(600,150);
+ ctx.moveTo(150,200);
+ ctx.lineTo(150,600);
+ ctx.moveTo(650,200);
+ ctx.lineTo(650,600);
+ ctx.stroke();
+
+ pockets.forEach(p=>{
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,45,0,Math.PI*2);
+  ctx.fillStyle="#492314";
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,35,0,Math.PI*2);
+  ctx.fillStyle="#080808";
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,28,0,Math.PI*2);
+  ctx.strokeStyle="#302018";
+  ctx.lineWidth=2;
+  ctx.stroke();
+ });
+
+ coins.forEach(drawCoin);
+
+ if(striker&&!striker.pocketed)drawCoin(striker);
+
+ if(dragging&&dragPoint&&dragType==="shoot"){
+  const dx=striker.x-dragPoint.x;
+  const dy=striker.y-dragPoint.y;
+
+  ctx.save();
+  ctx.strokeStyle="#e53935";
+  ctx.lineWidth=5;
+  ctx.setLineDash([12,8]);
+
+  ctx.beginPath();
+  ctx.moveTo(striker.x,striker.y);
+  ctx.lineTo(striker.x+dx*2,striker.y+dy*2);
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle="#a52620";
+  ctx.font="bold 20px Arial";
+  ctx.fillText(
+   "POWER: "+Math.round(Math.min(Math.hypot(dx,dy)*.15,25)),
+   310,610
+  );
+ }
+
+ if(dragging&&dragType==="move"){
+  ctx.fillStyle="#773c20";
+  ctx.font="bold 18px Arial";
+  ctx.fillText("STRIKER POSITION",310,610);
+ }
 }
 
-function updatePhysics() {
-    const all = [...coins, striker];
+/* Pocket animation */
 
-    all.forEach(obj => {
-        if (obj.pocketed) return;
+function beginPocket(o,p){
+ if(o.pocketing||o.pocketed)return;
 
-        obj.x += obj.vx;
-        obj.y += obj.vy;
-
-        obj.vx *= .985;
-        obj.vy *= .985;
-
-        if (Math.abs(obj.vx) < .06) obj.vx = 0;
-        if (Math.abs(obj.vy) < .06) obj.vy = 0;
-
-        // Board edges
-        const min = 110 + obj.radius;
-        const max = 690 - obj.radius;
-
-        if (obj.x < min) {
-            obj.x = min;
-            obj.vx *= -0.75;
-        }
-
-        if (obj.x > max) {
-            obj.x = max;
-            obj.vx *= -0.75;
-        }
-
-        if (obj.y < min) {
-            obj.y = min;
-            obj.vy *= -0.75;
-        }
-
-        if (obj.y > max) {
-            obj.y = max;
-            obj.vy *= -0.75;
-        }
-
-        // Pocket detection
-        pockets.forEach(p => {
-            if (distance(obj, p) < POCKET_RADIUS) {
-                if (obj === striker) {
-                    striker.pocketed = true;
-                } else {
-                    obj.pocketed = true;
-                    if (obj.color !== "red") {
-                        scores[currentPlayer] += 1;
-                    }
-                }
-
-                obj.vx = 0;
-                obj.vy = 0;
-            }
-        });
-    });
-
-    // Coin collisions
-    for (let i = 0; i < all.length; i++) {
-        for (let j = i + 1; j < all.length; j++) {
-            const a = all[i];
-            const b = all[j];
-
-            if (a.pocketed || b.pocketed) continue;
-
-            const dx = b.x - a.x;
-            const dy = b.y - a.y;
-            const dist = Math.hypot(dx, dy);
-            const minDist = a.radius + b.radius;
-
-            if (dist > 0 && dist < minDist) {
-                const nx = dx / dist;
-                const ny = dy / dist;
-
-                const overlap = minDist - dist;
-
-                a.x -= nx * overlap / 2;
-                a.y -= ny * overlap / 2;
-                b.x += nx * overlap / 2;
-                b.y += ny * overlap / 2;
-
-                const relative =
-                    (a.vx - b.vx) * nx +
-                    (a.vy - b.vy) * ny;
-
-                if (relative > 0) {
-                    const impulse = relative * .88;
-
-                    a.vx -= impulse * nx;
-                    a.vy -= impulse * ny;
-                    b.vx += impulse * nx;
-                    b.vy += impulse * ny;
-                }
-            }
-        }
-    });
+ o.pocketing=true;
+ o.pocketTarget=p;
+ o.pocketProgress=0;
+ o.vx=0;
+ o.vy=0;
 }
 
-function gameLoop() {
-    updatePhysics();
-    drawBoard();
+function checkPocket(o){
+ if(o.pocketing||o.pocketed)return false;
 
-    const all = [...coins, striker];
+ for(const p of pockets){
+  if(distance(o,p)<44){
+   beginPocket(o,p);
+   return true;
+  }
+ }
 
-    const stillMoving = all.some(obj =>
-        !obj.pocketed &&
-        (Math.abs(obj.vx) > .1 || Math.abs(obj.vy) > .1)
-    );
-
-    if (stillMoving) {
-        animationId = requestAnimationFrame(gameLoop);
-    } else {
-        moving = false;
-        finishTurn();
-    }
+ return false;
 }
 
-function finishTurn() {
-    updateUI();
+function updatePocketing(o){
+ if(!o.pocketing)return;
 
-    if (coins.every(c => c.pocketed)) {
-        gameOver = true;
-        document.getElementById("message").textContent =
-            "🏆 Game Over! Player " + (currentPlayer + 1) + " wins!";
-        updateUI();
-        return;
-    }
+ const p=o.pocketTarget;
+ const dx=p.x-o.x;
+ const dy=p.y-o.y;
+ const d=Math.hypot(dx,dy);
 
-    if (striker.pocketed) {
-        scores[currentPlayer] = Math.max(0, scores[currentPlayer] - 1);
-        document.getElementById("message").textContent =
-            "Foul! Striker pocketed. Turn changed.";
-    } else {
-        document.getElementById("message").textContent =
-            "Shot complete.";
-    }
+ o.pocketProgress+=.075;
 
-    currentPlayer = (currentPlayer + 1) % totalPlayers;
+ const pull=Math.min(.48,.16+o.pocketProgress*.35);
 
-    striker.pocketed = false;
-    striker.x = 400;
-    striker.y = 690;
-    striker.vx = 0;
-    striker.vy = 0;
+ o.x+=dx*pull;
+ o.y+=dy*pull;
 
-    updateUI();
-    drawBoard();
+ o.radius=Math.max(
+  .5,
+  o.originalRadius*(1-o.pocketProgress)
+ );
 
-    if (isAITurn()) {
-        aiTimer = setTimeout(aiMove, 900);
-    }
+ if(d<3||o.pocketProgress>=1){
+  o.pocketed=true;
+  o.pocketing=false;
+  o.radius=0;
+
+  if(o!==striker&&o.color!=="red"){
+   scores[currentPlayer]++;
+  }
+ }
 }
 
-function isAITurn() {
-    return gameMode === "ai" && currentPlayer === 1;
+function updateObject(o){
+ if(o.pocketed)return;
+
+ if(o.pocketing){
+  updatePocketing(o);
+  return;
+ }
+
+ o.x+=o.vx;
+ o.y+=o.vy;
+
+ o.vx*=.992;
+ o.vy*=.992;
+
+ if(Math.abs(o.vx)<.025)o.vx=0;
+ if(Math.abs(o.vy)<.025)o.vy=0;
+
+ if(checkPocket(o))return;
+
+ const left=100+o.radius;
+ const right=700-o.radius;
+ const top=100+o.radius;
+ const bottom=700-o.radius;
+
+ if(o.x<left){
+  if(o.y>=145&&o.y<=655){
+   o.x=left;
+   o.vx=Math.abs(o.vx)*.78;
+  }
+ }
+
+ if(o.x>right){
+  if(o.y>=145&&o.y<=655){
+   o.x=right;
+   o.vx=-Math.abs(o.vx)*.78;
+  }
+ }
+
+ if(o.y<top){
+  if(o.x>=145&&o.x<=655){
+   o.y=top;
+   o.vy=Math.abs(o.vy)*.78;
+  }
+ }
+
+ if(o.y>bottom){
+  if(o.x>=145&&o.x<=655){
+   o.y=bottom;
+   o.vy=-Math.abs(o.vy)*.78;
+  }
+ }
+
+ o.x=Math.max(35,Math.min(765,o.x));
+ o.y=Math.max(35,Math.min(765,o.y));
 }
 
-function aiMove() {
-    if (gameOver || moving || !isAITurn()) return;
+function resolveCollision(a,b){
+ if(
+  a.pocketed||b.pocketed||
+  a.pocketing||b.pocketing
+ )return;
 
-    const targets = coins.filter(c => !c.pocketed);
+ const dx=b.x-a.x;
+ const dy=b.y-a.y;
+ const d=Math.hypot(dx,dy);
+ const min=a.radius+b.radius;
 
-    if (targets.length === 0) return;
+ if(d>=min||d===0)return;
 
-    let target;
+ const nx=dx/d;
+ const ny=dy/d;
+ const overlap=min-d;
 
-    if (difficulty === "easy") {
-        target = targets[Math.floor(Math.random() * targets.length)];
-    } else {
-        target = targets.reduce((best, coin) =>
-            distance(striker, coin) < distance(striker, best)
-                ? coin
-                : best
-        );
-    }
+ a.x-=nx*overlap*.5;
+ a.y-=ny*overlap*.5;
+ b.x+=nx*overlap*.5;
+ b.y+=ny*overlap*.5;
 
-    const dx = target.x - striker.x;
-    const dy = target.y - striker.y;
-    const len = Math.hypot(dx, dy) || 1;
+ const relative=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
 
-    const accuracy =
-        difficulty === "easy" ? .65 :
-        difficulty === "medium" ? .85 : .97;
+ if(relative<0){
+  const restitution=.88;
+  const impulse=-(1+restitution)*relative/2;
 
-    const angle = Math.atan2(dy, dx) +
-        randomBetween(-.5, .5) * (1 - accuracy);
-
-    const power =
-        difficulty === "easy" ? 10 :
-        difficulty === "medium" ? 15 : 19;
-
-    striker.vx = Math.cos(angle) * power;
-    striker.vy = Math.sin(angle) * power;
-
-    moving = true;
-    gameLoop();
+  a.vx-=impulse*nx;
+  a.vy-=impulse*ny;
+  b.vx+=impulse*nx;
+  b.vy+=impulse*ny;
+ }
 }
 
-function updateUI() {
-    const playerName = isAITurn()
-        ? "AI"
-        : "Player " + (currentPlayer + 1);
+function physicsStep(){
+ const objects=[...coins,striker];
 
-    document.getElementById("turnText").textContent =
-        playerName + " Turn";
+ objects.forEach(updateObject);
 
-    document.getElementById("scoreText").textContent =
-        scores.map((score, i) =>
-            "P" + (i + 1) + ": " + score
-        ).join(" | ");
+ for(let pass=0;pass<3;pass++){
+  for(let i=0;i<objects.length;i++){
+   for(let j=i+1;j<objects.length;j++){
+    resolveCollision(objects[i],objects[j]);
+   }
+  }
+ }
 }
 
-function backToMenu() {
-    clearTimeout(aiTimer);
-
-    if (animationId) {
-        cancelAnimationFrame(animationId);
-    }
-
-    document.getElementById("game").classList.add("hidden");
-    document.getElementById("menu").classList.remove("hidden");
+function startPhysics(){
+ lastTime=0;
+ accumulator=0;
+ animationId=requestAnimationFrame(gameLoop);
 }
 
-document.getElementById("mode").addEventListener("change", function() {
-    document.getElementById("difficulty").classList.toggle(
-        "hidden",
-        this.value !== "ai"
-    );
+function gameLoop(time){
+ if(!running||gameOver){
+  moving=false;
+  animationId=null;
+  return;
+ }
 
-    document.getElementById("players").classList.toggle(
-        "hidden",
-        this.value !== "multi"
-    );
-});
+ if(!lastTime)lastTime=time;
 
+ const delta=Math.min((time-lastTime)/16.6667,3);
+ lastTime=time;
+ accumulator+=delta;
+
+ while(accumulator>=1){
+  physicsStep();
+  accumulator-=1;
+ }
+
+ drawBoard();
+
+ const objects=[...coins,striker];
+
+ const stillMoving=objects.some(o=>
+  !o.pocketed&&(
+   o.pocketing||
+   Math.abs(o.vx)>.04||
+   Math.abs(o.vy)>.04
+  )
+ );
+
+ if(stillMoving){
+  animationId=requestAnimationFrame(gameLoop);
+ }else{
+  animationId=null;
+  moving=false;
+  finishTurn();
+ }
+}
+
+function finishTurn(){
+ if(coins.every(c=>c.pocketed)){
+  gameOver=true;
+  document.getElementById("message").textContent="🏆 Game Over!";
+  updateUI();
+  return;
+ }
+
+ if(striker.pocketed){
+  scores[currentPlayer]=Math.max(0,scores[currentPlayer]-1);
+  document.getElementById("message").textContent="Foul! Turn changed.";
+ }else{
+  document.getElementById("message").textContent="Shot complete!";
+ }
+
+ currentPlayer=(currentPlayer+1)%totalPlayers;
+
+ resetStriker();
+
+ updateUI();
+ drawBoard();
+
+ if(isAITurn()){
+  aiTimer=setTimeout(aiMove,800);
+ }
+}
+
+function aiMove(){
+ if(!running||gameOver||moving||!isAITurn())return;
+
+ const targets=coins.filter(c=>!c.pocketed&&!c.pocketing);
+ if(!targets.length)return;
+
+ const side=getSide(currentPlayer);
+ const pos=getStrikerPosition(side);
+
+ striker.x=pos.x;
+ striker.y=pos.y;
+
+ const target=targets.reduce((best,c)=>
+  distance(striker,c)<distance(striker,best)?c:best
+ );
+
+ const dx=target.x-striker.x;
+ const dy=target.y-striker.y;
+ const len=Math.hypot(dx,dy)||1;
+
+ const accuracy=
+  difficulty==="easy"?.45:
+  difficulty==="medium"?.75:.92;
+
+ const angle=Math.atan2(dy,dx)+
+  (Math.random()-.5)*(1-accuracy);
+
+ const power=
+  difficulty==="easy"?10:
+  difficulty==="medium"?16:22;
+
+ striker.vx=Math.cos(angle)*power;
+ striker.vy=Math.sin(angle)*power;
+
+ moving=true;
+
+ document.getElementById("message").textContent="AI is playing...";
+ startPhysics();
+}
+
+function updateUI(){
+ const side=getSide(currentPlayer);
+
+ const sideName={
+  bottom:"Bottom",
+  top:"Top",
+  left:"Left",
+  right:"Right"
+ };
+
+ document.getElementById("turnText").textContent=
+  isAITurn()?"AI Turn ("+sideName[side]+")":
+  "Player "+(currentPlayer+1)+" Turn ("+sideName[side]+")";
+
+ document.getElementById("scoreText").textContent=
+  scores.slice(0,totalPlayers).map((s,i)=>
+   (mode==="ai"&&i===1?"AI":"Player "+(i+1))+": "+s
+  ).join(" | ");
+}
+
+updateModeOptions();
 drawBoard();
+
+});
 </script>
 
 </body>
