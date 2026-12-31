@@ -1,0 +1,1418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004d40">
+<title>Food, Drinks & Meals | English Academy</title>
+
+<style>
+:root{
+    --bg:#eef4f2;
+    --panel:#fff;
+    --text:#18332d;
+    --muted:#667b74;
+    --primary:#00796b;
+    --primary-dark:#005b50;
+    --border:#dce8e3;
+    --soft:#e5f4ef;
+    --good:#16834a;
+    --bad:#c0392b;
+}
+body.dark{
+    --bg:#101c19;
+    --panel:#192923;
+    --text:#e7f4ef;
+    --muted:#a5bbb1;
+    --primary:#39bba2;
+    --primary-dark:#208b77;
+    --border:#30483e;
+    --soft:#203b32;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,"Noto Sans Bengali",sans-serif;
+    line-height:1.6;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+    background:linear-gradient(135deg,#004d40,#008577);
+    color:white;
+    padding:24px 16px;
+}
+.header-inner{
+    max-width:1100px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+}
+header h1{margin:0;font-size:25px}
+header p{margin:5px 0 0;color:#d7fff4}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.header-actions button{
+    border:1px solid #ffffff70;
+    color:white;
+    background:#ffffff18;
+    padding:9px 13px;
+    border-radius:9px;
+}
+.container{max-width:1100px;margin:22px auto;padding:0 14px}
+.panel{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:18px;
+    margin-bottom:18px;
+    box-shadow:0 5px 22px rgba(0,0,0,.05);
+}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 8px}
+.muted{color:var(--muted)}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+.stat{
+    background:var(--soft);
+    padding:13px;
+    border-radius:11px;
+    text-align:center;
+}
+.stat strong{
+    display:block;
+    font-size:23px;
+    color:var(--primary);
+}
+.progress-track{
+    height:12px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+}
+.progress-fill{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#009688,#4caf50);
+    transition:.3s;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(205px,1fr));
+    gap:12px;
+}
+.word-card{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:13px;
+    background:var(--panel);
+}
+.word-card .emoji{font-size:27px}
+.word-card strong{display:block;font-size:17px}
+.word-card small{color:var(--muted)}
+.word-actions{
+    display:flex;
+    gap:7px;
+    margin-top:10px;
+    flex-wrap:wrap;
+}
+.btn{
+    border:0;
+    background:var(--primary);
+    color:white;
+    border-radius:8px;
+    padding:9px 13px;
+    font-weight:600;
+}
+.btn:hover{background:var(--primary-dark)}
+.btn.secondary{
+    background:var(--soft);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+.btn.learned{background:var(--good);color:white}
+.btn.danger{background:#bd4438}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tabs{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding-bottom:8px;
+    margin-bottom:14px;
+}
+.tab{
+    white-space:nowrap;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    border-radius:9px;
+    padding:9px 13px;
+}
+.tab.active{
+    background:var(--primary);
+    color:white;
+    border-color:var(--primary);
+}
+input,textarea,select{
+    width:100%;
+    padding:11px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    border-radius:9px;
+    margin:6px 0 12px;
+}
+textarea{min-height:130px;resize:vertical}
+.phrase{
+    padding:12px;
+    border-left:4px solid var(--primary);
+    background:var(--soft);
+    border-radius:7px;
+    margin:9px 0;
+}
+.conversation{
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    margin:10px 0;
+}
+.line{margin:7px 0}
+.speaker{font-weight:bold;color:var(--primary)}
+.quiz-info{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    color:var(--muted);
+    font-size:14px;
+}
+.quiz-option{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:12px;
+    margin:8px 0;
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+.quiz-option:hover{border-color:var(--primary)}
+.quiz-option.correct{
+    background:#d8f5e2;
+    color:#145b30;
+    border-color:#16834a;
+}
+.quiz-option.wrong{
+    background:#ffe2df;
+    color:#8c241b;
+    border-color:#c0392b;
+}
+.feedback{font-weight:bold;margin:12px 0}
+.hidden{display:none!important}
+footer{
+    text-align:center;
+    color:var(--muted);
+    padding:25px 12px;
+}
+@media(max-width:600px){
+    header h1{font-size:20px}
+    .header-inner{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .stat{padding:9px 4px}
+    .stat strong{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div>
+            <h1>🍎 Food, Drinks & Meals</h1>
+            <p>English Academy · Lesson 10</p>
+        </div>
+        <div class="header-actions">
+            <button onclick="goBack()">← Back</button>
+            <button onclick="toggleTheme()">🌙 Theme</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="panel">
+    <h2>🎯 What Will You Learn?</h2>
+    <p class="muted">
+        খাবার, ফলমূল, শাকসবজি, পানীয়, রান্না এবং
+        রেস্টুরেন্টে ইংরেজিতে কথা বলা শিখবে।
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="learnedCount">0</strong>
+            <small>Learned Words</small>
+        </div>
+        <div class="stat">
+            <strong id="totalWords">0</strong>
+            <small>Total Words</small>
+        </div>
+        <div class="stat">
+            <strong id="quizRounds">0</strong>
+            <small>Quiz Rounds</small>
+        </div>
+    </div>
+
+    <h3 style="margin-top:18px">Learning Progress</h3>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <p class="muted" id="progressText">0% Completed</p>
+</section>
+
+<section class="panel">
+    <h2>📚 Food & Drinks Vocabulary</h2>
+    <p class="muted">
+        ইংরেজি শব্দ, বাংলা অর্থ এবং সঠিক উচ্চারণ অনুশীলন করো।
+    </p>
+
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Search English or বাংলা..."
+        aria-label="Search vocabulary"
+    >
+
+    <div class="tabs" id="categoryTabs"></div>
+    <div class="grid" id="wordGrid"></div>
+    <p class="muted" id="wordCount"></p>
+</section>
+
+<section class="panel">
+    <h2>🍽️ Meals of the Day</h2>
+
+    <div class="grid">
+        <div class="word-card">
+            <div class="emoji">🍳</div>
+            <strong>Breakfast</strong>
+            <small>সকালের নাশতা</small>
+            <p>Example: I have breakfast in the morning.</p>
+            <button class="btn secondary" onclick="speak('I have breakfast in the morning.')">🔊 Listen</button>
+        </div>
+
+        <div class="word-card">
+            <div class="emoji">🍚</div>
+            <strong>Lunch</strong>
+            <small>দুপুরের খাবার</small>
+            <p>Example: I have lunch at noon.</p>
+            <button class="btn secondary" onclick="speak('I have lunch at noon.')">🔊 Listen</button>
+        </div>
+
+        <div class="word-card">
+            <div class="emoji">🍲</div>
+            <strong>Dinner</strong>
+            <small>রাতের খাবার</small>
+            <p>Example: We have dinner together.</p>
+            <button class="btn secondary" onclick="speak('We have dinner together.')">🔊 Listen</button>
+        </div>
+
+        <div class="word-card">
+            <div class="emoji">🍎</div>
+            <strong>Snack</strong>
+            <small>হালকা খাবার</small>
+            <p>Example: I eat a snack in the afternoon.</p>
+            <button class="btn secondary" onclick="speak('I eat a snack in the afternoon.')">🔊 Listen</button>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>👨‍🍳 Cooking Vocabulary</h2>
+
+    <div class="grid">
+        <div class="word-card">
+            <strong>Boil</strong>
+            <small>সেদ্ধ করা</small>
+            <button class="btn secondary" onclick="speak('Boil')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>Fry</strong>
+            <small>ভাজা</small>
+            <button class="btn secondary" onclick="speak('Fry')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>Bake</strong>
+            <small>ওভেনে বেক করা</small>
+            <button class="btn secondary" onclick="speak('Bake')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>Cut</strong>
+            <small>কাটা</small>
+            <button class="btn secondary" onclick="speak('Cut')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>Mix</strong>
+            <small>মেশানো</small>
+            <button class="btn secondary" onclick="speak('Mix')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>Stir</strong>
+            <small>নাড়ানো</small>
+            <button class="btn secondary" onclick="speak('Stir')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>Pour</strong>
+            <small>ঢালা</small>
+            <button class="btn secondary" onclick="speak('Pour')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>Serve</strong>
+            <small>পরিবেশন করা</small>
+            <button class="btn secondary" onclick="speak('Serve')">🔊</button>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>🏪 Restaurant English Conversation</h2>
+    <p class="muted">
+        রেস্টুরেন্টে খাবার অর্ডার করার সময় এই বাক্যগুলো কাজে লাগবে।
+    </p>
+
+    <div class="conversation">
+        <div class="line">
+            <span class="speaker">Customer:</span>
+            Hello! Can I see the menu, please?
+            <br>হ্যালো! মেনুটি দেখতে পারি?
+        </div>
+        <div class="line">
+            <span class="speaker">Waiter:</span>
+            Of course. Here you are.
+            <br>অবশ্যই। এই নিন।
+        </div>
+        <div class="line">
+            <span class="speaker">Customer:</span>
+            I would like a chicken sandwich.
+            <br>আমি একটি চিকেন স্যান্ডউইচ চাই।
+        </div>
+        <div class="line">
+            <span class="speaker">Waiter:</span>
+            Would you like something to drink?
+            <br>আপনি কি কিছু পান করতে চান?
+        </div>
+        <div class="line">
+            <span class="speaker">Customer:</span>
+            Yes, please. A glass of water.
+            <br>হ্যাঁ, এক গ্লাস পানি দিন।
+        </div>
+        <div class="line">
+            <span class="speaker">Customer:</span>
+            Can I have the bill, please?
+            <br>বিলটি কি দিতে পারবেন?
+        </div>
+    </div>
+
+    <button class="btn" onclick="speakConversation()">🔊 Listen to Conversation</button>
+
+    <h3 style="margin-top:20px">Useful Restaurant Sentences</h3>
+
+    <div class="phrase">
+        <strong>What would you like to eat?</strong><br>
+        আপনি কী খেতে চান?
+        <button class="btn secondary" onclick="speak('What would you like to eat?')">🔊</button>
+    </div>
+
+    <div class="phrase">
+        <strong>How much is this?</strong><br>
+        এটির দাম কত?
+        <button class="btn secondary" onclick="speak('How much is this?')">🔊</button>
+    </div>
+
+    <div class="phrase">
+        <strong>The food is delicious.</strong><br>
+        খাবারটি সুস্বাদু।
+        <button class="btn secondary" onclick="speak('The food is delicious.')">🔊</button>
+    </div>
+
+    <div class="phrase">
+        <strong>Could I have some water, please?</strong><br>
+        আমাকে কি একটু পানি দিতে পারবেন?
+        <button class="btn secondary" onclick="speak('Could I have some water, please?')">🔊</button>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>📝 Make English Sentences</h2>
+    <p class="muted">নিচের উদাহরণগুলো পড়ে বাক্য তৈরি শেখো।</p>
+
+    <div class="phrase">
+        <strong>I like rice.</strong><br>
+        আমি ভাত পছন্দ করি।
+    </div>
+    <div class="phrase">
+        <strong>She eats an apple.</strong><br>
+        সে একটি আপেল খায়।
+    </div>
+    <div class="phrase">
+        <strong>We drink water every day.</strong><br>
+        আমরা প্রতিদিন পানি পান করি।
+    </div>
+    <div class="phrase">
+        <strong>My mother cooks delicious food.</strong><br>
+        আমার মা সুস্বাদু খাবার রান্না করেন।
+    </div>
+    <div class="phrase">
+        <strong>Would you like some tea?</strong><br>
+        আপনি কি একটু চা চান?
+    </div>
+</section>
+
+<section class="panel">
+    <h2>✍️ Writing Practice</h2>
+    <p class="muted">
+        তোমার পছন্দের খাবার এবং দৈনন্দিন খাবার সম্পর্কে ইংরেজিতে লেখো।
+    </p>
+
+    <div class="phrase">
+        <strong>Example:</strong><br>
+        My favourite food is rice and fish.
+        I like fruits and vegetables.
+        I drink water every day.
+        I have breakfast in the morning.
+    </div>
+
+    <label for="writingArea">Write about food and drinks:</label>
+    <textarea id="writingArea" placeholder="My favourite food is..."></textarea>
+
+    <div class="word-actions">
+        <button class="btn" onclick="saveWriting()">💾 Save Writing</button>
+        <button class="btn secondary" onclick="listenWriting()">🔊 Listen</button>
+        <button class="btn secondary" onclick="clearWriting()">Clear</button>
+    </div>
+
+    <p class="muted" id="writingStatus"></p>
+</section>
+
+<section class="panel" id="quizSection">
+    <h2>🧠 Unlimited Practice Quiz</h2>
+    <p class="muted">
+        প্রতি রাউন্ডে ১০টি প্রশ্ন থাকবে।
+        শব্দের অর্থ, অনুবাদ, বাক্য ও Grammar থেকে প্রশ্ন আসবে।
+        সব প্রশ্ন শেষ হলে নতুন মিশ্রণে আবার অনুশীলন করতে পারবে।
+    </p>
+
+    <div id="quizStart">
+        <div class="stats">
+            <div class="stat">
+                <strong>10</strong>
+                <small>Questions</small>
+            </div>
+            <div class="stat">
+                <strong>∞</strong>
+                <small>Practice Rounds</small>
+            </div>
+            <div class="stat">
+                <strong id="bankSize">0</strong>
+                <small>Question Bank</small>
+            </div>
+        </div>
+
+        <button class="btn" style="margin-top:15px" onclick="startQuiz()">
+            ▶ Start Quiz
+        </button>
+    </div>
+
+    <div id="quizArea" class="hidden">
+        <div class="quiz-info">
+            <span id="questionNumber">Question 1/10</span>
+            <span id="quizScore">Score: 0</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="quizProgress"></div>
+        </div>
+
+        <h3 id="questionText"></h3>
+        <div id="optionsArea"></div>
+        <p class="feedback" id="quizFeedback"></p>
+
+        <button class="btn hidden" id="nextQuestion" onclick="nextQuestion()">
+            Next Question →
+        </button>
+    </div>
+
+    <div id="quizResult" class="hidden">
+        <h3>🎉 Quiz Completed!</h3>
+        <p id="resultText"></p>
+        <button class="btn" onclick="startQuiz()">🔄 Play Again</button>
+        <button class="btn secondary" onclick="showQuizStart()">Close</button>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    English Academy · EasyTools<br>
+    Learn English Step by Step
+</footer>
+
+<script>
+"use strict";
+
+/* =========================
+   VOCABULARY DATA
+========================= */
+
+const words = [
+    // Fruits
+    {id:"apple",cat:"Fruits",emoji:"🍎",en:"Apple",bn:"আপেল"},
+    {id:"banana",cat:"Fruits",emoji:"🍌",en:"Banana",bn:"কলা"},
+    {id:"mango",cat:"Fruits",emoji:"🥭",en:"Mango",bn:"আম"},
+    {id:"orange",cat:"Fruits",emoji:"🍊",en:"Orange",bn:"কমলা"},
+    {id:"grape",cat:"Fruits",emoji:"🍇",en:"Grape",bn:"আঙুর"},
+    {id:"watermelon",cat:"Fruits",emoji:"🍉",en:"Watermelon",bn:"তরমুজ"},
+    {id:"pineapple",cat:"Fruits",emoji:"🍍",en:"Pineapple",bn:"আনারস"},
+    {id:"papaya",cat:"Fruits",emoji:"🍈",en:"Papaya",bn:"পেঁপে"},
+    {id:"guava",cat:"Fruits",emoji:"🍐",en:"Guava",bn:"পেয়ারা"},
+    {id:"lemon",cat:"Fruits",emoji:"🍋",en:"Lemon",bn:"লেবু"},
+    {id:"coconut",cat:"Fruits",emoji:"🥥",en:"Coconut",bn:"নারকেল"},
+    {id:"strawberry",cat:"Fruits",emoji:"🍓",en:"Strawberry",bn:"স্ট্রবেরি"},
+
+    // Vegetables
+    {id:"potato",cat:"Vegetables",emoji:"🥔",en:"Potato",bn:"আলু"},
+    {id:"tomato",cat:"Vegetables",emoji:"🍅",en:"Tomato",bn:"টমেটো"},
+    {id:"onion",cat:"Vegetables",emoji:"🧅",en:"Onion",bn:"পেঁয়াজ"},
+    {id:"carrot",cat:"Vegetables",emoji:"🥕",en:"Carrot",bn:"গাজর"},
+    {id:"cucumber",cat:"Vegetables",emoji:"🥒",en:"Cucumber",bn:"শসা"},
+    {id:"cabbage",cat:"Vegetables",emoji:"🥬",en:"Cabbage",bn:"বাঁধাকপি"},
+    {id:"cauliflower",cat:"Vegetables",emoji:"🥦",en:"Cauliflower",bn:"ফুলকপি"},
+    {id:"spinach",cat:"Vegetables",emoji:"🥬",en:"Spinach",bn:"পালং শাক"},
+    {id:"eggplant",cat:"Vegetables",emoji:"🍆",en:"Eggplant",bn:"বেগুন"},
+    {id:"pumpkin",cat:"Vegetables",emoji:"🎃",en:"Pumpkin",bn:"কুমড়া"},
+    {id:"radish",cat:"Vegetables",emoji:"🥕",en:"Radish",bn:"মূলা"},
+    {id:"peas",cat:"Vegetables",emoji:"🫛",en:"Peas",bn:"মটরশুঁটি"},
+
+    // Foods
+    {id:"rice",cat:"Foods",emoji:"🍚",en:"Rice",bn:"ভাত / চাল"},
+    {id:"bread",cat:"Foods",emoji:"🍞",en:"Bread",bn:"রুটি / পাউরুটি"},
+    {id:"egg",cat:"Foods",emoji:"🥚",en:"Egg",bn:"ডিম"},
+    {id:"fish",cat:"Foods",emoji:"🐟",en:"Fish",bn:"মাছ"},
+    {id:"chicken",cat:"Foods",emoji:"🍗",en:"Chicken",bn:"মুরগির মাংস"},
+    {id:"meat",cat:"Foods",emoji:"🥩",en:"Meat",bn:"মাংস"},
+    {id:"milk",cat:"Foods",emoji:"🥛",en:"Milk",bn:"দুধ"},
+    {id:"cheese",cat:"Foods",emoji:"🧀",en:"Cheese",bn:"পনির"},
+    {id:"soup",cat:"Foods",emoji:"🍲",en:"Soup",bn:"স্যুপ"},
+    {id:"noodles",cat:"Foods",emoji:"🍜",en:"Noodles",bn:"নুডলস"},
+    {id:"cake",cat:"Foods",emoji:"🎂",en:"Cake",bn:"কেক"},
+    {id:"biscuit",cat:"Foods",emoji:"🍪",en:"Biscuit",bn:"বিস্কুট"},
+    {id:"salad",cat:"Foods",emoji:"🥗",en:"Salad",bn:"সালাদ"},
+    {id:"sandwich",cat:"Foods",emoji:"🥪",en:"Sandwich",bn:"স্যান্ডউইচ"},
+    {id:"honey",cat:"Foods",emoji:"🍯",en:"Honey",bn:"মধু"},
+    {id:"lentils",cat:"Foods",emoji:"🥣",en:"Lentils",bn:"ডাল"},
+
+    // Drinks
+    {id:"water",cat:"Drinks",emoji:"💧",en:"Water",bn:"পানি"},
+    {id:"tea",cat:"Drinks",emoji:"🍵",en:"Tea",bn:"চা"},
+    {id:"coffee",cat:"Drinks",emoji:"☕",en:"Coffee",bn:"কফি"},
+    {id:"juice",cat:"Drinks",emoji:"🧃",en:"Juice",bn:"জুস"},
+    {id:"lemonade",cat:"Drinks",emoji:"🍋",en:"Lemonade",bn:"লেবুর শরবত"},
+    {id:"milkshake",cat:"Drinks",emoji:"🥤",en:"Milkshake",bn:"মিল্কশেক"},
+    {id:"coconutwater",cat:"Drinks",emoji:"🥥",en:"Coconut water",bn:"ডাবের পানি"},
+    {id:"smoothie",cat:"Drinks",emoji:"🥤",en:"Smoothie",bn:"ফলের ঘন পানীয়"},
+
+    // Meals
+    {id:"breakfast",cat:"Meals",emoji:"🍳",en:"Breakfast",bn:"সকালের নাশতা"},
+    {id:"lunch",cat:"Meals",emoji:"🍚",en:"Lunch",bn:"দুপুরের খাবার"},
+    {id:"dinner",cat:"Meals",emoji:"🍲",en:"Dinner",bn:"রাতের খাবার"},
+    {id:"snack",cat:"Meals",emoji:"🍪",en:"Snack",bn:"হালকা খাবার"},
+    {id:"dessert",cat:"Meals",emoji:"🍨",en:"Dessert",bn:"মিষ্টান্ন"},
+    {id:"meal",cat:"Meals",emoji:"🍽️",en:"Meal",bn:"খাবার"}
+];
+
+const categories = [
+    "All","Fruits","Vegetables","Foods","Drinks","Meals"
+];
+
+const learnedKey = "ea_food_learned";
+const roundsKey = "ea_food_quiz_rounds";
+const writingKey = "ea_food_writing";
+
+function loadArray(key){
+    try{
+        const data = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(data) ? data : [];
+    }catch{
+        return [];
+    }
+}
+
+let learned = loadArray(learnedKey);
+let rounds = Number(localStorage.getItem(roundsKey)) || 0;
+let activeCategory = "All";
+
+/* =========================
+   NAVIGATION
+========================= */
+
+function goBack(){
+    if(document.referrer && document.referrer.startsWith(location.origin)){
+        history.back();
+    }else{
+        location.href = "english-academy.html";
+    }
+}
+
+/* =========================
+   THEME
+========================= */
+
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "ea_food_theme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+    );
+}
+
+if(localStorage.getItem("ea_food_theme")==="dark"){
+    document.body.classList.add("dark");
+}
+
+/* =========================
+   TEXT TO SPEECH
+========================= */
+
+function speak(text){
+    if(!("speechSynthesis" in window)){
+        alert("এই ব্রাউজারে Text-to-Speech সমর্থিত নয়।");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.85;
+
+    speechSynthesis.speak(utterance);
+}
+
+function speakConversation(){
+    const lines = [
+        "Hello! Can I see the menu, please?",
+        "Of course. Here you are.",
+        "I would like a chicken sandwich.",
+        "Would you like something to drink?",
+        "Yes, please. A glass of water.",
+        "Can I have the bill, please?"
+    ];
+
+    speak(lines.join(" "));
+}
+
+/* =========================
+   PROGRESS
+========================= */
+
+function updateProgress(){
+    const count = learned.length;
+    const total = words.length;
+    const percent = Math.round(count/total*100);
+
+    document.getElementById("learnedCount").textContent = count;
+    document.getElementById("totalWords").textContent = total;
+    document.getElementById("quizRounds").textContent = rounds;
+    document.getElementById("progressFill").style.width = percent+"%";
+    document.getElementById("progressText").textContent =
+        percent+"% Completed";
+}
+
+function toggleLearned(id){
+    if(learned.includes(id)){
+        learned = learned.filter(item=>item!==id);
+    }else{
+        learned.push(id);
+    }
+
+    localStorage.setItem(learnedKey,JSON.stringify(learned));
+
+    renderWords();
+    updateProgress();
+}
+
+/* =========================
+   VOCABULARY RENDERING
+========================= */
+
+function renderCategories(){
+    const container = document.getElementById("categoryTabs");
+    container.innerHTML = "";
+
+    categories.forEach(category=>{
+        const button = document.createElement("button");
+
+        button.className =
+            "tab"+(activeCategory===category?" active":"");
+
+        button.textContent =
+            category==="All" ? "All Words" : category;
+
+        button.addEventListener("click",()=>{
+            activeCategory = category;
+            renderCategories();
+            renderWords();
+        });
+
+        container.appendChild(button);
+    });
+}
+
+function renderWords(){
+    const container = document.getElementById("wordGrid");
+    const search = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    container.innerHTML = "";
+
+    const filtered = words.filter(word=>{
+        const categoryMatch =
+            activeCategory==="All" || word.cat===activeCategory;
+
+        const searchMatch =
+            word.en.toLowerCase().includes(search) ||
+            word.bn.toLowerCase().includes(search);
+
+        return categoryMatch && searchMatch;
+    });
+
+    filtered.forEach(word=>{
+        const isLearned = learned.includes(word.id);
+
+        const card = document.createElement("div");
+        card.className = "word-card";
+
+        const emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.textContent = word.emoji;
+
+        const title = document.createElement("strong");
+        title.textContent = word.en;
+
+        const meaning = document.createElement("small");
+        meaning.textContent = word.bn;
+
+        const actions = document.createElement("div");
+        actions.className = "word-actions";
+
+        const listen = document.createElement("button");
+        listen.className = "btn secondary";
+        listen.textContent = "🔊 Listen";
+        listen.addEventListener("click",()=>speak(word.en));
+
+        const mark = document.createElement("button");
+        mark.className = "btn "+(isLearned?"learned":"");
+        mark.textContent = isLearned?"✓ Learned":"Mark Learned";
+        mark.addEventListener("click",()=>toggleLearned(word.id));
+
+        actions.append(listen,mark);
+        card.append(emoji,title,meaning,actions);
+        container.appendChild(card);
+    });
+
+    document.getElementById("wordCount").textContent =
+        "Showing "+filtered.length+" of "+words.length+" words.";
+}
+
+document.getElementById("searchInput")
+    .addEventListener("input",renderWords);
+
+/* =========================
+   WRITING PRACTICE
+========================= */
+
+const writingArea = document.getElementById("writingArea");
+
+writingArea.value = localStorage.getItem(writingKey) || "";
+
+function saveWriting(){
+    localStorage.setItem(writingKey,writingArea.value);
+
+    document.getElementById("writingStatus").textContent =
+        "তোমার লেখা এই ব্রাউজারে সেভ হয়েছে।";
+}
+
+function listenWriting(){
+    const text = writingArea.value.trim();
+
+    if(!text){
+        alert("আগে কিছু ইংরেজি লেখো।");
+        return;
+    }
+
+    speak(text);
+}
+
+function clearWriting(){
+    if(!confirm("তোমার লেখা মুছে ফেলতে চাও?")) return;
+
+    writingArea.value = "";
+    localStorage.removeItem(writingKey);
+
+    document.getElementById("writingStatus").textContent =
+        "লেখা মুছে ফেলা হয়েছে।";
+}
+
+/* =========================
+   QUIZ GENERATOR
+========================= */
+
+let questionBank = [];
+let seenQuestionIds = new Set();
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+function shuffle(array){
+    const result = [...array];
+
+    for(let i=result.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [result[i],result[j]]=[result[j],result[i]];
+    }
+
+    return result;
+}
+
+function makeOptions(correct,allValues){
+    const alternatives = [...new Set(allValues)]
+        .filter(value=>value!==correct);
+
+    return shuffle([
+        correct,
+        ...shuffle(alternatives).slice(0,3)
+    ]);
+}
+
+function addQuestion(id,question,correct,allValues,explanation){
+    const options = makeOptions(correct,allValues);
+
+    if(options.length!==4) return;
+
+    questionBank.push({
+        id,
+        question,
+        correct,
+        options,
+        explanation
+    });
+}
+
+function buildQuestionBank(){
+    questionBank = [];
+
+    const englishWords = words.map(w=>w.en);
+    const banglaWords = words.map(w=>w.bn);
+
+    // English to Bangla and Bangla to English
+    words.forEach(word=>{
+        addQuestion(
+            "en-bn-"+word.id,
+            `"${word.en}" এর বাংলা অর্থ কী?`,
+            word.bn,
+            banglaWords,
+            word.en+" = "+word.bn
+        );
+
+        addQuestion(
+            "bn-en-"+word.id,
+            `"${word.bn}" এর ইংরেজি কী?`,
+            word.en,
+            englishWords,
+            word.bn+" = "+word.en
+        );
+    });
+
+    // Category questions
+    const categoryBangla = {
+        Fruits:"ফলমূল",
+        Vegetables:"শাকসবজি",
+        Foods:"খাবার",
+        Drinks:"পানীয়",
+        Meals:"খাবারের সময়"
+    };
+
+    Object.keys(categoryBangla).forEach(category=>{
+        const correct = categoryBangla[category];
+
+        addQuestion(
+            "category-"+category,
+            `"${category}" কোন বিষয় বোঝায়?`,
+            correct,
+            Object.values(categoryBangla),
+            category+" = "+correct
+        );
+    });
+
+    // Meal questions
+    const meals = [
+        {en:"Breakfast",bn:"সকালের নাশতা"},
+        {en:"Lunch",bn:"দুপুরের খাবার"},
+        {en:"Dinner",bn:"রাতের খাবার"},
+        {en:"Snack",bn:"হালকা খাবার"}
+    ];
+
+    meals.forEach((meal,index)=>{
+        addQuestion(
+            "meal-"+index,
+            `"${meal.bn}" এর ইংরেজি কী?`,
+            meal.en,
+            meals.map(m=>m.en),
+            meal.en+" = "+meal.bn
+        );
+    });
+
+    // Cooking vocabulary
+    const cooking = [
+        {en:"Boil",bn:"সেদ্ধ করা"},
+        {en:"Fry",bn:"ভাজা"},
+        {en:"Bake",bn:"বেক করা"},
+        {en:"Cut",bn:"কাটা"},
+        {en:"Mix",bn:"মেশানো"},
+        {en:"Stir",bn:"নাড়ানো"},
+        {en:"Pour",bn:"ঢালা"},
+        {en:"Serve",bn:"পরিবেশন করা"}
+    ];
+
+    cooking.forEach((item,index)=>{
+        addQuestion(
+            "cook-en-"+index,
+            `"${item.en}" এর বাংলা অর্থ কী?`,
+            item.bn,
+            cooking.map(x=>x.bn),
+            item.en+" = "+item.bn
+        );
+
+        addQuestion(
+            "cook-bn-"+index,
+            `"${item.bn}" এর ইংরেজি কী?`,
+            item.en,
+            cooking.map(x=>x.en),
+            item.bn+" = "+item.en
+        );
+    });
+
+    // Grammar questions
+    const grammar = [
+        {
+            id:"g1",
+            q:"I _____ rice every day.",
+            a:"eat",
+            e:"I eat rice every day."
+        },
+        {
+            id:"g2",
+            q:"She _____ an apple.",
+            a:"eats",
+            e:"She eats an apple."
+        },
+        {
+            id:"g3",
+            q:"We _____ water.",
+            a:"drink",
+            e:"We drink water."
+        },
+        {
+            id:"g4",
+            q:"He _____ tea every morning.",
+            a:"drinks",
+            e:"He drinks tea every morning."
+        },
+        {
+            id:"g5",
+            q:"My mother _____ food.",
+            a:"cooks",
+            e:"My mother cooks food."
+        },
+        {
+            id:"g6",
+            q:"They _____ vegetables.",
+            a:"eat",
+            e:"They eat vegetables."
+        },
+        {
+            id:"g7",
+            q:"I _____ breakfast in the morning.",
+            a:"have",
+            e:"I have breakfast in the morning."
+        },
+        {
+            id:"g8",
+            q:"She _____ milk.",
+            a:"likes",
+            e:"She likes milk."
+        },
+        {
+            id:"g9",
+            q:"He _____ fish.",
+            a:"likes",
+            e:"He likes fish."
+        },
+        {
+            id:"g10",
+            q:"We _____ dinner together.",
+            a:"have",
+            e:"We have dinner together."
+        },
+        {
+            id:"g11",
+            q:"The food _____ delicious.",
+            a:"is",
+            e:"The food is delicious."
+        },
+        {
+            id:"g12",
+            q:"Apples _____ fruits.",
+            a:"are",
+            e:"Apples are fruits."
+        }
+    ];
+
+    const grammarChoices = [
+        "eat","eats","eating","ate",
+        "drink","drinks","drinking","drank",
+        "cook","cooks","cooking","cooked",
+        "have","has","having","had",
+        "like","likes","liking","liked",
+        "is","are","am","be"
+    ];
+
+    grammar.forEach(item=>{
+        addQuestion(
+            item.id,
+            item.q,
+            item.a,
+            grammarChoices,
+            item.e
+        );
+    });
+
+    // Sentence selection questions
+    const sentenceQuestions = [
+        {
+            id:"s1",
+            q:"Which sentence is correct?",
+            a:"I like apples.",
+            options:[
+                "I likes apples.",
+                "I like apples.",
+                "I liking apples.",
+                "I am like apples."
+            ]
+        },
+        {
+            id:"s2",
+            q:"Which sentence means 'আমি পানি পান করি'?",
+            a:"I drink water.",
+            options:[
+                "I eat water.",
+                "I drink water.",
+                "I cook water.",
+                "I make water."
+            ]
+        },
+        {
+            id:"s3",
+            q:"Which sentence is correct?",
+            a:"She drinks milk.",
+            options:[
+                "She drink milk.",
+                "She drinks milk.",
+                "She drinking milk.",
+                "She are drink milk."
+            ]
+        },
+        {
+            id:"s4",
+            q:"Which sentence means 'খাবারটি সুস্বাদু'?",
+            a:"The food is delicious.",
+            options:[
+                "The food is delicious.",
+                "The food is expensive.",
+                "The food is cold.",
+                "The food is small."
+            ]
+        },
+        {
+            id:"s5",
+            q:"Which sentence is correct?",
+            a:"We have lunch at noon.",
+            options:[
+                "We has lunch at noon.",
+                "We have lunch at noon.",
+                "We having lunch at noon.",
+                "We is have lunch."
+            ]
+        },
+        {
+            id:"s6",
+            q:"Which sentence means 'সে চা পছন্দ করে'?",
+            a:"She likes tea.",
+            options:[
+                "She likes tea.",
+                "She makes tea.",
+                "She drinks tea.",
+                "She sells tea."
+            ]
+        },
+        {
+            id:"s7",
+            q:"Which sentence is correct?",
+            a:"They eat rice.",
+            options:[
+                "They eats rice.",
+                "They eating rice.",
+                "They eat rice.",
+                "They is eat rice."
+            ]
+        },
+        {
+            id:"s8",
+            q:"Which sentence means 'আমি একটি আপেল চাই'?",
+            a:"I would like an apple.",
+            options:[
+                "I would like an apple.",
+                "I would cook an apple.",
+                "I would wash an apple.",
+                "I would sell an apple."
+            ]
+        }
+    ];
+
+    sentenceQuestions.forEach(item=>{
+        addQuestion(
+            item.id,
+            item.q,
+            item.a,
+            item.options,
+            item.a
+        );
+    });
+
+    // Restaurant expressions
+    const restaurant = [
+        {
+            en:"Can I see the menu, please?",
+            bn:"আমি কি মেনুটি দেখতে পারি?"
+        },
+        {
+            en:"How much is this?",
+            bn:"এটির দাম কত?"
+        },
+        {
+            en:"Can I have the bill, please?",
+            bn:"আমি কি বিলটি পেতে পারি?"
+        },
+        {
+            en:"The food is delicious.",
+            bn:"খাবারটি সুস্বাদু।"
+        }
+    ];
+
+    restaurant.forEach((item,index)=>{
+        addQuestion(
+            "restaurant-"+index,
+            `"${item.en}" এর বাংলা অর্থ কী?`,
+            item.bn,
+            restaurant.map(x=>x.bn),
+            item.en+" = "+item.bn
+        );
+    });
+}
+
+/* =========================
+   QUIZ CONTROLS
+========================= */
+
+function startQuiz(){
+    if(questionBank.length<10){
+        alert("প্রশ্ন তৈরি করতে সমস্যা হয়েছে। পেজটি রিফ্রেশ করো।");
+        return;
+    }
+
+    let available = questionBank.filter(
+        question=>!seenQuestionIds.has(question.id)
+    );
+
+    if(available.length<10){
+        seenQuestionIds.clear();
+        available = [...questionBank];
+
+        alert(
+            "প্রশ্নের একটি সেট শেষ হয়েছে। নতুন মিশ্রণে আবার শুরু হচ্ছে!"
+        );
+    }
+
+    currentQuestions = shuffle(available).slice(0,10);
+    currentQuestions.forEach(q=>seenQuestionIds.add(q.id));
+
+    currentIndex = 0;
+    score = 0;
+    answered = false;
+
+    document.getElementById("quizStart").classList.add("hidden");
+    document.getElementById("quizResult").classList.add("hidden");
+    document.getElementById("quizArea").classList.remove("hidden");
+
+    showQuestion();
+}
+
+function showQuestion(){
+    const question = currentQuestions[currentIndex];
+
+    answered = false;
+
+    document.getElementById("questionNumber").textContent =
+        "Question "+(currentIndex+1)+"/10";
+
+    document.getElementById("quizScore").textContent =
+        "Score: "+score;
+
+    document.getElementById("quizProgress").style.width =
+        ((currentIndex+1)/10*100)+"%";
+
+    document.getElementById("questionText").textContent =
+        question.question;
+
+    document.getElementById("quizFeedback").textContent = "";
+
+    document.getElementById("nextQuestion").classList.add("hidden");
+
+    const optionsArea = document.getElementById("optionsArea");
+    optionsArea.innerHTML = "";
+
+    shuffle(question.options).forEach(option=>{
+        const button = document.createElement("button");
+
+        button.className = "quiz-option";
+        button.textContent = option;
+
+        button.addEventListener("click",()=>{
+            checkAnswer(button,option,question);
+        });
+
+        optionsArea.appendChild(button);
+    });
+}
+
+function checkAnswer(button,selected,question){
+    if(answered) return;
+
+    answered = true;
+
+    const buttons = document.querySelectorAll(".quiz-option");
+
+    buttons.forEach(btn=>{
+        btn.disabled = true;
+
+        if(btn.textContent===question.correct){
+            btn.classList.add("correct");
+        }
+    });
+
+    const feedback = document.getElementById("quizFeedback");
+
+    if(selected===question.correct){
+        score++;
+
+        feedback.textContent =
+            "✅ সঠিক উত্তর! "+question.explanation;
+
+        feedback.style.color = "var(--good)";
+    }else{
+        button.classList.add("wrong");
+
+        feedback.textContent =
+            "❌ সঠিক উত্তর: "+question.correct+
+            " | "+question.explanation;
+
+        feedback.style.color = "var(--bad)";
+    }
+
+    document.getElementById("quizScore").textContent =
+        "Score: "+score;
+
+    document.getElementById("nextQuestion").classList.remove("hidden");
+}
+
+function nextQuestion(){
+    currentIndex++;
+
+    if(currentIndex<10){
+        showQuestion();
+    }else{
+        finishQuiz();
+    }
+}
+
+function finishQuiz(){
+    rounds++;
+
+    localStorage.setItem(roundsKey,String(rounds));
+    updateProgress();
+
+    document.getElementById("quizArea").classList.add("hidden");
+    document.getElementById("quizResult").classList.remove("hidden");
+
+    const percent = score*10;
+    let message;
+
+    if(score===10){
+        message = "অসাধারণ! সবগুলো উত্তর সঠিক হয়েছে।";
+    }else if(score>=7){
+        message = "খুব ভালো! এভাবেই অনুশীলন চালিয়ে যাও।";
+    }else if(score>=5){
+        message = "ভালো চেষ্টা! আরও অনুশীলন করো।";
+    }else{
+        message = "চিন্তা নেই। আবার পড়ো এবং চেষ্টা করো।";
+    }
+
+    document.getElementById("resultText").textContent =
+        "তোমার স্কোর: "+score+"/10 ("+percent+"%). "+message;
+}
+
+function showQuizStart(){
+    document.getElementById("quizArea").classList.add("hidden");
+    document.getElementById("quizResult").classList.add("hidden");
+    document.getElementById("quizStart").classList.remove("hidden");
+}
+
+/* =========================
+   INITIALIZE
+========================= */
+
+buildQuestionBank();
+
+document.getElementById("bankSize").textContent =
+    questionBank.length;
+
+renderCategories();
+renderWords();
+updateProgress();
+
+</script>
+</body>
+</html>
