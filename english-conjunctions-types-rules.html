@@ -3320,6 +3320,30 @@ function stopConjunctionQuiz() {
     document.getElementById("quizAccuracy").textContent =
         "Accuracy: " + accuracy + "%";
 }
+
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    const currentTheme = document.body.classList.contains("dark")
+        ? "dark"
+        : "light";
+
+    localStorage.setItem("englishAcademyTheme", currentTheme);
+}
+
+// আগের Theme সংরক্ষিত থাকলে সেটি চালু হবে
+(function () {
+    const savedTheme = localStorage.getItem("englishAcademyTheme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+    } else {
+        document.body.classList.remove("dark");
+    }
+})();
+
+    
 </script>
 
 </body>
