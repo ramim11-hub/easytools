@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004d40">
+<title>English Numbers & Counting | English Academy</title>
+
+<style>
+:root{
+    --bg:#eef4f2;
+    --panel:#ffffff;
+    --text:#18332d;
+    --muted:#71817b;
+    --accent:#008f72;
+    --accent2:#006b55;
+    --border:#dce8e3;
+    --soft:#e3f5ef;
+    --shadow:0 5px 22px rgba(0,0,0,.06);
+}
+body.dark{
+    --bg:#101b19;
+    --panel:#192824;
+    --text:#e6f3ee;
+    --muted:#a1b5ac;
+    --accent:#36c9a2;
+    --accent2:#20a985;
+    --border:#30463e;
+    --soft:#203d34;
+    --shadow:0 5px 22px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    line-height:1.6;
+}
+header{
+    background:linear-gradient(135deg,#004d40,#008f72);
+    color:white;
+    padding:25px 16px;
+}
+.header-inner{
+    max-width:1100px;
+    margin:auto;
+}
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.back{
+    color:white;
+    text-decoration:none;
+    background:#ffffff20;
+    padding:9px 14px;
+    border-radius:9px;
+}
+.theme{
+    border:1px solid #ffffff70;
+    background:#ffffff20;
+    color:white;
+    padding:9px 13px;
+    border-radius:9px;
+    cursor:pointer;
+}
+h1{margin:20px 0 5px;font-size:30px}
+.subtitle{margin:0;color:#e0fff5}
+.container{
+    max-width:1100px;
+    margin:22px auto;
+    padding:0 15px 40px;
+}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:19px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+}
+h2{font-size:21px;margin:0 0 13px}
+h3{font-size:17px;margin:0 0 9px}
+.muted{color:var(--muted);font-size:14px}
+.progress-track{
+    height:10px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:10px;
+}
+.progress-fill{
+    width:0;
+    height:100%;
+    background:var(--accent);
+    transition:.3s;
+}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:15px;
+}
+.stat{
+    background:var(--soft);
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+}
+.stat strong{display:block;font-size:22px;color:var(--accent)}
+.controls{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin-bottom:13px;
+}
+input,select{
+    min-width:0;
+    padding:11px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    border-radius:9px;
+    font-size:15px;
+}
+input{flex:1}
+button{
+    border:0;
+    border-radius:9px;
+    padding:10px 14px;
+    background:var(--accent);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+button:hover{filter:brightness(.92)}
+button.secondary{
+    background:var(--soft);
+    color:var(--accent2);
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.number-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(135px,1fr));
+    gap:9px;
+}
+.number-item{
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:11px;
+    background:var(--panel);
+    text-align:center;
+}
+.number-item strong{
+    display:block;
+    font-size:23px;
+    color:var(--accent);
+}
+.number-item span{
+    display:block;
+    font-size:13px;
+    overflow-wrap:anywhere;
+}
+.number-item small{color:var(--muted)}
+.number-item.learned{
+    border-color:var(--accent);
+    background:var(--soft);
+}
+.number-actions{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    margin-top:8px;
+}
+.number-actions button{
+    padding:6px 9px;
+    font-size:12px;
+}
+.two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+.info-box{
+    background:var(--soft);
+    border-radius:10px;
+    padding:13px;
+    margin-bottom:10px;
+}
+.info-box p{margin:4px 0}
+.quiz-question{
+    font-size:19px;
+    font-weight:bold;
+    margin:15px 0;
+}
+.options{
+    display:grid;
+    gap:9px;
+}
+.option{
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+    text-align:left;
+    font-weight:normal;
+}
+.option.correct{
+    background:#d7f5e4;
+    color:#145b32;
+    border-color:#35a76a;
+}
+.option.wrong{
+    background:#ffe1e1;
+    color:#8d2424;
+    border-color:#db7777;
+}
+.feedback{
+    margin-top:12px;
+    font-weight:bold;
+    min-height:25px;
+}
+.quiz-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+.result{
+    text-align:center;
+    padding:15px;
+}
+.result strong{
+    display:block;
+    font-size:32px;
+    color:var(--accent);
+}
+footer{
+    text-align:center;
+    padding:20px;
+    color:var(--muted);
+    font-size:13px;
+}
+@media(max-width:650px){
+    h1{font-size:24px}
+    .two-col{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .stat strong{font-size:18px}
+    .card{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="top">
+            <a class="back" href="english-academy.html">← English Academy</a>
+            <button class="theme" id="themeBtn">🌙 Dark Mode</button>
+        </div>
+        <h1>🔢 English Numbers & Counting</h1>
+        <p class="subtitle">Lesson 5 · Learn numbers in English from 1 to 1000</p>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="card">
+    <h2>📊 Your Learning Progress</h2>
+    <div id="progressText">0 numbers learned</div>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="stats">
+        <div class="stat">
+            <strong id="learnedCount">0</strong>
+            <small>Learned</small>
+        </div>
+        <div class="stat">
+            <strong>1000</strong>
+            <small>Total Numbers</small>
+        </div>
+        <div class="stat">
+            <strong id="quizBest">0%</strong>
+            <small>Best Quiz</small>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>📚 Learn Numbers (1–1000)</h2>
+    <p class="muted">Search a number or choose a range. Press Listen to hear its English pronunciation.</p>
+
+    <div class="controls">
+        <input id="searchNumber" type="number" min="1" max="1000" placeholder="Search number (1–1000)">
+        <button onclick="searchNumber()">Search</button>
+    </div>
+
+    <div class="controls">
+        <select id="rangeSelect">
+            <option value="1-100">Numbers 1–100</option>
+            <option value="101-200">Numbers 101–200</option>
+            <option value="201-300">Numbers 201–300</option>
+            <option value="301-400">Numbers 301–400</option>
+            <option value="401-500">Numbers 401–500</option>
+            <option value="501-600">Numbers 501–600</option>
+            <option value="601-700">Numbers 601–700</option>
+            <option value="701-800">Numbers 701–800</option>
+            <option value="801-900">Numbers 801–900</option>
+            <option value="901-1000">Numbers 901–1000</option>
+        </select>
+        <button onclick="showRange()">Show Numbers</button>
+    </div>
+
+    <div class="number-grid" id="numberGrid"></div>
+</section>
+
+<section class="card">
+    <h2>🏅 Ordinal Numbers</h2>
+    <p class="muted">Ordinal numbers show position or order.</p>
+    <div class="number-grid" id="ordinalGrid"></div>
+</section>
+
+<section class="card">
+    <h2>⚖️ Even & Odd Numbers</h2>
+    <div class="two-col">
+        <div class="info-box">
+            <h3>Even Numbers (জোড় সংখ্যা)</h3>
+            <p>2, 4, 6, 8, 10, 12, 14...</p>
+            <p class="muted">Numbers divisible by 2.</p>
+            <button onclick="speak('Even numbers: two, four, six, eight, ten')">🔊 Listen</button>
+        </div>
+        <div class="info-box">
+            <h3>Odd Numbers (বিজোড় সংখ্যা)</h3>
+            <p>1, 3, 5, 7, 9, 11, 13...</p>
+            <p class="muted">Numbers not divisible by 2.</p>
+            <button onclick="speak('Odd numbers: one, three, five, seven, nine')">🔊 Listen</button>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>➕ Mathematics in English</h2>
+    <div class="number-grid">
+        <div class="info-box">
+            <h3>Addition</h3>
+            <p>যোগ</p>
+            <strong>2 + 3 = 5</strong>
+            <p>Two plus three equals five.</p>
+            <button onclick="speak('Two plus three equals five')">🔊 Listen</button>
+        </div>
+        <div class="info-box">
+            <h3>Subtraction</h3>
+            <p>বিয়োগ</p>
+            <strong>5 − 2 = 3</strong>
+            <p>Five minus two equals three.</p>
+            <button onclick="speak('Five minus two equals three')">🔊 Listen</button>
+        </div>
+        <div class="info-box">
+            <h3>Multiplication</h3>
+            <p>গুণ</p>
+            <strong>3 × 4 = 12</strong>
+            <p>Three times four equals twelve.</p>
+            <button onclick="speak('Three times four equals twelve')">🔊 Listen</button>
+        </div>
+        <div class="info-box">
+            <h3>Division</h3>
+            <p>ভাগ</p>
+            <strong>10 ÷ 2 = 5</strong>
+            <p>Ten divided by two equals five.</p>
+            <button onclick="speak('Ten divided by two equals five')">🔊 Listen</button>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>📖 Mathematics Vocabulary</h2>
+    <div class="number-grid" id="vocabularyGrid"></div>
+</section>
+
+<section class="card">
+    <h2>✍️ Counting Practice</h2>
+    <p class="muted">Write the English word for the given number.</p>
+    <div class="info-box">
+        <h3 id="practiceNumber">Number: 25</h3>
+        <input id="practiceAnswer" type="text" placeholder="Write in English...">
+        <div class="controls" style="margin-top:10px">
+            <button onclick="checkPractice()">Check Answer</button>
+            <button class="secondary" onclick="newPractice()">New Number</button>
+        </div>
+        <div class="feedback" id="practiceFeedback"></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🧠 Numbers Quiz</h2>
+    <p class="muted">Answer 10 questions and check your score.</p>
+    <div id="quizArea">
+        <div class="quiz-footer">
+            <span id="quizProgress">Question 1 of 10</span>
+            <span id="quizScore">Score: 0</span>
+        </div>
+        <div class="quiz-question" id="questionText"></div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="quizFeedback"></div>
+        <div class="quiz-footer">
+            <button id="nextBtn" onclick="nextQuestion()" disabled>Next Question →</button>
+        </div>
+    </div>
+    <div id="quizResult" class="result" style="display:none"></div>
+    <button class="secondary" onclick="restartQuiz()">↻ Restart Quiz</button>
+</section>
+
+</main>
+
+<footer>
+    English Academy · Learn English Step by Step
+</footer>
+
+<script>
+const learnedKey = "ea_numbers_learned_v1";
+const bestKey = "ea_numbers_best_v1";
+
+let learned = new Set(
+    JSON.parse(localStorage.getItem(learnedKey) || "[]")
+);
+
+function numberToWords(n){
+    const ones = [
+        "zero","one","two","three","four","five","six","seven","eight","nine",
+        "ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen",
+        "seventeen","eighteen","nineteen"
+    ];
+
+    const tens = [
+        "","","twenty","thirty","forty","fifty",
+        "sixty","seventy","eighty","ninety"
+    ];
+
+    if(n < 20) return ones[n];
+
+    if(n < 100){
+        return tens[Math.floor(n/10)] +
+            (n%10 ? "-" + ones[n%10] : "");
+    }
+
+    if(n < 1000){
+        let hundred = Math.floor(n/100);
+        let remainder = n%100;
+
+        return ones[hundred] + " hundred" +
+            (remainder ? " " + numberToWords(remainder) : "");
+    }
+
+    if(n === 1000) return "one thousand";
+
+    return "";
+}
+
+function speak(text){
+    if(!("speechSynthesis" in window)){
+        alert("Your browser does not support speech.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.85;
+    utterance.pitch = 1;
+
+    speechSynthesis.speak(utterance);
+}
+
+function saveLearned(){
+    localStorage.setItem(learnedKey,JSON.stringify([...learned]));
+    updateProgress();
+}
+
+function updateProgress(){
+    const count = learned.size;
+    const percent = count/1000*100;
+
+    document.getElementById("learnedCount").textContent = count;
+    document.getElementById("progressText").textContent =
+        count + " of 1000 numbers learned (" + percent.toFixed(1) + "%)";
+    document.getElementById("progressFill").style.width = percent + "%";
+    document.getElementById("quizBest").textContent =
+        localStorage.getItem(bestKey) || "0%";
+}
+
+function createNumberCard(n){
+    const word = numberToWords(n);
+    const item = document.createElement("div");
+
+    item.className = "number-item" + (learned.has(n) ? " learned" : "");
+
+    const number = document.createElement("strong");
+    number.textContent = n;
+
+    const name = document.createElement("span");
+    name.textContent = word;
+
+    const meaning = document.createElement("small");
+    meaning.textContent = "English Number";
+
+    const actions = document.createElement("div");
+    actions.className = "number-actions";
+
+    const listen = document.createElement("button");
+    listen.textContent = "🔊 Listen";
+    listen.onclick = () => speak(word);
+
+    const mark = document.createElement("button");
+    mark.className = "secondary";
+    mark.textContent = learned.has(n) ? "✓ Learned" : "Mark Learned";
+
+    mark.onclick = () => {
+        if(learned.has(n)){
+            learned.delete(n);
+        }else{
+            learned.add(n);
+        }
+        saveLearned();
+        renderRange();
+    };
+
+    actions.append(listen,mark);
+    item.append(number,name,meaning,actions);
+
+    return item;
+}
+
+function renderRange(start=1,end=100){
+    const grid = document.getElementById("numberGrid");
+    grid.innerHTML = "";
+
+    for(let i=start;i<=end;i++){
+        grid.appendChild(createNumberCard(i));
+    }
+}
+
+function showRange(){
+    const range = document.getElementById("rangeSelect").value.split("-");
+    renderRange(Number(range[0]),Number(range[1]));
+}
+
+function searchNumber(){
+    const n = Number(document.getElementById("searchNumber").value);
+
+    if(!Number.isInteger(n) || n<1 || n>1000){
+        alert("Please enter a number between 1 and 1000.");
+        return;
+    }
+
+    const grid = document.getElementById("numberGrid");
+    grid.innerHTML = "";
+    grid.appendChild(createNumberCard(n));
+}
+
+const ordinalWords = [
+    [1,"First","প্রথম"],
+    [2,"Second","দ্বিতীয়"],
+    [3,"Third","তৃতীয়"],
+    [4,"Fourth","চতুর্থ"],
+    [5,"Fifth","পঞ্চম"],
+    [6,"Sixth","ষষ্ঠ"],
+    [7,"Seventh","সপ্তম"],
+    [8,"Eighth","অষ্টম"],
+    [9,"Ninth","নবম"],
+    [10,"Tenth","দশম"],
+    [11,"Eleventh","একাদশ"],
+    [12,"Twelfth","দ্বাদশ"],
+    [13,"Thirteenth","ত্রয়োদশ"],
+    [14,"Fourteenth","চতুর্দশ"],
+    [15,"Fifteenth","পঞ্চদশ"],
+    [16,"Sixteenth","ষোড়শ"],
+    [17,"Seventeenth","সপ্তদশ"],
+    [18,"Eighteenth","অষ্টাদশ"],
+    [19,"Nineteenth","ঊনবিংশ"],
+    [20,"Twentieth","বিংশ"]
+];
+
+const ordinalGrid = document.getElementById("ordinalGrid");
+
+ordinalWords.forEach(([n,word,bangla])=>{
+    const item = document.createElement("div");
+    item.className = "number-item";
+
+    const number = document.createElement("strong");
+    number.textContent = n + getSuffix(n);
+
+    const name = document.createElement("span");
+    name.textContent = word;
+
+    const meaning = document.createElement("small");
+    meaning.textContent = bangla;
+
+    const btn = document.createElement("button");
+    btn.textContent = "🔊 Listen";
+    btn.style.marginTop = "8px";
+    btn.onclick = ()=>speak(word);
+
+    item.append(number,name,meaning,btn);
+    ordinalGrid.appendChild(item);
+});
+
+function getSuffix(n){
+    if(n%100>=11 && n%100<=13) return "th";
+    if(n%10===1) return "st";
+    if(n%10===2) return "nd";
+    if(n%10===3) return "rd";
+    return "th";
+}
+
+const vocabulary = [
+    ["Number","সংখ্যা"],
+    ["Count","গণনা করা"],
+    ["Addition","যোগ"],
+    ["Subtraction","বিয়োগ"],
+    ["Multiplication","গুণ"],
+    ["Division","ভাগ"],
+    ["Equal","সমান"],
+    ["Plus","যোগ চিহ্ন"],
+    ["Minus","বিয়োগ চিহ্ন"],
+    ["Times","গুণ"],
+    ["Divided by","ভাগ"],
+    ["Sum","যোগফল"],
+    ["Difference","পার্থক্য"],
+    ["Product","গুণফল"],
+    ["Quotient","ভাগফল"],
+    ["Remainder","ভাগশেষ"],
+    ["Even","জোড়"],
+    ["Odd","বিজোড়"],
+    ["Half","অর্ধেক"],
+    ["Double","দ্বিগুণ"],
+    ["Triple","তিনগুণ"],
+    ["Hundred","একশ"],
+    ["Thousand","এক হাজার"],
+    ["Million","দশ লক্ষ"],
+    ["Billion","একশ কোটি"]
+];
+
+const vocabGrid = document.getElementById("vocabularyGrid");
+
+vocabulary.forEach(([word,bangla])=>{
+    const item = document.createElement("div");
+    item.className = "number-item";
+
+    const name = document.createElement("strong");
+    name.style.fontSize = "17px";
+    name.textContent = word;
+
+    const meaning = document.createElement("span");
+    meaning.textContent = bangla;
+
+    const btn = document.createElement("button");
+    btn.textContent = "🔊 Listen";
+    btn.style.marginTop = "8px";
+    btn.onclick = ()=>speak(word);
+
+    item.append(name,meaning,btn);
+    vocabGrid.appendChild(item);
+});
+
+/* Counting Practice */
+
+let practiceNum = 25;
+
+function newPractice(){
+    practiceNum = Math.floor(Math.random()*1000)+1;
+    document.getElementById("practiceNumber").textContent =
+        "Number: " + practiceNum;
+    document.getElementById("practiceAnswer").value = "";
+    document.getElementById("practiceFeedback").textContent = "";
+}
+
+function checkPractice(){
+    const answer = document.getElementById("practiceAnswer").value
+        .trim().toLowerCase().replace(/\s+/g," ");
+
+    const correct = numberToWords(practiceNum).toLowerCase();
+
+    const feedback = document.getElementById("practiceFeedback");
+
+    if(answer === correct){
+        feedback.style.color = "var(--accent)";
+        feedback.textContent = "✓ Correct! Well done!";
+    }else{
+        feedback.style.color = "#d65b5b";
+        feedback.textContent = "Not quite. Correct answer: " + correct;
+    }
+}
+
+/* Quiz */
+
+const quizQuestions = [
+    {q:"What is the English word for 5?",a:"Five",o:["Four","Five","Six","Seven"]},
+    {q:"Which number is called Twenty?",a:"20",o:["12","20","30","22"]},
+    {q:"What is the spelling of 40?",a:"Forty",o:["Fourty","Forty","Forthy","Fourteen"]},
+    {q:"What comes after ninety-nine?",a:"One hundred",o:["Ninety","One hundred","One thousand","Ten"]},
+    {q:"What is the ordinal form of 1?",a:"First",o:["One","Once","First","Oneth"]},
+    {q:"Which one is an even number?",a:"8",o:["3","5","7","8"]},
+    {q:"What is 2 + 3?",a:"Five",o:["Four","Five","Six","Seven"]},
+    {q:"What is the English word for 1000?",a:"One thousand",o:["One hundred","Ten thousand","One thousand","One million"]},
+    {q:"What is the spelling of 12?",a:"Twelve",o:["Twelwe","Twelve","Twelf","Twelv"]},
+    {q:"What is 10 ÷ 2?",a:"Five",o:["Two","Three","Four","Five"]}
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let answered = false;
+let quizOrder = [];
+
+function restartQuiz(){
+    quizOrder = [...quizQuestions].sort(()=>Math.random()-.5);
+    quizIndex = 0;
+    quizScore = 0;
+    answered = false;
+
+    document.getElementById("quizArea").style.display = "block";
+    document.getElementById("quizResult").style.display = "none";
+
+    renderQuestion();
+}
+
+function renderQuestion(){
+    const q = quizOrder[quizIndex];
+
+    answered = false;
+
+    document.getElementById("quizProgress").textContent =
+        "Question " + (quizIndex+1) + " of " + quizOrder.length;
+
+    document.getElementById("quizScore").textContent =
+        "Score: " + quizScore;
+
+    document.getElementById("questionText").textContent = q.q;
+    document.getElementById("quizFeedback").textContent = "";
+    document.getElementById("nextBtn").disabled = true;
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    q.o.forEach(option=>{
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = option;
+
+        btn.onclick = ()=>{
+            if(answered) return;
+
+            answered = true;
+
+            if(option === q.a){
+                quizScore++;
+                btn.classList.add("correct");
+                document.getElementById("quizFeedback").textContent =
+                    "✓ Correct answer!";
+                document.getElementById("quizFeedback").style.color =
+                    "var(--accent)";
+            }else{
+                btn.classList.add("wrong");
+                document.getElementById("quizFeedback").textContent =
+                    "Correct answer: " + q.a;
+                document.getElementById("quizFeedback").style.color =
+                    "#d65b5b";
+
+                [...options.children].forEach(b=>{
+                    if(b.textContent === q.a){
+                        b.classList.add("correct");
+                    }
+                });
+            }
+
+            document.getElementById("quizScore").textContent =
+                "Score: " + quizScore;
+
+            document.getElementById("nextBtn").disabled = false;
+        };
+
+        options.appendChild(btn);
+    });
+}
+
+function nextQuestion(){
+    if(!answered) return;
+
+    quizIndex++;
+
+    if(quizIndex<quizOrder.length){
+        renderQuestion();
+    }else{
+        finishQuiz();
+    }
+}
+
+function finishQuiz(){
+    document.getElementById("quizArea").style.display = "none";
+
+    const percent = Math.round(quizScore/quizOrder.length*100);
+    const oldBest = Number(localStorage.getItem(bestKey) || 0);
+
+    if(percent>oldBest){
+        localStorage.setItem(bestKey,percent);
+    }
+
+    updateProgress();
+
+    const result = document.getElementById("quizResult");
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h3>🎉 Quiz Completed!</h3>
+        <strong>${quizScore}/10</strong>
+        <p>Your score: ${percent}%</p>
+        <p>${percent>=80?"Excellent work!":percent>=50?"Good effort! Keep practicing.":"Keep learning and try again!"}</p>
+    `;
+}
+
+/* Theme */
+
+const themeBtn = document.getElementById("themeBtn");
+
+if(localStorage.getItem("ea_numbers_theme")==="dark"){
+    document.body.classList.add("dark");
+}
+
+function updateThemeButton(){
+    themeBtn.textContent = document.body.classList.contains("dark")
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+}
+
+themeBtn.onclick = ()=>{
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "ea_numbers_theme",
+        document.body.classList.contains("dark")?"dark":"light"
+    );
+
+    updateThemeButton();
+};
+
+/* Initial setup */
+
+updateThemeButton();
+updateProgress();
+renderRange(1,100);
+newPractice();
+restartQuiz();
+</script>
+
+</body>
+</html>
