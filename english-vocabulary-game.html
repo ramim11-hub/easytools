@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Vocabulary - EasyTools</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b1220;color:#f1f5f9;min-height:100vh}
+header{background:linear-gradient(135deg,#075985,#2563eb);padding:25px 15px;text-align:center}
+header h1{font-size:28px;margin-bottom:8px}
+header p{color:#dbeafe}
+.container{max-width:1000px;margin:auto;padding:18px}
+.panel{background:#172338;border:1px solid #293b55;border-radius:16px;padding:18px;margin-bottom:18px}
+h2{font-size:20px;margin-bottom:14px}
+button,input{font:inherit}
+input{width:100%;padding:13px;border-radius:9px;border:1px solid #42536d;background:#0b1729;color:white;margin-bottom:12px}
+button{border:0;border-radius:9px;padding:12px 17px;font-size:14px;font-weight:bold;cursor:pointer;background:#2563eb;color:white}
+button:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#334155}
+.success{background:#059669}
+.danger{background:#dc2626}
+.button-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.button-row button{flex:1;min-width:100px}
+.level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.level-card{background:#0e1b30;border:1px solid #334155;padding:14px;border-radius:12px;cursor:pointer;text-align:center}
+.level-card.active{border:2px solid #38bdf8;background:#12314d}
+.level-card strong{display:block;margin-bottom:5px}
+.level-card small{color:#94a3b8}
+.word-card{text-align:center;padding:20px 10px}
+.word{font-size:36px;font-weight:bold;color:#38bdf8;margin-bottom:8px}
+.pronunciation{color:#94a3b8;margin-bottom:10px}
+.meaning{font-size:23px;font-weight:bold;margin-bottom:15px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px;text-align:left}
+.info{background:#0d1a2d;padding:14px;border-radius:10px}
+.info h3{font-size:14px;color:#38bdf8;margin-bottom:8px}
+.info p{line-height:1.6;overflow-wrap:anywhere}
+.example{background:#102c40;padding:15px;border-radius:10px;margin-top:15px;text-align:left;line-height:1.7}
+.progress-bg{height:12px;background:#334155;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:#10b981;width:0%;transition:.3s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stat{background:#0d1a2d;padding:14px 5px;border-radius:10px}
+.stat strong{display:block;font-size:23px;color:#38bdf8}
+.stat small{color:#94a3b8}
+.hidden{display:none!important}
+.quiz-option{display:block;width:100%;text-align:left;margin:9px 0;background:#263b56}
+.quiz-option.correct{background:#047857}
+.quiz-option.wrong{background:#b91c1c}
+#feedback{margin-top:12px;font-weight:bold;line-height:1.5}
+footer{text-align:center;color:#64748b;padding:20px}
+@media(max-width:500px){
+header h1{font-size:23px}
+.word{font-size:30px}
+.meaning{font-size:20px}
+.container{padding:12px}
+.panel{padding:14px}
+.button-row button{min-width:80px;padding:11px 8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 English Vocabulary</h1>
+<p>Learn English Words Step by Step</p>
+</header>
+
+<main class="container">
+
+<section class="panel">
+<h2>📊 Your Learning Progress</h2>
+<div class="stats">
+<div class="stat"><strong id="learnedCount">0</strong><small>Learned</small></div>
+<div class="stat"><strong id="totalCount">36</strong><small>Available</small></div>
+<div class="stat"><strong id="quizBest">0</strong><small>Best Score</small></div>
+</div>
+<div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div>
+<p id="progressText">0% Completed</p>
+</section>
+
+<section class="panel">
+<h2>🎓 Choose Your Level</h2>
+<div class="level-grid" id="levelGrid"></div>
+</section>
+
+<section class="panel">
+<h2>🔎 Search Vocabulary</h2>
+<input id="searchInput" type="search" placeholder="Search English word or Bangla meaning...">
+</section>
+
+<section class="panel" id="learningPanel">
+<h2>📖 Learn Vocabulary</h2>
+<div class="word-card">
+<div class="word" id="word">Apple</div>
+<div class="pronunciation" id="pronunciation"></div>
+<div class="meaning" id="meaning"></div>
+<button class="success" id="audioBtn">🔊 Listen Pronunciation</button>
+
+<div class="info-grid">
+<div class="info"><h3>Synonyms (সমার্থক শব্দ)</h3><p id="synonyms"></p></div>
+<div class="info"><h3>Antonyms (বিপরীত শব্দ)</h3><p id="antonyms"></p></div>
+<div class="info"><h3>Word Family</h3><p id="family"></p></div>
+</div>
+
+<div class="example">
+<strong>Example Sentence:</strong>
+<p id="example"></p>
+<p id="exampleBangla" style="color:#93c5fd"></p>
+</div>
+
+<div class="button-row">
+<button class="secondary" id="previousBtn">⬅ Previous</button>
+<button class="success" id="learnedBtn">✓ Mark Learned</button>
+<button id="nextBtn">Next ➡</button>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>🧠 Vocabulary Quiz</h2>
+<p style="color:#94a3b8;margin-bottom:14px">Test your vocabulary knowledge.</p>
+<div id="quizStartArea">
+<button class="success" id="startQuizBtn">Start Quiz</button>
+</div>
+<div id="quizArea" class="hidden">
+<p id="quizCounter"></p>
+<h3 id="quizQuestion" style="margin:15px 0"></h3>
+<div id="quizOptions"></div>
+<p id="feedback"></p>
+<div class="button-row">
+<button id="nextQuestionBtn" class="hidden">Next Question ➡</button>
+<button id="finishQuizBtn" class="danger">End Quiz</button>
+</div>
+</div>
+<div id="quizResult" class="hidden">
+<h3>🏆 Quiz Completed!</h3>
+<p id="resultText" style="margin:15px 0"></p>
+<button id="restartQuizBtn">Try Again</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>📋 Vocabulary List</h2>
+<div id="wordList"></div>
+</section>
+
+</main>
+
+<footer><p>English Academy | EasyTools</p></footer>
+
+<script>
+"use strict";
+
+const vocabulary=[
+{word:"Apple",level:0,pron:"অ্যাপল",meaning:"আপেল",syn:[],ant:[],family:"Noun: Apple",example:"I eat an apple.",bangla:"আমি একটি আপেল খাই।"},
+{word:"Big",level:0,pron:"বিগ",meaning:"বড়",syn:["Large","Huge"],ant:["Small","Tiny"],family:"Adjective: Big",example:"This is a big house.",bangla:"এটি একটি বড় বাড়ি।"},
+{word:"Happy",level:0,pron:"হ্যাপি",meaning:"খুশি",syn:["Glad","Joyful"],ant:["Sad","Unhappy"],family:"Adjective: Happy",example:"I am happy today.",bangla:"আমি আজ খুশি।"},
+{word:"Good",level:0,pron:"গুড",meaning:"ভালো",syn:["Fine","Excellent"],ant:["Bad","Poor"],family:"Adjective: Good",example:"She is a good student.",bangla:"সে একজন ভালো শিক্ষার্থী।"},
+{word:"Hot",level:0,pron:"হট",meaning:"গরম",syn:["Warm"],ant:["Cold","Cool"],family:"Adjective: Hot",example:"The tea is hot.",bangla:"চা গরম।"},
+{word:"Fast",level:0,pron:"ফাস্ট",meaning:"দ্রুত",syn:["Quick","Rapid"],ant:["Slow"],family:"Adjective: Fast",example:"He runs fast.",bangla:"সে দ্রুত দৌড়ায়।"},
+
+{word:"Beautiful",level:1,pron:"বিউটিফুল",meaning:"সুন্দর",syn:["Pretty","Lovely"],ant:["Ugly"],family:"Beauty, Beautiful",example:"The garden is beautiful.",bangla:"বাগানটি সুন্দর।"},
+{word:"Brave",level:1,pron:"ব্রেইভ",meaning:"সাহসী",syn:["Courageous","Fearless"],ant:["Cowardly"],family:"Bravery, Brave",example:"The brave boy helped others.",bangla:"সাহসী ছেলেটি অন্যদের সাহায্য করেছিল।"},
+{word:"Clever",level:1,pron:"ক্লেভার",meaning:"চতুর",syn:["Smart","Intelligent"],ant:["Foolish"],family:"Clever, Cleverly",example:"She is a clever girl.",bangla:"সে একজন চতুর মেয়ে।"},
+{word:"Difficult",level:1,pron:"ডিফিকাল্ট",meaning:"কঠিন",syn:["Hard","Challenging"],ant:["Easy","Simple"],family:"Difficulty, Difficult",example:"This question is difficult.",bangla:"এই প্রশ্নটি কঠিন।"},
+{word:"Begin",level:1,pron:"বিগিন",meaning:"শুরু করা",syn:["Start","Commence"],ant:["Finish","End"],family:"Beginning, Begin",example:"Let us begin the lesson.",bangla:"চলো পাঠ শুরু করি।"},
+{word:"Quiet",level:1,pron:"কোয়ায়েট",meaning:"শান্ত / নীরব",syn:["Silent","Calm"],ant:["Noisy","Loud"],family:"Quiet, Quietly",example:"Please be quiet.",bangla:"দয়া করে শান্ত থাকো।"},
+
+{word:"Ancient",level:2,pron:"এনশিয়েন্ট",meaning:"প্রাচীন",syn:["Old","Antique"],ant:["Modern","New"],family:"Ancient",example:"This is an ancient building.",bangla:"এটি একটি প্রাচীন ভবন।"},
+{word:"Accept",level:2,pron:"অ্যাকসেপ্ট",meaning:"গ্রহণ করা",syn:["Receive","Approve"],ant:["Reject","Refuse"],family:"Acceptance, Accept",example:"I accept your invitation.",bangla:"আমি তোমার আমন্ত্রণ গ্রহণ করছি।"},
+{word:"Honest",level:2,pron:"অনেস্ট",meaning:"সৎ",syn:["Truthful","Sincere"],ant:["Dishonest","Deceitful"],family:"Honesty, Honest",example:"An honest person tells the truth.",bangla:"একজন সৎ ব্যক্তি সত্য কথা বলেন।"},
+{word:"Increase",level:2,pron:"ইনক্রিস",meaning:"বৃদ্ধি করা",syn:["Grow","Rise"],ant:["Decrease","Reduce"],family:"Increase",example:"Prices may increase.",bangla:"দাম বাড়তে পারে।"},
+{word:"Protect",level:2,pron:"প্রোটেক্ট",meaning:"রক্ষা করা",syn:["Defend","Guard"],ant:["Attack","Endanger"],family:"Protection, Protect",example:"We should protect nature.",bangla:"আমাদের প্রকৃতি রক্ষা করা উচিত।"},
+{word:"Generous",level:2,pron:"জেনারাস",meaning:"উদার",syn:["Kind","Giving"],ant:["Selfish","Stingy"],family:"Generosity, Generous",example:"He is generous to everyone.",bangla:"সে সবার প্রতি উদার।"},
+
+{word:"Abundant",level:3,pron:"অ্যাবান্ড্যান্ট",meaning:"প্রচুর",syn:["Plentiful","Ample"],ant:["Scarce","Limited"],family:"Abundance, Abundant",example:"The region has abundant resources.",bangla:"অঞ্চলটিতে প্রচুর সম্পদ রয়েছে।"},
+{word:"Accurate",level:3,pron:"অ্যাকিউরেট",meaning:"নির্ভুল",syn:["Correct","Precise"],ant:["Incorrect","Inaccurate"],family:"Accuracy, Accurately",example:"Your answer is accurate.",bangla:"তোমার উত্তরটি নির্ভুল।"},
+{word:"Benefit",level:3,pron:"বেনিফিট",meaning:"উপকার / সুবিধা",syn:["Advantage","Profit"],ant:["Disadvantage","Harm"],family:"Beneficial, Benefit",example:"Exercise has many benefits.",bangla:"ব্যায়ামের অনেক উপকারিতা আছে।"},
+{word:"Complex",level:3,pron:"কমপ্লেক্স",meaning:"জটিল",syn:["Complicated","Intricate"],ant:["Simple","Easy"],family:"Complexity, Complex",example:"This is a complex problem.",bangla:"এটি একটি জটিল সমস্যা।"},
+{word:"Expand",level:3,pron:"এক্সপ্যান্ড",meaning:"প্রসারিত করা",syn:["Enlarge","Extend"],ant:["Shrink","Contract"],family:"Expansion, Expand",example:"The company plans to expand.",bangla:"কোম্পানিটি সম্প্রসারণের পরিকল্পনা করছে।"},
+{word:"Frequent",level:3,pron:"ফ্রিকোয়েন্ট",meaning:"ঘন ঘন",syn:["Regular","Common"],ant:["Rare","Infrequent"],family:"Frequency, Frequently",example:"He makes frequent visits.",bangla:"সে প্রায়ই দেখা করতে আসে।"},
+
+{word:"Ambiguous",level:4,pron:"অ্যামবিগুয়াস",meaning:"দ্ব্যর্থক / অস্পষ্ট",syn:["Unclear","Vague"],ant:["Clear","Definite"],family:"Ambiguity, Ambiguous",example:"The statement is ambiguous.",bangla:"বক্তব্যটি অস্পষ্ট।"},
+{word:"Consequence",level:4,pron:"কনসিকোয়েন্স",meaning:"পরিণতি",syn:["Result","Outcome"],ant:["Cause","Origin"],family:"Consequence, Consequential",example:"Every action has a consequence.",bangla:"প্রতিটি কাজের একটি পরিণতি আছে।"},
+{word:"Diligent",level:4,pron:"ডিলিজেন্ট",meaning:"পরিশ্রমী",syn:["Hardworking","Industrious"],ant:["Lazy","Idle"],family:"Diligence, Diligently",example:"She is a diligent worker.",bangla:"সে একজন পরিশ্রমী কর্মী।"},
+{word:"Inevitable",level:4,pron:"ইনেভিটেবল",meaning:"অনিবার্য",syn:["Unavoidable","Certain"],ant:["Avoidable","Preventable"],family:"Inevitable, Inevitably",example:"Change is inevitable.",bangla:"পরিবর্তন অনিবার্য।"},
+{word:"Reluctant",level:4,pron:"রিলাক্ট্যান্ট",meaning:"অনিচ্ছুক",syn:["Unwilling","Hesitant"],ant:["Willing","Eager"],family:"Reluctance, Reluctantly",example:"He was reluctant to speak.",bangla:"সে কথা বলতে অনিচ্ছুক ছিল।"},
+{word:"Substantial",level:4,pron:"সাবস্ট্যানশিয়াল",meaning:"উল্লেখযোগ্য",syn:["Significant","Considerable"],ant:["Insignificant","Minor"],family:"Substance, Substantially",example:"They made substantial progress.",bangla:"তারা উল্লেখযোগ্য অগ্রগতি করেছে।"},
+
+{word:"Alleviate",level:5,pron:"অ্যালিভিয়েট",meaning:"লাঘব করা",syn:["Relieve","Ease"],ant:["Worsen","Aggravate"],family:"Alleviation, Alleviate",example:"The medicine may alleviate pain.",bangla:"ওষুধটি ব্যথা কমাতে পারে।"},
+{word:"Benevolent",level:5,pron:"বেনেভোলেন্ট",meaning:"পরোপকারী",syn:["Kind","Charitable"],ant:["Malevolent","Cruel"],family:"Benevolence, Benevolent",example:"The benevolent leader helped the poor.",bangla:"দয়ালু নেতাটি দরিদ্রদের সাহায্য করেছিলেন।"},
+{word:"Meticulous",level:5,pron:"মেটিকিউলাস",meaning:"অত্যন্ত যত্নশীল",syn:["Careful","Thorough"],ant:["Careless","Negligent"],family:"Meticulousness, Meticulously",example:"She is meticulous about her work.",bangla:"সে তার কাজের ব্যাপারে অত্যন্ত যত্নশীল।"},
+{word:"Obsolete",level:5,pron:"অবসোলিট",meaning:"সেকেলে",syn:["Outdated","Old-fashioned"],ant:["Modern","Current"],family:"Obsolescence, Obsolete",example:"This technology is obsolete.",bangla:"এই প্রযুক্তিটি সেকেলে।"},
+{word:"Pragmatic",level:5,pron:"প্র্যাগম্যাটিক",meaning:"বাস্তববাদী",syn:["Practical","Realistic"],ant:["Impractical","Idealistic"],family:"Pragmatism, Pragmatically",example:"We need a pragmatic solution.",bangla:"আমাদের একটি বাস্তবসম্মত সমাধান প্রয়োজন।"},
+{word:"Ubiquitous",level:5,pron:"ইউবিকুইটাস",meaning:"সর্বত্র বিদ্যমান",syn:["Omnipresent","Widespread"],ant:["Rare","Uncommon"],family:"Ubiquity, Ubiquitously",example:"Smartphones are ubiquitous today.",bangla:"বর্তমানে স্মার্টফোন সর্বত্র দেখা যায়।"}
+];
+
+const levels=["Beginner","Elementary","Pre-Intermediate","Intermediate","Upper-Intermediate","Advanced"];
+let currentLevel=0,currentIndex=0,quizQuestions=[],quizIndex=0,quizScore=0,answered=false;
+
+let learned=new Set(JSON.parse(localStorage.getItem("ev_learned")||"[]"));
+let bestScore=Number(localStorage.getItem("ev_best")||0);
+const $=id=>document.getElementById(id);
+
+function saveProgress(){
+localStorage.setItem("ev_learned",JSON.stringify([...learned]));
+updateProgress();
+}
+
+function updateProgress(){
+$("learnedCount").textContent=learned.size;
+$("totalCount").textContent=vocabulary.length;
+$("quizBest").textContent=bestScore;
+let percent=Math.round(learned.size/vocabulary.length*100);
+$("progressFill").style.width=percent+"%";
+$("progressText").textContent=percent+"% Completed";
+}
+
+function getLevelWords(){
+return vocabulary.filter(v=>v.level===currentLevel);
+}
+
+function renderLevels(){
+$("levelGrid").innerHTML="";
+levels.forEach((name,index)=>{
+let count=vocabulary.filter(v=>v.level===index).length;
+let card=document.createElement("div");
+card.className="level-card"+(currentLevel===index?" active":"");
+card.innerHTML=`<strong>${name}</strong><small>${count} Words</small>`;
+card.addEventListener("click",()=>selectLevel(index));
+$("levelGrid").appendChild(card);
+});
+}
+
+function selectLevel(level){
+currentLevel=level;
+currentIndex=0;
+$("searchInput").value="";
+renderLevels();
+renderWord();
+renderWordList();
+}
+
+function renderWord(){
+let words=getLevelWords();
+if(!words.length)return;
+currentIndex=Math.max(0,Math.min(currentIndex,words.length-1));
+let v=words[currentIndex];
+
+$("word").textContent=v.word;
+$("pronunciation").textContent="উচ্চারণ: "+v.pron;
+$("meaning").textContent=v.meaning;
+$("synonyms").textContent=v.syn.length?v.syn.join(", "):"প্রযোজ্য নয়";
+$("antonyms").textContent=v.ant.length?v.ant.join(", "):"প্রযোজ্য নয়";
+$("family").textContent=v.family;
+$("example").textContent=v.example;
+$("exampleBangla").textContent=v.bangla;
+$("learnedBtn").textContent=learned.has(v.word)?"✓ Learned":"✓ Mark Learned";
+$("previousBtn").disabled=currentIndex===0;
+$("nextBtn").disabled=currentIndex===words.length-1;
+}
+
+function renderWordList(){
+let words=getLevelWords();
+$("wordList").innerHTML="";
+words.forEach((v,index)=>{
+let btn=document.createElement("button");
+btn.className="secondary";
+btn.style.width="100%";
+btn.style.textAlign="left";
+btn.style.margin="5px 0";
+btn.textContent=(learned.has(v.word)?"✓ ":"📘 ")+v.word+" — "+v.meaning;
+btn.addEventListener("click",()=>{
+currentIndex=index;
+renderWord();
+$("learningPanel").scrollIntoView({behavior:"smooth"});
+});
+$("wordList").appendChild(btn);
+});
+}
+
+$("previousBtn").addEventListener("click",()=>{
+if(currentIndex>0){currentIndex--;renderWord();}
+});
+
+$("nextBtn").addEventListener("click",()=>{
+let words=getLevelWords();
+if(currentIndex<words.length-1){currentIndex++;renderWord();}
+});
+
+$("learnedBtn").addEventListener("click",()=>{
+let v=getLevelWords()[currentIndex];
+if(!v)return;
+if(learned.has(v.word))learned.delete(v.word);
+else learned.add(v.word);
+saveProgress();
+renderWord();
+renderWordList();
+});
+
+$("audioBtn").addEventListener("click",()=>{
+let v=getLevelWords()[currentIndex];
+if(!v)return;
+if(!("speechSynthesis" in window)){
+alert("Your browser does not support speech.");
+return;
+}
+speechSynthesis.cancel();
+let utterance=new SpeechSynthesisUtterance(v.word);
+utterance.lang="en-US";
+utterance.rate=.8;
+speechSynthesis.speak(utterance);
+});
+
+$("searchInput").addEventListener("input",function(){
+let query=this.value.trim().toLowerCase();
+$("wordList").innerHTML="";
+let results=vocabulary.filter(v=>
+v.word.toLowerCase().includes(query)||
+v.meaning.toLowerCase().includes(query)
+);
+results.forEach(v=>{
+let btn=document.createElement("button");
+btn.className="secondary";
+btn.style.width="100%";
+btn.style.textAlign="left";
+btn.style.margin="5px 0";
+btn.textContent=(learned.has(v.word)?"✓ ":"📘 ")+v.word+" — "+v.meaning+" ("+levels[v.level]+")";
+btn.addEventListener("click",()=>{
+currentLevel=v.level;
+currentIndex=getLevelWords().findIndex(x=>x.word===v.word);
+$("searchInput").value="";
+renderLevels();
+renderWord();
+renderWordList();
+$("learningPanel").scrollIntoView({behavior:"smooth"});
+});
+$("wordList").appendChild(btn);
+});
+if(!results.length)$("wordList").textContent="No vocabulary found.";
+});
+
+function startQuiz(){
+let words=getLevelWords();
+if(words.length<2){alert("Not enough words for a quiz.");return;}
+quizQuestions=[...words].sort(()=>Math.random()-.5).slice(0,Math.min(5,words.length));
+quizIndex=0;
+quizScore=0;
+$("quizStartArea").classList.add("hidden");
+$("quizResult").classList.add("hidden");
+$("quizArea").classList.remove("hidden");
+showQuestion();
+}
+
+function showQuestion(){
+answered=false;
+let v=quizQuestions[quizIndex];
+$("quizCounter").textContent="Question "+(quizIndex+1)+" / "+quizQuestions.length;
+$("quizQuestion").textContent="What is the meaning of '"+v.word+"'?";
+$("feedback").textContent="";
+$("nextQuestionBtn").classList.add("hidden");
+$("quizOptions").innerHTML="";
+
+let wrong=vocabulary.filter(x=>x.word!==v.word).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.meaning);
+let options=[v.meaning,...wrong].sort(()=>Math.random()-.5);
+
+options.forEach(option=>{
+let btn=document.createElement("button");
+btn.className="quiz-option";
+btn.textContent=option;
+btn.addEventListener("click",()=>checkAnswer(btn,option,v));
+$("quizOptions").appendChild(btn);
+});
+}
+
+function checkAnswer(button,option,v){
+if(answered)return;
+answered=true;
+let buttons=$("quizOptions").querySelectorAll("button");
+buttons.forEach(btn=>{
+btn.disabled=true;
+if(btn.textContent===v.meaning)btn.classList.add("correct");
+});
+if(option===v.meaning){
+quizScore++;
+$("feedback").textContent="✅ Correct Answer!";
+}else{
+button.classList.add("wrong");
+$("feedback").textContent="❌ Correct answer: "+v.meaning;
+}
+$("nextQuestionBtn").classList.remove("hidden");
+}
+
+function nextQuestion(){
+quizIndex++;
+if(quizIndex<quizQuestions.length)showQuestion();
+else finishQuiz();
+}
+
+function finishQuiz(){
+$("quizArea").classList.add("hidden");
+$("quizResult").classList.remove("hidden");
+let percent=Math.round(quizScore/quizQuestions.length*100);
+$("resultText").textContent="You scored "+quizScore+" out of "+quizQuestions.length+" ("+percent+"%).";
+if(quizScore>bestScore){
+bestScore=quizScore;
+localStorage.setItem("ev_best",bestScore);
+}
+updateProgress();
+}
+
+function endQuiz(){
+$("quizArea").classList.add("hidden");
+$("quizStartArea").classList.remove("hidden");
+}
+
+$("startQuizBtn").addEventListener("click",startQuiz);
+$("nextQuestionBtn").addEventListener("click",nextQuestion);
+$("finishQuizBtn").addEventListener("click",endQuiz);
+$("restartQuizBtn").addEventListener("click",startQuiz);
+
+renderLevels();
+renderWord();
+renderWordList();
+updateProgress();
+</script>
+
+</body>
+</html>
