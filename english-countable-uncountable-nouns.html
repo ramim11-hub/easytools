@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e54">
+<title>Countable & Uncountable Nouns | English Academy</title>
+
+<style>
+:root{
+    --bg:#f3f7f6;
+    --card:#ffffff;
+    --text:#18332e;
+    --muted:#647873;
+    --primary:#087e6b;
+    --primary2:#075e54;
+    --border:#dce8e4;
+    --soft:#e8f5f1;
+    --green:#16834b;
+    --red:#d33d3d;
+    --shadow:0 5px 22px rgba(0,0,0,.06);
+}
+body.dark{
+    --bg:#101b19;
+    --card:#1b2a27;
+    --text:#e7f3ef;
+    --muted:#a5b8b1;
+    --primary:#42c5a5;
+    --primary2:#168b73;
+    --border:#344640;
+    --soft:#243c35;
+    --green:#50d18a;
+    --red:#ff7777;
+    --shadow:0 5px 22px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,"Noto Sans Bengali",sans-serif;
+    line-height:1.7;
+    transition:.2s;
+}
+header{
+    background:linear-gradient(135deg,#075e54,#0b9b7e);
+    color:white;
+    padding:30px 16px;
+    text-align:center;
+}
+header h1{margin:0;font-size:clamp(25px,5vw,38px)}
+header p{margin:8px 0 0;color:#e0fff6}
+.top-actions{
+    max-width:1050px;
+    margin:14px auto;
+    padding:0 14px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+}
+button,.btn{
+    border:0;
+    background:var(--primary);
+    color:white;
+    padding:10px 16px;
+    border-radius:9px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:bold;
+}
+button:hover,.btn:hover{filter:brightness(.92)}
+button:disabled{opacity:.5;cursor:not-allowed}
+a{color:var(--primary);text-decoration:none}
+.container{max-width:1050px;margin:auto;padding:12px 15px 40px}
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:20px;
+    margin:17px 0;
+    box-shadow:var(--shadow);
+}
+h2{font-size:23px;margin:0 0 13px}
+h3{font-size:18px;margin:18px 0 8px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:20px;
+    background:var(--soft);
+    color:var(--primary);
+    font-size:12px;
+    font-weight:bold;
+    margin:3px;
+}
+.example{
+    border-left:4px solid var(--primary);
+    background:var(--soft);
+    padding:12px 14px;
+    margin:10px 0;
+    border-radius:7px;
+}
+.correct{color:var(--green);font-weight:bold}
+.wrong{color:var(--red);font-weight:bold}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:var(--soft)}
+.progress-track{
+    background:var(--border);
+    height:10px;
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+}
+.progress-fill{
+    height:100%;
+    width:0;
+    background:var(--primary);
+    transition:.3s;
+}
+.topic{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    padding:10px 0;
+    border-bottom:1px solid var(--border);
+}
+.topic input{margin-top:7px;width:17px;height:17px}
+.topic label{cursor:pointer;flex:1}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:12px;
+}
+.mini{
+    background:var(--soft);
+    padding:13px;
+    border-radius:10px;
+}
+.word{
+    font-weight:bold;
+    color:var(--primary);
+    font-size:18px;
+}
+input[type="text"],select{
+    width:100%;
+    padding:11px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    border-radius:8px;
+    font-size:15px;
+}
+.quiz-option{
+    display:block;
+    width:100%;
+    margin:9px 0;
+    text-align:left;
+    background:var(--soft);
+    color:var(--text);
+    border:1px solid var(--border);
+    font-weight:normal;
+}
+.quiz-option.selected{border:2px solid var(--primary)}
+.quiz-option.correct-answer{border:2px solid var(--green)}
+.quiz-option.wrong-answer{border:2px solid var(--red)}
+.feedback{
+    padding:12px;
+    background:var(--soft);
+    border-radius:9px;
+    margin:12px 0;
+}
+footer{text-align:center;color:var(--muted);padding:20px}
+.small{font-size:13px}
+@media(max-width:600px){
+    .card{padding:15px}
+    th,td{padding:7px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="badge" style="background:#ffffff22;color:white">ENGLISH ACADEMY · LESSON 23</div>
+    <h1>Countable & Uncountable Nouns</h1>
+    <p>গণনাযোগ্য ও অগণনাযোগ্য Noun বিস্তারিতভাবে শিখি</p>
+</header>
+
+<div class="top-actions">
+    <a class="btn" href="english-academy.html">← English Academy</a>
+    <button id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+</div>
+
+<main class="container">
+
+<section class="card">
+    <h2>📚 আজকের Lesson-এ কী শিখবে?</h2>
+    <div class="grid">
+        <div class="mini">1. Countable Noun</div>
+        <div class="mini">2. Uncountable Noun</div>
+        <div class="mini">3. Singular & Plural</div>
+        <div class="mini">4. Much & Many</div>
+        <div class="mini">5. Some & Any</div>
+        <div class="mini">6. Few & Little</div>
+        <div class="mini">7. A lot of & Lots of</div>
+        <div class="mini">8. How much & How many</div>
+        <div class="mini">9. Measurement words</div>
+        <div class="mini">10. Common mistakes</div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>1. What is a Countable Noun?</h2>
+    <p><b>English:</b> A countable noun is a noun that we can count as individual items.</p>
+    <p><b>বাংলা:</b> যে Noun-কে আলাদা আলাদা করে সংখ্যা দিয়ে গণনা করা যায়, তাকে Countable Noun বলে।</p>
+
+    <div class="example">
+        <b>Examples:</b><br>
+        One book = একটি বই<br>
+        Two books = দুটি বই<br>
+        Three apples = তিনটি আপেল<br>
+        Four students = চারজন শিক্ষার্থী
+    </div>
+
+    <h3>Countable Noun-এর বৈশিষ্ট্য</h3>
+    <ul>
+        <li>এগুলোর Singular এবং Plural form থাকে।</li>
+        <li>Singular noun-এর আগে সাধারণত a/an ব্যবহার করা যায়।</li>
+        <li>Plural noun-এর সঙ্গে numbers ব্যবহার করা যায়।</li>
+        <li>Many, few, a few এবং how many ব্যবহার করা যায়।</li>
+    </ul>
+
+    <table>
+        <tr><th>Singular</th><th>Plural</th><th>বাংলা অর্থ</th></tr>
+        <tr><td>Book</td><td>Books</td><td>বই</td></tr>
+        <tr><td>Apple</td><td>Apples</td><td>আপেল</td></tr>
+        <tr><td>Chair</td><td>Chairs</td><td>চেয়ার</td></tr>
+        <tr><td>Student</td><td>Students</td><td>শিক্ষার্থী</td></tr>
+        <tr><td>Pen</td><td>Pens</td><td>কলম</td></tr>
+        <tr><td>Car</td><td>Cars</td><td>গাড়ি</td></tr>
+    </table>
+
+    <div class="example">
+        <b>Sentence:</b> I have three books.<br>
+        <b>বাংলা:</b> আমার তিনটি বই আছে।
+    </div>
+</section>
+
+<section class="card">
+    <h2>2. What is an Uncountable Noun?</h2>
+    <p><b>English:</b> An uncountable noun refers to something that we do not normally count as separate individual units.</p>
+    <p><b>বাংলা:</b> যে Noun-কে সাধারণভাবে সরাসরি সংখ্যা দিয়ে গণনা করা যায় না, তাকে Uncountable Noun বলে।</p>
+
+    <div class="example">
+        Water = পানি<br>
+        Milk = দুধ<br>
+        Rice = চাল / ভাত<br>
+        Sugar = চিনি<br>
+        Salt = লবণ<br>
+        Information = তথ্য<br>
+        Advice = পরামর্শ<br>
+        Furniture = আসবাবপত্র
+    </div>
+
+    <h3>Uncountable Noun-এর বৈশিষ্ট্য</h3>
+    <ul>
+        <li>সাধারণত এদের Plural form হয় না।</li>
+        <li>সাধারণ অর্থে এদের আগে a/an বসে না।</li>
+        <li>সাধারণত Much, little, a little ব্যবহার করা হয়।</li>
+        <li>How much দিয়ে পরিমাণ জানতে চাওয়া হয়।</li>
+        <li>পরিমাপের একক ব্যবহার করে গণনা করা যায়।</li>
+    </ul>
+
+    <div class="example">
+        <b>Correct:</b> I need some water.<br>
+        <span class="wrong">Wrong:</span> I need a water. (সাধারণ অর্থে)<br><br>
+        <b>বাংলা:</b> আমার কিছু পানি প্রয়োজন।
+    </div>
+</section>
+
+<section class="card">
+    <h2>3. Countable vs Uncountable</h2>
+    <table>
+        <tr>
+            <th>Countable</th>
+            <th>Uncountable</th>
+        </tr>
+        <tr><td>One apple</td><td>Some rice</td></tr>
+        <tr><td>Two chairs</td><td>Some furniture</td></tr>
+        <tr><td>Three books</td><td>Some information</td></tr>
+        <tr><td>Many students</td><td>Much water</td></tr>
+        <tr><td>Few friends</td><td>Little milk</td></tr>
+        <tr><td>How many pens?</td><td>How much sugar?</td></tr>
+    </table>
+
+    <div class="example">
+        <b>মনে রাখবে:</b><br>
+        Countable = কতটি? (How many?)<br>
+        Uncountable = কতটুকু / কত পরিমাণ? (How much?)
+    </div>
+</section>
+
+<section class="card">
+    <h2>4. A / An-এর ব্যবহার</h2>
+    <p>Countable Singular Noun-এর আগে প্রয়োজন অনুযায়ী A অথবা An বসে।</p>
+
+    <div class="grid">
+        <div class="mini">
+            <h3>A</h3>
+            <p>A book</p>
+            <p>A pen</p>
+            <p>A chair</p>
+            <p>A student</p>
+        </div>
+        <div class="mini">
+            <h3>An</h3>
+            <p>An apple</p>
+            <p>An egg</p>
+            <p>An orange</p>
+            <p>An umbrella</p>
+        </div>
+    </div>
+
+    <p class="muted">A/An নির্ধারিত হয় পরের শব্দের উচ্চারণের শুরুতে vowel sound নাকি consonant sound আছে, তার ওপর।</p>
+
+    <div class="example">
+        <b>Uncountable Noun-এর আগে সাধারণত A/An বসে না:</b><br>
+        <span class="correct">Correct:</span> I need some milk.<br>
+        <span class="wrong">Wrong:</span> I need a milk.
+    </div>
+</section>
+
+<section class="card">
+    <h2>5. Much vs Many</h2>
+    <p><b>Many</b> ব্যবহার হয় Countable Plural Noun-এর সঙ্গে।</p>
+    <p><b>Much</b> ব্যবহার হয় Uncountable Noun-এর সঙ্গে।</p>
+
+    <table>
+        <tr><th>Many</th><th>Much</th></tr>
+        <tr><td>Many books</td><td>Much water</td></tr>
+        <tr><td>Many students</td><td>Much money</td></tr>
+        <tr><td>Many apples</td><td>Much sugar</td></tr>
+        <tr><td>Many cars</td><td>Much time</td></tr>
+    </table>
+
+    <h3>Sentence Examples</h3>
+    <div class="example">
+        1. I have many friends.<br>
+        আমার অনেক বন্ধু আছে।<br><br>
+        2. She doesn't have much time.<br>
+        তার বেশি সময় নেই।<br><br>
+        3. How many books do you have?<br>
+        তোমার কয়টি বই আছে?<br><br>
+        4. How much water do you need?<br>
+        তোমার কতটুকু পানি প্রয়োজন?
+    </div>
+
+    <p><b>বিশেষ নিয়ম:</b> Affirmative sentence-এ সাধারণ কথাবার্তায় a lot of বেশি স্বাভাবিক শোনায়। Much সাধারণত প্রশ্ন ও Negative sentence-এ বেশি ব্যবহৃত হয়।</p>
+</section>
+
+<section class="card">
+    <h2>6. Some vs Any</h2>
+    <p><b>Some:</b> সাধারণত Affirmative sentence-এ ব্যবহার হয়।</p>
+    <p><b>Any:</b> সাধারণত Negative এবং Question-এ ব্যবহার হয়।</p>
+
+    <table>
+        <tr><th>Some</th><th>Any</th></tr>
+        <tr><td>I have some books.</td><td>I don't have any books.</td></tr>
+        <tr><td>There is some milk.</td><td>There isn't any milk.</td></tr>
+        <tr><td>She needs some rice.</td><td>Does she need any rice?</td></tr>
+    </table>
+
+    <div class="example">
+        <b>বাংলা ব্যাখ্যা:</b><br>
+        Some = কিছু / কয়েকটি / কিছু পরিমাণ<br>
+        Any = কোনো / কিছু (বাক্যের ধরন অনুযায়ী)
+    </div>
+
+    <p><b>Exception:</b> Offer এবং Request-এ প্রশ্ন হলেও Some ব্যবহার হতে পারে।</p>
+    <div class="example">
+        Would you like some tea?<br>
+        তুমি কি কিছু চা খাবে?<br><br>
+        Can I have some water?<br>
+        আমি কি একটু পানি পেতে পারি?
+    </div>
+</section>
+
+<section class="card">
+    <h2>7. Few, A Few, Little, A Little</h2>
+
+    <table>
+        <tr><th>Expression</th><th>ব্যবহার</th><th>অর্থ</th></tr>
+        <tr><td>Few</td><td>Countable</td><td>খুব কম, প্রায় নেই</td></tr>
+        <tr><td>A few</td><td>Countable</td><td>কয়েকটি, কিছু আছে</td></tr>
+        <tr><td>Little</td><td>Uncountable</td><td>খুব কম, প্রায় নেই</td></tr>
+        <tr><td>A little</td><td>Uncountable</td><td>অল্প কিছু আছে</td></tr>
+    </table>
+
+    <h3>Few vs A Few</h3>
+    <div class="example">
+        <b>Few students came to class.</b><br>
+        খুব কম শিক্ষার্থী ক্লাসে এসেছে। (প্রত্যাশার তুলনায় কম)<br><br>
+        <b>A few students came to class.</b><br>
+        কয়েকজন শিক্ষার্থী ক্লাসে এসেছে। (কিছু শিক্ষার্থী এসেছে)
+    </div>
+
+    <h3>Little vs A Little</h3>
+    <div class="example">
+        <b>There is little water.</b><br>
+        পানি খুব কম আছে।<br><br>
+        <b>There is a little water.</b><br>
+        অল্প কিছু পানি আছে।
+    </div>
+
+    <p class="muted">সহজ নিয়ম: Few/A few = Countable plural। Little/A little = Uncountable।</p>
+</section>
+
+<section class="card">
+    <h2>8. A Lot Of & Lots Of</h2>
+    <p>A lot of এবং Lots of-এর অর্থ অনেক। দুটিই Countable ও Uncountable Noun-এর সঙ্গে ব্যবহার করা যায়।</p>
+
+    <div class="grid">
+        <div class="mini">
+            <h3>Countable</h3>
+            <p>A lot of books</p>
+            <p>Lots of people</p>
+            <p>A lot of students</p>
+        </div>
+        <div class="mini">
+            <h3>Uncountable</h3>
+            <p>A lot of water</p>
+            <p>Lots of money</p>
+            <p>A lot of sugar</p>
+        </div>
+    </div>
+
+    <div class="example">
+        I have a lot of books.<br>
+        আমার অনেক বই আছে।<br><br>
+        She drinks lots of water.<br>
+        সে অনেক পানি পান করে।
+    </div>
+</section>
+
+<section class="card">
+    <h2>9. How Much vs How Many</h2>
+    <p>কোনো কিছুর সংখ্যা বা পরিমাণ জানতে এই দুটি ব্যবহার হয়।</p>
+
+    <div class="example">
+        <b>How many + Countable Plural Noun?</b><br>
+        How many pens do you have?<br>
+        তোমার কয়টি কলম আছে?<br><br>
+        How many brothers do you have?<br>
+        তোমার কয়জন ভাই আছে?
+    </div>
+
+    <div class="example">
+        <b>How much + Uncountable Noun?</b><br>
+        How much milk do you need?<br>
+        তোমার কতটুকু দুধ প্রয়োজন?<br><br>
+        How much money do you have?<br>
+        তোমার কত টাকা আছে?
+    </div>
+</section>
+
+<section class="card">
+    <h2>10. Measurement & Quantity Words</h2>
+    <p>Uncountable Noun-কে সরাসরি গণনা করা যায় না। তাই পরিমাপ বা পাত্রের নাম ব্যবহার করি।</p>
+
+    <table>
+        <tr><th>Expression</th><th>বাংলা অর্থ</th></tr>
+        <tr><td>A glass of water</td><td>এক গ্লাস পানি</td></tr>
+        <tr><td>A bottle of milk</td><td>এক বোতল দুধ</td></tr>
+        <tr><td>A cup of tea</td><td>এক কাপ চা</td></tr>
+        <tr><td>A bowl of rice</td><td>এক বাটি ভাত</td></tr>
+        <tr><td>A kilo of sugar</td><td>এক কেজি চিনি</td></tr>
+        <tr><td>A piece of advice</td><td>একটি পরামর্শ</td></tr>
+        <tr><td>A piece of information</td><td>একটি তথ্য</td></tr>
+        <tr><td>A piece of furniture</td><td>একটি আসবাবপত্রের জিনিস</td></tr>
+        <tr><td>A loaf of bread</td><td>একটি পাউরুটি</td></tr>
+        <tr><td>A sheet of paper</td><td>একটি কাগজ</td></tr>
+    </table>
+
+    <div class="example">
+        <b>Example:</b><br>
+        I bought two bottles of milk.<br>
+        আমি দুই বোতল দুধ কিনেছি।<br><br>
+        She gave me three pieces of advice.<br>
+        সে আমাকে তিনটি পরামর্শ দিয়েছে।
+    </div>
+</section>
+
+<section class="card">
+    <h2>11. Important Uncountable Nouns</h2>
+    <p>নিচের শব্দগুলো সাধারণত Uncountable হিসেবে ব্যবহার হয়।</p>
+
+    <div class="grid">
+        <div class="mini"><span class="word">Food & Drink</span><br>Water, Milk, Rice, Bread, Sugar, Salt, Tea, Coffee, Juice</div>
+        <div class="mini"><span class="word">Ideas & Information</span><br>Advice, Information, Knowledge, News, Education, Help</div>
+        <div class="mini"><span class="word">Materials</span><br>Wood, Gold, Silver, Iron, Glass, Plastic, Cotton</div>
+        <div class="mini"><span class="word">Other</span><br>Money, Time, Traffic, Furniture, Luggage, Equipment, Homework</div>
+    </div>
+
+    <p class="muted">মনে রাখবে: কিছু শব্দ বিশেষ প্রসঙ্গে Countable হিসেবেও ব্যবহার হতে পারে।</p>
+</section>
+
+<section class="card">
+    <h2>12. Words That Can Be Countable & Uncountable</h2>
+    <p>কিছু Noun-এর অর্থ বা ব্যবহারের ওপর নির্ভর করে Countable অথবা Uncountable হতে পারে।</p>
+
+    <table>
+        <tr><th>Word</th><th>Uncountable Meaning</th><th>Countable Meaning</th></tr>
+        <tr><td>Chicken</td><td>মুরগির মাংস</td><td>একটি মুরগি</td></tr>
+        <tr><td>Paper</td><td>কাগজের উপাদান</td><td>একটি সংবাদপত্র / প্রবন্ধ</td></tr>
+        <tr><td>Glass</td><td>কাচের উপাদান</td><td>একটি গ্লাস</td></tr>
+        <tr><td>Hair</td><td>চুল (সাধারণ অর্থে)</td><td>একটি চুল</td></tr>
+        <tr><td>Experience</td><td>অভিজ্ঞতা (সামগ্রিক)</td><td>একটি ঘটনা থেকে পাওয়া অভিজ্ঞতা</td></tr>
+        <tr><td>Time</td><td>সময়</td><td>একটি উপলক্ষ / বার</td></tr>
+    </table>
+
+    <div class="example">
+        <b>Examples:</b><br>
+        I eat chicken. = আমি মুরগির মাংস খাই।<br>
+        There are three chickens. = সেখানে তিনটি মুরগি আছে।<br><br>
+        I need some paper. = আমার কিছু কাগজ প্রয়োজন।<br>
+        I read two papers. = আমি দুটি প্রবন্ধ পড়েছি।
+    </div>
+</section>
+
+<section class="card">
+    <h2>13. Common Mistakes</h2>
+
+    <table>
+        <tr><th>❌ Wrong</th><th>✅ Correct</th></tr>
+        <tr><td>Many water</td><td>Much water</td></tr>
+        <tr><td>Much books</td><td>Many books</td></tr>
+        <tr><td>An advice</td><td>A piece of advice</td></tr>
+        <tr><td>Informations</td><td>Information</td></tr>
+        <tr><td>Furnitures</td><td>Furniture</td></tr>
+        <tr><td>Two breads</td><td>Two loaves of bread</td></tr>
+        <tr><td>How many money?</td><td>How much money?</td></tr>
+        <tr><td>Few water</td><td>Little water</td></tr>
+        <tr><td>A little books</td><td>A few books</td></tr>
+    </table>
+</section>
+
+<section class="card">
+    <h2>14. Sentence Formation</h2>
+    <h3>Affirmative Sentence</h3>
+    <div class="example">
+        I have some apples.<br>
+        আমার কিছু আপেল আছে।<br><br>
+        There is some milk in the glass.<br>
+        গ্লাসে কিছু দুধ আছে।
+    </div>
+
+    <h3>Negative Sentence</h3>
+    <div class="example">
+        I don't have many books.<br>
+        আমার বেশি বই নেই।<br><br>
+        There isn't much water.<br>
+        বেশি পানি নেই।
+    </div>
+
+    <h3>Question Sentence</h3>
+    <div class="example">
+        Do you have any pens?<br>
+        তোমার কি কোনো কলম আছে?<br><br>
+        Is there any sugar?<br>
+        কোনো চিনি আছে কি?
+    </div>
+</section>
+
+<section class="card">
+    <h2>15. Practice – নিজে উত্তর দাও</h2>
+    <p>নিচের বাক্যগুলোতে সঠিক শব্দ বসাও।</p>
+
+    <div class="topic">
+        <label>1. I have ______ books. (many / much)
+            <select id="p1"><option value="">Choose</option><option>many</option><option>much</option></select>
+        </label>
+    </div>
+    <div class="topic">
+        <label>2. There isn't ______ milk. (many / much)
+            <select id="p2"><option value="">Choose</option><option>many</option><option>much</option></select>
+        </label>
+    </div>
+    <div class="topic">
+        <label>3. She gave me ______ advice. (some / a)
+            <select id="p3"><option value="">Choose</option><option>some</option><option>a</option></select>
+        </label>
+    </div>
+    <div class="topic">
+        <label>4. How ______ students are there? (much / many)
+            <select id="p4"><option value="">Choose</option><option>much</option><option>many</option></select>
+        </label>
+    </div>
+    <div class="topic">
+        <label>5. I have ______ water. (a little / a few)
+            <select id="p5"><option value="">Choose</option><option>a little</option><option>a few</option></select>
+        </label>
+    </div>
+
+    <button onclick="checkPractice()">Check Answers</button>
+    <div id="practiceResult" class="feedback" style="display:none"></div>
+</section>
+
+<section class="card">
+    <h2>16. Lesson Progress</h2>
+    <p class="muted">প্রতিটি বিষয় ভালোভাবে পড়া শেষ হলে টিক চিহ্ন দাও।</p>
+    <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+    <p id="progressText">0 of 12 topics completed</p>
+    <div id="topicList"></div>
+</section>
+
+<section class="card" id="quizSection">
+    <h2>17. Quiz Challenge</h2>
+    <p>প্রতি রাউন্ডে ১০টি প্রশ্ন থাকবে। প্রতিবার নতুন প্রশ্নের সেট তৈরি হবে।</p>
+    <div class="badge">10 Questions per Round</div>
+    <div class="badge">Instant Feedback</div>
+    <div class="badge">Random Questions</div>
+
+    <div id="quizArea" style="margin-top:15px">
+        <button onclick="startQuiz()">Start Quiz</button>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🎯 Final Revision</h2>
+    <div class="example">
+        <b>Countable Noun:</b> যেগুলো গণনা করা যায়।<br>
+        Many, Few, A few, How many, A/An<br><br>
+
+        <b>Uncountable Noun:</b> যেগুলো সাধারণভাবে সরাসরি গণনা করা যায় না।<br>
+        Much, Little, A little, How much<br><br>
+
+        <b>Both:</b> Some, Any, A lot of, Lots of
+    </div>
+    <p><b>নিজের লক্ষ্য:</b> শুধু নিয়ম মুখস্থ করবে না। প্রতিটি নিয়ম দিয়ে নিজে অন্তত ৩টি English sentence তৈরি করার চেষ্টা করবে।</p>
+</section>
+
+</main>
+
+<footer>
+    <p>English Academy | EasyTools</p>
+    <p class="small">Lesson 23 – Countable & Uncountable Nouns</p>
+</footer>
+
+<script>
+const TOPICS = [
+    "Countable Noun কী",
+    "Uncountable Noun কী",
+    "Countable ও Uncountable-এর পার্থক্য",
+    "A / An-এর ব্যবহার",
+    "Much ও Many",
+    "Some ও Any",
+    "Few ও A Few",
+    "Little ও A Little",
+    "A Lot Of ও Lots Of",
+    "How Much ও How Many",
+    "Measurement ও Quantity Words",
+    "Common Mistakes"
+];
+
+const STORAGE_KEY = "ea23_topics";
+const THEME_KEY = "ea23_theme";
+
+let completed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+function renderTopics(){
+    const box = document.getElementById("topicList");
+    box.innerHTML = "";
+
+    TOPICS.forEach((topic,index)=>{
+        const row = document.createElement("div");
+        row.className = "topic";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = completed.includes(index);
+        checkbox.id = "topic"+index;
+
+        checkbox.addEventListener("change",()=>{
+            if(checkbox.checked && !completed.includes(index)){
+                completed.push(index);
+            }else{
+                completed = completed.filter(x=>x!==index);
+            }
+            localStorage.setItem(STORAGE_KEY,JSON.stringify(completed));
+            updateProgress();
+        });
+
+        const label = document.createElement("label");
+        label.htmlFor = checkbox.id;
+        label.textContent = topic;
+
+        row.append(checkbox,label);
+        box.appendChild(row);
+    });
+
+    updateProgress();
+}
+
+function updateProgress(){
+    const percent = Math.round(completed.length/TOPICS.length*100);
+    document.getElementById("progressBar").style.width = percent+"%";
+    document.getElementById("progressText").textContent =
+        completed.length+" of "+TOPICS.length+" topics completed ("+percent+"%)";
+}
+
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+    const dark = document.body.classList.contains("dark");
+    localStorage.setItem(THEME_KEY,dark?"dark":"light");
+    document.getElementById("themeBtn").textContent =
+        dark?"☀️ Light Mode":"🌙 Dark Mode";
+}
+
+if(localStorage.getItem(THEME_KEY)==="dark"){
+    document.body.classList.add("dark");
+    document.getElementById("themeBtn").textContent="☀️ Light Mode";
+}
+
+function checkPractice(){
+    const answers = {
+        p1:"many",
+        p2:"much",
+        p3:"some",
+        p4:"many",
+        p5:"a little"
+    };
+
+    let score = 0;
+    let result = "";
+
+    Object.keys(answers).forEach((id,index)=>{
+        const value = document.getElementById(id).value;
+        if(value===answers[id]){
+            score++;
+            result += `<p class="correct">${index+1}. Correct ✓</p>`;
+        }else{
+            result += `<p class="wrong">${index+1}. Correct answer: ${answers[id]}</p>`;
+        }
+    });
+
+    const box = document.getElementById("practiceResult");
+    box.style.display="block";
+    box.innerHTML = `<h3>Your Score: ${score}/5</h3>`+result;
+}
+
+const QUESTIONS = [
+    {q:"Which is a countable noun?",o:["Water","Book","Rice","Sugar"],a:1,e:"Book গণনা করা যায়: one book, two books."},
+    {q:"Which is an uncountable noun?",o:["Chair","Apple","Milk","Pen"],a:2,e:"Milk সাধারণভাবে Uncountable Noun."},
+    {q:"Choose the correct expression.",o:["Many water","Much water","Much books","Many milk"],a:1,e:"Water Uncountable, তাই Much water."},
+    {q:"Choose the correct expression.",o:["Much students","Many students","Many money","Much apples"],a:1,e:"Students Countable Plural, তাই Many."},
+    {q:"How ______ books do you have?",o:["much","many","little","any"],a:1,e:"Books Countable Plural, তাই How many."},
+    {q:"How ______ sugar do you need?",o:["many","few","much","a few"],a:2,e:"Sugar Uncountable, তাই How much."},
+    {q:"Choose the correct sentence.",o:["I need an advice.","I need some advice.","I need advices.","I need many advice."],a:1,e:"Advice সাধারণত Uncountable. Some advice সঠিক."},
+    {q:"Which one is correct?",o:["A few water","A little water","Few water","Many water"],a:1,e:"Water Uncountable, তাই A little water."},
+    {q:"Which one is correct?",o:["A little books","A few books","Much books","Little books"],a:1,e:"Books Countable Plural, তাই A few books."},
+    {q:"Choose the correct plural expression.",o:["Two furnitures","Two furniture","Two pieces of furniture","Two furniturees"],a:2,e:"Furniture Uncountable. Two pieces of furniture বলা হয়."},
+    {q:"Which word is used with Countable Plural Nouns?",o:["Much","Little","Many","A little"],a:2,e:"Many Countable Plural Noun-এর সঙ্গে ব্যবহার হয়."},
+    {q:"Which word is used with Uncountable Nouns?",o:["Few","Many","Much","A few"],a:2,e:"Much Uncountable Noun-এর সঙ্গে ব্যবহার হয়."},
+    {q:"There is ______ milk in the fridge.",o:["a few","many","some","few"],a:2,e:"Milk Uncountable. Affirmative sentence-এ Some ব্যবহার করা যায়."},
+    {q:"I don't have ______ money.",o:["some","any","many","a few"],a:1,e:"Negative sentence-এ সাধারণত Any ব্যবহার হয়."},
+    {q:"Would you like ______ tea?",o:["some","many","few","a few"],a:0,e:"Offer-এর প্রশ্নে Some ব্যবহার করা যায়."},
+    {q:"Which is a correct measurement phrase?",o:["A water","A glass of water","Two waters","A water glass of"],a:1,e:"A glass of water একটি সঠিক পরিমাপের expression."},
+    {q:"Choose the correct phrase.",o:["A piece of advice","An advice","Advices","Many advice"],a:0,e:"A piece of advice সঠিক."},
+    {q:"Which is uncountable in its usual meaning?",o:["Car","Student","Furniture","Bottle"],a:2,e:"Furniture সাধারণত Uncountable."},
+    {q:"There are ______ apples.",o:["much","a little","many","little"],a:2,e:"Apples Countable Plural, তাই Many."},
+    {q:"There is ______ rice left.",o:["a few","few","a little","many"],a:2,e:"Rice Uncountable, তাই A little."},
+    {q:"Choose the correct sentence.",o:["She has many friends.","She has much friends.","She has little friends.","She has a little friends."],a:0,e:"Friends Countable Plural, তাই Many friends."},
+    {q:"Which is correct?",o:["Informations","Information","An information","Many information"],a:1,e:"Information সাধারণত Uncountable এবং এর plural হয় না."},
+    {q:"Choose the correct expression.",o:["Two loaves of bread","Two breads","Two breades","Two much bread"],a:0,e:"Bread-এর পরিমাণ বোঝাতে Two loaves of bread বলা যায়."},
+    {q:"Which phrase is correct?",o:["How many money","How much money","How few money","How little monies"],a:1,e:"Money Uncountable, তাই How much money."},
+    {q:"Which is Countable?",o:["Knowledge","Traffic","Egg","Homework"],a:2,e:"Egg গণনা করা যায়: one egg, two eggs."},
+    {q:"Choose the correct sentence.",o:["I have a few friends.","I have a few milk.","I have few water.","I have a little pens."],a:0,e:"Friends Countable Plural, তাই A few friends."},
+    {q:"Which phrase means 'খুব কম পানি'?",o:["Few water","Little water","Many water","A few water"],a:1,e:"Little water = খুব কম পানি."},
+    {q:"Which phrase means 'কয়েকটি বই'?",o:["A little books","Much books","A few books","Little books"],a:2,e:"A few books = কয়েকটি বই."},
+    {q:"Which word can be used with both types of nouns?",o:["Much","Many","Some","Few"],a:2,e:"Some Countable Plural এবং Uncountable উভয়ের সঙ্গে ব্যবহার হয়."},
+    {q:"Which is correct?",o:["Lots of water","Many water","Few water","A few water"],a:0,e:"Lots of water সঠিক expression."},
+    {q:"Which is usually uncountable?",o:["Pen","Luggage","Apple","Table"],a:1,e:"Luggage সাধারণত Uncountable."},
+    {q:"Choose the correct phrase.",o:["Three pieces of information","Three informations","Three information","Three an information"],a:0,e:"Three pieces of information সঠিক."},
+    {q:"Which sentence is correct?",o:["There are much cars.","There is many cars.","There are many cars.","There is much cars."],a:2,e:"Cars Countable Plural, তাই There are many cars."},
+    {q:"Which is correct?",o:["There are some water.","There is some water.","There are many water.","There is a few water."],a:1,e:"Water Uncountable, তাই There is some water."},
+    {q:"Which noun can be both countable and uncountable depending on meaning?",o:["Information","Furniture","Chicken","Homework"],a:2,e:"Chicken মাংস বোঝালে Uncountable, প্রাণী বোঝালে Countable."},
+    {q:"Which phrase is correct?",o:["A cup of tea","A tea of cup","Many tea","A few tea"],a:0,e:"A cup of tea সঠিক."},
+    {q:"Which word means 'কিছু আছে' in a positive sense?",o:["A few","Few","Much","Any"],a:0,e:"A few = কয়েকটি আছে; Countable Plural-এর সঙ্গে."},
+    {q:"Which word is suitable for an uncountable noun?",o:["A few","Few","A little","Many"],a:2,e:"A little Uncountable Noun-এর সঙ্গে ব্যবহার হয়."},
+    {q:"Choose the correct question.",o:["How much books?","How many books?","How many milk?","How few water?"],a:1,e:"Books Countable Plural, তাই How many books?"},
+    {q:"Which sentence is correct?",o:["I have two pieces of advice.","I have two advices.","I have an advice.","I have many advice."],a:0,e:"Advice Uncountable; two pieces of advice সঠিক."}
+];
+
+let quizQuestions = [];
+let current = 0;
+let score = 0;
+let answered = false;
+
+function shuffle(array){
+    const copy = [...array];
+    for(let i=copy.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [copy[i],copy[j]]=[copy[j],copy[i]];
+    }
+    return copy;
+}
+
+function startQuiz(){
+    quizQuestions = shuffle(QUESTIONS).slice(0,10);
+    current=0;
+    score=0;
+    answered=false;
+    showQuestion();
+}
+
+function showQuestion(){
+    const area=document.getElementById("quizArea");
+    const item=quizQuestions[current];
+    answered=false;
+
+    area.innerHTML=`
+        <p><b>Question ${current+1} of 10</b></p>
+        <div class="progress-track">
+            <div class="progress-fill" style="width:${current*10}%"></div>
+        </div>
+        <h3>${item.q}</h3>
+        <div id="options"></div>
+        <div id="quizFeedback"></div>
+        <button id="nextBtn" onclick="nextQuestion()" disabled>
+            ${current===9?"See Result":"Next Question →"}
+        </button>
+    `;
+
+    const options=document.getElementById("options");
+    item.o.forEach((option,index)=>{
+        const btn=document.createElement("button");
+        btn.className="quiz-option";
+        btn.textContent=String.fromCharCode(65+index)+". "+option;
+        btn.onclick=()=>selectAnswer(index,btn);
+        options.appendChild(btn);
+    });
+}
+
+function selectAnswer(index,button){
+    if(answered)return;
+    answered=true;
+
+    const item=quizQuestions[current];
+    const buttons=document.querySelectorAll(".quiz-option");
+
+    buttons.forEach((btn,i)=>{
+        btn.disabled=true;
+        if(i===item.a)btn.classList.add("correct-answer");
+    });
+
+    if(index===item.a){
+        score++;
+        document.getElementById("quizFeedback").innerHTML=
+            `<div class="feedback correct">✓ Correct! ${item.e}</div>`;
+    }else{
+        button.classList.add("wrong-answer");
+        document.getElementById("quizFeedback").innerHTML=
+            `<div class="feedback wrong">✗ Incorrect. ${item.e}</div>`;
+    }
+
+    document.getElementById("nextBtn").disabled=false;
+}
+
+function nextQuestion(){
+    if(!answered)return;
+    current++;
+    if(current<10){
+        showQuestion();
+    }else{
+        showResult();
+    }
+}
+
+function showResult(){
+    const area=document.getElementById("quizArea");
+    const percent=score*10;
+    let message="আরও অনুশীলন করো।";
+    if(score>=9)message="Excellent! অসাধারণ!";
+    else if(score>=7)message="Very Good! ভালো হয়েছে!";
+    else if(score>=5)message="Good! আরও একটু অনুশীলন করো।";
+
+    area.innerHTML=`
+        <div class="feedback">
+            <h2>Quiz Completed!</h2>
+            <h1 style="color:var(--primary)">${score}/10</h1>
+            <p>${percent}% Score</p>
+            <h3>${message}</h3>
+            <p>ভুল হওয়া প্রশ্নগুলোর ব্যাখ্যা আবার পড়ে নাও।</p>
+            <button onclick="startQuiz()">Play Another Round ↻</button>
+        </div>
+    `;
+}
+
+renderTopics();
+</script>
+
+</body>
+</html>
