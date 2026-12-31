@@ -1,1 +1,1576 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004d40">
+<title>English Academy | EasyTools</title>
+
+<style>
+:root {
+    --primary: #00695c;
+    --primary-dark: #004d40;
+    --accent: #26a69a;
+    --bg: #f3f7f6;
+    --card: #ffffff;
+    --text: #18332e;
+    --muted: #687b76;
+    --border: #dce8e4;
+    --shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+body.dark {
+    --bg: #101c1a;
+    --card: #192925;
+    --text: #e5f2ee;
+    --muted: #a0b5ae;
+    --border: #30443e;
+    --shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: .25s;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(1150px, 92%);
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    background: var(--primary-dark);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,.15);
+}
+
+.navbar {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #80cbc4;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: #e0f2f1;
+}
+
+.nav-links a:hover {
+    color: #80cbc4;
+}
+
+.theme-btn {
+    border: 1px solid rgba(255,255,255,.4);
+    color: white;
+    background: transparent;
+    padding: 7px 12px;
+    border-radius: 8px;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(130deg, #004d40, #008577);
+    color: white;
+    padding: 65px 0;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,.15);
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #80cbc4;
+}
+
+.hero p {
+    color: #e0f2f1;
+    max-width: 560px;
+    font-size: 16px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn {
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-weight: 700;
+    display: inline-block;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-white {
+    background: white;
+    color: var(--primary-dark);
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+    background: transparent;
+}
+
+.hero-visual {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+}
+
+.hero-visual .book {
+    font-size: 90px;
+    margin-bottom: 10px;
+}
+
+.hero-visual h3 {
+    font-size: 23px;
+}
+
+.hero-visual p {
+    font-size: 13px;
+    margin: 8px auto 0;
+}
+
+/* GENERAL */
+
+section {
+    padding: 48px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card .small-link {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+body.dark .card .small-link {
+    color: #80cbc4;
+}
+
+/* AGE CATEGORY */
+
+.age-card {
+    text-align: center;
+    padding: 23px 15px;
+}
+
+.age-card .card-icon {
+    font-size: 42px;
+}
+
+.age-card h3 {
+    font-size: 16px;
+}
+
+.age-card .age {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+body.dark .age-card .age {
+    color: #80cbc4;
+}
+
+/* LEVELS */
+
+.level-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.level-card {
+    border-top: 4px solid var(--accent);
+}
+
+.level-card:nth-child(2) {
+    border-top-color: #2196f3;
+}
+
+.level-card:nth-child(3) {
+    border-top-color: #8e44ad;
+}
+
+.level-card ul {
+    margin: 12px 0 0 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.level-card li {
+    margin: 5px 0;
+}
+
+/* LEARNING SKILLS */
+
+.skill-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* SEARCH */
+
+.search-box {
+    max-width: 600px;
+    margin: 0 auto 25px;
+    display: flex;
+    gap: 8px;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: var(--accent);
+}
+
+/* FILTER */
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 24px;
+}
+
+.filter-btn {
+    padding: 8px 15px;
+    border-radius: 25px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.lesson-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.lesson-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.lesson-card .badge {
+    background: #e0f2f1;
+    color: #00695c;
+    padding: 4px 9px;
+    font-size: 11px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+body.dark .lesson-card .badge {
+    background: #25463e;
+    color: #a5e6dc;
+}
+
+.lesson-card button {
+    margin-top: auto;
+    padding: 9px 15px;
+    background: var(--primary);
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+.no-results {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    display: none;
+}
+
+/* PRACTICE */
+
+.practice-box {
+    max-width: 650px;
+    margin: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+}
+
+.quiz-question {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.quiz-option {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.quiz-option:hover {
+    border-color: var(--accent);
+}
+
+.quiz-option:disabled {
+    cursor: default;
+    opacity: .75;
+}
+
+.quiz-feedback {
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+.next-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin-top: 15px;
+    display: none;
+}
+
+.quiz-score {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* FEATURES */
+
+.feature-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.feature-card {
+    text-align: center;
+}
+
+/* FOOTER */
+
+footer {
+    background: #003b33;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+footer p {
+    font-size: 13px;
+    color: #c5ded9;
+    margin-top: 6px;
+}
+
+.back-home {
+    display: inline-block;
+    margin-top: 13px;
+    color: #80cbc4;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        display: none;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+}
+
+@media(max-width: 520px) {
+    .navbar {
+        min-height: 58px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .nav-links a {
+        display: none;
+    }
+
+    .grid,
+    .level-grid,
+    .lesson-grid,
+    .skill-grid,
+    .feature-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+    .card p {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 45px 0;
+    }
+
+    section {
+        padding: 35px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .quiz-options {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-box {
+        padding: 17px;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="english-academy.html" class="logo">
+            📚 English <span>Academy</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#ages">Learning</a>
+            <a href="#levels">Levels</a>
+            <a href="#subjects">Subjects</a>
+            <a href="#practice">Practice</a>
+        </nav>
+
+        <button class="theme-btn" id="themeBtn" type="button">
+            🌙
+        </button>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+    <div class="container hero-content">
+
+        <div>
+            <div class="hero-tag">
+                🌍 Learn English From Zero to Advanced
+            </div>
+
+            <h1>
+                Welcome to <span>English Academy</span>
+            </h1>
+
+            <p>
+                Learn English step by step. From your first alphabet
+                to fluent communication. Everyone can learn at their
+                own pace!
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#ages" class="btn btn-white">
+                    Start Learning →
+                </a>
+
+                <a href="#practice" class="btn btn-outline">
+                    Try a Quiz
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="book">📖</div>
+            <h3>Learn Every Day</h3>
+            <p>
+                Learn • Practice • Improve • Achieve
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<!-- AGE CATEGORIES -->
+
+<section id="ages">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Choose Your Learning Category</h2>
+            <p>Everyone is welcome. Choose the learning path that suits you.</p>
+        </div>
+
+        <div class="grid">
+
+            <a href="#subjects" class="card age-card">
+                <div class="card-icon">🧸</div>
+                <h3>Baby & Kids</h3>
+                <div class="age">Age 3–6</div>
+                <p>Alphabet, Colors, Numbers, Pictures</p>
+            </a>
+
+            <a href="#subjects" class="card age-card">
+                <div class="card-icon">🎒</div>
+                <h3>Children</h3>
+                <div class="age">Age 7–10</div>
+                <p>Words, Spelling, Reading, Sentences</p>
+            </a>
+
+            <a href="#subjects" class="card age-card">
+                <div class="card-icon">📚</div>
+                <h3>Junior Students</h3>
+                <div class="age">Age 11–14</div>
+                <p>Vocabulary, Grammar, Writing</p>
+            </a>
+
+            <a href="#subjects" class="card age-card">
+                <div class="card-icon">🎓</div>
+                <h3>Teen Students</h3>
+                <div class="age">Age 15–18</div>
+                <p>Advanced Grammar, Speaking, Writing</p>
+            </a>
+
+            <a href="#subjects" class="card age-card">
+                <div class="card-icon">💼</div>
+                <h3>Adults</h3>
+                <div class="age">Age 19–40</div>
+                <p>Spoken English, Work, Conversation</p>
+            </a>
+
+            <a href="#subjects" class="card age-card">
+                <div class="card-icon">👨‍💼</div>
+                <h3>Professionals</h3>
+                <div class="age">Age 40–60</div>
+                <p>Business, Career, Communication</p>
+            </a>
+
+            <a href="#subjects" class="card age-card">
+                <div class="card-icon">👴</div>
+                <h3>Senior Learners</h3>
+                <div class="age">Age 60+</div>
+                <p>Simple English, Reading, Conversation</p>
+            </a>
+
+            <a href="#levels" class="card age-card">
+                <div class="card-icon">🌟</div>
+                <h3>All Ages</h3>
+                <div class="age">Any Age</div>
+                <p>Learn from your current skill level</p>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- LEVELS -->
+
+<section id="levels">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Choose Your English Level</h2>
+            <p>Start from your current knowledge. You can learn at any age.</p>
+        </div>
+
+        <div class="grid level-grid">
+
+            <div class="card level-card">
+                <div class="card-icon">🌱</div>
+                <h3>Beginner</h3>
+                <p>Start learning English from the very beginning.</p>
+                <ul>
+                    <li>Alphabet & Phonics</li>
+                    <li>Basic Vocabulary</li>
+                    <li>Simple Sentences</li>
+                    <li>Basic Grammar</li>
+                    <li>Everyday Words</li>
+                </ul>
+                <a href="#subjects" class="small-link">Start Beginner →</a>
+            </div>
+
+            <div class="card level-card">
+                <div class="card-icon">🚀</div>
+                <h3>Intermediate</h3>
+                <p>Improve your English knowledge and communication.</p>
+                <ul>
+                    <li>Tense & Grammar</li>
+                    <li>Reading Practice</li>
+                    <li>Conversation</li>
+                    <li>Paragraph Writing</li>
+                    <li>Listening Practice</li>
+                </ul>
+                <a href="#subjects" class="small-link">Start Intermediate →</a>
+            </div>
+
+            <div class="card level-card">
+                <div class="card-icon">🏆</div>
+                <h3>Advanced</h3>
+                <p>Develop advanced communication and writing skills.</p>
+                <ul>
+                    <li>Advanced Grammar</li>
+                    <li>Professional English</li>
+                    <li>Public Speaking</li>
+                    <li>Essay & Report Writing</li>
+                    <li>Advanced Vocabulary</li>
+                </ul>
+                <a href="#subjects" class="small-link">Start Advanced →</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SUBJECTS -->
+
+<section id="subjects">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>What Do You Want to Learn?</h2>
+            <p>Explore all English learning subjects.</p>
+        </div>
+
+        <div class="grid skill-grid">
+
+            <a href="#lesson-list" class="card">
+                <div class="card-icon">🔤</div>
+                <h3>Alphabet & Phonics</h3>
+                <p>Letters, sounds and pronunciation.</p>
+            </a>
+
+            <a href="#lesson-list" class="card">
+                <div class="card-icon">📖</div>
+                <h3>Vocabulary</h3>
+                <p>Learn new words and meanings.</p>
+            </a>
+
+            <a href="#lesson-list" class="card">
+                <div class="card-icon">📝</div>
+                <h3>Grammar</h3>
+                <p>Learn English grammar rules.</p>
+            </a>
+
+            <a href="#lesson-list" class="card">
+                <div class="card-icon">🗣️</div>
+                <h3>Speaking</h3>
+                <p>Improve your spoken English.</p>
+            </a>
+
+            <a href="#lesson-list" class="card">
+                <div class="card-icon">🎧</div>
+                <h3>Listening</h3>
+                <p>Listen and understand English.</p>
+            </a>
+
+            <a href="#lesson-list" class="card">
+                <div class="card-icon">📚</div>
+                <h3>Reading</h3>
+                <p>Learn to read English properly.</p>
+            </a>
+
+            <a href="#lesson-list" class="card">
+                <div class="card-icon">✍️</div>
+                <h3>Writing</h3>
+                <p>Improve English writing skills.</p>
+            </a>
+
+            <a href="#lesson-list" class="card">
+                <div class="card-icon">🌐</div>
+                <h3>Translation</h3>
+                <p>Bangla to English and English to Bangla.</p>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- LESSON LIST -->
+
+<section id="lesson-list">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Explore Lessons</h2>
+            <p>Search and find your preferred learning topic.</p>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="search"
+                id="lessonSearch"
+                placeholder="Search lessons... e.g. Alphabet, Tense"
+                aria-label="Search lessons"
+            >
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="beginner">Beginner</button>
+            <button class="filter-btn" data-filter="intermediate">Intermediate</button>
+            <button class="filter-btn" data-filter="advanced">Advanced</button>
+        </div>
+
+        <div class="grid lesson-grid" id="lessonGrid">
+
+            <div class="card lesson-card" data-level="beginner">
+                <span class="badge">Beginner</span>
+                <div class="card-icon">🔤</div>
+                <h3>English Alphabet A–Z</h3>
+                <p>Learn all 26 English letters and their names.</p>
+                <button onclick="openLesson('alphabet')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="beginner">
+                <span class="badge">Beginner</span>
+                <div class="card-icon">🔊</div>
+                <h3>Phonics & Sounds</h3>
+                <p>Understand basic English letter sounds.</p>
+                <button onclick="openLesson('phonics')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="beginner">
+                <span class="badge">Beginner</span>
+                <div class="card-icon">🔢</div>
+                <h3>Numbers</h3>
+                <p>Learn English numbers from 1 onwards.</p>
+                <button onclick="openLesson('numbers')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="beginner">
+                <span class="badge">Beginner</span>
+                <div class="card-icon">🎨</div>
+                <h3>Colors & Shapes</h3>
+                <p>Learn colors and different shapes.</p>
+                <button onclick="openLesson('colors')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="beginner">
+                <span class="badge">Beginner</span>
+                <div class="card-icon">🍎</div>
+                <h3>Everyday Vocabulary</h3>
+                <p>Learn common English words with Bangla meanings.</p>
+                <button onclick="openLesson('vocabulary')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="beginner">
+                <span class="badge">Beginner</span>
+                <div class="card-icon">👨‍👩‍👧</div>
+                <h3>Family Members</h3>
+                <p>Learn family-related English vocabulary.</p>
+                <button onclick="openLesson('family')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="beginner">
+                <span class="badge">Beginner</span>
+                <div class="card-icon">💬</div>
+                <h3>Basic Sentences</h3>
+                <p>Learn how to make simple English sentences.</p>
+                <button onclick="openLesson('sentences')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="intermediate">
+                <span class="badge">Intermediate</span>
+                <div class="card-icon">📘</div>
+                <h3>Parts of Speech</h3>
+                <p>Understand nouns, verbs, adjectives and more.</p>
+                <button onclick="openLesson('parts')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="intermediate">
+                <span class="badge">Intermediate</span>
+                <div class="card-icon">⏳</div>
+                <h3>English Tense</h3>
+                <p>Learn present, past and future tense.</p>
+                <button onclick="openLesson('tense')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="intermediate">
+                <span class="badge">Intermediate</span>
+                <div class="card-icon">📗</div>
+                <h3>Articles & Prepositions</h3>
+                <p>Learn a, an, the and common prepositions.</p>
+                <button onclick="openLesson('articles')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="intermediate">
+                <span class="badge">Intermediate</span>
+                <div class="card-icon">🗣️</div>
+                <h3>Daily Conversation</h3>
+                <p>Practice common daily conversations.</p>
+                <button onclick="openLesson('conversation')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="intermediate">
+                <span class="badge">Intermediate</span>
+                <div class="card-icon">📄</div>
+                <h3>Paragraph Writing</h3>
+                <p>Learn to write simple English paragraphs.</p>
+                <button onclick="openLesson('paragraph')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="advanced">
+                <span class="badge">Advanced</span>
+                <div class="card-icon">🎓</div>
+                <h3>Advanced Grammar</h3>
+                <p>Improve your grammar and sentence structure.</p>
+                <button onclick="openLesson('advanced-grammar')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="advanced">
+                <span class="badge">Advanced</span>
+                <div class="card-icon">💼</div>
+                <h3>Professional English</h3>
+                <p>Learn English for professional environments.</p>
+                <button onclick="openLesson('professional')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="advanced">
+                <span class="badge">Advanced</span>
+                <div class="card-icon">✍️</div>
+                <h3>Essay & Report Writing</h3>
+                <p>Improve advanced writing skills.</p>
+                <button onclick="openLesson('essay')">Start Lesson →</button>
+            </div>
+
+            <div class="card lesson-card" data-level="advanced">
+                <span class="badge">Advanced</span>
+                <div class="card-icon">🎤</div>
+                <h3>Public Speaking</h3>
+                <p>Develop presentation and speaking skills.</p>
+                <button onclick="openLesson('speaking')">Start Lesson →</button>
+            </div>
+
+        </div>
+
+        <div class="no-results" id="noResults">
+            No lessons found. Try another search.
+        </div>
+
+    </div>
+</section>
+
+<!-- PRACTICE QUIZ -->
+
+<section id="practice">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Quick English Practice</h2>
+            <p>Test your English knowledge with a short quiz.</p>
+        </div>
+
+        <div class="practice-box">
+
+            <div class="quiz-score" id="quizScore">
+                Question 1 of 10 | Score: 0
+            </div>
+
+            <div class="quiz-question" id="quizQuestion">
+                What is the English word for "আপেল"?
+            </div>
+
+            <div class="quiz-options" id="quizOptions"></div>
+
+            <div class="quiz-feedback" id="quizFeedback"></div>
+
+            <button class="next-btn" id="nextBtn" type="button">
+                Next Question →
+            </button>
+
+            <button class="next-btn" id="restartBtn" type="button">
+                Try Again ↻
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURES -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Learning Features</h2>
+            <p>Features designed to make learning easier.</p>
+        </div>
+
+        <div class="grid feature-grid">
+
+            <div class="card feature-card">
+                <div class="card-icon">🇧🇩</div>
+                <h3>Bangla Explanation</h3>
+                <p>Understand lessons with Bangla explanations.</p>
+            </div>
+
+            <div class="card feature-card">
+                <div class="card-icon">🔊</div>
+                <h3>Audio Learning</h3>
+                <p>Listen to English pronunciation.</p>
+            </div>
+
+            <div class="card feature-card">
+                <div class="card-icon">🎮</div>
+                <h3>Learning Games</h3>
+                <p>Learn through interactive activities.</p>
+            </div>
+
+            <div class="card feature-card">
+                <div class="card-icon">📝</div>
+                <h3>Practice Tests</h3>
+                <p>Test your knowledge regularly.</p>
+            </div>
+
+            <div class="card feature-card">
+                <div class="card-icon">📈</div>
+                <h3>Progress Tracking</h3>
+                <p>Keep track of your learning progress.</p>
+            </div>
+
+            <div class="card feature-card">
+                <div class="card-icon">🏆</div>
+                <h3>Achievements</h3>
+                <p>Celebrate your learning milestones.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <h2>📚 English Academy</h2>
+
+        <p>
+            Learn English from Zero to Advanced.
+        </p>
+
+        <a href="index.html" class="back-home">
+            ← Back to EasyTools Home
+        </a>
+
+        <p style="margin-top:18px;">
+            © <span id="year"></span> EasyTools. All Rights Reserved.
+        </p>
+
+    </div>
+</footer>
+
+<script>
+
+/* DARK / LIGHT THEME */
+
+const themeBtn = document.getElementById("themeBtn");
+
+function applyTheme(theme) {
+    document.body.classList.toggle("dark", theme === "dark");
+    themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+}
+
+let savedTheme = "light";
+
+try {
+    savedTheme = localStorage.getItem("englishAcademyTheme") || "light";
+} catch (e) {}
+
+applyTheme(savedTheme);
+
+themeBtn.addEventListener("click", () => {
+    const nextTheme = document.body.classList.contains("dark")
+        ? "light"
+        : "dark";
+
+    applyTheme(nextTheme);
+
+    try {
+        localStorage.setItem("englishAcademyTheme", nextTheme);
+    } catch (e) {}
+});
+
+
+/* LESSON SEARCH AND FILTER */
+
+const searchInput = document.getElementById("lessonSearch");
+const lessonCards = [...document.querySelectorAll(".lesson-card")];
+const filterButtons = [...document.querySelectorAll(".filter-btn")];
+const noResults = document.getElementById("noResults");
+
+let activeFilter = "all";
+
+function filterLessons() {
+
+    const search = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    lessonCards.forEach(card => {
+
+        const text = card.textContent.toLowerCase();
+        const level = card.dataset.level;
+
+        const matchesSearch = text.includes(search);
+        const matchesFilter =
+            activeFilter === "all" || level === activeFilter;
+
+        const visible = matchesSearch && matchesFilter;
+
+        card.hidden = !visible;
+
+        if (visible) visibleCount++;
+    });
+
+    noResults.style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", filterLessons);
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        activeFilter = button.dataset.filter;
+
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        filterLessons();
+    });
+
+});
+
+
+/* LESSON PREVIEW */
+
+const lessonData = {
+
+    alphabet: {
+        title: "English Alphabet A–Z",
+        text: "English has 26 letters. There are 5 vowel letters: A, E, I, O, U. The remaining 21 letters are consonants.",
+        example: "A - Apple | B - Ball | C - Cat",
+        bangla: "ইংরেজি বর্ণমালায় মোট ২৬টি অক্ষর রয়েছে।"
+    },
+
+    phonics: {
+        title: "Phonics & Sounds",
+        text: "Phonics helps you understand how letters and groups of letters represent sounds.",
+        example: "Cat = /k/ /æ/ /t/",
+        bangla: "Phonics শেখার মাধ্যমে অক্ষরের শব্দ ও উচ্চারণ বোঝা যায়।"
+    },
+
+    numbers: {
+        title: "English Numbers",
+        text: "Learn English number names step by step.",
+        example: "One = 1 | Two = 2 | Three = 3 | Four = 4",
+        bangla: "One অর্থ এক, Two অর্থ দুই, Three অর্থ তিন।"
+    },
+
+    colors: {
+        title: "Colors & Shapes",
+        text: "Learn the names of common colors and shapes.",
+        example: "Red = লাল | Blue = নীল | Circle = বৃত্ত",
+        bangla: "রং ও আকৃতির ইংরেজি নাম শিখুন।"
+    },
+
+    vocabulary: {
+        title: "Everyday Vocabulary",
+        text: "Learn common words that you use in daily life.",
+        example: "Book = বই | Water = পানি | House = বাড়ি",
+        bangla: "প্রতিদিন ব্যবহৃত ইংরেজি শব্দ ও অর্থ শিখুন।"
+    },
+
+    family: {
+        title: "Family Members",
+        text: "Learn English words related to family members.",
+        example: "Father = বাবা | Mother = মা | Brother = ভাই",
+        bangla: "পরিবারের সদস্যদের ইংরেজি নাম শিখুন।"
+    },
+
+    sentences: {
+        title: "Basic Sentences",
+        text: "A simple sentence expresses a complete thought.",
+        example: "I am a student. = আমি একজন শিক্ষার্থী।",
+        bangla: "সহজ ইংরেজি বাক্য তৈরি করতে শিখুন।"
+    },
+
+    parts: {
+        title: "Parts of Speech",
+        text: "The main parts of speech include nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions and interjections.",
+        example: "Book = Noun | Run = Verb | Beautiful = Adjective",
+        bangla: "ইংরেজি শব্দের কাজ ও শ্রেণি বুঝতে শিখুন।"
+    },
+
+    tense: {
+        title: "English Tense",
+        text: "Tense tells us when an action happens: present, past or future.",
+        example: "I eat. | I ate. | I will eat.",
+        bangla: "বর্তমান, অতীত ও ভবিষ্যৎ সময়ের বাক্য শিখুন।"
+    },
+
+    articles: {
+        title: "Articles & Prepositions",
+        text: "Articles include a, an and the. Prepositions show relationships between words.",
+        example: "A book | An apple | The sun | In the room",
+        bangla: "Article ও Preposition-এর ব্যবহার শিখুন।"
+    },
+
+    conversation: {
+        title: "Daily Conversation",
+        text: "Practice common conversations used in everyday situations.",
+        example: "Hello! How are you? | I am fine, thank you.",
+        bangla: "প্রতিদিনের কথোপকথনে ইংরেজি ব্যবহার শিখুন।"
+    },
+
+    paragraph: {
+        title: "Paragraph Writing",
+        text: "A paragraph is a group of related sentences about one main idea.",
+        example: "My name is Rahim. I am a student. I like reading books.",
+        bangla: "একটি বিষয় নিয়ে ধারাবাহিক বাক্য লিখতে শিখুন।"
+    },
+
+    "advanced-grammar": {
+        title: "Advanced Grammar",
+        text: "Explore complex grammar structures, clauses, conditionals and sentence patterns.",
+        example: "If I had known, I would have helped.",
+        bangla: "উন্নত ইংরেজি Grammar শিখুন।"
+    },
+
+    professional: {
+        title: "Professional English",
+        text: "Learn English for meetings, workplace communication and professional writing.",
+        example: "Could you please clarify this point?",
+        bangla: "কর্মক্ষেত্রে প্রয়োজনীয় ইংরেজি শিখুন।"
+    },
+
+    essay: {
+        title: "Essay & Report Writing",
+        text: "Learn how to organize ideas and write structured essays and reports.",
+        example: "Introduction → Main Body → Conclusion",
+        bangla: "Essay ও Report লেখার নিয়ম শিখুন।"
+    },
+
+    speaking: {
+        title: "Public Speaking",
+        text: "Practice organizing your ideas and presenting them clearly to an audience.",
+        example: "Good morning everyone. Today I will talk about...",
+        bangla: "সবার সামনে আত্মবিশ্বাসের সঙ্গে ইংরেজিতে কথা বলুন।"
+    }
+
+};
+
+function openLesson(id) {
+
+    const lesson = lessonData[id];
+
+    if (!lesson) return;
+
+    alert(
+        lesson.title + "\n\n" +
+        lesson.text + "\n\n" +
+        "Example:\n" + lesson.example + "\n\n" +
+        "বাংলা ব্যাখ্যা:\n" + lesson.bangla +
+        "\n\nসম্পূর্ণ Lesson শীঘ্রই যুক্ত করা হবে।"
+    );
+}
+
+
+/* QUICK QUIZ */
+
+const quizQuestions = [
+
+    {
+        question: 'What is the English word for "আপেল"?',
+        options: ["Banana", "Apple", "Mango", "Orange"],
+        answer: "Apple"
+    },
+
+    {
+        question: 'What is the Bangla meaning of "Book"?',
+        options: ["কলম", "খাতা", "বই", "টেবিল"],
+        answer: "বই"
+    },
+
+    {
+        question: "Choose the correct sentence.",
+        options: [
+            "He are happy.",
+            "He is happy.",
+            "He am happy.",
+            "He be happy."
+        ],
+        answer: "He is happy."
+    },
+
+    {
+        question: 'What is the plural of "Child"?',
+        options: ["Childs", "Childes", "Children", "Childrens"],
+        answer: "Children"
+    },
+
+    {
+        question: "Which one is a vowel?",
+        options: ["B", "C", "A", "D"],
+        answer: "A"
+    },
+
+    {
+        question: 'What is the opposite of "Hot"?',
+        options: ["Warm", "Cold", "Big", "Fast"],
+        answer: "Cold"
+    },
+
+    {
+        question: "Choose the correct article: ___ apple.",
+        options: ["A", "An", "The only", "No article"],
+        answer: "An"
+    },
+
+    {
+        question: 'What is the past form of "Go"?',
+        options: ["Goed", "Going", "Gone", "Went"],
+        answer: "Went"
+    },
+
+    {
+        question: "Which word is a noun?",
+        options: ["Run", "Beautiful", "Teacher", "Quickly"],
+        answer: "Teacher"
+    },
+
+    {
+        question: 'What is the Bangla meaning of "Beautiful"?',
+        options: ["সুন্দর", "দুঃখী", "রাগান্বিত", "দ্রুত"],
+        answer: "সুন্দর"
+    }
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+const quizQuestion = document.getElementById("quizQuestion");
+const quizOptions = document.getElementById("quizOptions");
+const quizFeedback = document.getElementById("quizFeedback");
+const quizScore = document.getElementById("quizScore");
+const nextBtn = document.getElementById("nextBtn");
+const restartBtn = document.getElementById("restartBtn");
+
+function showQuestion() {
+
+    answered = false;
+
+    const q = quizQuestions[currentQuestion];
+
+    quizQuestion.textContent = q.question;
+
+    quizScore.textContent =
+        "Question " + (currentQuestion + 1) +
+        " of " + quizQuestions.length +
+        " | Score: " + score;
+
+    quizFeedback.textContent = "";
+    quizOptions.innerHTML = "";
+
+    nextBtn.style.display = "none";
+    restartBtn.style.display = "none";
+
+    q.options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "quiz-option";
+        button.textContent = option;
+
+        button.addEventListener("click", () => {
+            checkAnswer(option, button);
+        });
+
+        quizOptions.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(selected, selectedButton) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correct = quizQuestions[currentQuestion].answer;
+
+    const buttons = quizOptions.querySelectorAll("button");
+
+    buttons.forEach(button => {
+        button.disabled = true;
+
+        if (button.textContent === correct) {
+            button.style.borderColor = "#2e9d62";
+            button.style.background = "#dff5e8";
+            button.style.color = "#17643a";
+        }
+    });
+
+    if (selected === correct) {
+
+        score++;
+
+        quizFeedback.textContent = "✓ Correct Answer! Well done.";
+        quizFeedback.style.color = "#239653";
+
+    } else {
+
+        quizFeedback.textContent =
+            "✗ Correct answer: " + correct;
+
+        quizFeedback.style.color = "#d45a45";
+
+    }
+
+    quizScore.textContent =
+        "Question " + (currentQuestion + 1) +
+        " of " + quizQuestions.length +
+        " | Score: " + score;
+
+    if (currentQuestion === quizQuestions.length - 1) {
+
+        nextBtn.style.display = "none";
+
+        quizFeedback.textContent +=
+            " | Quiz Completed! Your score: " +
+            score + "/" + quizQuestions.length;
+
+        restartBtn.style.display = "inline-block";
+
+    } else {
+
+        nextBtn.style.display = "inline-block";
+
+    }
+
+}
+
+nextBtn.addEventListener("click", () => {
+
+    if (!answered) return;
+
+    currentQuestion++;
+
+    showQuestion();
+
+});
+
+restartBtn.addEventListener("click", () => {
+
+    currentQuestion = 0;
+    score = 0;
+
+    showQuestion();
+
+});
+
+showQuestion();
+
+
+/* FOOTER YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
+
