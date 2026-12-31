@@ -1,0 +1,1138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#26734d">
+<title>Animals, Birds & Insects | English Academy</title>
+
+<style>
+:root{
+    --bg:#f2f8f3;
+    --panel:#fff;
+    --text:#20352a;
+    --muted:#6b7d70;
+    --primary:#26734d;
+    --primary-dark:#185537;
+    --soft:#e5f3e9;
+    --border:#d9e8dd;
+    --success:#16834a;
+    --danger:#d13c3c;
+    --shadow:0 5px 20px rgba(25,70,40,.07);
+}
+body.dark{
+    --bg:#101d16;
+    --panel:#1b2b22;
+    --text:#e9f4ec;
+    --muted:#a8b9ac;
+    --primary:#54bd7d;
+    --primary-dark:#32975d;
+    --soft:#223c2c;
+    --border:#344c3b;
+    --shadow:0 5px 20px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1120px,94%);margin:auto}
+header{
+    background:linear-gradient(135deg,#26734d,#155c76);
+    color:white;
+    padding:25px 0;
+}
+.header-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+header h1{font-size:clamp(24px,4vw,35px);margin:0}
+header p{margin:5px 0 0;color:#e1f5e8}
+.header-actions{display:flex;gap:9px;flex-wrap:wrap}
+.header-actions button{
+    padding:9px 13px;
+    border:1px solid #ffffff66;
+    border-radius:9px;
+    color:white;
+    background:#ffffff20;
+}
+main{padding:22px 0 40px}
+.back-link{
+    display:inline-block;
+    margin-bottom:15px;
+    color:var(--primary);
+    text-decoration:none;
+    font-weight:bold;
+}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:19px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+}
+h2{font-size:21px;margin:0 0 13px}
+h3{font-size:17px;margin:5px 0}
+p{margin:7px 0}
+.muted{color:var(--muted)}
+.hero{
+    background:var(--soft);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:18px;
+}
+.progress-track{
+    height:11px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+}
+.progress-fill{
+    width:0;
+    height:100%;
+    background:linear-gradient(90deg,#16834a,#54bd7d);
+    transition:width .3s;
+}
+.progress-info{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    font-size:14px;
+}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+input,select,textarea{
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:10px 12px;
+}
+input{flex:1;min-width:190px}
+select{min-width:155px}
+button.primary{
+    background:var(--primary);
+    color:white;
+    border:0;
+    border-radius:9px;
+    padding:10px 15px;
+}
+button.primary:hover{background:var(--primary-dark)}
+button.secondary{
+    background:var(--soft);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:9px 13px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(195px,1fr));
+    gap:12px;
+}
+.word-card{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:13px;
+    background:var(--panel);
+}
+.word-card.learned{
+    border-color:var(--success);
+    background:color-mix(in srgb,var(--success) 5%,var(--panel));
+}
+.word-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+}
+.emoji{font-size:29px}
+.badge{
+    display:inline-block;
+    padding:3px 8px;
+    border-radius:20px;
+    background:var(--soft);
+    color:var(--primary);
+    font-size:11px;
+}
+.meaning{color:var(--muted);font-size:14px}
+.word-actions{display:flex;gap:7px;margin-top:11px}
+.word-actions button{flex:1;font-size:13px}
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+    gap:11px;
+}
+.info-box{
+    background:var(--soft);
+    border:1px solid var(--border);
+    padding:13px;
+    border-radius:11px;
+}
+.info-box .emoji{font-size:26px}
+.example{
+    padding:12px;
+    background:var(--soft);
+    border-left:4px solid var(--primary);
+    border-radius:7px;
+    margin:9px 0;
+}
+.example small{display:block;color:var(--muted)}
+.example button{margin-top:7px}
+.conversation{
+    background:var(--soft);
+    padding:14px;
+    border-radius:12px;
+}
+.line{
+    background:var(--panel);
+    padding:10px;
+    border-radius:9px;
+    margin:8px 0;
+}
+.line b{color:var(--primary)}
+textarea{width:100%;min-height:110px;resize:vertical}
+.quiz-question{font-size:19px;font-weight:bold;margin:15px 0}
+.quiz-options{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:9px;
+}
+.quiz-option{
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+    padding:12px;
+    border-radius:9px;
+    text-align:left;
+}
+.quiz-option:hover:not(:disabled){border-color:var(--primary)}
+.quiz-option.correct{background:#e0f5e9;color:#126b3a;border-color:#16834a}
+.quiz-option.wrong{background:#ffebeb;color:#a32626;border-color:#d13c3c}
+body.dark .quiz-option.correct{background:#173c2a;color:#a7edc1}
+body.dark .quiz-option.wrong{background:#482323;color:#ffc0c0}
+.feedback{margin-top:12px;font-weight:bold}
+.quiz-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+footer{text-align:center;color:var(--muted);padding:15px;font-size:13px}
+@media(max-width:600px){
+    .card{padding:14px}
+    .toolbar>*{width:100%}
+    input{min-width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container header-row">
+    <div>
+        <h1>🐘 Animals, Birds & Insects</h1>
+        <p>English Academy · Lesson 16</p>
+    </div>
+    <div class="header-actions">
+        <button id="themeBtn" type="button">🌙 Dark Mode</button>
+        <button id="backBtn" type="button">← Academy</button>
+    </div>
+</div>
+</header>
+
+<main class="container">
+
+<a class="back-link" href="english-academy.html">← Back to English Academy</a>
+
+<section class="hero">
+    <h2>Welcome to Lesson 16!</h2>
+    <p>আজ আমরা বিভিন্ন প্রাণী, পাখি, পোকামাকড় এবং সামুদ্রিক প্রাণীর ইংরেজি নাম শিখব।</p>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-info">
+        <span>Learned: <b id="learnedCount">0</b> / <b id="totalCount">0</b></span>
+        <span>Progress: <b id="progressPercent">0%</b></span>
+    </div>
+</section>
+
+<section class="card">
+    <h2>📚 Animal Vocabulary</h2>
+    <p class="muted">শব্দের বাংলা অর্থ দেখুন, উচ্চারণ শুনুন এবং শেখা হলে Learned করুন।</p>
+
+    <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search English or বাংলা...">
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Domestic Animals">Domestic Animals</option>
+            <option value="Wild Animals">Wild Animals</option>
+            <option value="Birds">Birds</option>
+            <option value="Insects">Insects</option>
+            <option value="Sea Animals">Sea Animals</option>
+            <option value="Reptiles & Amphibians">Reptiles & Amphibians</option>
+        </select>
+        <select id="sortSelect">
+            <option value="az">A to Z</option>
+            <option value="za">Z to A</option>
+        </select>
+    </div>
+
+    <div class="grid" id="vocabularyGrid"></div>
+    <p id="noWords" class="muted" hidden>No vocabulary found.</p>
+</section>
+
+<section class="card">
+    <h2>🐄 Domestic Animals</h2>
+    <p class="muted">যেসব প্রাণী সাধারণত মানুষের আশেপাশে বা খামারে পালন করা হয়।</p>
+    <div class="info-grid">
+        <div class="info-box">🐄 <b>Cow</b><p>গরু</p></div>
+        <div class="info-box">🐐 <b>Goat</b><p>ছাগল</p></div>
+        <div class="info-box">🐑 <b>Sheep</b><p>ভেড়া</p></div>
+        <div class="info-box">🐎 <b>Horse</b><p>ঘোড়া</p></div>
+        <div class="info-box">🐕 <b>Dog</b><p>কুকুর</p></div>
+        <div class="info-box">🐈 <b>Cat</b><p>বিড়াল</p></div>
+        <div class="info-box">🐓 <b>Rooster</b><p>মোরগ</p></div>
+        <div class="info-box">🦆 <b>Duck</b><p>হাঁস</p></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🦁 Wild Animals</h2>
+    <p class="muted">বন্য পরিবেশে বসবাসকারী কিছু প্রাণীর নাম।</p>
+    <div class="info-grid">
+        <div class="info-box">🦁 <b>Lion</b><p>সিংহ</p></div>
+        <div class="info-box">🐅 <b>Tiger</b><p>বাঘ</p></div>
+        <div class="info-box">🐘 <b>Elephant</b><p>হাতি</p></div>
+        <div class="info-box">🦒 <b>Giraffe</b><p>জিরাফ</p></div>
+        <div class="info-box">🦓 <b>Zebra</b><p>জেব্রা</p></div>
+        <div class="info-box">🐻 <b>Bear</b><p>ভালুক</p></div>
+        <div class="info-box">🦌 <b>Deer</b><p>হরিণ</p></div>
+        <div class="info-box">🐒 <b>Monkey</b><p>বানর</p></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🐦 Birds</h2>
+    <p class="muted">বিভিন্ন ধরনের পাখির ইংরেজি নাম।</p>
+    <div class="info-grid">
+        <div class="info-box">🐦 <b>Bird</b><p>পাখি</p></div>
+        <div class="info-box">🦜 <b>Parrot</b><p>টিয়া</p></div>
+        <div class="info-box">🦚 <b>Peacock</b><p>ময়ূর</p></div>
+        <div class="info-box">🦉 <b>Owl</b><p>পেঁচা</p></div>
+        <div class="info-box">🦅 <b>Eagle</b><p>ঈগল</p></div>
+        <div class="info-box">🕊️ <b>Dove</b><p>ঘুঘু / কবুতরজাতীয় পাখি</p></div>
+        <div class="info-box">🐧 <b>Penguin</b><p>পেঙ্গুইন</p></div>
+        <div class="info-box">🦆 <b>Duck</b><p>হাঁস</p></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🐝 Insects</h2>
+    <div class="info-grid">
+        <div class="info-box">🐝 <b>Bee</b><p>মৌমাছি</p></div>
+        <div class="info-box">🦋 <b>Butterfly</b><p>প্রজাপতি</p></div>
+        <div class="info-box">🐜 <b>Ant</b><p>পিঁপড়া</p></div>
+        <div class="info-box">🦟 <b>Mosquito</b><p>মশা</p></div>
+        <div class="info-box">🪰 <b>Fly</b><p>মাছি</p></div>
+        <div class="info-box">🪳 <b>Cockroach</b><p>তেলাপোকা</p></div>
+        <div class="info-box">🦗 <b>Grasshopper</b><p>ঘাসফড়িং</p></div>
+        <div class="info-box">🐞 <b>Ladybug</b><p>লেডিবার্ড পোকা</p></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🐬 Sea Animals</h2>
+    <div class="info-grid">
+        <div class="info-box">🐬 <b>Dolphin</b><p>ডলফিন</p></div>
+        <div class="info-box">🐋 <b>Whale</b><p>তিমি</p></div>
+        <div class="info-box">🦈 <b>Shark</b><p>হাঙর</p></div>
+        <div class="info-box">🐙 <b>Octopus</b><p>অক্টোপাস</p></div>
+        <div class="info-box">🦀 <b>Crab</b><p>কাঁকড়া</p></div>
+        <div class="info-box">🦐 <b>Shrimp</b><p>চিংড়ি</p></div>
+        <div class="info-box">🐢 <b>Sea Turtle</b><p>সামুদ্রিক কচ্ছপ</p></div>
+        <div class="info-box">🪼 <b>Jellyfish</b><p>জেলিফিশ</p></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🦎 Reptiles & Amphibians</h2>
+    <div class="info-grid">
+        <div class="info-box">🐍 <b>Snake</b><p>সাপ</p></div>
+        <div class="info-box">🐊 <b>Crocodile</b><p>কুমির</p></div>
+        <div class="info-box">🦎 <b>Lizard</b><p>টিকটিকি / গিরগিটি</p></div>
+        <div class="info-box">🐢 <b>Turtle</b><p>কচ্ছপ</p></div>
+        <div class="info-box">🐸 <b>Frog</b><p>ব্যাঙ</p></div>
+        <div class="info-box">🦎 <b>Gecko</b><p>গেকো</p></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🔊 Animal Sounds</h2>
+    <p class="muted">প্রাণীদের ডাক বোঝাতে ইংরেজিতে নিচের শব্দগুলো ব্যবহার করা হয়।</p>
+
+    <div class="info-grid">
+        <div class="info-box"><b>Dog – Bark</b><p>কুকুর ঘেউ ঘেউ করে</p></div>
+        <div class="info-box"><b>Cat – Meow</b><p>বিড়াল মিউ মিউ করে</p></div>
+        <div class="info-box"><b>Cow – Moo</b><p>গরু হাম্বা ডাকে</p></div>
+        <div class="info-box"><b>Lion – Roar</b><p>সিংহ গর্জন করে</p></div>
+        <div class="info-box"><b>Bird – Chirp</b><p>পাখি কিচিরমিচির করে</p></div>
+        <div class="info-box"><b>Duck – Quack</b><p>হাঁস প্যাক প্যাক করে</p></div>
+        <div class="info-box"><b>Horse – Neigh</b><p>ঘোড়া হ্রেষাধ্বনি করে</p></div>
+        <div class="info-box"><b>Sheep – Baa</b><p>ভেড়া ব্যাঁ ব্যাঁ করে</p></div>
+        <div class="info-box"><b>Frog – Croak</b><p>ব্যাঙ ঘ্যাঙর ঘ্যাঙ করে</p></div>
+        <div class="info-box"><b>Bee – Buzz</b><p>মৌমাছি ভনভন করে</p></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🐣 Baby Animals</h2>
+    <div class="info-grid">
+        <div class="info-box"><b>Dog → Puppy</b><p>কুকুর → কুকুরছানা</p></div>
+        <div class="info-box"><b>Cat → Kitten</b><p>বিড়াল → বিড়ালছানা</p></div>
+        <div class="info-box"><b>Cow → Calf</b><p>গরু → বাছুর</p></div>
+        <div class="info-box"><b>Horse → Foal</b><p>ঘোড়া → ঘোড়ার বাচ্চা</p></div>
+        <div class="info-box"><b>Sheep → Lamb</b><p>ভেড়া → ভেড়ার বাচ্চা</p></div>
+        <div class="info-box"><b>Goat → Kid</b><p>ছাগল → ছাগলের বাচ্চা</p></div>
+        <div class="info-box"><b>Duck → Duckling</b><p>হাঁস → হাঁসের বাচ্চা</p></div>
+        <div class="info-box"><b>Chicken → Chick</b><p>মুরগি → মুরগির বাচ্চা</p></div>
+        <div class="info-box"><b>Lion → Cub</b><p>সিংহ → শাবক</p></div>
+        <div class="info-box"><b>Elephant → Calf</b><p>হাতি → হাতির শাবক</p></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🦁 Animal Body Parts</h2>
+    <div class="info-grid">
+        <div class="info-box"><b>Tail</b><p>লেজ</p></div>
+        <div class="info-box"><b>Claw</b><p>নখর</p></div>
+        <div class="info-box"><b>Horn</b><p>শিং</p></div>
+        <div class="info-box"><b>Wing</b><p>ডানা</p></div>
+        <div class="info-box"><b>Feather</b><p>পালক</p></div>
+        <div class="info-box"><b>Beak</b><p>ঠোঁট (পাখির)</p></div>
+        <div class="info-box"><b>Fur</b><p>লোম</p></div>
+        <div class="info-box"><b>Scale</b><p>আঁশ</p></div>
+        <div class="info-box"><b>Trunk</b><p>শুঁড়</p></div>
+        <div class="info-box"><b>Fin</b><p>পাখনা</p></div>
+        <div class="info-box"><b>Shell</b><p>খোলস</p></div>
+        <div class="info-box"><b>Hoof</b><p>খুর</p></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>💬 Useful English Sentences</h2>
+
+    <div class="example">
+        <strong>I have a pet cat.</strong>
+        <small>আমার একটি পোষা বিড়াল আছে।</small>
+        <button class="secondary speak" data-text="I have a pet cat." type="button">🔊 Listen</button>
+    </div>
+
+    <div class="example">
+        <strong>The elephant is a large animal.</strong>
+        <small>হাতি একটি বড় প্রাণী।</small>
+        <button class="secondary speak" data-text="The elephant is a large animal." type="button">🔊 Listen</button>
+    </div>
+
+    <div class="example">
+        <strong>Birds can fly.</strong>
+        <small>পাখিরা উড়তে পারে।</small>
+        <button class="secondary speak" data-text="Birds can fly." type="button">🔊 Listen</button>
+    </div>
+
+    <div class="example">
+        <strong>Bees make honey.</strong>
+        <small>মৌমাছি মধু তৈরি করে।</small>
+        <button class="secondary speak" data-text="Bees make honey." type="button">🔊 Listen</button>
+    </div>
+
+    <div class="example">
+        <strong>Dolphins live in water.</strong>
+        <small>ডলফিন পানিতে বাস করে।</small>
+        <button class="secondary speak" data-text="Dolphins live in water." type="button">🔊 Listen</button>
+    </div>
+
+    <div class="example">
+        <strong>The lion is a wild animal.</strong>
+        <small>সিংহ একটি বন্য প্রাণী।</small>
+        <button class="secondary speak" data-text="The lion is a wild animal." type="button">🔊 Listen</button>
+    </div>
+</section>
+
+<section class="card">
+    <h2>💬 Daily Conversation</h2>
+    <div class="conversation">
+        <div class="line">
+            <b>Person A:</b> What is your favourite animal?<br>
+            <span class="muted">তোমার প্রিয় প্রাণী কোনটি?</span>
+        </div>
+        <div class="line">
+            <b>Person B:</b> My favourite animal is the elephant.<br>
+            <span class="muted">আমার প্রিয় প্রাণী হাতি।</span>
+        </div>
+        <div class="line">
+            <b>Person A:</b> Why do you like elephants?<br>
+            <span class="muted">তুমি হাতি পছন্দ করো কেন?</span>
+        </div>
+        <div class="line">
+            <b>Person B:</b> Because they are intelligent animals.<br>
+            <span class="muted">কারণ তারা বুদ্ধিমান প্রাণী।</span>
+        </div>
+    </div>
+    <button class="primary speak" style="margin-top:12px"
+        data-text="What is your favourite animal? My favourite animal is the elephant. Why do you like elephants? Because they are intelligent animals."
+        type="button">🔊 Listen to Conversation</button>
+</section>
+
+<section class="card">
+    <h2>✍️ Writing Practice</h2>
+    <p>ইংরেজিতে নিচের বিষয়গুলো নিয়ে বাক্য লেখার চেষ্টা করুন।</p>
+    <ul>
+        <li>Write five domestic animals.</li>
+        <li>Describe your favourite animal.</li>
+        <li>Write five bird names.</li>
+        <li>Write five insect names.</li>
+        <li>Write five sentences about animals.</li>
+    </ul>
+    <textarea id="writingArea" placeholder="Write your English sentences here..."></textarea>
+    <div class="toolbar" style="margin-top:10px">
+        <button class="primary" id="saveWriting" type="button">Save Writing</button>
+        <button class="secondary" id="clearWriting" type="button">Clear</button>
+    </div>
+    <p class="muted" id="writingStatus" aria-live="polite"></p>
+</section>
+
+<section class="card">
+    <h2>🧠 Lesson 16 Quiz</h2>
+    <p class="muted">প্রতি রাউন্ডে ১০টি প্রশ্ন থাকবে। প্রশ্ন শেষ হলে নতুন রাউন্ড শুরু করতে পারবেন।</p>
+
+    <div class="progress-info">
+        <span>Question: <b id="quizNumber">0</b> / 10</span>
+        <span>Score: <b id="quizScore">0</b></span>
+    </div>
+
+    <div id="quizArea">
+        <p>নিজের শেখা যাচাই করতে কুইজ শুরু করুন।</p>
+        <button class="primary" id="startQuiz" type="button">Start Quiz</button>
+    </div>
+    <div id="quizResult" class="hidden"></div>
+</section>
+
+</main>
+
+<footer>
+English Academy · Lesson 16 · Animals, Birds & Insects
+</footer>
+
+<script>
+"use strict";
+
+const vocabulary = [
+    // Domestic Animals
+    {word:"Cow",meaning:"গরু",category:"Domestic Animals",emoji:"🐄"},
+    {word:"Goat",meaning:"ছাগল",category:"Domestic Animals",emoji:"🐐"},
+    {word:"Sheep",meaning:"ভেড়া",category:"Domestic Animals",emoji:"🐑"},
+    {word:"Horse",meaning:"ঘোড়া",category:"Domestic Animals",emoji:"🐎"},
+    {word:"Donkey",meaning:"গাধা",category:"Domestic Animals",emoji:"🫏"},
+    {word:"Dog",meaning:"কুকুর",category:"Domestic Animals",emoji:"🐕"},
+    {word:"Cat",meaning:"বিড়াল",category:"Domestic Animals",emoji:"🐈"},
+    {word:"Rabbit",meaning:"খরগোশ",category:"Domestic Animals",emoji:"🐇"},
+    {word:"Pig",meaning:"শূকর",category:"Domestic Animals",emoji:"🐖"},
+    {word:"Buffalo",meaning:"মহিষ",category:"Domestic Animals",emoji:"🐃"},
+    {word:"Camel",meaning:"উট",category:"Domestic Animals",emoji:"🐪"},
+    {word:"Chicken",meaning:"মুরগি",category:"Domestic Animals",emoji:"🐓"},
+    {word:"Rooster",meaning:"মোরগ",category:"Domestic Animals",emoji:"🐓"},
+    {word:"Hen",meaning:"মুরগি (মাদি)",category:"Domestic Animals",emoji:"🐔"},
+    {word:"Duck",meaning:"হাঁস",category:"Domestic Animals",emoji:"🦆"},
+    {word:"Turkey",meaning:"টার্কি পাখি",category:"Domestic Animals",emoji:"🦃"},
+    {word:"Pigeon",meaning:"কবুতর",category:"Domestic Animals",emoji:"🕊️"},
+
+    // Wild Animals
+    {word:"Lion",meaning:"সিংহ",category:"Wild Animals",emoji:"🦁"},
+    {word:"Tiger",meaning:"বাঘ",category:"Wild Animals",emoji:"🐅"},
+    {word:"Elephant",meaning:"হাতি",category:"Wild Animals",emoji:"🐘"},
+    {word:"Giraffe",meaning:"জিরাফ",category:"Wild Animals",emoji:"🦒"},
+    {word:"Zebra",meaning:"জেব্রা",category:"Wild Animals",emoji:"🦓"},
+    {word:"Bear",meaning:"ভালুক",category:"Wild Animals",emoji:"🐻"},
+    {word:"Deer",meaning:"হরিণ",category:"Wild Animals",emoji:"🦌"},
+    {word:"Monkey",meaning:"বানর",category:"Wild Animals",emoji:"🐒"},
+    {word:"Gorilla",meaning:"গরিলা",category:"Wild Animals",emoji:"🦍"},
+    {word:"Fox",meaning:"শিয়াল",category:"Wild Animals",emoji:"🦊"},
+    {word:"Wolf",meaning:"নেকড়ে",category:"Wild Animals",emoji:"🐺"},
+    {word:"Kangaroo",meaning:"ক্যাঙ্গারু",category:"Wild Animals",emoji:"🦘"},
+    {word:"Panda",meaning:"পান্ডা",category:"Wild Animals",emoji:"🐼"},
+    {word:"Cheetah",meaning:"চিতাবাঘ",category:"Wild Animals",emoji:"🐆"},
+    {word:"Leopard",meaning:"চিতা",category:"Wild Animals",emoji:"🐆"},
+    {word:"Rhinoceros",meaning:"গণ্ডার",category:"Wild Animals",emoji:"🦏"},
+    {word:"Hippopotamus",meaning:"জলহস্তী",category:"Wild Animals",emoji:"🦛"},
+    {word:"Squirrel",meaning:"কাঠবিড়ালি",category:"Wild Animals",emoji:"🐿️"},
+    {word:"Bat",meaning:"বাদুড়",category:"Wild Animals",emoji:"🦇"},
+    {word:"Hyena",meaning:"হায়েনা",category:"Wild Animals",emoji:"🐾"},
+
+    // Birds
+    {word:"Bird",meaning:"পাখি",category:"Birds",emoji:"🐦"},
+    {word:"Parrot",meaning:"টিয়া",category:"Birds",emoji:"🦜"},
+    {word:"Peacock",meaning:"ময়ূর",category:"Birds",emoji:"🦚"},
+    {word:"Owl",meaning:"পেঁচা",category:"Birds",emoji:"🦉"},
+    {word:"Eagle",meaning:"ঈগল",category:"Birds",emoji:"🦅"},
+    {word:"Dove",meaning:"ঘুঘু",category:"Birds",emoji:"🕊️"},
+    {word:"Sparrow",meaning:"চড়ুই",category:"Birds",emoji:"🐦"},
+    {word:"Crow",meaning:"কাক",category:"Birds",emoji:"🐦‍⬛"},
+    {word:"Penguin",meaning:"পেঙ্গুইন",category:"Birds",emoji:"🐧"},
+    {word:"Swan",meaning:"রাজহাঁস",category:"Birds",emoji:"🦢"},
+    {word:"Kingfisher",meaning:"মাছরাঙা",category:"Birds",emoji:"🐦"},
+    {word:"Woodpecker",meaning:"কাঠঠোকরা",category:"Birds",emoji:"🐦"},
+    {word:"Flamingo",meaning:"ফ্লেমিঙ্গো",category:"Birds",emoji:"🦩"},
+    {word:"Ostrich",meaning:"উটপাখি",category:"Birds",emoji:"🪶"},
+    {word:"Crane",meaning:"সারস",category:"Birds",emoji:"🕊️"},
+    {word:"Cuckoo",meaning:"কোকিল",category:"Birds",emoji:"🐦"},
+    {word:"Vulture",meaning:"শকুন",category:"Birds",emoji:"🦅"},
+    {word:"Myna",meaning:"শালিক",category:"Birds",emoji:"🐦"},
+    {word:"Heron",meaning:"বক",category:"Birds",emoji:"🐦"},
+
+    // Insects
+    {word:"Bee",meaning:"মৌমাছি",category:"Insects",emoji:"🐝"},
+    {word:"Butterfly",meaning:"প্রজাপতি",category:"Insects",emoji:"🦋"},
+    {word:"Ant",meaning:"পিঁপড়া",category:"Insects",emoji:"🐜"},
+    {word:"Mosquito",meaning:"মশা",category:"Insects",emoji:"🦟"},
+    {word:"Fly",meaning:"মাছি",category:"Insects",emoji:"🪰"},
+    {word:"Cockroach",meaning:"তেলাপোকা",category:"Insects",emoji:"🪳"},
+    {word:"Grasshopper",meaning:"ঘাসফড়িং",category:"Insects",emoji:"🦗"},
+    {word:"Ladybug",meaning:"লেডিবার্ড পোকা",category:"Insects",emoji:"🐞"},
+    {word:"Dragonfly",meaning:"ফড়িং",category:"Insects",emoji:"🪰"},
+    {word:"Termite",meaning:"উইপোকা",category:"Insects",emoji:"🐜"},
+    {word:"Beetle",meaning:"গুবরে পোকা",category:"Insects",emoji:"🐞"},
+    {word:"Moth",meaning:"মথ / নিশাচর প্রজাপতি",category:"Insects",emoji:"🦋"},
+    {word:"Caterpillar",meaning:"শুঁয়োপোকা",category:"Insects",emoji:"🐛"},
+    {word:"Wasp",meaning:"বোলতা",category:"Insects",emoji:"🐝"},
+    {word:"Cricket",meaning:"ঝিঁঝিঁ পোকা",category:"Insects",emoji:"🦗"},
+
+    // Sea Animals
+    {word:"Dolphin",meaning:"ডলফিন",category:"Sea Animals",emoji:"🐬"},
+    {word:"Whale",meaning:"তিমি",category:"Sea Animals",emoji:"🐋"},
+    {word:"Shark",meaning:"হাঙর",category:"Sea Animals",emoji:"🦈"},
+    {word:"Octopus",meaning:"অক্টোপাস",category:"Sea Animals",emoji:"🐙"},
+    {word:"Crab",meaning:"কাঁকড়া",category:"Sea Animals",emoji:"🦀"},
+    {word:"Shrimp",meaning:"চিংড়ি",category:"Sea Animals",emoji:"🦐"},
+    {word:"Jellyfish",meaning:"জেলিফিশ",category:"Sea Animals",emoji:"🪼"},
+    {word:"Starfish",meaning:"তারামাছ",category:"Sea Animals",emoji:"⭐"},
+    {word:"Seahorse",meaning:"সামুদ্রিক ঘোড়া",category:"Sea Animals",emoji:"🐴"},
+    {word:"Seal",meaning:"সিল",category:"Sea Animals",emoji:"🦭"},
+    {word:"Lobster",meaning:"লবস্টার",category:"Sea Animals",emoji:"🦞"},
+    {word:"Squid",meaning:"স্কুইড",category:"Sea Animals",emoji:"🦑"},
+    {word:"Clam",meaning:"ঝিনুকজাতীয় খোলসযুক্ত প্রাণী",category:"Sea Animals",emoji:"🐚"},
+    {word:"Sea Turtle",meaning:"সামুদ্রিক কচ্ছপ",category:"Sea Animals",emoji:"🐢"},
+
+    // Reptiles and Amphibians
+    {word:"Snake",meaning:"সাপ",category:"Reptiles & Amphibians",emoji:"🐍"},
+    {word:"Crocodile",meaning:"কুমির",category:"Reptiles & Amphibians",emoji:"🐊"},
+    {word:"Lizard",meaning:"টিকটিকি / গিরগিটি",category:"Reptiles & Amphibians",emoji:"🦎"},
+    {word:"Turtle",meaning:"কচ্ছপ",category:"Reptiles & Amphibians",emoji:"🐢"},
+    {word:"Frog",meaning:"ব্যাঙ",category:"Reptiles & Amphibians",emoji:"🐸"},
+    {word:"Toad",meaning:"ভেক",category:"Reptiles & Amphibians",emoji:"🐸"},
+    {word:"Gecko",meaning:"গেকো",category:"Reptiles & Amphibians",emoji:"🦎"},
+    {word:"Chameleon",meaning:"রঙ পরিবর্তনকারী গিরগিটি",category:"Reptiles & Amphibians",emoji:"🦎"},
+    {word:"Iguana",meaning:"ইগুয়ানা",category:"Reptiles & Amphibians",emoji:"🦎"},
+    {word:"Salamander",meaning:"স্যালামান্ডার",category:"Reptiles & Amphibians",emoji:"🦎"}
+];
+
+const STORAGE_KEY = "ea_lesson16_learned";
+const THEME_KEY = "ea_lesson16_theme";
+const WRITING_KEY = "ea_lesson16_writing";
+
+function safeLoad(key,fallback){
+    try{
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
+    }catch(error){
+        return fallback;
+    }
+}
+
+let learned = new Set(
+    Array.isArray(safeLoad(STORAGE_KEY,[]))
+        ? safeLoad(STORAGE_KEY,[])
+        : []
+);
+
+function saveLearned(){
+    localStorage.setItem(STORAGE_KEY,JSON.stringify([...learned]));
+    updateProgress();
+}
+
+function updateProgress(){
+    const total = vocabulary.length;
+    const count = learned.size;
+    const percent = Math.round(count/total*100);
+
+    document.getElementById("learnedCount").textContent = count;
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("progressPercent").textContent = percent+"%";
+    document.getElementById("progressFill").style.width = percent+"%";
+}
+
+function renderVocabulary(){
+    const grid = document.getElementById("vocabularyGrid");
+    const search = document.getElementById("searchInput").value.trim().toLowerCase();
+    const category = document.getElementById("categoryFilter").value;
+    const sort = document.getElementById("sortSelect").value;
+
+    let items = vocabulary.filter(item=>{
+        const matchSearch =
+            item.word.toLowerCase().includes(search) ||
+            item.meaning.toLowerCase().includes(search);
+
+        const matchCategory =
+            category==="all" || item.category===category;
+
+        return matchSearch && matchCategory;
+    });
+
+    items.sort((a,b)=>{
+        return sort==="az"
+            ? a.word.localeCompare(b.word)
+            : b.word.localeCompare(a.word);
+    });
+
+    grid.replaceChildren();
+    document.getElementById("noWords").hidden = items.length!==0;
+
+    items.forEach(item=>{
+        const isLearned = learned.has(item.word);
+
+        const article = document.createElement("article");
+        article.className = "word-card"+(isLearned?" learned":"");
+
+        const top = document.createElement("div");
+        top.className = "word-top";
+
+        const emoji = document.createElement("span");
+        emoji.className = "emoji";
+        emoji.textContent = item.emoji;
+
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = isLearned?"✓ Learned":item.category;
+
+        top.append(emoji,badge);
+
+        const title = document.createElement("h3");
+        title.textContent = item.word;
+
+        const meaning = document.createElement("p");
+        meaning.className = "meaning";
+        meaning.textContent = item.meaning;
+
+        const actions = document.createElement("div");
+        actions.className = "word-actions";
+
+        const listen = document.createElement("button");
+        listen.type = "button";
+        listen.className = "secondary";
+        listen.textContent = "🔊 Listen";
+        listen.addEventListener("click",()=>speak(item.word));
+
+        const mark = document.createElement("button");
+        mark.type = "button";
+        mark.className = "primary";
+        mark.textContent = isLearned?"Learned ✓":"Mark Learned";
+
+        mark.addEventListener("click",()=>{
+            if(learned.has(item.word)){
+                learned.delete(item.word);
+            }else{
+                learned.add(item.word);
+            }
+            saveLearned();
+            renderVocabulary();
+        });
+
+        actions.append(listen,mark);
+        article.append(top,title,meaning,actions);
+        grid.appendChild(article);
+    });
+}
+
+function speak(text){
+    if(!("speechSynthesis" in window)){
+        alert("Your browser does not support text-to-speech.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.85;
+    utterance.pitch = 1;
+
+    window.speechSynthesis.speak(utterance);
+}
+
+document.querySelectorAll(".speak").forEach(button=>{
+    button.addEventListener("click",()=>{
+        speak(button.dataset.text);
+    });
+});
+
+document.getElementById("searchInput").addEventListener("input",renderVocabulary);
+document.getElementById("categoryFilter").addEventListener("change",renderVocabulary);
+document.getElementById("sortSelect").addEventListener("change",renderVocabulary);
+
+/* Theme */
+function applyTheme(theme){
+    document.body.classList.toggle("dark",theme==="dark");
+    document.getElementById("themeBtn").textContent =
+        theme==="dark"?"☀️ Light Mode":"🌙 Dark Mode";
+}
+
+let currentTheme = localStorage.getItem(THEME_KEY)||"light";
+applyTheme(currentTheme);
+
+document.getElementById("themeBtn").addEventListener("click",()=>{
+    currentTheme = currentTheme==="dark"?"light":"dark";
+    localStorage.setItem(THEME_KEY,currentTheme);
+    applyTheme(currentTheme);
+});
+
+document.getElementById("backBtn").addEventListener("click",()=>{
+    window.location.href="english-academy.html";
+});
+
+/* Writing */
+const writingArea = document.getElementById("writingArea");
+writingArea.value = localStorage.getItem(WRITING_KEY)||"";
+
+document.getElementById("saveWriting").addEventListener("click",()=>{
+    localStorage.setItem(WRITING_KEY,writingArea.value);
+    document.getElementById("writingStatus").textContent =
+        "Writing saved successfully!";
+});
+
+document.getElementById("clearWriting").addEventListener("click",()=>{
+    if(confirm("Are you sure you want to clear your writing?")){
+        writingArea.value="";
+        localStorage.removeItem(WRITING_KEY);
+        document.getElementById("writingStatus").textContent =
+            "Writing cleared.";
+    }
+});
+
+/* Quiz */
+let currentQuestions = [];
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+
+function shuffle(array){
+    const result=[...array];
+
+    for(let i=result.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [result[i],result[j]]=[result[j],result[i]];
+    }
+
+    return result;
+}
+
+function makeQuizBank(){
+    const bank=[];
+
+    vocabulary.forEach(item=>{
+        const wrongMeanings=vocabulary
+            .filter(v=>v.meaning!==item.meaning)
+            .map(v=>v.meaning);
+
+        const wrongWords=vocabulary
+            .filter(v=>v.word!==item.word)
+            .map(v=>v.word);
+
+        bank.push({
+            question:`What is the Bengali meaning of "${item.word}"?`,
+            correct:item.meaning,
+            options:wrongMeanings
+        });
+
+        bank.push({
+            question:`Which English word means "${item.meaning}"?`,
+            correct:item.word,
+            options:wrongWords
+        });
+    });
+
+    const extras=[
+        {
+            question:"What is the baby of a dog called?",
+            correct:"Puppy",
+            options:["Kitten","Calf","Lamb"]
+        },
+        {
+            question:"What is the baby of a cat called?",
+            correct:"Kitten",
+            options:["Puppy","Foal","Cub"]
+        },
+        {
+            question:"Which animal is known as the king of the jungle?",
+            correct:"Lion",
+            options:["Tiger","Elephant","Deer"]
+        },
+        {
+            question:"Which bird is famous for its colourful tail?",
+            correct:"Peacock",
+            options:["Crow","Sparrow","Owl"]
+        },
+        {
+            question:"What is the English word for মৌমাছি?",
+            correct:"Bee",
+            options:["Ant","Fly","Wasp"]
+        },
+        {
+            question:"Which animal lives in the sea?",
+            correct:"Dolphin",
+            options:["Horse","Goat","Lion"]
+        },
+        {
+            question:"What sound does a dog make?",
+            correct:"Bark",
+            options:["Meow","Moo","Quack"]
+        },
+        {
+            question:"What is the English word for হাতি?",
+            correct:"Elephant",
+            options:["Giraffe","Zebra","Bear"]
+        },
+        {
+            question:"Which animal has a long trunk?",
+            correct:"Elephant",
+            options:["Lion","Horse","Deer"]
+        },
+        {
+            question:"What is a group of fish called?",
+            correct:"School",
+            options:["Flock","Herd","Pack"]
+        },
+        {
+            question:"Which insect makes honey?",
+            correct:"Bee",
+            options:["Ant","Mosquito","Fly"]
+        },
+        {
+            question:"What is the English word for প্রজাপতি?",
+            correct:"Butterfly",
+            options:["Dragonfly","Beetle","Wasp"]
+        },
+        {
+            question:"Which animal is known for its black and white stripes?",
+            correct:"Zebra",
+            options:["Tiger","Lion","Giraffe"]
+        },
+        {
+            question:"What is the baby of a sheep called?",
+            correct:"Lamb",
+            options:["Calf","Kid","Puppy"]
+        },
+        {
+            question:"Which bird cannot fly?",
+            correct:"Penguin",
+            options:["Eagle","Parrot","Sparrow"]
+        },
+        {
+            question:"Which animal has eight arms?",
+            correct:"Octopus",
+            options:["Shark","Whale","Dolphin"]
+        },
+        {
+            question:"What is the English word for কচ্ছপ?",
+            correct:"Turtle",
+            options:["Crocodile","Snake","Frog"]
+        },
+        {
+            question:"Which animal gives us wool?",
+            correct:"Sheep",
+            options:["Cow","Dog","Horse"]
+        },
+        {
+            question:"What does Feather mean?",
+            correct:"পালক",
+            options:["লেজ","শিং","নখর"]
+        },
+        {
+            question:"What does Wing mean?",
+            correct:"ডানা",
+            options:["খুর","লেজ","শুঁড়"]
+        }
+    ];
+
+    extras.forEach(q=>bank.push(q));
+    return bank;
+}
+
+function startQuiz(){
+    const bank=shuffle(makeQuizBank());
+
+    currentQuestions=bank.slice(0,10);
+    questionIndex=0;
+    score=0;
+    answered=false;
+
+    document.getElementById("quizResult").classList.add("hidden");
+    document.getElementById("quizArea").classList.remove("hidden");
+
+    showQuestion();
+}
+
+function showQuestion(){
+    if(questionIndex>=currentQuestions.length){
+        finishQuiz();
+        return;
+    }
+
+    answered=false;
+
+    const q=currentQuestions[questionIndex];
+    document.getElementById("quizNumber").textContent=questionIndex+1;
+    document.getElementById("quizScore").textContent=score;
+
+    const area=document.getElementById("quizArea");
+    area.replaceChildren();
+
+    const question=document.createElement("div");
+    question.className="quiz-question";
+    question.textContent=q.question;
+
+    const optionsBox=document.createElement("div");
+    optionsBox.className="quiz-options";
+
+    const options=shuffle([
+        q.correct,
+        ...shuffle(q.options).slice(0,3)
+    ]);
+
+    options.forEach(option=>{
+        const button=document.createElement("button");
+        button.type="button";
+        button.className="quiz-option";
+        button.textContent=option;
+
+        button.addEventListener("click",()=>{
+            checkAnswer(button,option,q.correct,optionsBox);
+        });
+
+        optionsBox.appendChild(button);
+    });
+
+    const feedback=document.createElement("div");
+    feedback.className="feedback";
+    feedback.id="quizFeedback";
+    feedback.setAttribute("aria-live","polite");
+
+    const footer=document.createElement("div");
+    footer.className="quiz-footer";
+
+    const count=document.createElement("span");
+    count.className="muted";
+    count.textContent=`Question ${questionIndex+1} of 10`;
+
+    const next=document.createElement("button");
+    next.type="button";
+    next.className="primary";
+    next.textContent="Next Question →";
+    next.disabled=true;
+    next.id="nextQuestion";
+
+    next.addEventListener("click",()=>{
+        questionIndex++;
+        showQuestion();
+    });
+
+    footer.append(count,next);
+    area.append(question,optionsBox,feedback,footer);
+}
+
+function checkAnswer(button,selected,correct,optionsBox){
+    if(answered)return;
+
+    answered=true;
+
+    optionsBox.querySelectorAll("button").forEach(btn=>{
+        btn.disabled=true;
+
+        if(btn.textContent===correct){
+            btn.classList.add("correct");
+        }
+    });
+
+    const feedback=document.getElementById("quizFeedback");
+
+    if(selected===correct){
+        score++;
+        feedback.textContent="✓ Correct answer!";
+        feedback.style.color="var(--success)";
+    }else{
+        button.classList.add("wrong");
+        feedback.textContent="✗ Correct answer: "+correct;
+        feedback.style.color="var(--danger)";
+    }
+
+    document.getElementById("quizScore").textContent=score;
+    document.getElementById("nextQuestion").disabled=false;
+}
+
+function finishQuiz(){
+    document.getElementById("quizArea").classList.add("hidden");
+
+    const result=document.getElementById("quizResult");
+    result.classList.remove("hidden");
+    result.replaceChildren();
+
+    const percentage=Math.round(score/10*100);
+
+    const heading=document.createElement("h3");
+    heading.textContent="🎉 Quiz Completed!";
+
+    const scoreText=document.createElement("p");
+    scoreText.textContent=`Your score: ${score} / 10 (${percentage}%)`;
+
+    const message=document.createElement("p");
+    message.textContent=percentage>=80
+        ?"Excellent work! Keep learning."
+        :percentage>=50
+        ?"Good effort! Practice a little more."
+        :"Keep practicing. You can improve!";
+
+    const again=document.createElement("button");
+    again.type="button";
+    again.className="primary";
+    again.textContent="Start Another Round";
+    again.addEventListener("click",startQuiz);
+
+    result.append(heading,scoreText,message,again);
+    document.getElementById("quizNumber").textContent="10";
+}
+
+document.getElementById("startQuiz").addEventListener("click",startQuiz);
+
+renderVocabulary();
+updateProgress();
+</script>
+
+</body>
+</html>
