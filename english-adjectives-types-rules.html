@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e54">
+<title>Adjectives | English Academy</title>
+
+<style>
+:root{
+ --bg:#f3f7f6;--card:#fff;--text:#18332e;--muted:#647873;
+ --primary:#087e6b;--border:#dce8e4;--soft:#e8f5f1;
+ --green:#16834b;--red:#d33d3d;--shadow:0 5px 22px #0000000d;
+}
+body.dark{
+ --bg:#101b19;--card:#1b2a27;--text:#e7f3ef;--muted:#a5b8b1;
+ --primary:#42c5a5;--border:#344640;--soft:#243c35;
+ --green:#50d18a;--red:#ff7777;--shadow:0 5px 22px #0003;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#075e54,#0b9b7e);color:white;text-align:center;padding:30px 15px}
+header h1{margin:8px 0;font-size:clamp(25px,5vw,38px)}
+header p{margin:0;color:#e0fff6}
+.container{max-width:1050px;margin:auto;padding:12px 15px 40px}
+.top{max-width:1050px;margin:14px auto;padding:0 15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+button,.btn{border:0;background:var(--primary);color:white;padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:bold;font-size:14px}
+button:disabled{opacity:.5;cursor:not-allowed}
+a{color:var(--primary);text-decoration:none}
+.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}
+h2{font-size:23px;margin:0 0 13px}
+h3{font-size:18px;margin:17px 0 8px}
+.muted{color:var(--muted)}
+.badge{display:inline-block;background:var(--soft);color:var(--primary);border-radius:20px;padding:4px 10px;font-size:12px;font-weight:bold;margin:3px}
+.example{background:var(--soft);border-left:4px solid var(--primary);border-radius:7px;padding:12px 14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.mini{background:var(--soft);border-radius:10px;padding:13px}
+.word{font-size:19px;font-weight:bold;color:var(--primary)}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:var(--soft)}
+.correct{color:var(--green);font-weight:bold}
+.wrong{color:var(--red);font-weight:bold}
+.progress-track{height:10px;background:var(--border);border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:var(--primary);width:0;transition:.3s}
+.topic{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)}
+.topic input{margin-top:7px;width:17px;height:17px}
+.topic label{flex:1;cursor:pointer}
+select,input[type=text]{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:15px;margin:5px 0 12px}
+.quiz-option{display:block;width:100%;text-align:left;margin:9px 0;background:var(--soft);color:var(--text);border:1px solid var(--border);font-weight:normal}
+.quiz-option.correct-answer{border:2px solid var(--green)}
+.quiz-option.wrong-answer{border:2px solid var(--red)}
+.feedback{background:var(--soft);padding:12px;border-radius:9px;margin:12px 0}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:600px){.card{padding:15px}th,td{font-size:13px;padding:7px}}
+</style>
+</head>
+
+<body>
+
+<header>
+ <span class="badge" style="background:#ffffff22;color:white">ENGLISH ACADEMY · LESSON 25</span>
+ <h1>Adjectives: Types, Rules & Usage</h1>
+ <p>Adjective-এর সকল গুরুত্বপূর্ণ নিয়ম বাংলা ও ইংরেজিতে শিখি</p>
+</header>
+
+<div class="top">
+ <a class="btn" href="english-academy.html">← English Academy</a>
+ <button id="themeBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+</div>
+
+<main class="container">
+
+<section class="card">
+ <h2>📚 Lesson Overview</h2>
+ <div class="grid">
+  <div class="mini">1. Adjective পরিচিতি</div>
+  <div class="mini">2. Adjective-এর অবস্থান</div>
+  <div class="mini">3. Adjectives of Quality</div>
+  <div class="mini">4. Adjectives of Quantity</div>
+  <div class="mini">5. Adjectives of Number</div>
+  <div class="mini">6. Demonstrative Adjectives</div>
+  <div class="mini">7. Possessive Adjectives</div>
+  <div class="mini">8. Interrogative Adjectives</div>
+  <div class="mini">9. Degrees of Comparison</div>
+  <div class="mini">10. Order of Adjectives</div>
+  <div class="mini">11. Common Mistakes</div>
+  <div class="mini">12. Sentence Practice</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>1. What is an Adjective?</h2>
+ <p><b>English:</b> An adjective is a word that describes or gives more information about a noun or pronoun.</p>
+ <p><b>বাংলা:</b> যে Word কোনো Noun বা Pronoun-এর গুণ, অবস্থা, বৈশিষ্ট্য, সংখ্যা বা পরিমাণ প্রকাশ করে, তাকে Adjective বলে।</p>
+
+ <div class="example">
+  1. She is a <b>beautiful</b> girl.<br>
+  সে একজন সুন্দর মেয়ে।<br><br>
+  2. This is a <b>big</b> house.<br>
+  এটি একটি বড় বাড়ি।<br><br>
+  3. He is <b>honest</b>.<br>
+  সে সৎ।
+ </div>
+
+ <h3>Adjective কী কী বর্ণনা করতে পারে?</h3>
+ <div class="grid">
+  <div class="mini"><b>Quality</b><br>Beautiful, Honest, Good</div>
+  <div class="mini"><b>Size</b><br>Big, Small, Large</div>
+  <div class="mini"><b>Color</b><br>Red, Blue, Green</div>
+  <div class="mini"><b>Age</b><br>Old, Young, New</div>
+  <div class="mini"><b>Quantity</b><br>Some, Much, Little</div>
+  <div class="mini"><b>Number</b><br>One, Two, First</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>2. Position of Adjectives</h2>
+ <p>Adjective সাধারণত Noun-এর আগে অথবা Linking Verb-এর পরে বসতে পারে।</p>
+
+ <h3>A. Before a Noun</h3>
+ <div class="example">
+  A <b>beautiful</b> flower.<br>
+  একটি সুন্দর ফুল।<br><br>
+  A <b>red</b> car.<br>
+  একটি লাল গাড়ি।
+ </div>
+
+ <h3>B. After a Linking Verb</h3>
+ <p>Be, seem, become, look, feel, smell, taste ইত্যাদি Linking Verb-এর পরে Adjective বসতে পারে।</p>
+ <div class="example">
+  She is <b>happy</b>. = সে খুশি।<br>
+  The food tastes <b>good</b>. = খাবারটির স্বাদ ভালো।<br>
+  He looks <b>tired</b>. = তাকে ক্লান্ত দেখাচ্ছে।<br>
+  The weather became <b>cold</b>. = আবহাওয়া ঠান্ডা হয়ে গেল।
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Adjectives of Quality</h2>
+ <p>যে Adjective কোনো ব্যক্তি বা বস্তুর গুণ, দোষ, অবস্থা বা বৈশিষ্ট্য প্রকাশ করে, তাকে Adjective of Quality বলে।</p>
+
+ <table>
+  <tr><th>Adjective</th><th>বাংলা অর্থ</th><th>Example</th></tr>
+  <tr><td>Beautiful</td><td>সুন্দর</td><td>A beautiful garden</td></tr>
+  <tr><td>Honest</td><td>সৎ</td><td>An honest man</td></tr>
+  <tr><td>Brave</td><td>সাহসী</td><td>A brave soldier</td></tr>
+  <tr><td>Kind</td><td>দয়ালু</td><td>A kind person</td></tr>
+  <tr><td>Intelligent</td><td>বুদ্ধিমান</td><td>An intelligent student</td></tr>
+  <tr><td>Lazy</td><td>অলস</td><td>A lazy boy</td></tr>
+  <tr><td>Strong</td><td>শক্তিশালী</td><td>A strong man</td></tr>
+  <tr><td>Friendly</td><td>বন্ধুসুলভ</td><td>A friendly teacher</td></tr>
+ </table>
+
+ <div class="example">
+  Rahim is an honest boy.<br>
+  রহিম একজন সৎ ছেলে।<br><br>
+  My teacher is very kind.<br>
+  আমার শিক্ষক খুব দয়ালু।
+ </div>
+</section>
+
+<section class="card">
+ <h2>4. Adjectives of Quantity</h2>
+ <p>যে Adjective কোনো কিছুর পরিমাণ বোঝায়, তাকে Adjective of Quantity বলে।</p>
+
+ <table>
+  <tr><th>Word</th><th>বাংলা অর্থ</th><th>Example</th></tr>
+  <tr><td>Some</td><td>কিছু</td><td>Some water</td></tr>
+  <tr><td>Much</td><td>অনেক / বেশি</td><td>Much time</td></tr>
+  <tr><td>Little</td><td>খুব কম</td><td>Little money</td></tr>
+  <tr><td>A little</td><td>অল্প কিছু</td><td>A little milk</td></tr>
+  <tr><td>Enough</td><td>যথেষ্ট</td><td>Enough food</td></tr>
+  <tr><td>All</td><td>সব</td><td>All the water</td></tr>
+  <tr><td>No</td><td>কোনো নয়</td><td>No money</td></tr>
+ </table>
+
+ <div class="example">
+  I have some money.<br>
+  আমার কিছু টাকা আছে।<br><br>
+  We have enough food.<br>
+  আমাদের যথেষ্ট খাবার আছে।<br><br>
+  There is little water.<br>
+  খুব কম পানি আছে।
+ </div>
+ <p class="muted">মনে রাখবে: Much সাধারণত Uncountable Noun-এর সঙ্গে এবং Many Countable Plural Noun-এর সঙ্গে ব্যবহৃত হয়।</p>
+</section>
+
+<section class="card">
+ <h2>5. Adjectives of Number</h2>
+ <p>যে Adjective কোনো ব্যক্তি বা বস্তুর সংখ্যা বা ক্রম বোঝায়, তাকে Adjective of Number বলে।</p>
+
+ <h3>A. Definite Number</h3>
+ <p>নির্দিষ্ট সংখ্যা বোঝায়।</p>
+ <div class="example">
+  One boy = একজন ছেলে<br>
+  Two books = দুটি বই<br>
+  Five students = পাঁচজন শিক্ষার্থী
+ </div>
+
+ <h3>B. Ordinal Number</h3>
+ <p>ক্রম বা অবস্থান বোঝায়।</p>
+ <div class="example">
+  First = প্রথম<br>
+  Second = দ্বিতীয়<br>
+  Third = তৃতীয়<br>
+  Fourth = চতুর্থ<br>
+  Fifth = পঞ্চম
+ </div>
+
+ <h3>C. Indefinite Number</h3>
+ <p>অনির্দিষ্ট সংখ্যা বোঝায়।</p>
+ <div class="example">
+  Many students = অনেক শিক্ষার্থী<br>
+  Few people = অল্প কয়েকজন মানুষ<br>
+  Several books = কয়েকটি বই<br>
+  Some children = কিছু শিশু
+ </div>
+</section>
+
+<section class="card">
+ <h2>6. Demonstrative Adjectives</h2>
+ <p>কোনো নির্দিষ্ট Noun-কে নির্দেশ করতে Demonstrative Adjective ব্যবহার করা হয়।</p>
+
+ <table>
+  <tr><th>Word</th><th>ব্যবহার</th><th>Example</th></tr>
+  <tr><td>This</td><td>কাছের একটি</td><td>This book is good.</td></tr>
+  <tr><td>That</td><td>দূরের একটি</td><td>That house is big.</td></tr>
+  <tr><td>These</td><td>কাছের একাধিক</td><td>These books are new.</td></tr>
+  <tr><td>Those</td><td>দূরের একাধিক</td><td>Those trees are tall.</td></tr>
+ </table>
+
+ <div class="example">
+  This pen is blue. = এই কলমটি নীল।<br>
+  That car is expensive. = ওই গাড়িটি দামি।<br>
+  These flowers are beautiful. = এই ফুলগুলো সুন্দর।<br>
+  Those students are clever. = ওই শিক্ষার্থীরা মেধাবী।
+ </div>
+
+ <p><b>মনে রাখবে:</b> This/That-এর পরে Singular Noun এবং These/Those-এর পরে Plural Noun বসে।</p>
+</section>
+
+<section class="card">
+ <h2>7. Possessive Adjectives</h2>
+ <p>কোনো Noun-এর মালিকানা বোঝাতে Possessive Adjective ব্যবহার হয়।</p>
+
+ <table>
+  <tr><th>Word</th><th>বাংলা অর্থ</th><th>Example</th></tr>
+  <tr><td>My</td><td>আমার</td><td>My book</td></tr>
+  <tr><td>Our</td><td>আমাদের</td><td>Our school</td></tr>
+  <tr><td>Your</td><td>তোমার / আপনাদের</td><td>Your pen</td></tr>
+  <tr><td>His</td><td>তার (পুরুষ)</td><td>His car</td></tr>
+  <tr><td>Her</td><td>তার (নারী)</td><td>Her bag</td></tr>
+  <tr><td>Its</td><td>এর</td><td>Its tail</td></tr>
+  <tr><td>Their</td><td>তাদের</td><td>Their house</td></tr>
+ </table>
+
+ <div class="example">
+  My father is a teacher.<br>
+  আমার বাবা একজন শিক্ষক।<br><br>
+  Their house is beautiful.<br>
+  তাদের বাড়িটি সুন্দর।
+ </div>
+</section>
+
+<section class="card">
+ <h2>8. Interrogative Adjectives</h2>
+ <p>প্রশ্ন করার সময় Noun-এর আগে Which, What বা Whose বসলে এগুলো Interrogative Adjective হিসেবে কাজ করে।</p>
+
+ <table>
+  <tr><th>Word</th><th>বাংলা অর্থ</th><th>Example</th></tr>
+  <tr><td>Which</td><td>কোনটি</td><td>Which book is yours?</td></tr>
+  <tr><td>What</td><td>কী / কোন</td><td>What color do you like?</td></tr>
+  <tr><td>Whose</td><td>কার</td><td>Whose bag is this?</td></tr>
+ </table>
+
+ <div class="example">
+  Which school do you attend?<br>
+  তুমি কোন স্কুলে পড়ো?<br><br>
+  What subject do you like?<br>
+  তুমি কোন বিষয় পছন্দ করো?<br><br>
+  Whose phone is this?<br>
+  এটি কার ফোন?
+ </div>
+</section>
+
+<section class="card">
+ <h2>9. Degrees of Comparison</h2>
+ <p>Adjective-এর মাধ্যমে কোনো ব্যক্তি বা বস্তুর গুণের তুলনা বোঝানোর পদ্ধতিকে Degree of Comparison বলে। প্রধানত তিনটি Degree রয়েছে।</p>
+
+ <div class="grid">
+  <div class="mini">
+   <h3>Positive</h3>
+   <p>সাধারণ গুণ বোঝায়।</p>
+   <span class="word">Tall</span><br>
+   Rahim is tall.
+  </div>
+  <div class="mini">
+   <h3>Comparative</h3>
+   <p>দুইজন বা দুটি বিষয়ের তুলনা করে।</p>
+   <span class="word">Taller</span><br>
+   Rahim is taller than Karim.
+  </div>
+  <div class="mini">
+   <h3>Superlative</h3>
+   <p>তিন বা তার বেশি বিষয়ের মধ্যে সর্বোচ্চ বা সর্বনিম্ন বোঝায়।</p>
+   <span class="word">Tallest</span><br>
+   Rahim is the tallest boy.
+  </div>
+ </div>
+
+ <h3>A. Short Adjectives</h3>
+ <p>অনেক এক syllable Adjective-এর শেষে Comparative-এ -er এবং Superlative-এ -est যোগ হয়।</p>
+ <table>
+  <tr><th>Positive</th><th>Comparative</th><th>Superlative</th></tr>
+  <tr><td>Tall</td><td>Taller</td><td>Tallest</td></tr>
+  <tr><td>Small</td><td>Smaller</td><td>Smallest</td></tr>
+  <tr><td>Fast</td><td>Faster</td><td>Fastest</td></tr>
+  <tr><td>Old</td><td>Older</td><td>Oldest</td></tr>
+  <tr><td>Young</td><td>Younger</td><td>Youngest</td></tr>
+  <tr><td>Short</td><td>Shorter</td><td>Shortest</td></tr>
+ </table>
+
+ <h3>B. Ending with E</h3>
+ <p>শেষে E থাকলে সাধারণত শুধু -r এবং -st যোগ হয়।</p>
+ <table>
+  <tr><th>Positive</th><th>Comparative</th><th>Superlative</th></tr>
+  <tr><td>Large</td><td>Larger</td><td>Largest</td></tr>
+  <tr><td>Nice</td><td>Nicer</td><td>Nicest</td></tr>
+  <tr><td>Wise</td><td>Wiser</td><td>Wisest</td></tr>
+  <tr><td>Safe</td><td>Safer</td><td>Safest</td></tr>
+ </table>
+
+ <h3>C. Consonant + Y</h3>
+ <p>শেষে Consonant + Y থাকলে Y বাদ দিয়ে IER এবং IEST হয়।</p>
+ <table>
+  <tr><th>Positive</th><th>Comparative</th><th>Superlative</th></tr>
+  <tr><td>Happy</td><td>Happier</td><td>Happiest</td></tr>
+  <tr><td>Easy</td><td>Easier</td><td>Easiest</td></tr>
+  <tr><td>Busy</td><td>Busier</td><td>Busiest</td></tr>
+  <tr><td>Heavy</td><td>Heavier</td><td>Heaviest</td></tr>
+ </table>
+
+ <h3>D. Double the Final Consonant</h3>
+ <p>কিছু এক syllable Adjective-এর শেষে Consonant-Vowel-Consonant pattern থাকলে শেষের consonant দ্বিগুণ হয়।</p>
+ <table>
+  <tr><th>Positive</th><th>Comparative</th><th>Superlative</th></tr>
+  <tr><td>Big</td><td>Bigger</td><td>Biggest</td></tr>
+  <tr><td>Hot</td><td>Hotter</td><td>Hottest</td></tr>
+  <tr><td>Thin</td><td>Thinner</td><td>Thinnest</td></tr>
+  <tr><td>Sad</td><td>Sadder</td><td>Saddest</td></tr>
+ </table>
+
+ <h3>E. Long Adjectives</h3>
+ <p>অনেক দুই বা তার বেশি syllable-এর Adjective-এর আগে More এবং Most বসে।</p>
+ <table>
+  <tr><th>Positive</th><th>Comparative</th><th>Superlative</th></tr>
+  <tr><td>Beautiful</td><td>More beautiful</td><td>Most beautiful</td></tr>
+  <tr><td>Important</td><td>More important</td><td>Most important</td></tr>
+  <tr><td>Expensive</td><td>More expensive</td><td>Most expensive</td></tr>
+  <tr><td>Interesting</td><td>More interesting</td><td>Most interesting</td></tr>
+  <tr><td>Comfortable</td><td>More comfortable</td><td>Most comfortable</td></tr>
+ </table>
+
+ <h3>F. Irregular Adjectives</h3>
+ <p>কিছু Adjective নিয়ম মেনে পরিবর্তিত হয় না। এগুলো মুখস্থ করতে হবে।</p>
+ <table>
+  <tr><th>Positive</th><th>Comparative</th><th>Superlative</th></tr>
+  <tr><td>Good</td><td>Better</td><td>Best</td></tr>
+  <tr><td>Bad</td><td>Worse</td><td>Worst</td></tr>
+  <tr><td>Far</td><td>Farther / Further</td><td>Farthest / Furthest</td></tr>
+  <tr><td>Little</td><td>Less</td><td>Least</td></tr>
+  <tr><td>Many / Much</td><td>More</td><td>Most</td></tr>
+ </table>
+
+ <div class="example">
+  This book is better than that one.<br>
+  এই বইটি ওই বইটির চেয়ে ভালো।<br><br>
+  He is the best player in the team.<br>
+  সে দলের সেরা খেলোয়াড়।
+ </div>
+</section>
+
+<section class="card">
+ <h2>10. Rules of Comparison</h2>
+
+ <h3>Rule 1: Comparative-এর সঙ্গে Than</h3>
+ <div class="example">
+  Ali is taller than Rafi.<br>
+  আলী রাফির চেয়ে লম্বা।
+ </div>
+
+ <h3>Rule 2: Superlative-এর আগে সাধারণত The</h3>
+ <div class="example">
+  She is the smartest student in the class.<br>
+  সে ক্লাসের সবচেয়ে বুদ্ধিমান শিক্ষার্থী।
+ </div>
+
+ <h3>Rule 3: As + Positive + As</h3>
+ <p>দুইজন বা দুটি জিনিসের সমান গুণ বোঝাতে ব্যবহার হয়।</p>
+ <div class="example">
+  Rahim is as tall as Karim.<br>
+  রহিম করিমের মতোই লম্বা।
+ </div>
+
+ <h3>Rule 4: Not as/so + Positive + As</h3>
+ <p>সমান নয় বোঝাতে ব্যবহার হয়।</p>
+ <div class="example">
+  This book is not as expensive as that book.<br>
+  এই বইটি ওই বইটির মতো দামি নয়।
+ </div>
+
+ <h3>Rule 5: Avoid Double Comparison</h3>
+ <div class="example">
+  <span class="wrong">Wrong:</span> More better<br>
+  <span class="correct">Correct:</span> Better<br><br>
+  <span class="wrong">Wrong:</span> Most tallest<br>
+  <span class="correct">Correct:</span> Tallest<br><br>
+  <span class="wrong">Wrong:</span> More easier<br>
+  <span class="correct">Correct:</span> Easier
+ </div>
+</section>
+
+<section class="card">
+ <h2>11. Order of Adjectives</h2>
+ <p>একটি Noun-এর আগে একাধিক Adjective থাকলে সাধারণত নির্দিষ্ট ক্রম অনুসরণ করা হয়।</p>
+
+ <div class="example">
+  <b>সাধারণ ক্রম:</b><br>
+  Opinion → Size → Age → Shape → Color → Origin → Material → Purpose → Noun
+ </div>
+
+ <table>
+  <tr><th>Order</th><th>Category</th><th>Example</th></tr>
+  <tr><td>1</td><td>Opinion</td><td>Beautiful</td></tr>
+  <tr><td>2</td><td>Size</td><td>Big</td></tr>
+  <tr><td>3</td><td>Age</td><td>Old</td></tr>
+  <tr><td>4</td><td>Shape</td><td>Round</td></tr>
+  <tr><td>5</td><td>Color</td><td>Red</td></tr>
+  <tr><td>6</td><td>Origin</td><td>Italian</td></tr>
+  <tr><td>7</td><td>Material</td><td>Wooden</td></tr>
+  <tr><td>8</td><td>Purpose</td><td>Dining</td></tr>
+ </table>
+
+ <div class="example">
+  A beautiful small old round red Italian wooden table.<br>
+  একটি সুন্দর ছোট পুরোনো গোল লাল ইতালীয় কাঠের টেবিল।<br><br>
+  A beautiful red dress.<br>
+  একটি সুন্দর লাল পোশাক।<br><br>
+  An old wooden chair.<br>
+  একটি পুরোনো কাঠের চেয়ার।
+ </div>
+ <p class="muted">সব বাক্যে সব ধরনের Adjective ব্যবহার করতে হয় না। প্রয়োজন অনুযায়ী ব্যবহার করবে।</p>
+</section>
+
+<section class="card">
+ <h2>12. Adjective vs Adverb</h2>
+ <p>Adjective সাধারণত Noun বা Pronoun-এর বর্ণনা দেয়। Adverb সাধারণত Verb, Adjective বা অন্য Adverb সম্পর্কে তথ্য দেয়।</p>
+
+ <table>
+  <tr><th>Adjective</th><th>Adverb</th></tr>
+  <tr><td>Quick</td><td>Quickly</td></tr>
+  <tr><td>Careful</td><td>Carefully</td></tr>
+  <tr><td>Slow</td><td>Slowly</td></tr>
+  <tr><td>Beautiful</td><td>Beautifully</td></tr>
+  <tr><td>Happy</td><td>Happily</td></tr>
+ </table>
+
+ <div class="example">
+  He is a careful driver.<br>
+  সে একজন সতর্ক চালক। (Careful = Adjective)<br><br>
+  He drives carefully.<br>
+  সে সতর্কভাবে গাড়ি চালায়। (Carefully = Adverb)
+ </div>
+
+ <p><b>বিশেষ ব্যতিক্রম:</b> Good-এর Adverb হলো Well।</p>
+ <div class="example">
+  She is a good singer. (Good = Adjective)<br>
+  She sings well. (Well = Adverb)
+ </div>
+</section>
+
+<section class="card">
+ <h2>13. Common Grammar Mistakes</h2>
+ <table>
+  <tr><th>❌ Wrong</th><th>✅ Correct</th></tr>
+  <tr><td>He is more taller.</td><td>He is taller.</td></tr>
+  <tr><td>She is most beautiful.</td><td>She is the most beautiful.</td></tr>
+  <tr><td>This books are new.</td><td>These books are new.</td></tr>
+  <tr><td>He is a honest man.</td><td>He is an honest man.</td></tr>
+  <tr><td>She is more better.</td><td>She is better.</td></tr>
+  <tr><td>He is the tallest than me.</td><td>He is taller than me.</td></tr>
+  <tr><td>She sings beautiful.</td><td>She sings beautifully.</td></tr>
+ </table>
+</section>
+
+<section class="card">
+ <h2>14. Sentence Formation Practice</h2>
+ <p>বাংলা বাক্যগুলো ইংরেজিতে লেখার চেষ্টা করো।</p>
+
+ <div class="example">
+  1. সে একজন সৎ ছেলে।<br>
+  2. এই ফুলটি সুন্দর।<br>
+  3. রহিম করিমের চেয়ে লম্বা।<br>
+  4. সে ক্লাসের সবচেয়ে ভালো শিক্ষার্থী।<br>
+  5. আমার একটি নতুন লাল ব্যাগ আছে।
+ </div>
+
+ <label>1. সে একজন সৎ ছেলে।</label>
+ <input type="text" id="w1" placeholder="Write in English">
+ <label>2. এই ফুলটি সুন্দর।</label>
+ <input type="text" id="w2" placeholder="Write in English">
+ <label>3. রহিম করিমের চেয়ে লম্বা।</label>
+ <input type="text" id="w3" placeholder="Write in English">
+ <label>4. সে ক্লাসের সবচেয়ে ভালো শিক্ষার্থী।</label>
+ <input type="text" id="w4" placeholder="Write in English">
+ <label>5. আমার একটি নতুন লাল ব্যাগ আছে।</label>
+ <input type="text" id="w5" placeholder="Write in English">
+
+ <button onclick="checkWriting()">Check Writing</button>
+ <div id="writingResult" class="feedback" style="display:none"></div>
+</section>
+
+<section class="card">
+ <h2>15. Lesson Progress</h2>
+ <p class="muted">বিষয়গুলো ভালোভাবে পড়া শেষ হলে টিক চিহ্ন দাও।</p>
+ <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+ <p id="progressText">0 of 12 topics completed</p>
+ <div id="topicList"></div>
+</section>
+
+<section class="card">
+ <h2>16. Quiz Challenge</h2>
+ <span class="badge">10 Questions per Round</span>
+ <span class="badge">Random Questions</span>
+ <span class="badge">Instant Feedback</span>
+ <div id="quizArea" style="margin-top:15px">
+  <p>তোমার শেখা যাচাই করতে Quiz শুরু করো।</p>
+  <button onclick="startQuiz()">Start Quiz</button>
+ </div>
+</section>
+
+<section class="card">
+ <h2>🎯 Final Revision</h2>
+ <div class="example">
+  <b>Adjective:</b> Noun বা Pronoun-এর বর্ণনা দেয়।<br><br>
+  <b>Quality:</b> Beautiful, Honest, Good<br>
+  <b>Quantity:</b> Some, Much, Little<br>
+  <b>Number:</b> One, Two, First<br>
+  <b>Demonstrative:</b> This, That, These, Those<br>
+  <b>Possessive:</b> My, Our, Your, His, Her<br>
+  <b>Interrogative:</b> Which, What, Whose<br><br>
+  <b>Positive:</b> Tall<br>
+  <b>Comparative:</b> Taller<br>
+  <b>Superlative:</b> Tallest
+ </div>
+ <p>প্রতিটি নিয়ম দিয়ে নিজের মতো করে বাক্য তৈরি করার চেষ্টা করো।</p>
+</section>
+
+</main>
+
+<footer>
+ <p>English Academy | EasyTools</p>
+ <p>Lesson 25 – Adjectives: Types, Rules & Usage</p>
+</footer>
+
+<script>
+const TOPICS=[
+ "Adjective-এর পরিচিতি",
+ "Adjective-এর অবস্থান",
+ "Adjectives of Quality",
+ "Adjectives of Quantity",
+ "Adjectives of Number",
+ "Demonstrative Adjectives",
+ "Possessive Adjectives",
+ "Interrogative Adjectives",
+ "Positive Degree",
+ "Comparative Degree",
+ "Superlative Degree",
+ "Order of Adjectives"
+];
+
+const KEY="ea25_topics";
+const THEME="ea25_theme";
+let completed=JSON.parse(localStorage.getItem(KEY)||"[]");
+
+function renderTopics(){
+ const box=document.getElementById("topicList");
+ box.innerHTML="";
+ TOPICS.forEach((topic,i)=>{
+  const row=document.createElement("div");
+  row.className="topic";
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.id="topic"+i;
+  check.checked=completed.includes(i);
+  check.addEventListener("change",()=>{
+   if(check.checked&&!completed.includes(i))completed.push(i);
+   else completed=completed.filter(x=>x!==i);
+   localStorage.setItem(KEY,JSON.stringify(completed));
+   updateProgress();
+  });
+  const label=document.createElement("label");
+  label.htmlFor=check.id;
+  label.textContent=topic;
+  row.append(check,label);
+  box.appendChild(row);
+ });
+ updateProgress();
+}
+
+function updateProgress(){
+ const percent=Math.round(completed.length/TOPICS.length*100);
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("progressText").textContent=
+ completed.length+" of "+TOPICS.length+" topics completed ("+percent+"%)";
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ const dark=document.body.classList.contains("dark");
+ localStorage.setItem(THEME,dark?"dark":"light");
+ document.getElementById("themeBtn").textContent=
+ dark?"☀️ Light Mode":"🌙 Dark Mode";
+}
+
+if(localStorage.getItem(THEME)==="dark"){
+ document.body.classList.add("dark");
+ document.getElementById("themeBtn").textContent="☀️ Light Mode";
+}
+
+function normalize(s){
+ return s.trim().toLowerCase().replace(/[.!?]/g,"").replace(/\s+/g," ");
+}
+
+function checkWriting(){
+ const accepted=[
+  ["he is an honest boy","he's an honest boy"],
+  ["this flower is beautiful"],
+  ["rahim is taller than karim"],
+  ["he is the best student in the class","she is the best student in the class"],
+  ["i have a new red bag"]
+ ];
+ let score=0,html="";
+ accepted.forEach((answers,i)=>{
+  const value=normalize(document.getElementById("w"+(i+1)).value);
+  if(answers.includes(value)){
+   score++;
+   html+=`<p class="correct">${i+1}. Correct ✓</p>`;
+  }else{
+   html+=`<p class="wrong">${i+1}. Suggested answer: ${answers[0]}.</p>`;
+  }
+ });
+ const box=document.getElementById("writingResult");
+ box.style.display="block";
+ box.innerHTML=`<h3>Score: ${score}/5</h3>${html}`;
+}
+
+const QUESTIONS=[
+ {q:"What is an adjective?",o:["A word that describes a noun or pronoun","A word that shows an action","A word that joins sentences","A word that names a person"],a:0,e:"Adjective Noun বা Pronoun সম্পর্কে অতিরিক্ত তথ্য দেয়।"},
+ {q:"Which is an adjective?",o:["Run","Beautiful","Quickly","Under"],a:1,e:"Beautiful একটি Adjective."},
+ {q:"Choose the adjective in: She is happy.",o:["She","Is","Happy","None"],a:2,e:"Happy হলো Adjective."},
+ {q:"Which is an adjective of quality?",o:["Three","Much","Honest","Some"],a:2,e:"Honest গুণ বোঝায়।"},
+ {q:"Which is an adjective of quantity?",o:["Beautiful","Some","First","Red"],a:1,e:"Some পরিমাণ বোঝাতে পারে।"},
+ {q:"Which is an adjective of number?",o:["Five","Kind","Blue","Soft"],a:0,e:"Five সংখ্যা বোঝায়।"},
+ {q:"Choose the correct phrase.",o:["These book","This books","These books","That books"],a:2,e:"These-এর পরে Plural Noun বসে।"},
+ {q:"Choose the correct phrase.",o:["This pen","These pen","Those pen","This pens"],a:0,e:"This-এর পরে Singular Noun বসে।"},
+ {q:"Which is a possessive adjective?",o:["Mine","My","Me","Myself"],a:1,e:"My-এর পরে Noun বসে।"},
+ {q:"______ bag is this?",o:["Who","Whose","Whom","Him"],a:1,e:"Whose মালিকানা জানতে ব্যবহৃত হয়।"},
+ {q:"What is the comparative form of Tall?",o:["Tallest","More tall","Taller","Most tall"],a:2,e:"Tall-এর Comparative হলো Taller."},
+ {q:"What is the superlative form of Small?",o:["Smaller","Smallest","Most small","More small"],a:1,e:"Small-এর Superlative হলো Smallest."},
+ {q:"What is the comparative form of Happy?",o:["Happyer","Happiest","Happier","More happy"],a:2,e:"Consonant + Y থাকলে Y বাদ দিয়ে IER হয়।"},
+ {q:"What is the superlative form of Big?",o:["Biger","Biggest","Most big","Bigger"],a:1,e:"Big-এর শেষ consonant দ্বিগুণ হয়ে Biggest হয়।"},
+ {q:"What is the comparative form of Beautiful?",o:["Beautifuler","More beautiful","Most beautiful","Beautifuller"],a:1,e:"Beautiful-এর আগে More বসে।"},
+ {q:"What is the superlative form of Good?",o:["Goodest","Better","Best","Most good"],a:2,e:"Good-এর irregular superlative হলো Best."},
+ {q:"What is the comparative form of Bad?",o:["Badder","Worse","Worst","More bad"],a:1,e:"Bad-এর comparative হলো Worse."},
+ {q:"Choose the correct sentence.",o:["He is more taller.","He is taller.","He is most tall.","He is tallest than me."],a:1,e:"Comparative-এর সঙ্গে More ব্যবহার করে double comparison করা যাবে না।"},
+ {q:"Which word usually comes before a superlative?",o:["Than","As","The","A few"],a:2,e:"Superlative-এর আগে সাধারণত The বসে।"},
+ {q:"Complete: Ali is taller ______ Karim.",o:["from","than","as","to"],a:1,e:"Comparative Degree-এর সঙ্গে Than ব্যবহৃত হয়।"},
+ {q:"Complete: She is as tall ______ her sister.",o:["than","from","as","more"],a:2,e:"সমান তুলনায় As + Positive + As ব্যবহৃত হয়।"},
+ {q:"Which is an adjective of color?",o:["Red","Honest","Many","First"],a:0,e:"Red একটি Color Adjective."},
+ {q:"Which is an adjective of age?",o:["Round","Old","Wooden","Beautiful"],a:1,e:"Old বয়স বোঝায়।"},
+ {q:"Choose the correct order.",o:["A red beautiful dress","A beautiful red dress","A dress beautiful red","A beautiful dress red"],a:1,e:"Opinion সাধারণত Color-এর আগে বসে।"},
+ {q:"Which is the correct adjective order?",o:["A wooden old chair","An old wooden chair","A chair old wooden","A wooden chair old"],a:1,e:"Age সাধারণত Material-এর আগে বসে।"},
+ {q:"Choose the correct word: He drives ______.",o:["careful","carefully","carefulness","care"],a:1,e:"Drives একটি Verb; এর বর্ণনায় Adverb Carefully ব্যবহৃত হয়।"},
+ {q:"Choose the correct phrase.",o:["A honest man","An honest man","The honest man always","Honest an man"],a:1,e:"Honest-এর শুরুতে vowel sound, তাই An."},
+ {q:"What is the comparative form of Easy?",o:["Easyer","Easier","Easiest","More easier"],a:1,e:"Easy-এর Comparative হলো Easier."},
+ {q:"What is the superlative form of Hot?",o:["Hotter","Hottest","Most hot","Hotest"],a:1,e:"Hot-এর শেষ consonant দ্বিগুণ হয়ে Hottest হয়।"},
+ {q:"Which is an interrogative adjective?",o:["My","Which","Beautiful","Tall"],a:1,e:"Which-এর পরে Noun থাকলে এটি Interrogative Adjective হতে পারে।"},
+ {q:"Which is an adjective of number?",o:["Several","Blue","Honest","Sweet"],a:0,e:"Several অনির্দিষ্ট সংখ্যা বোঝায়।"},
+ {q:"Choose the correct sentence.",o:["These is my friends.","Those are my friends.","That are my friends.","This are my friends."],a:1,e:"Those-এর সঙ্গে Are ব্যবহার হয়।"},
+ {q:"Which is the correct comparative of Large?",o:["Largeer","Largest","Larger","More larger"],a:2,e:"Large-এর শেষে E আছে, তাই শুধু R যোগ হয়।"},
+ {q:"Which is the correct superlative of Nice?",o:["Nicest","Niceest","More nice","Nicer"],a:0,e:"Nice-এর Superlative হলো Nicest."},
+ {q:"Which is the correct phrase?",o:["More better","Better","Most better","Gooder"],a:1,e:"Good-এর Comparative হলো Better."},
+ {q:"Which is the correct phrase?",o:["Most tallest","The tallest","More tallest","Tallest than"],a:1,e:"The tallest হলো সঠিক Superlative phrase."},
+ {q:"What is the positive form of Better?",o:["Best","Good","Bad","Well"],a:1,e:"Better-এর Positive form হলো Good."},
+ {q:"What is the comparative form of Little?",o:["Littler","Less","Least","More little"],a:1,e:"পরিমাণ বোঝাতে Little-এর Comparative হলো Less."},
+ {q:"Which is an adjective in: The food tastes delicious?",o:["Food","Tastes","Delicious","The"],a:2,e:"Delicious খাবারের গুণ বোঝায়।"},
+ {q:"Which sentence is correct?",o:["She is a good singer.","She is a well singer.","She is goodly singer.","She is better singer always."],a:0,e:"Good এখানে Singer-এর গুণ বর্ণনা করছে।"}
+];
+
+let quizQuestions=[];
+let current=0;
+let score=0;
+let answered=false;
+
+function shuffle(arr){
+ const copy=[...arr];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
+}
+
+function startQuiz(){
+ quizQuestions=shuffle(QUESTIONS).slice(0,10);
+ current=0;score=0;answered=false;
+ showQuestion();
+}
+
+function showQuestion(){
+ const item=quizQuestions[current];
+ const area=document.getElementById("quizArea");
+ answered=false;
+ area.innerHTML=`
+  <p><b>Question ${current+1} of 10</b></p>
+  <div class="progress-track"><div class="progress-fill" style="width:${current*10}%"></div></div>
+  <h3>${item.q}</h3>
+  <div id="options"></div>
+  <div id="quizFeedback"></div>
+  <button id="nextBtn" disabled onclick="nextQuestion()">${current===9?"See Result":"Next Question →"}</button>
+ `;
+ const box=document.getElementById("options");
+ item.o.forEach((option,index)=>{
+  const btn=document.createElement("button");
+  btn.className="quiz-option";
+  btn.textContent=String.fromCharCode(65+index)+". "+option;
+  btn.onclick=()=>selectAnswer(index,btn);
+  box.appendChild(btn);
+ });
+}
+
+function selectAnswer(index,button){
+ if(answered)return;
+ answered=true;
+ const item=quizQuestions[current];
+ document.querySelectorAll(".quiz-option").forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===item.a)btn.classList.add("correct-answer");
+ });
+ if(index===item.a){
+  score++;
+  document.getElementById("quizFeedback").innerHTML=
+   `<div class="feedback correct">✓ Correct! ${item.e}</div>`;
+ }else{
+  button.classList.add("wrong-answer");
+  document.getElementById("quizFeedback").innerHTML=
+   `<div class="feedback wrong">✗ Incorrect. ${item.e}</div>`;
+ }
+ document.getElementById("nextBtn").disabled=false;
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ current++;
+ if(current<10)showQuestion();
+ else showResult();
+}
+
+function showResult(){
+ let message="আরও অনুশীলন করো।";
+ if(score>=9)message="Excellent! অসাধারণ!";
+ else if(score>=7)message="Very Good! ভালো হয়েছে!";
+ else if(score>=5)message="Good! আরও অনুশীলন করো।";
+
+ document.getElementById("quizArea").innerHTML=`
+  <div class="feedback">
+   <h2>Quiz Completed!</h2>
+   <h1 style="color:var(--primary)">${score}/10</h1>
+   <p>${score*10}% Score</p>
+   <h3>${message}</h3>
+   <button onclick="startQuiz()">Play Another Round ↻</button>
+  </div>
+ `;
+}
+
+renderTopics();
+</script>
+</body>
+</html>
