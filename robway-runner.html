@@ -12,7 +12,7 @@ body{overflow:hidden;background:#071322;color:white;font-family:Arial,sans-serif
 canvas{display:block;width:100%;height:100%}
 
 #hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:5}
-.info{background:#06172cbb;border:1px solid #42d9ff77;border-radius:12px;padding:9px 13px;min-width:90px;backdrop-filter:blur(7px)}
+.info{background:#06172cdd;border:1px solid #42d9ff77;border-radius:12px;padding:9px 13px;min-width:90px;backdrop-filter:blur(7px)}
 .info small{display:block;color:#9bdfff;font-size:11px}
 .info strong{font-size:21px}
 #pauseBtn{pointer-events:auto;border:1px solid #42d9ff;background:#06172cdd;color:white;width:43px;height:43px;border-radius:12px;font-size:20px}
@@ -25,7 +25,7 @@ canvas{display:block;width:100%;height:100%}
 #slide{border-color:#ffce62}
 
 #overlay{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;z-index:10;background:#03101cbb;padding:20px}
-.panel{width:min(390px,100%);padding:24px 20px;text-align:center;border:2px solid #42d9ff;border-radius:24px;background:linear-gradient(160deg,#102d4c,#071426);box-shadow:0 0 35px #00cfff44}
+.panel{width:min(390px,100%);max-height:94vh;overflow:auto;padding:24px 20px;text-align:center;border:2px solid #42d9ff;border-radius:24px;background:linear-gradient(160deg,#102d4c,#071426);box-shadow:0 0 35px #00cfff44}
 .logo{font-size:32px;font-weight:900;color:#61e9ff;text-shadow:0 0 15px #00cfff}
 .robotEmoji{font-size:65px;margin:12px}
 .panel p{color:#c4e8f8;line-height:1.6;font-size:14px;margin:12px 0 18px}
@@ -82,28 +82,18 @@ canvas{display:block;width:100%;height:100%}
 <div id="overlay">
   <div class="panel">
     <div class="logo">ROBWAY RUNNER</div>
-
     <div class="introScene">
-      <div class="introCharacter">
-        <span>🧑‍🎓</span>
-        <small>STUDENT</small>
-      </div>
-      <div class="introCharacter">
-        <span>🤖</span>
-        <small>AI ROBOT</small>
-      </div>
+      <div class="introCharacter"><span>🧑‍🎓</span><small>STUDENT</small></div>
+      <div class="introCharacter"><span>🤖</span><small>AI ROBOT</small></div>
     </div>
-
     <div class="introDialogue">
       <b>STUDENT:</b><br>
       "Ooh my AI, please come here to me!"
     </div>
-
     <div class="introDialogue">
       <b>ROBOT:</b><br>
       "NO!" 😎
     </div>
-
     <button class="mainBtn" id="continueBtn">▶ CONTINUE</button>
   </div>
 </div>
@@ -128,13 +118,10 @@ if(!window.THREE){
 // =============================
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x72c9ef);
-scene.fog=new THREE.Fog(0x72c9ef,35,115);
+scene.background=new THREE.Color(0x79c9ee);
+scene.fog=new THREE.Fog(0x79c9ee,55,155);
 
-const camera=new THREE.PerspectiveCamera(
-  65,innerWidth/innerHeight,.1,180
-);
-
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,220);
 camera.position.set(0,6.5,10.5);
 camera.lookAt(0,1,-9);
 
@@ -143,18 +130,17 @@ const renderer=new THREE.WebGLRenderer({
   powerPreference:"high-performance"
 });
 
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputEncoding=THREE.sRGBEncoding;
-
 $("game").prepend(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xdff7ff,0x43536b,1.35));
+scene.add(new THREE.HemisphereLight(0xe5f8ff,0x52604d,1.5));
 
 const sunlight=new THREE.DirectionalLight(0xffffff,1.25);
-sunlight.position.set(-7,14,8);
+sunlight.position.set(-12,20,8);
 sunlight.castShadow=true;
 sunlight.shadow.mapSize.set(1024,1024);
 scene.add(sunlight);
@@ -173,115 +159,173 @@ const cyan=mat(0x00eaff,.35,.2);
 const black=mat(0x070b18,.1,.25);
 const pink=mat(0xff477c);
 
-const groundMat=mat(0x38465a);
-const railMat=mat(0x9baec2,.7,.25);
+const groundMat=mat(0x435b43);
+const trackMat=mat(0x263548);
+const railMat=mat(0xb8c9d7,.7,.25);
 const sleeperMat=mat(0x755a45);
 
 const coinMaterial=mat(0xffd23f,.65,.2);
 const redMaterial=mat(0xe53935,.3,.3);
-const trainMaterial=mat(0x1765ae,.4,.3);
+const trainMaterial=mat(0x075ca9,.4,.3);
 const busMaterial=mat(0xffa000,.25,.3);
 const carMaterial=mat(0x15a6d9,.3,.3);
 const glass=mat(0x142d49,.4,.2);
 const wheelMat=mat(0x080b12,.1,.8);
 const silver=mat(0xc4d5e4,.7,.25);
+const pitMaterial=mat(0x080e19,.05,.95);
+const edgeMaterial=mat(0x8c9ba7,.5,.4);
 
 // =============================
-// 3D HELPERS
+// HELPERS
 // =============================
 
 function box(w,h,d,material,x=0,y=0,z=0,parent=scene){
-  const mesh=new THREE.Mesh(
-    new THREE.BoxGeometry(w,h,d),material
-  );
-
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
   mesh.position.set(x,y,z);
   mesh.castShadow=true;
   mesh.receiveShadow=true;
   parent.add(mesh);
-
   return mesh;
 }
 
 function sphere(r,material,x,y,z,parent=scene){
-  const mesh=new THREE.Mesh(
-    new THREE.SphereGeometry(r,20,16),material
-  );
-
+  const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),material);
   mesh.position.set(x,y,z);
   mesh.castShadow=true;
   parent.add(mesh);
-
   return mesh;
 }
 
 function cylinder(rt,rb,h,material,x,y,z,parent=scene){
-  const mesh=new THREE.Mesh(
-    new THREE.CylinderGeometry(rt,rb,h,16),
-    material
-  );
-
+  const mesh=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,16),material);
   mesh.position.set(x,y,z);
   mesh.castShadow=true;
   parent.add(mesh);
-
   return mesh;
 }
 
 // =============================
-// GROUND AND RAIL TRACK
+// GROUND AND TRACK
 // =============================
 
-box(200,.4,200,groundMat,0,-.35,-55);
-box(8,.12,120,mat(0x263548),0,-.08,-50);
+box(200,.4,220,groundMat,0,-.35,-85);
+box(8,.12,150,trackMat,0,-.08,-65);
 
 for(let i=-1;i<=1;i++){
-  box(.07,.09,120,railMat,i*2.4,-.005,-50);
+  box(.09,.09,150,railMat,i*2.4,-.005,-65);
 }
 
 const sleepers=[];
 
-for(let i=0;i<32;i++){
-  sleepers.push(
-    box(7.8,.12,.28,sleeperMat,0,-.08,-i*3)
-  );
+for(let i=0;i<48;i++){
+  sleepers.push(box(7.8,.12,.3,sleeperMat,0,-.08,-i*3));
 }
 
+// Track side strips
+box(.35,.18,150,mat(0x68747d),-4.25,-.12,-65);
+box(.35,.18,150,mat(0x68747d),4.25,-.12,-65);
+
 // =============================
-// SIDE SCENERY
+// SCENERY: TREES, MOUNTAINS,
+// BUILDINGS AND LIGHTS
 // =============================
 
 const scenery=[];
 
-for(let i=0;i<24;i++){
+const treeMaterials=[
+  mat(0x16783d),mat(0x269e60),mat(0x3bbd68)
+];
+
+function createTree(x,z,scale=1){
+  const tree=new THREE.Group();
+
+  cylinder(.18,.26,2.4,mat(0x765036),0,1.1,0,tree);
+
+  sphere(1,treeMaterials[0],0,2.25,0,tree);
+  sphere(.72,treeMaterials[1],-.42,2.7,.1,tree);
+  sphere(.68,treeMaterials[2],.42,2.75,-.08,tree);
+
+  tree.scale.setScalar(scale);
+  tree.position.set(x,0,z);
+  scene.add(tree);
+  scenery.push(tree);
+}
+
+for(let i=0;i<30;i++){
+  createTree(-7.5-(i%3)*1.1,-i*6-5,.8+Math.random()*.45);
+  createTree(7.5+(i%3)*1.1,-i*6-2,.8+Math.random()*.45);
+}
+
+const mountainMat=mat(0x6a8a75);
+
+for(let i=0;i<15;i++){
   for(const side of [-1,1]){
-    const tree=new THREE.Group();
-
-    cylinder(.18,.25,2.5,mat(0x765036),0,1.1,0,tree);
-    sphere(1.05,mat(0x269e60),0,2.5,0,tree);
-    sphere(.7,mat(0x35c46e),-.4,2.9,.2,tree);
-
-    tree.position.set(side*7,0,-i*5-3);
-
-    scene.add(tree);
-    scenery.push(tree);
+    const mountain=new THREE.Mesh(
+      new THREE.ConeGeometry(5+Math.random()*3,10+Math.random()*8,5),
+      mountainMat
+    );
+    mountain.position.set(side*(22+Math.random()*8),4,-i*16-20);
+    mountain.rotation.y=Math.random();
+    scene.add(mountain);
+    scenery.push(mountain);
   }
 }
 
-for(let i=0;i<18;i++){
+// Buildings
+for(let i=0;i<20;i++){
   const side=i%2===0?-1:1;
-  const h=3+Math.random()*8;
+  const h=5+Math.random()*9;
+  const width=3+Math.random()*2;
 
-  const building=box(
-    2,h,2,
-    mat(i%2?0x65b6d8:0x4d87b7),
-    side*(10+Math.random()*5),
-    h/2,
-    -i*7-10
-  );
+  const building=new THREE.Group();
 
+  box(width,h,3,mat(i%2?0x6aabc8:0x527caa),0,h/2,0,building);
+
+  for(let y=1.5;y<h-1;y+=1.8){
+    for(let x=-width/2+.6;x<width/2;x+=1.1){
+      box(.48,.65,.06,mat(0xffe8a0),x,y,1.54,building);
+    }
+  }
+
+  building.position.set(side*(13+Math.random()*5),0,-i*11-15);
+  scene.add(building);
   scenery.push(building);
 }
+
+// Street lights
+function createStreetLight(side,z){
+  const group=new THREE.Group();
+  cylinder(.07,.1,5,dark,0,2.5,0,group);
+  box(.9,.09,.09,dark,side*.35,4.9,0,group);
+  sphere(.2,mat(0xfff0ad,.1,.2),side*.72,4.8,0,group);
+
+  group.position.set(side*6.2,0,z);
+  scene.add(group);
+  scenery.push(group);
+}
+
+for(let i=0;i<22;i++){
+  createStreetLight(i%2===0?-1:1,-i*9-8);
+}
+
+// =============================
+// STATION DETAILS
+// =============================
+
+const station=new THREE.Group();
+
+box(14,.35,2.5,mat(0x465d75),0,4,-20,station);
+box(14,.18,2.6,mat(0x1c4166),0,4.25,-20,station);
+
+for(let x=-6;x<=6;x+=3){
+  box(.18,4,.18,mat(0x899cac),x,2,-20,station);
+}
+
+box(3,1.1,.12,mat(0x09243d),0,3.1,-18.7,station);
+box(2.7,.75,.08,mat(0x00cfff),0,3.1,-18.6,station);
+
+scene.add(station);
+scenery.push(station);
 
 // =============================
 // ROBOT CHARACTER
@@ -296,38 +340,28 @@ player.add(robot);
 const ROBOT_SIZE=.75;
 robot.scale.setScalar(ROBOT_SIZE);
 
-// Head
 box(1.35,1.05,.8,white,0,2.55,0,robot);
-
-// Face screen
 box(1.08,.68,.08,black,0,2.58,.43,robot);
 
-// Eyes
 for(const side of [-1,1]){
   const eye=sphere(.115,cyan,side*.29,2.68,.5,robot);
   eye.scale.set(1,1.25,.45);
-
   sphere(.035,white,side*.29-.035,2.72,.55,robot);
 
   const ear=box(.22,.65,.5,blue,side*.77,2.55,0,robot);
   ear.rotation.z=side*-.08;
 }
 
-// Smile
 const mouth=new THREE.Mesh(
-  new THREE.TorusGeometry(.16,.025,8,20,Math.PI),
-  pink
+  new THREE.TorusGeometry(.16,.025,8,20,Math.PI),pink
 );
-
 mouth.position.set(0,2.39,.51);
 mouth.rotation.z=Math.PI;
 robot.add(mouth);
 
-// Antenna
 cylinder(.055,.07,.35,dark,0,3.24,0,robot);
 sphere(.14,cyan,0,3.48,0,robot);
 
-// Body
 box(.95,1,.65,white,0,1.45,0,robot);
 box(.67,.22,.12,blue,0,1.03,.34,robot);
 sphere(.19,cyan,0,1.52,.37,robot);
@@ -336,7 +370,6 @@ for(const side of [-1,1]){
   sphere(.25,blue,side*.57,1.72,0,robot);
 }
 
-// Arms
 const arms=[];
 const legs=[];
 
@@ -355,7 +388,6 @@ for(const side of [-1,1]){
   arms.push(pivot);
 }
 
-// Legs
 for(const side of [-1,1]){
   const pivot=new THREE.Group();
   pivot.position.set(side*.28,.98,0);
@@ -365,26 +397,19 @@ for(const side of [-1,1]){
   box(.35,.48,.38,white,0,-.66,0,pivot);
   box(.35,.15,.4,blue,0,-.48,.02,pivot);
   box(.42,.22,.62,blue,0,-.99,.12,pivot);
-
   legs.push(pivot);
 }
 
-// Robot shadow
 const shadow=new THREE.Mesh(
-  new THREE.CircleGeometry(.7,24),
-  new THREE.MeshBasicMaterial({
-    color:0x15273a,
-    transparent:true,
-    opacity:.3
-  })
+  new THREE.CircleGeometry(.85,28),
+  new THREE.MeshBasicMaterial({color:0x101820,transparent:true,opacity:.4})
 );
-
 shadow.rotation.x=-Math.PI/2;
-shadow.position.set(0,.01,.1);
+shadow.position.set(0,.015,.1);
 scene.add(shadow);
 
 // =============================
-// VEHICLE WHEEL SYSTEM
+// WHEELS
 // =============================
 
 function addWheel(parent,x,y,z,r=.42){
@@ -392,81 +417,58 @@ function addWheel(parent,x,y,z,r=.42){
   holder.position.set(x,y,z);
   parent.add(holder);
 
-  // Wheel axis is horizontal
-  const wheel=cylinder(
-    r,r,.2,wheelMat,0,0,0,holder
-  );
-
+  const wheel=cylinder(r,r,.2,wheelMat,0,0,0,holder);
   wheel.rotation.z=Math.PI/2;
 
-  const cap=cylinder(
-    r*.48,r*.48,.215,silver,0,0,0,holder
-  );
-
+  const cap=cylinder(r*.48,r*.48,.215,silver,0,0,0,holder);
   cap.rotation.z=Math.PI/2;
 
-  // Spokes create visible rotation
-  const spokes=[];
-
   for(let i=0;i<4;i++){
-    const spoke=box(
-      .045,r*1.45,.035,
-      silver,0,0,0,holder
-    );
-
+    const spoke=box(.045,r*1.45,.035,silver,0,0,0,holder);
     spoke.rotation.x=i*Math.PI/4;
-    spokes.push(spoke);
   }
 
-  if(!parent.userData.wheels){
-    parent.userData.wheels=[];
-  }
-
+  if(!parent.userData.wheels)parent.userData.wheels=[];
   parent.userData.wheels.push(holder);
 
   return holder;
 }
 
 // =============================
-// TRAIN MODEL
+// BIGGER TRAIN MODEL
 // =============================
 
 function buildTrain(group){
-  const length=9.5;
-  const width=2.25;
-  const height=3.35;
+  const length=13;
+  const width=2.75;
+  const height=4.15;
 
   box(width,height,length,trainMaterial,0,height/2,0,group);
+  box(width+.12,.25,length-.15,mat(0x163e69),0,height+.08,0,group);
 
-  box(
-    width+.12,.22,length-.15,
-    mat(0x163e69),0,height+.08,0,group
-  );
+  // Larger front windshield
+  box(2.15,1.4,.1,glass,0,3.1,length/2+.06,group);
 
-  // Front glass
-  box(1.72,1.05,.09,glass,0,2.55,length/2+.06,group);
+  box(.16,1.55,.12,white,-1.16,3.05,length/2+.08,group);
+  box(.16,1.55,.12,white,1.16,3.05,length/2+.08,group);
 
-  box(.13,1.2,.1,white,-.92,2.5,length/2+.08,group);
-  box(.13,1.2,.1,white,.92,2.5,length/2+.08,group);
+  // Front lights
+  for(const x of [-.95,.95]){
+    box(.42,.35,.14,mat(0xfff0a0),x,.72,length/2+.1,group);
+  }
+
+  box(2.5,.35,.3,dark,0,.3,length/2+.13,group);
 
   // Side windows
-  for(let z=-3.7;z<=3.8;z+=1.55){
-    box(.08,1.15,1.2,glass,width/2+.015,2.25,z,group);
-    box(.08,1.15,1.2,glass,-width/2-.015,2.25,z,group);
+  for(let z=-5.1;z<=5.1;z+=1.65){
+    box(.09,1.35,1.3,glass,width/2+.02,2.8,z,group);
+    box(.09,1.35,1.3,glass,-width/2-.02,2.8,z,group);
   }
-
-  // Headlights
-  for(const x of [-.78,.78]){
-    box(.35,.3,.12,mat(0xfff0a0),x,.55,length/2+.08,group);
-  }
-
-  box(2.2,.3,.25,dark,0,.25,length/2+.12,group);
-  box(width*.65,.35,.3,dark,0,.35,-length/2-.12,group);
 
   // Wheels
-  for(const z of [-3.4,-1.3,1.3,3.4]){
-    addWheel(group,-width/2-.05,.38,z,.4);
-    addWheel(group,width/2+.05,.38,z,.4);
+  for(let z=-5,-1;z<=5;z+=2.5){
+    addWheel(group,-width/2-.06,.42,z,.46);
+    addWheel(group,width/2+.06,.42,z,.46);
   }
 }
 
@@ -475,47 +477,23 @@ function buildTrain(group){
 // =============================
 
 function buildBus(group){
-  const width=2.35;
-  const height=3.05;
-  const length=5.1;
+  const width=2.5,height=3.3,length=5.8;
 
   box(width,height,length,busMaterial,0,height/2,0,group);
+  box(width+.08,.2,length-.1,mat(0xe58b00),0,height+.06,0,group);
 
-  box(
-    width+.08,.2,length-.1,
-    mat(0xe58b00),0,height+.06,0,group
-  );
+  box(2,1.2,.1,glass,0,2.55,length/2+.06,group);
 
-  box(1.85,1.05,.1,glass,0,2.35,length/2+.06,group);
-
-  box(.15,1.05,.12,mat(0xffd34e),-1,2.35,length/2+.08,group);
-  box(.15,1.05,.12,mat(0xffd34e),1,2.35,length/2+.08,group);
-
-  // Side windows
-  for(let z=-1.8;z<=1.85;z+=1.2){
-    box(.09,.85,.9,glass,width/2+.04,2.1,z,group);
-    box(.09,.85,.9,glass,-width/2-.04,2.1,z,group);
+  for(let z=-2;z<=2;z+=1.3){
+    box(.09,.95,.95,glass,width/2+.04,2.2,z,group);
+    box(.09,.95,.95,glass,-width/2-.04,2.2,z,group);
   }
 
-  box(2.3,.3,.2,white,0,.35,length/2+.12,group);
-
-  for(const x of [-.8,.8]){
-    box(.35,.28,.12,mat(0xffffb0),x,.65,length/2+.15,group);
-
-    addWheel(
-      group,
-      x<0?-width/2-.06:width/2+.06,
-      .48,1.45,.43
-    );
-
-    addWheel(
-      group,
-      x<0?-width/2-.06:width/2+.06,
-      .48,-1.45,.43
-    );
+  for(const x of [-.85,.85]){
+    box(.35,.3,.12,mat(0xffffb0),x,.7,length/2+.15,group);
+    addWheel(group,x<0?-width/2-.06:width/2+.06,.48,1.65,.45);
+    addWheel(group,x<0?-width/2-.06:width/2+.06,.48,-1.65,.45);
   }
-
-  box(.5,.55,.1,glass,0,1.3,length/2+.12,group);
 }
 
 // =============================
@@ -523,22 +501,42 @@ function buildBus(group){
 // =============================
 
 function buildCar(group){
-  box(1.95,1.05,3.1,carMaterial,0,.72,0,group);
-  box(1.5,.85,1.55,glass,0,1.55,-.15,group);
-  box(1.8,.18,3.05,mat(0x087da9),0,1.23,0,group);
+  box(2.1,1.15,3.5,carMaterial,0,.78,0,group);
+  box(1.6,.95,1.7,glass,0,1.65,-.15,group);
+  box(1.9,.18,3.4,mat(0x087da9),0,1.3,0,group);
 
-  for(const x of [-.85,.85]){
-    addWheel(group,x,.38,1,.34);
-    addWheel(group,x,.38,-1,.34);
-
-    box(.38,.22,.1,mat(0xffffb0),x*.7,.78,1.57,group);
+  for(const x of [-.9,.9]){
+    addWheel(group,x,.4,1.1,.36);
+    addWheel(group,x,.4,-1.1,.36);
+    box(.4,.25,.1,mat(0xffffb0),x*.7,.8,1.78,group);
   }
-
-  box(1.9,.25,.2,dark,0,.3,1.58,group);
 }
 
 // =============================
-// OBSTACLE CREATION
+// BIG VISIBLE PIT GAPS
+// =============================
+
+function buildPit(group){
+  // Wide dark opening
+  box(2.25,.035,5.5,pitMaterial,0,-.12,0,group);
+
+  // Deep inner walls
+  box(2.25,1.5,.18,edgeMaterial,0,-.8,-2.65,group);
+  box(2.25,1.5,.18,edgeMaterial,0,-.8,2.65,group);
+  box(.18,1.5,5.5,edgeMaterial,-1.12,-.8,0,group);
+  box(.18,1.5,5.5,edgeMaterial,1.12,-.8,0,group);
+
+  // Bright warning edges
+  for(const z of [-2.8,2.8]){
+    box(2.5,.12,.2,mat(0xffd23f),0,.02,z,group);
+  }
+
+  // Dark depth surface
+  box(1.9,.08,4.8,mat(0x02050b),0,-1.48,0,group);
+}
+
+// =============================
+// OBSTACLES
 // =============================
 
 const obstacles=[];
@@ -546,18 +544,12 @@ const coins=[];
 
 function createObstacle(type,lane,z){
   const group=new THREE.Group();
-
   group.position.set(lane*2.4,0,z);
 
-  if(type==="train"){
-    buildTrain(group);
-  }
-  else if(type==="bus"){
-    buildBus(group);
-  }
-  else if(type==="car"){
-    buildCar(group);
-  }
+  if(type==="train")buildTrain(group);
+  else if(type==="bus")buildBus(group);
+  else if(type==="car")buildCar(group);
+  else if(type==="pit")buildPit(group);
   else if(type==="barrier"){
     box(1.9,.8,.55,redMaterial,0,.65,0,group);
     box(.13,.9,.13,dark,-.8,.25,0,group);
@@ -569,13 +561,7 @@ function createObstacle(type,lane,z){
   }
 
   scene.add(group);
-
-  obstacles.push({
-    group,
-    type,
-    lane,
-    active:true
-  });
+  obstacles.push({group,type,lane,active:true});
 }
 
 // =============================
@@ -584,61 +570,33 @@ function createObstacle(type,lane,z){
 
 function createCoin(lane,z,y=1.35){
   const group=new THREE.Group();
-
   group.position.set(lane*2.4,y,z);
 
   const coin=new THREE.Mesh(
     new THREE.TorusGeometry(.32,.085,12,24),
     coinMaterial
   );
-
   group.add(coin);
   sphere(.1,mat(0xfff2a0),0,0,0,group);
 
   scene.add(group);
-
-  coins.push({
-    group,
-    active:true
-  });
+  coins.push({group,active:true});
 }
 
 // =============================
 // GAME STATE
 // =============================
 
-let running=false;
-let paused=false;
-let gameOver=false;
-
+let running=false,paused=false,gameOver=false;
 let lane=0;
-let jumpY=0;
-let jumpVelocity=0;
-let slideTime=0;
-
-let score=0;
-let coinCount=0;
-
-let speed=18;
-let spawnTimer=0;
-let coinTimer=0;
-
-let soundOn=true;
-let soundCtx=null;
-
-let animationTime=0;
-let lastTime=0;
-let distance=0;
-
+let jumpY=0,jumpVelocity=0,slideTime=0;
+let score=0,coinCount=0;
+let speed=18,spawnTimer=0,coinTimer=0;
+let soundOn=true,soundCtx=null;
+let animationTime=0,lastTime=0,distance=0;
 let highScore=0;
 
-try{
-  highScore=Number(localStorage.getItem("robwayHighScore")||0);
-}catch(e){}
-
-// =============================
-// HUD
-// =============================
+try{highScore=Number(localStorage.getItem("robwayHighScore")||0)}catch(e){}
 
 function updateHUD(){
   $("score").textContent=Math.floor(score);
@@ -653,48 +611,36 @@ function beep(freq=550,duration=.08){
   if(!soundOn)return;
 
   try{
-    soundCtx=soundCtx||new(
-      window.AudioContext||window.webkitAudioContext
-    )();
-
-    if(soundCtx.state==="suspended"){
-      soundCtx.resume();
-    }
+    soundCtx=soundCtx||new(window.AudioContext||window.webkitAudioContext)();
+    if(soundCtx.state==="suspended")soundCtx.resume();
 
     const osc=soundCtx.createOscillator();
     const gain=soundCtx.createGain();
 
     osc.frequency.value=freq;
     osc.type="sine";
-
     gain.gain.setValueAtTime(.08,soundCtx.currentTime);
-
-    gain.gain.exponentialRampToValueAtTime(
-      .001,soundCtx.currentTime+duration
-    );
+    gain.gain.exponentialRampToValueAtTime(.001,soundCtx.currentTime+duration);
 
     osc.connect(gain);
     gain.connect(soundCtx.destination);
-
     osc.start();
     osc.stop(soundCtx.currentTime+duration);
   }catch(e){}
 }
 
 // =============================
-// PLAYER CONTROLS
+// CONTROLS
 // =============================
 
 function moveLeft(){
   if(!running||paused||gameOver)return;
-
   lane=Math.max(-1,lane-1);
   beep(350,.05);
 }
 
 function moveRight(){
   if(!running||paused||gameOver)return;
-
   lane=Math.min(1,lane+1);
   beep(420,.05);
 }
@@ -703,7 +649,7 @@ function jump(){
   if(!running||paused||gameOver)return;
 
   if(jumpY<=.02){
-    jumpVelocity=9.5;
+    jumpVelocity=12.5;
     slideTime=0;
     beep(650,.08);
   }
@@ -711,55 +657,29 @@ function jump(){
 
 function slide(){
   if(!running||paused||gameOver)return;
-
-  slideTime=.75;
+  slideTime=.9;
   beep(250,.07);
 }
 
-// Button controls
-$("left").addEventListener("pointerdown",e=>{
-  e.preventDefault();
-  moveLeft();
-});
+$("left").addEventListener("pointerdown",e=>{e.preventDefault();moveLeft()});
+$("right").addEventListener("pointerdown",e=>{e.preventDefault();moveRight()});
+$("jump").addEventListener("pointerdown",e=>{e.preventDefault();jump()});
+$("slide").addEventListener("pointerdown",e=>{e.preventDefault();slide()});
 
-$("right").addEventListener("pointerdown",e=>{
-  e.preventDefault();
-  moveRight();
-});
-
-$("jump").addEventListener("pointerdown",e=>{
-  e.preventDefault();
-  jump();
-});
-
-$("slide").addEventListener("pointerdown",e=>{
-  e.preventDefault();
-  slide();
-});
-
-// =============================
-// SWIPE CONTROLS
-// =============================
-
-let touchStartX=0;
-let touchStartY=0;
+// Swipe
+let touchStartX=0,touchStartY=0;
 
 renderer.domElement.addEventListener("touchstart",e=>{
   if(!running||paused||gameOver)return;
-
-  const t=e.changedTouches[0];
-
-  touchStartX=t.clientX;
-  touchStartY=t.clientY;
+  touchStartX=e.changedTouches[0].clientX;
+  touchStartY=e.changedTouches[0].clientY;
 },{passive:true});
 
 renderer.domElement.addEventListener("touchend",e=>{
   if(!running||paused||gameOver)return;
 
-  const t=e.changedTouches[0];
-
-  const dx=t.clientX-touchStartX;
-  const dy=t.clientY-touchStartY;
+  const dx=e.changedTouches[0].clientX-touchStartX;
+  const dy=e.changedTouches[0].clientY-touchStartY;
 
   if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;
 
@@ -770,65 +690,43 @@ renderer.domElement.addEventListener("touchend",e=>{
   }
 },{passive:true});
 
-// =============================
-// KEYBOARD
-// =============================
-
+// Keyboard
 window.addEventListener("keydown",e=>{
   if(e.repeat)return;
 
-  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key)){
-    e.preventDefault();
-  }
+  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key))e.preventDefault();
 
   if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")moveLeft();
   if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")moveRight();
   if(e.key==="ArrowUp"||e.key===" ")jump();
   if(e.key==="ArrowDown"||e.key.toLowerCase()==="s")slide();
 
-  if(e.key==="Escape"||e.key.toLowerCase()==="p"){
-    togglePause();
-  }
+  if(e.key==="Escape"||e.key.toLowerCase()==="p")togglePause();
 });
 
 // =============================
-// MAIN MENU
+// MENU
 // =============================
 
 function showMainMenu(){
   running=false;
   paused=false;
 
-  player.rotation.y=Math.PI;
-
   $("overlay").classList.remove("hidden");
   $("hint").classList.add("hidden");
 
   $("overlay").querySelector(".panel").innerHTML=`
     <div class="logo">ROBWAY RUNNER</div>
-
     <div class="robotEmoji">🤖</div>
-
-    <p>
-      Run through the subway!<br>
-      Collect coins and avoid trains, buses and cars.
-    </p>
-
-    <button class="mainBtn" id="startAgain">
-      ▶ START GAME
-    </button>
-
+    <p>Run through the subway!<br>Collect coins and avoid trains, buses, cars and gaps.</p>
+    <button class="mainBtn" id="startAgain">▶ START GAME</button>
     <button class="mainBtn secondaryBtn" id="soundAgain">
       ${soundOn?"🔊":"🔇"} SOUND: ${soundOn?"ON":"OFF"}
     </button>
-
-    <p style="font-size:11px;margin-bottom:0">
-      EASYTOOLS 3D GAME
-    </p>
+    <p style="font-size:11px;margin-bottom:0">EASYTOOLS 3D GAME</p>
   `;
 
   $("startAgain").onclick=startGame;
-
   $("soundAgain").onclick=()=>{
     soundOn=!soundOn;
     showMainMenu();
@@ -836,7 +734,7 @@ function showMainMenu(){
 }
 
 // =============================
-// RESET GAME
+// RESET
 // =============================
 
 function resetGame(){
@@ -847,19 +745,15 @@ function resetGame(){
   coins.length=0;
 
   lane=0;
-
   jumpY=0;
   jumpVelocity=0;
   slideTime=0;
 
   score=0;
   coinCount=0;
-
   speed=18;
-
   spawnTimer=.7;
   coinTimer=.3;
-
   distance=0;
 
   gameOver=false;
@@ -867,7 +761,6 @@ function resetGame(){
 
   player.position.set(0,0,0);
   player.rotation.y=Math.PI;
-
   robot.scale.setScalar(ROBOT_SIZE);
   robot.position.y=0;
 
@@ -875,12 +768,11 @@ function resetGame(){
 }
 
 // =============================
-// START GAME
+// START
 // =============================
 
 function startGame(){
   resetGame();
-
   running=true;
 
   $("overlay").classList.add("hidden");
@@ -888,7 +780,6 @@ function startGame(){
   $("message").textContent="";
 
   lastTime=performance.now();
-
   beep(700,.12);
 }
 
@@ -906,10 +797,7 @@ function endGame(){
 
   if(finalScore>highScore){
     highScore=finalScore;
-
-    try{
-      localStorage.setItem("robwayHighScore",highScore);
-    }catch(e){}
+    try{localStorage.setItem("robwayHighScore",highScore)}catch(e){}
   }
 
   $("overlay").classList.remove("hidden");
@@ -917,32 +805,23 @@ function endGame(){
 
   $("overlay").querySelector(".panel").innerHTML=`
     <div class="logo">GAME OVER</div>
-
     <div class="robotEmoji">🤖</div>
-
     <p>
       Your Score: <b>${finalScore}</b><br>
       Coins Collected: <b>${coinCount}</b><br>
       High Score: <b>${highScore}</b>
     </p>
-
-    <button class="mainBtn" id="restartBtn">
-      ↻ PLAY AGAIN
-    </button>
-
-    <button class="mainBtn secondaryBtn" id="menuBtn">
-      MAIN MENU
-    </button>
+    <button class="mainBtn" id="restartBtn">↻ PLAY AGAIN</button>
+    <button class="mainBtn secondaryBtn" id="menuBtn">MAIN MENU</button>
   `;
 
   $("restartBtn").onclick=startGame;
   $("menuBtn").onclick=showMainMenu;
-
   beep(130,.3);
 }
 
 // =============================
-// PAUSE SYSTEM
+// PAUSE
 // =============================
 
 function togglePause(){
@@ -955,22 +834,11 @@ function togglePause(){
 
     $("overlay").querySelector(".panel").innerHTML=`
       <div class="logo">PAUSED</div>
-
       <div class="robotEmoji">🤖</div>
-
       <p>Take a break!</p>
-
-      <button class="mainBtn" id="resumeBtn">
-        ▶ RESUME
-      </button>
-
-      <button class="mainBtn secondaryBtn" id="restartPause">
-        ↻ RESTART
-      </button>
-
-      <button class="mainBtn secondaryBtn" id="menuPause">
-        MAIN MENU
-      </button>
+      <button class="mainBtn" id="resumeBtn">▶ RESUME</button>
+      <button class="mainBtn secondaryBtn" id="restartPause">↻ RESTART</button>
+      <button class="mainBtn secondaryBtn" id="menuPause">MAIN MENU</button>
     `;
 
     $("resumeBtn").onclick=()=>{
@@ -981,7 +849,6 @@ function togglePause(){
 
     $("restartPause").onclick=startGame;
     $("menuPause").onclick=showMainMenu;
-
   }else{
     $("overlay").classList.add("hidden");
     lastTime=performance.now();
@@ -992,7 +859,7 @@ $("continueBtn").onclick=showMainMenu;
 $("pauseBtn").onclick=togglePause;
 
 // =============================
-// COLLISION SYSTEM
+// COLLISION
 // =============================
 
 function checkCollision(){
@@ -1002,41 +869,38 @@ function checkCollision(){
     if(!o.active)continue;
 
     const dz=Math.abs(o.group.position.z);
-
-    if(dz>1.15)continue;
+    if(dz>1.4)continue;
     if(Math.abs(px-o.group.position.x)>1.05)continue;
 
+    if(o.type==="pit"){
+      // A pit can only be crossed by jumping high enough.
+      if(jumpY>1.7)continue;
+      endGame();
+      return;
+    }
+
     if(o.type==="barrier"){
-      if(jumpY>1.25)continue;
-      if(slideTime>0)continue;
+      if(jumpY>1.25||slideTime>0)continue;
     }
     else if(o.type==="block"){
       if(jumpY>1.35)continue;
     }
 
-    // Train, bus and car collision
     endGame();
     return;
   }
 
-  // Coin collection
   for(const c of coins){
     if(!c.active)continue;
 
     const dz=Math.abs(c.group.position.z);
     const dx=Math.abs(px-c.group.position.x);
 
-    if(
-      dz<1.1&&
-      dx<.9&&
-      Math.abs((jumpY+1.2)-c.group.position.y)<1.6
-    ){
+    if(dz<1.1&&dx<.9&&Math.abs((jumpY+1.2)-c.group.position.y)<1.6){
       c.active=false;
       scene.remove(c.group);
-
       coinCount++;
       score+=50;
-
       updateHUD();
       beep(850,.08);
     }
@@ -1051,13 +915,8 @@ function animateRobot(dt){
   animationTime+=dt*speed*.32;
 
   if(slideTime>0){
-    robot.scale.set(
-      ROBOT_SIZE,
-      ROBOT_SIZE*.55,
-      ROBOT_SIZE
-    );
-
-    robot.position.y=.1;
+    robot.scale.set(ROBOT_SIZE,ROBOT_SIZE*.42,ROBOT_SIZE*1.15);
+    robot.position.y=.08;
   }else{
     robot.scale.setScalar(ROBOT_SIZE);
     robot.position.y=jumpY;
@@ -1069,15 +928,15 @@ function animateRobot(dt){
   arms[0].rotation.x=-Math.sin(animationTime)*.55;
   arms[1].rotation.x=Math.sin(animationTime)*.55;
 
-  player.position.x+=
-    (lane*2.4-player.position.x)*Math.min(1,dt*12);
+  player.position.x+=(lane*2.4-player.position.x)*Math.min(1,dt*12);
 
   shadow.position.x=player.position.x;
-  shadow.scale.setScalar(1-jumpY*.12);
+  shadow.scale.setScalar(Math.max(.35,1-jumpY*.16));
+  shadow.material.opacity=Math.max(.12,.4-jumpY*.06);
 }
 
 // =============================
-// VEHICLE MOVEMENT ANIMATION
+// WHEEL ANIMATION
 // =============================
 
 function animateVehicles(dt){
@@ -1085,10 +944,9 @@ function animateVehicles(dt){
     if(!o.active)continue;
 
     const wheels=o.group.userData.wheels;
-
     if(wheels){
       for(const wheel of wheels){
-        wheel.rotation.x+=dt*speed*2.8;
+        wheel.rotation.x+=dt*speed*3;
       }
     }
   }
@@ -1105,13 +963,12 @@ function updateGame(dt){
 
   distance+=speed*dt;
   score+=dt*10;
-
   speed=Math.min(34,18+distance*.012);
 
   // Jump physics
   if(jumpY>0||jumpVelocity>0){
     jumpY+=jumpVelocity*dt;
-    jumpVelocity-=24*dt;
+    jumpVelocity-=25*dt;
 
     if(jumpY<0){
       jumpY=0;
@@ -1119,60 +976,37 @@ function updateGame(dt){
     }
   }
 
-  // Slide timer
-  if(slideTime>0){
-    slideTime=Math.max(0,slideTime-dt);
-  }
+  if(slideTime>0)slideTime=Math.max(0,slideTime-dt);
 
   animateRobot(dt);
 
-  // Track movement
+  // Moving sleepers
   for(const s of sleepers){
     s.position.z+=speed*dt;
-
-    if(s.position.z>5){
-      s.position.z-=96;
-    }
+    if(s.position.z>5)s.position.z-=144;
   }
 
-  // Scenery movement
+  // Moving environment
   for(const s of scenery){
     s.position.z+=speed*dt*.75;
-
-    if(s.position.z>10){
-      s.position.z-=120;
-    }
+    if(s.position.z>15)s.position.z-=180;
   }
 
-  // ===========================
-  // SPAWN ONCOMING VEHICLES
-  // ===========================
-
+  // Spawn obstacles
   spawnTimer-=dt;
 
   if(spawnTimer<=0){
     const lanePick=Math.floor(Math.random()*3)-1;
 
-    const types=[
-      "train",
-      "bus",
-      "car",
-      "barrier",
-      "block"
-    ];
-
+    const types=["train","bus","car","barrier","block","pit"];
     const type=types[Math.floor(Math.random()*types.length)];
 
-    // Vehicles appear far ahead and move toward player
-    createObstacle(type,lanePick,-78);
+    createObstacle(type,lanePick,-88);
 
-    spawnTimer=Math.max(
-      1.2,
-      1.9-(speed-18)*.025
-    );
+    spawnTimer=Math.max(1.5,2.1-(speed-18)*.025);
   }
 
-  // Coin spawning
+  // Coins
   coinTimer-=dt;
 
   if(coinTimer<=0){
@@ -1185,36 +1019,26 @@ function updateGame(dt){
     coinTimer=2.2;
   }
 
-  // ===========================
-  // MOVE VEHICLES TOWARD PLAYER
-  // ===========================
-
+  // Oncoming vehicles
   const vehicleSpeed=speed*1.65;
 
   for(const o of obstacles){
     if(!o.active)continue;
 
-    // Objects move in +Z direction.
-    // Player runs in -Z direction.
-    // Therefore they approach from the opposite direction.
-    const currentSpeed=
-      (o.type==="train"||o.type==="bus"||o.type==="car")
-      ?vehicleSpeed
-      :speed;
+    const isVehicle=["train","bus","car"].includes(o.type);
+    const currentSpeed=isVehicle?vehicleSpeed:speed;
 
     o.group.position.z+=currentSpeed*dt;
 
-    // Remove after passing player
-    if(o.group.position.z>18){
+    if(o.group.position.z>22){
       o.active=false;
       scene.remove(o.group);
     }
   }
 
-  // Animate wheels
   animateVehicles(dt);
 
-  // Move coins
+  // Coin movement
   for(const c of coins){
     if(!c.active)continue;
 
@@ -1227,51 +1051,38 @@ function updateGame(dt){
     }
   }
 
-  // Collision detection
   checkCollision();
-
   updateHUD();
 
-  // Camera follow
-  camera.position.x+=
-    (player.position.x*.22-camera.position.x)*dt*2.5;
-
-  camera.lookAt(
-    player.position.x*.15,
-    1.4,
-    -9
-  );
+  camera.position.x+=(player.position.x*.22-camera.position.x)*dt*2.5;
+  camera.lookAt(player.position.x*.15,1.4,-9);
 }
 
 // =============================
-// MAIN ANIMATION LOOP
+// LOOP
 // =============================
 
 function loop(now){
   requestAnimationFrame(loop);
 
-  const dt=lastTime?
-    Math.min((now-lastTime)/1000,.05):0;
-
+  const dt=lastTime?Math.min((now-lastTime)/1000,.05):0;
   lastTime=now;
 
   updateGame(dt);
-
   renderer.render(scene,camera);
 }
 
 requestAnimationFrame(loop);
 
 // =============================
-// RESPONSIVE RESIZE
+// RESIZE
 // =============================
 
 window.addEventListener("resize",()=>{
   camera.aspect=innerWidth/innerHeight;
   camera.updateProjectionMatrix();
-
   renderer.setSize(innerWidth,innerHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
 });
 
 })();
