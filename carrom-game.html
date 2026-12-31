@@ -2,61 +2,237 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Carrom - EasyTools</title>
+
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:12px;background:#171717;color:white;font-family:Arial,sans-serif;text-align:center}
-h2{margin:8px 0 14px}
-.panel{max-width:850px;margin:12px auto;padding:14px;background:#252525;border-radius:12px}
-button,select{border:0;border-radius:8px;padding:11px 15px;margin:5px;background:#e4a84d;color:#17120b;font-weight:bold;font-size:14px;cursor:pointer}
-button:active{transform:scale(.97)}
-select{background:#eee;color:#111}
-#gameArea{display:none;max-width:850px;margin:auto}
-#boardWrap{width:min(94vw,720px);margin:12px auto;padding:10px;background:#9b592b;border-radius:14px;box-shadow:0 5px 18px #0008}
-canvas{width:100%;display:block;border-radius:5px;touch-action:none;background:#e7bd7e}
-#status{font-size:17px;font-weight:bold;margin:12px}
-#scoreBoard{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.score{background:#333;border-radius:8px;padding:9px 12px;min-width:90px}
-.small{font-size:12px;color:#ccc}
-#powerBar{height:9px;max-width:350px;margin:10px auto;background:#444;border-radius:10px;overflow:hidden}
-#powerFill{height:100%;width:0%;background:#e4a84d}
-#message{min-height:22px;color:#ffd27b;font-weight:bold}
+*{
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+
+body{
+ margin:0;
+ padding:12px;
+ background:#171717;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ overflow-x:hidden;
+}
+
+h2{
+ margin:8px 0 14px;
+}
+
+.panel{
+ max-width:850px;
+ margin:12px auto;
+ padding:14px;
+ background:#252525;
+ border-radius:12px;
+}
+
+button,select{
+ border:0;
+ border-radius:8px;
+ padding:11px 15px;
+ margin:5px;
+ background:#e4a84d;
+ color:#17120b;
+ font-weight:bold;
+ font-size:14px;
+ cursor:pointer;
+}
+
+button:active{
+ transform:scale(.97);
+}
+
+select{
+ background:#eee;
+ color:#111;
+}
+
+#gameArea{
+ display:none;
+}
+
+#gameArea.playing{
+ position:fixed;
+ inset:0;
+ z-index:999;
+ width:100%;
+ height:100%;
+ height:100dvh;
+ overflow:auto;
+ background:#171717;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-start;
+ padding:4px 0 8px;
+}
+
+#gameArea .panel{
+ width:100%;
+ max-width:900px;
+ margin:3px auto;
+ padding:7px;
+ border-radius:8px;
+}
+
+#boardWrap{
+ width:min(100vw, calc(100dvh - 155px), 900px);
+ margin:4px auto;
+ padding:5px;
+ background:#9b592b;
+ border-radius:10px;
+ box-shadow:0 5px 18px #0008;
+ flex-shrink:0;
+}
+
+canvas{
+ width:100%;
+ height:auto;
+ aspect-ratio:1/1;
+ display:block;
+ border-radius:5px;
+ touch-action:none;
+ background:#e7bd7e;
+}
+
+#status{
+ font-size:16px;
+ font-weight:bold;
+ margin:5px;
+}
+
+#scoreBoard{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:5px;
+}
+
+.score{
+ background:#333;
+ border-radius:7px;
+ padding:6px 10px;
+ min-width:75px;
+ font-size:12px;
+}
+
+.small{
+ font-size:11px;
+ color:#ccc;
+ margin:5px;
+}
+
+#powerBar{
+ height:7px;
+ max-width:350px;
+ margin:6px auto;
+ background:#444;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+#powerFill{
+ height:100%;
+ width:0%;
+ background:#e4a84d;
+}
+
+#message{
+ min-height:18px;
+ color:#ffd27b;
+ font-size:13px;
+ font-weight:bold;
+ margin:4px;
+}
+
+@media(max-height:600px){
+ #gameArea.playing{
+  padding:2px 0;
+ }
+ #boardWrap{
+  width:min(100vw, calc(100dvh - 125px));
+  margin:2px auto;
+ }
+ #gameArea .panel{
+  padding:4px;
+  margin:2px auto;
+ }
+ #gameArea button{
+  padding:7px 10px;
+  margin:2px;
+  font-size:12px;
+ }
+ #status{
+  font-size:13px;
+  margin:2px;
+ }
+ #message{
+  min-height:14px;
+  margin:2px;
+ }
+}
 </style>
 </head>
+
 <body>
 
 <h2>🎯 Carrom</h2>
 
 <div class="panel" id="setup">
+
 <h3>Choose Game Mode</h3>
+
 <button onclick="chooseMode('ai')">🤖 Play vs AI</button>
 <button onclick="chooseMode('multi')">👥 Multiplayer</button>
 
 <div id="settings" style="display:none">
+
 <p>Difficulty</p>
+
 <select id="difficulty">
 <option value="easy">Easy</option>
 <option value="medium" selected>Medium</option>
 <option value="hard">Hard</option>
 </select>
+
 <p>Number of Players</p>
+
 <select id="playerCount">
 <option value="2">2 Players</option>
 <option value="3">3 Players</option>
 <option value="4">4 Players</option>
 </select>
+
 <br>
+
 <button onclick="startGame()">Start Game</button>
+
 </div>
 </div>
 
 <div id="gameArea">
+
 <div class="panel">
+
 <div id="scoreBoard"></div>
+
 <div id="status">Player 1 Turn</div>
-<div id="message">Drag the striker backwards and release to shoot.</div>
-<div id="powerBar"><div id="powerFill"></div></div>
+
+<div id="message">
+Drag the striker backwards and release to shoot.
+</div>
+
+<div id="powerBar">
+<div id="powerFill"></div>
+</div>
+
 </div>
 
 <div id="boardWrap">
@@ -64,594 +240,1027 @@ canvas{width:100%;display:block;border-radius:5px;touch-action:none;background:#
 </div>
 
 <div class="panel">
-<button onclick="toggleSound()" id="soundBtn">🔊 Sound ON</button>
-<button onclick="restartGame()">🔄 Restart</button>
-<button onclick="backToMenu()">🏠 Main Menu</button>
-<p class="small">Drag the striker opposite to the direction you want to shoot.</p>
+
+<button onclick="toggleSound()" id="soundBtn">
+🔊 Sound ON
+</button>
+
+<button onclick="restartGame()">
+🔄 Restart
+</button>
+
+<button onclick="backToMenu()">
+🏠 Main Menu
+</button>
+
+<p class="small">
+Drag the striker opposite to the direction you want to shoot.
+</p>
+
 </div>
+
 </div>
 
 <script>
 const canvas=document.getElementById("board");
 const ctx=canvas.getContext("2d");
 
-const W=800,H=800,MIN=105,MAX=695;
-const POCKET_R=27,COIN_R=13,STRIKER_R=17;
+const W=800;
+const H=800;
 
-let mode="ai",difficulty="medium",playerCount=2;
-let players=[],currentPlayer=0,coins=[],striker=null;
-let dragging=false,dragX=0,dragY=0;
-let soundOn=true,running=false,animationId=null;
-let turnMoving=false,turnPocketed=0,gameOver=false,lastTime=0;
+const MIN=105;
+const MAX=695;
+
+const POCKET_R=27;
+const COIN_R=13;
+const STRIKER_R=17;
+
+let mode="ai";
+let difficulty="medium";
+let playerCount=2;
+
+let players=[];
+let currentPlayer=0;
+let coins=[];
+let striker=null;
+
+let dragging=false;
+let dragX=0;
+let dragY=0;
+
+let soundOn=true;
+let running=false;
+let animationId=null;
+let aiTimer=null;
+
+let turnMoving=false;
+let gameOver=false;
+let lastTime=0;
+let accumulator=0;
+
+const STEP=1000/240;
 
 const pockets=[
-{x:105,y:105},{x:695,y:105},
-{x:105,y:695},{x:695,y:695}
+ {x:105,y:105},
+ {x:695,y:105},
+ {x:105,y:695},
+ {x:695,y:695}
 ];
 
 function chooseMode(value){
-mode=value;
-document.getElementById("settings").style.display="block";
-document.getElementById("playerCount").disabled=value==="ai";
+
+ mode=value;
+
+ document.getElementById("settings").style.display="block";
+
+ document.getElementById("playerCount").disabled=value==="ai";
+
 }
 
 function startGame(){
-difficulty=document.getElementById("difficulty").value;
-playerCount=mode==="ai"?2:Number(document.getElementById("playerCount").value);
 
-players=[];
-const names=["Player 1","Player 2","Player 3","Player 4"];
+ clearTimeout(aiTimer);
 
-for(let i=0;i<playerCount;i++){
-players.push({
-name:mode==="ai"&&i===1?"AI":names[i],
-score:0,
-color:["#e8b65f","#69b9ed","#e88989","#a8d68a"][i]
-});
-}
+ difficulty=document.getElementById("difficulty").value;
 
-currentPlayer=0;
-gameOver=false;
-turnMoving=false;
+ playerCount=mode==="ai"
+ ?2
+ :Number(document.getElementById("playerCount").value);
 
-document.getElementById("setup").style.display="none";
-document.getElementById("gameArea").style.display="block";
+ players=[];
 
-createCoins();
-setStriker();
-updateStatus();
-draw();
+ const names=[
+  "Player 1",
+  "Player 2",
+  "Player 3",
+  "Player 4"
+ ];
 
-if(!running){
-running=true;
-lastTime=performance.now();
-animationId=requestAnimationFrame(loop);
-}
+ for(let i=0;i<playerCount;i++){
+
+  players.push({
+   name:mode==="ai"&&i===1?"AI":names[i],
+   score:0,
+   color:["#e8b65f","#69b9ed","#e88989","#a8d68a"][i]
+  });
+
+ }
+
+ currentPlayer=0;
+ gameOver=false;
+ turnMoving=false;
+ dragging=false;
+ accumulator=0;
+
+ document.getElementById("setup").style.display="none";
+
+ const area=document.getElementById("gameArea");
+
+ area.style.display="flex";
+ area.classList.add("playing");
+
+ createCoins();
+ setStriker();
+
+ updateStatus();
+ updateMessage("Drag the striker backwards and release to shoot.");
+
+ draw();
+
+ if(!running){
+
+  running=true;
+  lastTime=performance.now();
+
+  animationId=requestAnimationFrame(loop);
+
+ }
+
 }
 
 function createCoins(){
-coins=[];
-const center=400;
-const positions=[
-[0,0],[0,-28],[24,-14],[24,14],[0,28],
-[-24,14],[-24,-14],[0,-56],[48,-28],[48,28],
-[0,56],[-48,28],[-48,-28],[0,-84],[72,-42],
-[72,42],[0,84],[-72,42],[-72,-42]
-];
 
-positions.forEach((p,i)=>{
-coins.push({
-x:center+p[0],y:center+p[1],
-vx:0,vy:0,r:COIN_R,
-type:i===0?"queen":i%2===0?"black":"white",
-pocketed:false
-});
-});
+ coins=[];
+
+ const center=400;
+
+ const positions=[
+  [0,0],
+  [0,-28],
+  [24,-14],
+  [24,14],
+  [0,28],
+  [-24,14],
+  [-24,-14],
+  [0,-56],
+  [48,-28],
+  [48,28],
+  [0,56],
+  [-48,28],
+  [-48,-28],
+  [0,-84],
+  [72,-42],
+  [72,42],
+  [0,84],
+  [-72,42],
+  [-72,-42]
+ ];
+
+ positions.forEach((p,i)=>{
+
+  coins.push({
+   x:center+p[0],
+   y:center+p[1],
+   vx:0,
+   vy:0,
+   r:COIN_R,
+   type:i===0?"queen":i%2===0?"black":"white",
+   pocketed:false
+  });
+
+ });
+
 }
 
 function getSide(index){
-if(playerCount===2)return index===0?"bottom":"top";
-if(playerCount===3)return ["bottom","left","right"][index];
-return ["bottom","left","top","right"][index];
+
+ if(playerCount===2){
+  return index===0?"bottom":"top";
+ }
+
+ if(playerCount===3){
+  return ["bottom","left","right"][index];
+ }
+
+ return ["bottom","left","top","right"][index];
+
 }
 
 function setStriker(){
-const side=getSide(currentPlayer);
-let x=400,y=650;
 
-if(side==="top")y=150;
-if(side==="left"){x=150;y=400}
-if(side==="right"){x=650;y=400}
+ const side=getSide(currentPlayer);
 
-striker={x,y,vx:0,vy:0,r:STRIKER_R,type:"striker",pocketed:false};
-dragging=false;
+ let x=400;
+ let y=650;
+
+ if(side==="top")y=150;
+
+ if(side==="left"){
+  x=150;
+  y=400;
+ }
+
+ if(side==="right"){
+  x=650;
+  y=400;
+ }
+
+ striker={
+  x,y,
+  vx:0,
+  vy:0,
+  r:STRIKER_R,
+  type:"striker",
+  pocketed:false
+ };
+
+ dragging=false;
+
 }
 
 function updateScore(){
-const box=document.getElementById("scoreBoard");
-box.innerHTML="";
 
-players.forEach((p,i)=>{
-const el=document.createElement("div");
-el.className="score";
-el.style.borderBottom="3px solid "+p.color;
-el.innerHTML="<b>"+p.name+"</b><br>Score: "+p.score+
-(i===currentPlayer?"<br>▶ Turn":"");
-box.appendChild(el);
-});
+ const box=document.getElementById("scoreBoard");
+
+ box.innerHTML="";
+
+ players.forEach((p,i)=>{
+
+  const el=document.createElement("div");
+
+  el.className="score";
+
+  el.style.borderBottom="3px solid "+p.color;
+
+  el.innerHTML=
+   "<b>"+p.name+"</b><br>Score: "+p.score+
+   (i===currentPlayer?"<br>▶ Turn":"");
+
+  box.appendChild(el);
+
+ });
+
 }
 
 function updateStatus(){
-document.getElementById("status").textContent=players[currentPlayer].name+" Turn";
-updateScore();
+
+ document.getElementById("status").textContent=
+ players[currentPlayer].name+" Turn";
+
+ updateScore();
+
 }
 
 function updateMessage(text){
-document.getElementById("message").textContent=text;
+
+ document.getElementById("message").textContent=text;
+
 }
 
 function playSound(){
-if(!soundOn)return;
-try{
-const AC=window.AudioContext||window.webkitAudioContext;
-const audio=new AC();
-const osc=audio.createOscillator();
-const gain=audio.createGain();
-osc.frequency.value=180;
-gain.gain.value=.035;
-osc.connect(gain);
-gain.connect(audio.destination);
-osc.start();
-osc.stop(audio.currentTime+.045);
-osc.onended=()=>audio.close();
-}catch(e){}
+
+ if(!soundOn)return;
+
+ try{
+
+  const AC=window.AudioContext||window.webkitAudioContext;
+
+  const audio=new AC();
+
+  const osc=audio.createOscillator();
+
+  const gain=audio.createGain();
+
+  osc.frequency.value=180;
+
+  gain.gain.value=.035;
+
+  osc.connect(gain);
+  gain.connect(audio.destination);
+
+  osc.start();
+
+  osc.stop(audio.currentTime+.045);
+
+  osc.onended=()=>audio.close();
+
+ }catch(e){}
+
 }
 
 function toggleSound(){
-soundOn=!soundOn;
-document.getElementById("soundBtn").textContent=soundOn?"🔊 Sound ON":"🔇 Sound OFF";
+
+ soundOn=!soundOn;
+
+ document.getElementById("soundBtn").textContent=
+ soundOn?"🔊 Sound ON":"🔇 Sound OFF";
+
 }
 
 function drawBoard(){
-ctx.clearRect(0,0,W,H);
-ctx.fillStyle="#e7bd7e";
-ctx.fillRect(0,0,W,H);
 
-ctx.strokeStyle="#713e20";
-ctx.lineWidth=8;
-ctx.strokeRect(35,35,730,730);
+ ctx.clearRect(0,0,W,H);
 
-ctx.strokeStyle="#a05a2c";
-ctx.lineWidth=3;
-ctx.strokeRect(75,75,650,650);
+ ctx.fillStyle="#e7bd7e";
+ ctx.fillRect(0,0,W,H);
 
-pockets.forEach(p=>{
-ctx.beginPath();
-ctx.arc(p.x,p.y,POCKET_R,0,Math.PI*2);
-ctx.fillStyle="#24140c";
-ctx.fill();
-ctx.strokeStyle="#d49b55";
-ctx.lineWidth=3;
-ctx.stroke();
-});
+ ctx.strokeStyle="#713e20";
+ ctx.lineWidth=8;
+ ctx.strokeRect(35,35,730,730);
 
-ctx.beginPath();
-ctx.arc(400,400,95,0,Math.PI*2);
-ctx.strokeStyle="#a05a2c";
-ctx.lineWidth=3;
-ctx.stroke();
+ ctx.strokeStyle="#a05a2c";
+ ctx.lineWidth=3;
+ ctx.strokeRect(75,75,650,650);
 
-ctx.beginPath();
-ctx.arc(400,400,28,0,Math.PI*2);
-ctx.stroke();
+ pockets.forEach(p=>{
 
-ctx.beginPath();
-ctx.moveTo(190,145);ctx.lineTo(610,145);
-ctx.moveTo(190,655);ctx.lineTo(610,655);
-ctx.moveTo(145,190);ctx.lineTo(145,610);
-ctx.moveTo(655,190);ctx.lineTo(655,610);
-ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,POCKET_R,0,Math.PI*2);
 
-[190,610].forEach(v=>{
-[145,655].forEach(y=>{
-ctx.beginPath();
-ctx.arc(v,y,9,0,Math.PI*2);
-ctx.stroke();
-});
-});
+  ctx.fillStyle="#24140c";
+  ctx.fill();
 
-[190,610].forEach(v=>{
-[190,610].forEach(y=>{
-ctx.beginPath();
-ctx.arc(v,y,5,0,Math.PI*2);
-ctx.fillStyle="#a05a2c";
-ctx.fill();
-});
-});
+  ctx.strokeStyle="#d49b55";
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+ });
+
+ ctx.beginPath();
+ ctx.arc(400,400,95,0,Math.PI*2);
+
+ ctx.strokeStyle="#a05a2c";
+ ctx.lineWidth=3;
+ ctx.stroke();
+
+ ctx.beginPath();
+ ctx.arc(400,400,28,0,Math.PI*2);
+ ctx.stroke();
+
+ ctx.beginPath();
+
+ ctx.moveTo(190,145);
+ ctx.lineTo(610,145);
+
+ ctx.moveTo(190,655);
+ ctx.lineTo(610,655);
+
+ ctx.moveTo(145,190);
+ ctx.lineTo(145,610);
+
+ ctx.moveTo(655,190);
+ ctx.lineTo(655,610);
+
+ ctx.stroke();
+
+ [190,610].forEach(v=>{
+
+  [145,655].forEach(y=>{
+
+   ctx.beginPath();
+   ctx.arc(v,y,9,0,Math.PI*2);
+   ctx.stroke();
+
+  });
+
+ });
+
+ [190,610].forEach(v=>{
+
+  [190,610].forEach(y=>{
+
+   ctx.beginPath();
+   ctx.arc(v,y,5,0,Math.PI*2);
+
+   ctx.fillStyle="#a05a2c";
+   ctx.fill();
+
+  });
+
+ });
+
 }
 
 function drawCoin(obj){
-if(obj.pocketed)return;
 
-ctx.beginPath();
-ctx.arc(obj.x,obj.y,obj.r,0,Math.PI*2);
+ if(obj.pocketed)return;
 
-ctx.fillStyle=obj.type==="queen"?"#d92b35":
-obj.type==="black"?"#252525":
-obj.type==="white"?"#f7f0dc":"#e8a92e";
+ ctx.beginPath();
+ ctx.arc(obj.x,obj.y,obj.r,0,Math.PI*2);
 
-ctx.fill();
-ctx.lineWidth=2;
-ctx.strokeStyle=obj.type==="white"?"#a98d64":"#75451d";
-ctx.stroke();
+ ctx.fillStyle=
+ obj.type==="queen"?"#d92b35":
+ obj.type==="black"?"#252525":
+ obj.type==="white"?"#f7f0dc":
+ "#e8a92e";
 
-ctx.beginPath();
-ctx.arc(obj.x-obj.r*.25,obj.y-obj.r*.25,obj.r*.22,0,Math.PI*2);
-ctx.fillStyle="#ffffff55";
-ctx.fill();
+ ctx.fill();
+
+ ctx.lineWidth=2;
+
+ ctx.strokeStyle=
+ obj.type==="white"?"#a98d64":"#75451d";
+
+ ctx.stroke();
+
+ ctx.beginPath();
+
+ ctx.arc(
+  obj.x-obj.r*.25,
+  obj.y-obj.r*.25,
+  obj.r*.22,
+  0,
+  Math.PI*2
+ );
+
+ ctx.fillStyle="#ffffff55";
+ ctx.fill();
+
 }
 
 function drawStriker(){
-if(!striker)return;
-drawCoin(striker);
 
-if(dragging){
-ctx.beginPath();
-ctx.moveTo(striker.x,striker.y);
-ctx.lineTo(dragX,dragY);
-ctx.strokeStyle="#e44b35";
-ctx.lineWidth=4;
-ctx.setLineDash([8,6]);
-ctx.stroke();
-ctx.setLineDash([]);
+ if(!striker)return;
 
-const power=Math.min(100,Math.hypot(dragX-striker.x,dragY-striker.y)/1.25);
-document.getElementById("powerFill").style.width=power+"%";
-}
+ drawCoin(striker);
+
+ if(dragging){
+
+  ctx.beginPath();
+
+  ctx.moveTo(striker.x,striker.y);
+  ctx.lineTo(dragX,dragY);
+
+  ctx.strokeStyle="#e44b35";
+  ctx.lineWidth=4;
+
+  ctx.setLineDash([8,6]);
+
+  ctx.stroke();
+
+  ctx.setLineDash([]);
+
+  const power=Math.min(
+   100,
+   Math.hypot(
+    dragX-striker.x,
+    dragY-striker.y
+   )/1.8
+  );
+
+  document.getElementById("powerFill").style.width=
+  power+"%";
+
+ }
+
 }
 
 function draw(){
-drawBoard();
-coins.forEach(drawCoin);
-drawStriker();
+
+ drawBoard();
+
+ coins.forEach(drawCoin);
+
+ drawStriker();
+
 }
 
 function distance(a,b){
-return Math.hypot(b.x-a.x,b.y-a.y);
+
+ return Math.hypot(b.x-a.x,b.y-a.y);
+
 }
 
 function allObjects(){
-return striker?[...coins.filter(c=>!c.pocketed),striker]:
-coins.filter(c=>!c.pocketed);
+
+ return striker
+ ?[...coins.filter(c=>!c.pocketed),striker]
+ :coins.filter(c=>!c.pocketed);
+
 }
 
 function updateObject(o,dt){
-if(o.pocketed)return;
 
-const factor=dt/16.67;
-o.x+=o.vx*factor;
-o.y+=o.vy*factor;
+ if(o.pocketed)return;
 
-// Lower friction means coins keep moving longer.
-const friction=Math.pow(.998,factor);
-o.vx*=friction;
-o.vy*=friction;
+ const factor=dt/16.67;
 
-if(Math.abs(o.vx)<.012)o.vx=0;
-if(Math.abs(o.vy)<.012)o.vy=0;
+ o.x+=o.vx*factor;
+ o.y+=o.vy*factor;
 
-if(o.x-o.r<MIN){
-o.x=MIN+o.r;
-o.vx=Math.abs(o.vx)*.90;
-}
-if(o.x+o.r>MAX){
-o.x=MAX-o.r;
-o.vx=-Math.abs(o.vx)*.90;
-}
-if(o.y-o.r<MIN){
-o.y=MIN+o.r;
-o.vy=Math.abs(o.vy)*.90;
-}
-if(o.y+o.r>MAX){
-o.y=MAX-o.r;
-o.vy=-Math.abs(o.vy)*.90;
-}
+ const friction=Math.pow(.9995,factor);
+
+ o.vx*=friction;
+ o.vy*=friction;
+
+ if(Math.abs(o.vx)<.006)o.vx=0;
+ if(Math.abs(o.vy)<.006)o.vy=0;
+
+ if(o.x-o.r<MIN){
+
+  o.x=MIN+o.r;
+  o.vx=Math.abs(o.vx)*.94;
+
+ }
+
+ if(o.x+o.r>MAX){
+
+  o.x=MAX-o.r;
+  o.vx=-Math.abs(o.vx)*.94;
+
+ }
+
+ if(o.y-o.r<MIN){
+
+  o.y=MIN+o.r;
+  o.vy=Math.abs(o.vy)*.94;
+
+ }
+
+ if(o.y+o.r>MAX){
+
+  o.y=MAX-o.r;
+  o.vy=-Math.abs(o.vy)*.94;
+
+ }
+
 }
 
 function resolveCollisionVelocity(a,b){
-if(a.pocketed||b.pocketed)return;
 
-let dx=b.x-a.x;
-let dy=b.y-a.y;
-let d=Math.hypot(dx,dy);
-const min=a.r+b.r;
+ if(a.pocketed||b.pocketed)return;
 
-if(d>min+.01)return;
+ let dx=b.x-a.x;
+ let dy=b.y-a.y;
 
-if(d<.001){dx=1;dy=0;d=1}
+ let d=Math.hypot(dx,dy);
 
-const nx=dx/d,ny=dy/d;
-const rvx=b.vx-a.vx;
-const rvy=b.vy-a.vy;
-const vel=rvx*nx+rvy*ny;
+ const min=a.r+b.r;
 
-if(vel>=0)return;
+ if(d>min+.01)return;
 
-const ma=a.type==="striker"?1.35:1;
-const mb=b.type==="striker"?1.35:1;
+ if(d<.001){
+  dx=1;
+  dy=0;
+  d=1;
+ }
 
-// Stronger, more solid collision.
-const restitution=.96;
-const impulse=-(1+restitution)*vel/(1/ma+1/mb);
+ const nx=dx/d;
+ const ny=dy/d;
 
-a.vx-=impulse*nx/ma;
-a.vy-=impulse*ny/ma;
-b.vx+=impulse*nx/mb;
-b.vy+=impulse*ny/mb;
+ const rvx=b.vx-a.vx;
+ const rvy=b.vy-a.vy;
 
-playSound();
+ const vel=rvx*nx+rvy*ny;
+
+ if(vel>=0)return;
+
+ const ma=a.type==="striker"?1.35:1;
+ const mb=b.type==="striker"?1.35:1;
+
+ const restitution=.94;
+
+ const impulse=-(1+restitution)*vel/(1/ma+1/mb);
+
+ a.vx-=impulse*nx/ma;
+ a.vy-=impulse*ny/ma;
+
+ b.vx+=impulse*nx/mb;
+ b.vy+=impulse*ny/mb;
+
+ playSound();
+
 }
 
 function correctCollisionPosition(a,b){
-if(a.pocketed||b.pocketed)return;
 
-const dx=b.x-a.x,dy=b.y-a.y;
-const d=Math.hypot(dx,dy);
-const min=a.r+b.r;
+ if(a.pocketed||b.pocketed)return;
 
-if(d>=min||d<.001)return;
+ const dx=b.x-a.x;
+ const dy=b.y-a.y;
 
-const overlap=min-d;
-const nx=dx/d,ny=dy/d;
-const ma=a.type==="striker"?1.35:1;
-const mb=b.type==="striker"?1.35:1;
-const ia=1/ma,ib=1/mb;
-const total=ia+ib;
-const correction=Math.max(0,overlap-.15)*.82;
+ const d=Math.hypot(dx,dy);
 
-a.x-=nx*correction*(ia/total);
-a.y-=ny*correction*(ia/total);
-b.x+=nx*correction*(ib/total);
-b.y+=ny*correction*(ib/total);
+ const min=a.r+b.r;
+
+ if(d>=min||d<.001)return;
+
+ const overlap=min-d;
+
+ const nx=dx/d;
+ const ny=dy/d;
+
+ const ma=a.type==="striker"?1.35:1;
+ const mb=b.type==="striker"?1.35:1;
+
+ const ia=1/ma;
+ const ib=1/mb;
+
+ const total=ia+ib;
+
+ const correction=Math.max(0,overlap-.05)*.85;
+
+ a.x-=nx*correction*(ia/total);
+ a.y-=ny*correction*(ia/total);
+
+ b.x+=nx*correction*(ib/total);
+ b.y+=ny*correction*(ib/total);
+
 }
 
 function checkPocket(o){
-if(o.pocketed)return false;
 
-for(const p of pockets){
-if(distance(o,p)<POCKET_R+o.r*.25){
-o.pocketed=true;
-o.vx=0;o.vy=0;
+ if(o.pocketed)return false;
 
-if(o.type==="striker"){
-updateMessage("Foul! Striker pocketed.");
-}else{
-turnPocketed++;
-players[currentPlayer].score+=o.type==="queen"?3:1;
-updateMessage(o.type==="queen"?"Queen pocketed!":"Coin pocketed!");
-}
-return true;
-}
-}
-return false;
+ for(const p of pockets){
+
+  if(distance(o,p)<POCKET_R+o.r*.25){
+
+   o.pocketed=true;
+
+   o.vx=0;
+   o.vy=0;
+
+   if(o.type==="striker"){
+
+    updateMessage("Foul! Striker pocketed.");
+
+   }else{
+
+    players[currentPlayer].score+=
+    o.type==="queen"?3:1;
+
+    updateMessage(
+     o.type==="queen"
+     ?"Queen pocketed!"
+     :"Coin pocketed!"
+    );
+
+   }
+
+   return true;
+
+  }
+
+ }
+
+ return false;
+
 }
 
 function physicsStep(dt){
-const objects=allObjects();
-objects.forEach(o=>updateObject(o,dt));
 
-for(let i=0;i<objects.length;i++){
-for(let j=i+1;j<objects.length;j++){
-resolveCollisionVelocity(objects[i],objects[j]);
-}
-}
+ const objects=allObjects();
 
-for(let pass=0;pass<4;pass++){
-for(let i=0;i<objects.length;i++){
-for(let j=i+1;j<objects.length;j++){
-correctCollisionPosition(objects[i],objects[j]);
-}
-}
-}
+ objects.forEach(o=>updateObject(o,dt));
 
-objects.forEach(checkPocket);
+ for(let i=0;i<objects.length;i++){
+
+  for(let j=i+1;j<objects.length;j++){
+
+   resolveCollisionVelocity(objects[i],objects[j]);
+
+  }
+
+ }
+
+ for(let pass=0;pass<3;pass++){
+
+  for(let i=0;i<objects.length;i++){
+
+   for(let j=i+1;j<objects.length;j++){
+
+    correctCollisionPosition(objects[i],objects[j]);
+
+   }
+
+  }
+
+ }
+
+ objects.forEach(checkPocket);
+
 }
 
 function objectsMoving(){
-return allObjects().some(o=>Math.abs(o.vx)>.04||Math.abs(o.vy)>.04);
+
+ return allObjects().some(o=>
+  Math.abs(o.vx)>.035||
+  Math.abs(o.vy)>.035
+ );
+
 }
 
 function loop(now){
-if(!running)return;
 
-const dt=Math.min(32,now-lastTime||16.67);
-lastTime=now;
+ if(!running)return;
 
-if(!gameOver){
-physicsStep(dt);
-draw();
+ const frame=Math.min(50,now-lastTime||16.67);
 
-if(turnMoving&&!objectsMoving()){
-turnMoving=false;
-finishTurn();
-}
-}
+ lastTime=now;
 
-animationId=requestAnimationFrame(loop);
+ if(!gameOver){
+
+  accumulator+=frame;
+
+  while(accumulator>=STEP){
+
+   physicsStep(STEP);
+
+   accumulator-=STEP;
+
+  }
+
+  draw();
+
+  if(turnMoving&&!objectsMoving()){
+
+   turnMoving=false;
+
+   finishTurn();
+
+  }
+
+ }
+
+ animationId=requestAnimationFrame(loop);
+
 }
 
 function getPointerPosition(e){
-const rect=canvas.getBoundingClientRect();
-return{
-x:(e.clientX-rect.left)*W/rect.width,
-y:(e.clientY-rect.top)*H/rect.height
-};
+
+ const rect=canvas.getBoundingClientRect();
+
+ return{
+
+  x:(e.clientX-rect.left)*W/rect.width,
+
+  y:(e.clientY-rect.top)*H/rect.height
+
+ };
+
 }
 
 canvas.addEventListener("pointerdown",e=>{
-if(!running||gameOver||turnMoving)return;
-if(mode==="ai"&&currentPlayer===1)return;
 
-const p=getPointerPosition(e);
+ if(!running||gameOver||turnMoving)return;
 
-if(striker&&distance(p,striker)<striker.r+18){
-dragging=true;
-dragX=p.x;
-dragY=p.y;
-canvas.setPointerCapture(e.pointerId);
-}
+ if(mode==="ai"&&currentPlayer===1)return;
+
+ const p=getPointerPosition(e);
+
+ if(striker&&distance(p,striker)<striker.r+22){
+
+  dragging=true;
+
+  dragX=p.x;
+  dragY=p.y;
+
+  canvas.setPointerCapture(e.pointerId);
+
+ }
+
 });
 
 canvas.addEventListener("pointermove",e=>{
-if(!dragging)return;
 
-const p=getPointerPosition(e);
-const dx=p.x-striker.x;
-const dy=p.y-striker.y;
-const len=Math.hypot(dx,dy);
-const max=125;
+ if(!dragging)return;
 
-if(len>max){
-dragX=striker.x+dx/len*max;
-dragY=striker.y+dy/len*max;
-}else{
-dragX=p.x;
-dragY=p.y;
-}
-draw();
+ const p=getPointerPosition(e);
+
+ const dx=p.x-striker.x;
+ const dy=p.y-striker.y;
+
+ const len=Math.hypot(dx,dy);
+
+ const max=180;
+
+ if(len>max){
+
+  dragX=striker.x+dx/len*max;
+  dragY=striker.y+dy/len*max;
+
+ }else{
+
+  dragX=p.x;
+  dragY=p.y;
+
+ }
+
+ draw();
+
 });
 
 canvas.addEventListener("pointerup",()=>{
-if(!dragging)return;
-dragging=false;
 
-const dx=striker.x-dragX;
-const dy=striker.y-dragY;
-const power=Math.hypot(dx,dy);
+ if(!dragging)return;
 
-document.getElementById("powerFill").style.width="0%";
+ dragging=false;
 
-if(power>8){
-const force=Math.min(power*.16,20);
+ const dx=striker.x-dragX;
+ const dy=striker.y-dragY;
 
-striker.vx=dx/power*force;
-striker.vy=dy/power*force;
+ const power=Math.hypot(dx,dy);
 
-turnMoving=true;
-turnPocketed=0;
-updateMessage("Powerful Strike!");
-}else{
-updateMessage("Pull the striker further to shoot.");
-}
-draw();
+ document.getElementById("powerFill").style.width="0%";
+
+ if(power>7){
+
+  const force=Math.min(power*.28,50);
+
+  striker.vx=dx/power*force;
+  striker.vy=dy/power*force;
+
+  turnMoving=true;
+
+  updateMessage("💥 Powerful Strike!");
+
+ }else{
+
+  updateMessage("Pull the striker further to shoot.");
+
+ }
+
+ draw();
+
 });
 
 canvas.addEventListener("pointercancel",()=>{
-dragging=false;
-draw();
+
+ dragging=false;
+
+ document.getElementById("powerFill").style.width="0%";
+
+ draw();
+
 });
 
 function finishTurn(){
-const foul=striker&&striker.pocketed;
 
-if(foul){
-players[currentPlayer].score=Math.max(0,players[currentPlayer].score-1);
-}
+ const foul=striker&&striker.pocketed;
 
-if(checkWinner())return;
+ if(foul){
 
-currentPlayer=(currentPlayer+1)%playerCount;
-setStriker();
-updateStatus();
+  players[currentPlayer].score=
+  Math.max(0,players[currentPlayer].score-1);
 
-if(mode==="ai"&&currentPlayer===1){
-setTimeout(aiMove,700);
-}
+ }
+
+ if(checkWinner())return;
+
+ currentPlayer=(currentPlayer+1)%playerCount;
+
+ setStriker();
+
+ updateStatus();
+
+ if(mode==="ai"&&currentPlayer===1){
+
+  clearTimeout(aiTimer);
+
+  aiTimer=setTimeout(aiMove,700);
+
+ }
+
 }
 
 function checkWinner(){
-const remaining=coins.filter(c=>!c.pocketed).length;
 
-if(remaining===0){
-gameOver=true;
-let winner=players[0];
+ const remaining=coins.filter(c=>!c.pocketed).length;
 
-players.forEach(p=>{
-if(p.score>winner.score)winner=p;
-});
+ if(remaining===0){
 
-updateMessage("🏆 "+winner.name+" Wins! Final Score: "+winner.score);
-document.getElementById("status").textContent="Game Over";
-return true;
-}
-return false;
+  gameOver=true;
+
+  let winner=players[0];
+
+  players.forEach(p=>{
+
+   if(p.score>winner.score)winner=p;
+
+  });
+
+  updateMessage(
+   "🏆 "+winner.name+" Wins! Final Score: "+winner.score
+  );
+
+  document.getElementById("status").textContent="Game Over";
+
+  return true;
+
+ }
+
+ return false;
+
 }
 
 function aiMove(){
-if(!running||gameOver||mode!=="ai"||currentPlayer!==1)return;
 
-const targets=coins.filter(c=>!c.pocketed);
-if(!targets.length){finishTurn();return;}
+ if(!running||gameOver||mode!=="ai"||currentPlayer!==1)return;
 
-let target=targets[0];
-let bestDistance=Infinity;
+ const targets=coins.filter(c=>!c.pocketed);
 
-for(const c of targets){
-const d=distance(striker,c);
-if(d<bestDistance){bestDistance=d;target=c;}
-}
+ if(!targets.length){
 
-let dx=target.x-striker.x;
-let dy=target.y-striker.y;
-let len=Math.hypot(dx,dy)||1;
+  finishTurn();
 
-const error=difficulty==="easy"?.35:
-difficulty==="medium"?.17:.06;
+  return;
 
-dx+=(Math.random()-.5)*len*error;
-dy+=(Math.random()-.5)*len*error;
-len=Math.hypot(dx,dy)||1;
+ }
 
-const power=difficulty==="easy"?8:
-difficulty==="medium"?12:16;
+ let target=targets[0];
 
-striker.vx=dx/len*power;
-striker.vy=dy/len*power;
+ let bestDistance=Infinity;
 
-turnMoving=true;
-turnPocketed=0;
-updateMessage("AI is shooting...");
+ for(const c of targets){
+
+  const d=distance(striker,c);
+
+  if(d<bestDistance){
+
+   bestDistance=d;
+   target=c;
+
+  }
+
+ }
+
+ let dx=target.x-striker.x;
+ let dy=target.y-striker.y;
+
+ let len=Math.hypot(dx,dy)||1;
+
+ const error=
+ difficulty==="easy"?.35:
+ difficulty==="medium"?.17:.06;
+
+ dx+=(Math.random()-.5)*len*error;
+ dy+=(Math.random()-.5)*len*error;
+
+ len=Math.hypot(dx,dy)||1;
+
+ const power=
+ difficulty==="easy"?20:
+ difficulty==="medium"?30:40;
+
+ striker.vx=dx/len*power;
+ striker.vy=dy/len*power;
+
+ turnMoving=true;
+
+ updateMessage("AI is shooting...");
+
 }
 
 function restartGame(){
-if(!players.length)return;
 
-players.forEach(p=>p.score=0);
-currentPlayer=0;
-gameOver=false;
-turnMoving=false;
-turnPocketed=0;
+ if(!players.length)return;
 
-createCoins();
-setStriker();
-updateStatus();
-updateMessage("New game started.");
-draw();
+ clearTimeout(aiTimer);
+
+ players.forEach(p=>p.score=0);
+
+ currentPlayer=0;
+
+ gameOver=false;
+ turnMoving=false;
+ dragging=false;
+ accumulator=0;
+
+ createCoins();
+
+ setStriker();
+
+ updateStatus();
+
+ updateMessage("New game started.");
+
+ draw();
+
 }
 
 function backToMenu(){
-running=false;
-if(animationId)cancelAnimationFrame(animationId);
 
-dragging=false;
-turnMoving=false;
+ running=false;
 
-document.getElementById("gameArea").style.display="none";
-document.getElementById("setup").style.display="block";
-document.getElementById("settings").style.display="none";
+ clearTimeout(aiTimer);
+
+ if(animationId){
+
+  cancelAnimationFrame(animationId);
+
+  animationId=null;
+
+ }
+
+ dragging=false;
+ turnMoving=false;
+ accumulator=0;
+
+ const area=document.getElementById("gameArea");
+
+ area.classList.remove("playing");
+ area.style.display="none";
+
+ document.getElementById("setup").style.display="block";
+
+ document.getElementById("settings").style.display="none";
+
 }
 
 drawBoard();
+
 </script>
+
 </body>
 </html>
