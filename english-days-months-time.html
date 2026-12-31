@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004d40">
+<title>Days, Months, Dates & Time | English Academy</title>
+
+<style>
+:root{
+    --bg:#eef4f2;
+    --panel:#fff;
+    --text:#18332d;
+    --muted:#71817b;
+    --accent:#008f72;
+    --border:#dce8e3;
+    --soft:#e3f5ef;
+    --shadow:0 5px 22px rgba(0,0,0,.06);
+}
+body.dark{
+    --bg:#101b19;
+    --panel:#192824;
+    --text:#e6f3ee;
+    --muted:#a1b5ac;
+    --accent:#36c9a2;
+    --border:#30463e;
+    --soft:#203d34;
+    --shadow:0 5px 22px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    line-height:1.6;
+}
+header{
+    background:linear-gradient(135deg,#004d40,#008f72);
+    color:white;
+    padding:25px 16px;
+}
+.header-inner{max-width:1100px;margin:auto}
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.back,.theme{
+    color:white;
+    text-decoration:none;
+    background:#ffffff20;
+    border:1px solid #ffffff50;
+    padding:9px 14px;
+    border-radius:9px;
+    cursor:pointer;
+}
+h1{margin:20px 0 5px;font-size:29px}
+.subtitle{margin:0;color:#e0fff5}
+.container{
+    max-width:1100px;
+    margin:22px auto;
+    padding:0 15px 40px;
+}
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:19px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+}
+h2{font-size:21px;margin:0 0 13px}
+h3{font-size:17px;margin:0 0 9px}
+.muted{color:var(--muted);font-size:14px}
+.progress-track{
+    height:10px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:10px;
+}
+.progress-fill{
+    width:0;
+    height:100%;
+    background:var(--accent);
+    transition:.3s;
+}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:15px;
+}
+.stat{
+    background:var(--soft);
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+}
+.stat strong{
+    display:block;
+    font-size:22px;
+    color:var(--accent);
+}
+.controls{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin:12px 0;
+}
+input,select{
+    min-width:0;
+    padding:11px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    border-radius:9px;
+    font-size:15px;
+}
+input{flex:1}
+button{
+    border:0;
+    border-radius:9px;
+    padding:10px 14px;
+    background:var(--accent);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+button:hover{filter:brightness(.92)}
+button.secondary{
+    background:var(--soft);
+    color:var(--accent);
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+    gap:10px;
+}
+.item{
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:12px;
+    text-align:center;
+    background:var(--panel);
+}
+.item.learned{
+    background:var(--soft);
+    border-color:var(--accent);
+}
+.item .emoji{font-size:25px}
+.item strong{
+    display:block;
+    font-size:17px;
+    color:var(--accent);
+}
+.item small{color:var(--muted)}
+.item button{margin-top:9px;padding:7px 10px;font-size:12px}
+.info-box{
+    background:var(--soft);
+    border-radius:11px;
+    padding:14px;
+    margin-bottom:10px;
+}
+.info-box p{margin:5px 0}
+.two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+.calendar{
+    width:100%;
+    border-collapse:collapse;
+    text-align:center;
+}
+.calendar th,.calendar td{
+    padding:10px 4px;
+    border:1px solid var(--border);
+}
+.calendar th{
+    background:var(--soft);
+    color:var(--accent);
+}
+.calendar td.today{
+    background:var(--accent);
+    color:white;
+    font-weight:bold;
+    border-radius:5px;
+}
+.clock{
+    font-size:36px;
+    font-weight:bold;
+    text-align:center;
+    color:var(--accent);
+    padding:12px;
+}
+.quiz-question{
+    font-size:19px;
+    font-weight:bold;
+    margin:15px 0;
+}
+.options{display:grid;gap:9px}
+.option{
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+    text-align:left;
+    font-weight:normal;
+}
+.option.correct{
+    background:#d7f5e4;
+    color:#145b32;
+    border-color:#35a76a;
+}
+.option.wrong{
+    background:#ffe1e1;
+    color:#8d2424;
+    border-color:#db7777;
+}
+.feedback{margin-top:12px;font-weight:bold;min-height:25px}
+.quiz-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+.result{text-align:center;padding:15px}
+.result strong{display:block;font-size:32px;color:var(--accent)}
+footer{
+    text-align:center;
+    padding:20px;
+    color:var(--muted);
+    font-size:13px;
+}
+@media(max-width:650px){
+    h1{font-size:24px}
+    .two-col{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .stat strong{font-size:18px}
+    .card{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+    <div class="top">
+        <a class="back" href="english-academy.html">← English Academy</a>
+        <button class="theme" id="themeBtn">🌙 Dark Mode</button>
+    </div>
+    <h1>📅 Days, Months, Dates & Time</h1>
+    <p class="subtitle">Lesson 6 · Learn days, months, dates and time in English</p>
+</div>
+</header>
+
+<main class="container">
+
+<section class="card">
+    <h2>📊 Your Learning Progress</h2>
+    <div id="progressText">0 of 30 topics learned</div>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="stats">
+        <div class="stat">
+            <strong id="learnedCount">0</strong>
+            <small>Learned</small>
+        </div>
+        <div class="stat">
+            <strong>30</strong>
+            <small>Total Topics</small>
+        </div>
+        <div class="stat">
+            <strong id="quizBest">0%</strong>
+            <small>Best Quiz</small>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🗓️ Days of the Week</h2>
+    <p class="muted">Learn the seven days of the week.</p>
+    <div class="grid" id="daysGrid"></div>
+</section>
+
+<section class="card">
+    <h2>📆 Months of the Year</h2>
+    <p class="muted">Learn the twelve months in English.</p>
+    <div class="grid" id="monthsGrid"></div>
+</section>
+
+<section class="card">
+    <h2>🌤️ Seasons – ঋতু</h2>
+    <div class="grid" id="seasonsGrid"></div>
+</section>
+
+<section class="card">
+    <h2>🔢 Ordinal Dates</h2>
+    <p class="muted">Learn how to say dates in English.</p>
+    <div class="grid" id="datesGrid"></div>
+    <div class="info-box" style="margin-top:12px">
+        <h3>Examples</h3>
+        <p>1st January – The first of January.</p>
+        <p>5th March – The fifth of March.</p>
+        <p>21st June – The twenty-first of June.</p>
+        <p>31st December – The thirty-first of December.</p>
+        <button onclick="speak('The first of January. The fifth of March. The twenty-first of June. The thirty-first of December.')">🔊 Listen</button>
+    </div>
+</section>
+
+<section class="card">
+    <h2>⏰ Telling Time</h2>
+    <div class="clock" id="digitalClock">--:--:--</div>
+    <p class="muted" style="text-align:center">Your device's local time</p>
+
+    <div class="grid">
+        <div class="info-box">
+            <h3>O'clock</h3>
+            <p>7:00 – Seven o'clock.</p>
+            <button onclick="speak('Seven o clock')">🔊 Listen</button>
+        </div>
+        <div class="info-box">
+            <h3>Half Past</h3>
+            <p>7:30 – Half past seven.</p>
+            <button onclick="speak('Half past seven')">🔊 Listen</button>
+        </div>
+        <div class="info-box">
+            <h3>Quarter Past</h3>
+            <p>7:15 – Quarter past seven.</p>
+            <button onclick="speak('Quarter past seven')">🔊 Listen</button>
+        </div>
+        <div class="info-box">
+            <h3>Quarter To</h3>
+            <p>7:45 – Quarter to eight.</p>
+            <button onclick="speak('Quarter to eight')">🔊 Listen</button>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <h3>Practice a Time</h3>
+        <div class="controls">
+            <input type="time" id="timeInput" value="07:30">
+            <button onclick="readTime()">🔊 Say Time</button>
+        </div>
+        <p id="timeOutput" class="muted">Choose a time and press Say Time.</p>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🌞 AM & PM</h2>
+    <div class="two-col">
+        <div class="info-box">
+            <h3>AM – সকাল থেকে দুপুরের আগে</h3>
+            <p>12:00 AM – Midnight</p>
+            <p>8:00 AM – Eight AM</p>
+            <p>11:00 AM – Eleven AM</p>
+        </div>
+        <div class="info-box">
+            <h3>PM – দুপুর থেকে রাত</h3>
+            <p>12:00 PM – Noon</p>
+            <p>3:00 PM – Three PM</p>
+            <p>9:00 PM – Nine PM</p>
+        </div>
+    </div>
+    <button onclick="speak('AM means before noon. PM means after noon. Twelve AM is midnight. Twelve PM is noon.')">🔊 Listen</button>
+</section>
+
+<section class="card">
+    <h2>📖 Date & Time Vocabulary</h2>
+    <div class="grid" id="vocabGrid"></div>
+</section>
+
+<section class="card">
+    <h2>🗓️ Calendar Practice</h2>
+    <p class="muted">Choose a month and year to view its calendar.</p>
+    <div class="controls">
+        <select id="calendarMonth"></select>
+        <input type="number" id="calendarYear" min="1" max="9999" value="2026">
+        <button onclick="renderCalendar()">Show Calendar</button>
+    </div>
+    <div style="overflow-x:auto">
+        <table class="calendar" id="calendarTable"></table>
+    </div>
+    <p id="calendarInfo" class="muted"></p>
+</section>
+
+<section class="card">
+    <h2>✍️ Practice: Write the English Name</h2>
+    <p class="muted">Write the English name of the displayed day or month.</p>
+    <div class="info-box">
+        <h3 id="practiceQuestion">What is the English name?</h3>
+        <input id="practiceAnswer" type="text" placeholder="Write your answer...">
+        <div class="controls">
+            <button onclick="checkPractice()">Check Answer</button>
+            <button class="secondary" onclick="newPractice()">New Question</button>
+        </div>
+        <div class="feedback" id="practiceFeedback"></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>🧠 English Calendar & Time Quiz</h2>
+    <p class="muted">Answer 10 questions to check your learning.</p>
+
+    <div id="quizArea">
+        <div class="quiz-footer">
+            <span id="quizProgress">Question 1 of 10</span>
+            <span id="quizScore">Score: 0</span>
+        </div>
+        <div class="quiz-question" id="questionText"></div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="quizFeedback"></div>
+        <div class="quiz-footer">
+            <button id="nextBtn" onclick="nextQuestion()" disabled>Next Question →</button>
+        </div>
+    </div>
+
+    <div id="quizResult" class="result" style="display:none"></div>
+    <button class="secondary" onclick="restartQuiz()">↻ Restart Quiz</button>
+</section>
+
+</main>
+
+<footer>
+    English Academy · Learn English Step by Step
+</footer>
+
+<script>
+const STORAGE = "ea_days_months_time_v1";
+const BEST = "ea_days_months_time_best_v1";
+const THEME = "ea_days_months_time_theme_v1";
+
+const days = [
+    ["Monday","সোমবার","🌅"],
+    ["Tuesday","মঙ্গলবার","☀️"],
+    ["Wednesday","বুধবার","🌤️"],
+    ["Thursday","বৃহস্পতিবার","🌈"],
+    ["Friday","শুক্রবার","🌻"],
+    ["Saturday","শনিবার","🎉"],
+    ["Sunday","রবিবার","🌞"]
+];
+
+const months = [
+    ["January","জানুয়ারি","❄️"],
+    ["February","ফেব্রুয়ারি","💗"],
+    ["March","মার্চ","🌸"],
+    ["April","এপ্রিল","🌧️"],
+    ["May","মে","🌿"],
+    ["June","জুন","☔"],
+    ["July","জুলাই","🌦️"],
+    ["August","আগস্ট","🌻"],
+    ["September","সেপ্টেম্বর","🍂"],
+    ["October","অক্টোবর","🎃"],
+    ["November","নভেম্বর","🍁"],
+    ["December","ডিসেম্বর","🎄"]
+];
+
+const seasons = [
+    ["Spring","বসন্ত","🌸"],
+    ["Summer","গ্রীষ্ম","☀️"],
+    ["Autumn / Fall","শরৎ","🍂"],
+    ["Winter","শীত","❄️"]
+];
+
+const vocabulary = [
+    ["Day","দিন"],
+    ["Week","সপ্তাহ"],
+    ["Month","মাস"],
+    ["Year","বছর"],
+    ["Today","আজ"],
+    ["Yesterday","গতকাল"],
+    ["Tomorrow","আগামীকাল"],
+    ["Morning","সকাল"],
+    ["Afternoon","বিকেল"],
+    ["Evening","সন্ধ্যা"],
+    ["Night","রাত"],
+    ["Midnight","মধ্যরাত"],
+    ["Noon","দুপুর"],
+    ["Hour","ঘণ্টা"],
+    ["Minute","মিনিট"],
+    ["Second","সেকেন্ড"],
+    ["Date","তারিখ"],
+    ["Calendar","পঞ্জিকা"],
+    ["Weekend","সপ্তাহান্ত"],
+    ["Weekday","কর্মদিবস"]
+];
+
+const ordinalDates = [
+    ["1st","First"],["2nd","Second"],["3rd","Third"],
+    ["4th","Fourth"],["5th","Fifth"],["6th","Sixth"],
+    ["7th","Seventh"],["8th","Eighth"],["9th","Ninth"],
+    ["10th","Tenth"],["11th","Eleventh"],["12th","Twelfth"],
+    ["13th","Thirteenth"],["14th","Fourteenth"],
+    ["15th","Fifteenth"],["16th","Sixteenth"],
+    ["17th","Seventeenth"],["18th","Eighteenth"],
+    ["19th","Nineteenth"],["20th","Twentieth"],
+    ["21st","Twenty-first"],["22nd","Twenty-second"],
+    ["23rd","Twenty-third"],["24th","Twenty-fourth"],
+    ["25th","Twenty-fifth"],["26th","Twenty-sixth"],
+    ["27th","Twenty-seventh"],["28th","Twenty-eighth"],
+    ["29th","Twenty-ninth"],["30th","Thirtieth"],
+    ["31st","Thirty-first"]
+];
+
+let learned = new Set(JSON.parse(localStorage.getItem(STORAGE)||"[]"));
+
+function speak(text){
+    if(!("speechSynthesis" in window)){
+        alert("Your browser does not support speech.");
+        return;
+    }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+}
+
+function renderItems(data,containerId,prefix){
+    const container = document.getElementById(containerId);
+    container.innerHTML = "";
+
+    data.forEach((entry,index)=>{
+        const [word,bangla,emoji] = entry;
+        const id = prefix + (index+1);
+
+        const item = document.createElement("div");
+        item.className = "item" + (learned.has(id)?" learned":"");
+
+        const icon = document.createElement("div");
+        icon.className = "emoji";
+        icon.textContent = emoji;
+
+        const name = document.createElement("strong");
+        name.textContent = word;
+
+        const meaning = document.createElement("small");
+        meaning.textContent = bangla;
+
+        const listen = document.createElement("button");
+        listen.textContent = "🔊 Listen";
+        listen.onclick = ()=>speak(word);
+
+        const mark = document.createElement("button");
+        mark.className = "secondary";
+        mark.textContent = learned.has(id)?"✓ Learned":"Mark Learned";
+
+        mark.onclick = ()=>{
+            if(learned.has(id)) learned.delete(id);
+            else learned.add(id);
+            saveProgress();
+            renderAll();
+        };
+
+        item.append(icon,name,meaning,document.createElement("br"),listen,mark);
+        container.appendChild(item);
+    });
+}
+
+function saveProgress(){
+    localStorage.setItem(STORAGE,JSON.stringify([...learned]));
+    updateProgress();
+}
+
+function updateProgress(){
+    const count = learned.size;
+    const percent = count/30*100;
+
+    document.getElementById("learnedCount").textContent = count;
+    document.getElementById("progressText").textContent =
+        count+" of 30 topics learned ("+percent.toFixed(1)+"%)";
+    document.getElementById("progressFill").style.width =
+        Math.min(percent,100)+"%";
+
+    document.getElementById("quizBest").textContent =
+        (localStorage.getItem(BEST)||"0")+"%";
+}
+
+function renderAll(){
+    renderItems(days,"daysGrid","day");
+    renderItems(months,"monthsGrid","month");
+    renderItems(seasons,"seasonsGrid","season");
+
+    const dateGrid = document.getElementById("datesGrid");
+    dateGrid.innerHTML = "";
+
+    ordinalDates.forEach(([short,word],index)=>{
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const name = document.createElement("strong");
+        name.textContent = short;
+
+        const meaning = document.createElement("small");
+        meaning.textContent = word;
+
+        const listen = document.createElement("button");
+        listen.textContent = "🔊 Listen";
+        listen.onclick = ()=>speak(word);
+
+        item.append(name,meaning,listen);
+        dateGrid.appendChild(item);
+    });
+
+    const vocabGrid = document.getElementById("vocabGrid");
+    vocabGrid.innerHTML = "";
+
+    vocabulary.forEach(([word,bangla])=>{
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const name = document.createElement("strong");
+        name.textContent = word;
+
+        const meaning = document.createElement("small");
+        meaning.textContent = bangla;
+
+        const btn = document.createElement("button");
+        btn.textContent = "🔊 Listen";
+        btn.onclick = ()=>speak(word);
+
+        item.append(name,meaning,btn);
+        vocabGrid.appendChild(item);
+    });
+
+    updateProgress();
+}
+
+/* TIME */
+
+function updateClock(){
+    const now = new Date();
+    document.getElementById("digitalClock").textContent =
+        now.toLocaleTimeString("en-US",{hour12:true});
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+function timeInWords(hour,minute){
+    const nums = [
+        "twelve","one","two","three","four","five","six",
+        "seven","eight","nine","ten","eleven"
+    ];
+
+    const next = nums[(hour+1)%12];
+    const current = nums[hour%12];
+
+    if(minute===0) return current+" o'clock";
+    if(minute===15) return "quarter past "+current;
+    if(minute===30) return "half past "+current;
+    if(minute===45) return "quarter to "+next;
+
+    if(minute<30){
+        return numberWord(minute)+" past "+current;
+    }
+
+    return numberWord(60-minute)+" to "+next;
+}
+
+function numberWord(n){
+    const words = [
+        "zero","one","two","three","four","five","six","seven","eight","nine",
+        "ten","eleven","twelve","thirteen","fourteen","fifteen",
+        "sixteen","seventeen","eighteen","nineteen","twenty",
+        "twenty-one","twenty-two","twenty-three","twenty-four",
+        "twenty-five","twenty-six","twenty-seven","twenty-eight",
+        "twenty-nine"
+    ];
+    return words[n] || String(n);
+}
+
+function readTime(){
+    const value = document.getElementById("timeInput").value;
+    if(!value){
+        alert("Please choose a time.");
+        return;
+    }
+
+    const [hour,minute] = value.split(":").map(Number);
+    const suffix = hour<12?"AM":"PM";
+    const text = timeInWords(hour%12,minute)+" "+suffix;
+
+    document.getElementById("timeOutput").textContent = text;
+    speak(text);
+}
+
+/* CALENDAR */
+
+const monthSelect = document.getElementById("calendarMonth");
+
+months.forEach((m,index)=>{
+    const option = document.createElement("option");
+    option.value = index;
+    option.textContent = m[0];
+    monthSelect.appendChild(option);
+});
+
+function renderCalendar(){
+    const month = Number(monthSelect.value);
+    const year = Number(document.getElementById("calendarYear").value);
+
+    if(!Number.isInteger(year)||year<1||year>9999){
+        alert("Enter a valid year between 1 and 9999.");
+        return;
+    }
+
+    const first = new Date(year,month,1);
+    const total = new Date(year,month+1,0).getDate();
+    const start = (first.getDay()+6)%7;
+    const today = new Date();
+
+    let html = "<thead><tr>";
+    ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(day=>{
+        html+="<th>"+day+"</th>";
+    });
+    html+="</tr></thead><tbody>";
+
+    let day = 1;
+
+    for(let row=0;row<6 && day<=total;row++){
+        html+="<tr>";
+
+        for(let col=0;col<7;col++){
+            if((row===0 && col<start)||day>total){
+                html+="<td></td>";
+            }else{
+                const isToday =
+                    year===today.getFullYear() &&
+                    month===today.getMonth() &&
+                    day===today.getDate();
+
+                html+=`<td class="${isToday?"today":""}">${day}</td>`;
+                day++;
+            }
+        }
+
+        html+="</tr>";
+    }
+
+    html+="</tbody>";
+
+    document.getElementById("calendarTable").innerHTML = html;
+
+    document.getElementById("calendarInfo").textContent =
+        months[month][0]+" "+year+" · "+total+" days";
+}
+
+monthSelect.value = new Date().getMonth();
+document.getElementById("calendarYear").value = new Date().getFullYear();
+renderCalendar();
+
+/* PRACTICE */
+
+let currentPractice = null;
+
+function newPractice(){
+    const all = [
+        ...days.map(x=>({bangla:x[1],answer:x[0]})),
+        ...months.map(x=>({bangla:x[1],answer:x[0]}))
+    ];
+
+    currentPractice = all[Math.floor(Math.random()*all.length)];
+
+    document.getElementById("practiceQuestion").textContent =
+        "Write the English name of: "+currentPractice.bangla;
+
+    document.getElementById("practiceAnswer").value = "";
+    document.getElementById("practiceFeedback").textContent = "";
+}
+
+function checkPractice(){
+    const answer = document.getElementById("practiceAnswer")
+        .value.trim().toLowerCase();
+
+    const feedback = document.getElementById("practiceFeedback");
+
+    if(!answer){
+        feedback.style.color="#d65b5b";
+        feedback.textContent="Please write an answer first.";
+        return;
+    }
+
+    if(answer===currentPractice.answer.toLowerCase()){
+        feedback.style.color="var(--accent)";
+        feedback.textContent="✓ Correct! Excellent!";
+    }else{
+        feedback.style.color="#d65b5b";
+        feedback.textContent="Correct answer: "+currentPractice.answer;
+    }
+}
+
+/* QUIZ */
+
+const questions = [
+    {q:"How many days are there in a week?",a:"Seven",o:["Five","Six","Seven","Eight"]},
+    {q:"Which day comes after Monday?",a:"Tuesday",o:["Sunday","Tuesday","Friday","Saturday"]},
+    {q:"How many months are there in a year?",a:"Twelve",o:["Ten","Eleven","Twelve","Thirteen"]},
+    {q:"Which is the first month of the year?",a:"January",o:["March","January","April","December"]},
+    {q:"Which month comes after June?",a:"July",o:["May","August","July","April"]},
+    {q:"What does Yesterday mean?",a:"গতকাল",o:["আজ","আগামীকাল","গতকাল","সকাল"]},
+    {q:"What is 7:30 in English?",a:"Half past seven",o:["Seven o'clock","Quarter past seven","Half past seven","Quarter to seven"]},
+    {q:"What does AM mean in time?",a:"Before noon",o:["After noon","Before noon","Midnight only","Evening only"]},
+    {q:"What is 12:00 PM called?",a:"Noon",o:["Midnight","Morning","Noon","Evening"]},
+    {q:"Which word means রাত?",a:"Night",o:["Morning","Afternoon","Evening","Night"]}
+];
+
+let quizOrder=[];
+let quizIndex=0;
+let quizScore=0;
+let answered=false;
+
+function restartQuiz(){
+    quizOrder=[...questions].sort(()=>Math.random()-.5);
+    quizIndex=0;
+    quizScore=0;
+
+    document.getElementById("quizArea").style.display="block";
+    document.getElementById("quizResult").style.display="none";
+
+    renderQuestion();
+}
+
+function renderQuestion(){
+    const q=quizOrder[quizIndex];
+    answered=false;
+
+    document.getElementById("quizProgress").textContent =
+        "Question "+(quizIndex+1)+" of 10";
+    document.getElementById("quizScore").textContent =
+        "Score: "+quizScore;
+    document.getElementById("questionText").textContent=q.q;
+    document.getElementById("quizFeedback").textContent="";
+    document.getElementById("nextBtn").disabled=true;
+
+    const options=document.getElementById("options");
+    options.innerHTML="";
+
+    q.o.forEach(option=>{
+        const btn=document.createElement("button");
+        btn.className="option";
+        btn.textContent=option;
+
+        btn.onclick=()=>{
+            if(answered)return;
+            answered=true;
+
+            if(option===q.a){
+                quizScore++;
+                btn.classList.add("correct");
+                document.getElementById("quizFeedback").textContent="✓ Correct!";
+                document.getElementById("quizFeedback").style.color="var(--accent)";
+            }else{
+                btn.classList.add("wrong");
+                document.getElementById("quizFeedback").textContent=
+                    "Correct answer: "+q.a;
+                document.getElementById("quizFeedback").style.color="#d65b5b";
+
+                [...options.children].forEach(b=>{
+                    if(b.textContent===q.a)b.classList.add("correct");
+                });
+            }
+
+            document.getElementById("quizScore").textContent="Score: "+quizScore;
+            document.getElementById("nextBtn").disabled=false;
+        };
+
+        options.appendChild(btn);
+    });
+}
+
+function nextQuestion(){
+    if(!answered)return;
+
+    quizIndex++;
+
+    if(quizIndex<quizOrder.length){
+        renderQuestion();
+    }else{
+        finishQuiz();
+    }
+}
+
+function finishQuiz(){
+    document.getElementById("quizArea").style.display="none";
+
+    const percent=Math.round(quizScore/10*100);
+    const best=Number(localStorage.getItem(BEST)||0);
+
+    if(percent>best)localStorage.setItem(BEST,percent);
+
+    updateProgress();
+
+    const result=document.getElementById("quizResult");
+    result.style.display="block";
+
+    const heading=document.createElement("h3");
+    heading.textContent="🎉 Quiz Completed!";
+
+    const score=document.createElement("strong");
+    score.textContent=quizScore+"/10";
+
+    const message=document.createElement("p");
+    message.textContent="Your score: "+percent+"%";
+
+    const advice=document.createElement("p");
+    advice.textContent=percent>=80
+        ?"Excellent work!"
+        :percent>=50
+        ?"Good effort! Keep practicing."
+        :"Keep learning and try again!";
+
+    result.replaceChildren(heading,score,message,advice);
+}
+
+/* THEME */
+
+const themeBtn=document.getElementById("themeBtn");
+
+if(localStorage.getItem(THEME)==="dark"){
+    document.body.classList.add("dark");
+}
+
+function updateThemeButton(){
+    themeBtn.textContent=document.body.classList.contains("dark")
+        ?"☀️ Light Mode"
+        :"🌙 Dark Mode";
+}
+
+themeBtn.onclick=()=>{
+    document.body.classList.toggle("dark");
+    localStorage.setItem(
+        THEME,
+        document.body.classList.contains("dark")?"dark":"light"
+    );
+    updateThemeButton();
+};
+
+/* START */
+
+renderAll();
+newPractice();
+restartQuiz();
+updateThemeButton();
+</script>
+
+</body>
+</html>
