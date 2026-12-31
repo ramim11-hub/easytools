@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Carrom - EasyTools</title>
+
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;padding:12px;background:#171717;color:white;font-family:Arial,sans-serif;text-align:center;overflow-x:hidden}
@@ -34,6 +35,7 @@ canvas{width:100%;height:auto;aspect-ratio:1;display:block;border-radius:5px;tou
 }
 </style>
 </head>
+
 <body>
 
 <h2>🎯 Carrom</h2>
@@ -86,7 +88,11 @@ const canvas=document.getElementById("board");
 const ctx=canvas.getContext("2d");
 
 const W=800,H=800,MIN=105,MAX=695;
-const POCKET_R=27,COIN_R=13,STRIKER_R=17;
+const POCKET_R=27;
+const POCKET_CAPTURE_R=32;
+const POCKET_PULL_R=58;
+const COIN_R=13;
+const STRIKER_R=17;
 
 let mode="ai",difficulty="medium",playerCount=2;
 let players=[],currentPlayer=0,coins=[],striker=null;
@@ -99,8 +105,10 @@ const FRICTION=.975;
 const STOP_SPEED=.12;
 
 const pockets=[
-{x:105,y:105},{x:695,y:105},
-{x:105,y:695},{x:695,y:695}
+{x:105,y:105},
+{x:695,y:105},
+{x:105,y:695},
+{x:695,y:695}
 ];
 
 function chooseMode(value){
@@ -162,6 +170,7 @@ const positions=[
 positions.forEach((p,i)=>{
 coins.push({
 x:center+p[0],y:center+p[1],
+prevX:center+p[0],prevY:center+p[1],
 vx:0,vy:0,r:COIN_R,
 type:i===0?"queen":i%2===0?"black":"white",
 pocketed:false
@@ -181,13 +190,19 @@ let x=400,y=650;
 if(side==="top")y=150;
 if(side==="left"){x=150;y=400}
 if(side==="right"){x=650;y=400}
-striker={x,y,vx:0,vy:0,r:STRIKER_R,type:"striker",pocketed:false};
+
+striker={
+x,y,prevX:x,prevY:y,
+vx:0,vy:0,r:STRIKER_R,
+type:"striker",pocketed:false
+};
 dragging=false;
 }
 
 function updateScore(){
 const box=document.getElementById("scoreBoard");
 box.innerHTML="";
+
 players.forEach((p,i)=>{
 const el=document.createElement("div");
 el.className="score";
@@ -289,11 +304,14 @@ ctx.fill();
 
 function drawCoin(obj){
 if(obj.pocketed)return;
+
 ctx.beginPath();
 ctx.arc(obj.x,obj.y,obj.r,0,Math.PI*2);
+
 ctx.fillStyle=obj.type==="queen"?"#d92b35":
 obj.type==="black"?"#252525":
 obj.type==="white"?"#f7f0dc":"#e8a92e";
+
 ctx.fill();
 ctx.lineWidth=2;
 ctx.strokeStyle=obj.type==="white"?"#a98d64":"#75451d";
@@ -342,6 +360,9 @@ coins.filter(c=>!c.pocketed);
 function updateObject(o,dt){
 if(o.pocketed)return;
 
+o.prevX=o.x;
+o.prevY=o.y;
+
 const factor=dt/16.67;
 o.x+=o.vx*factor;
 o.y+=o.vy*factor;
@@ -350,7 +371,6 @@ const friction=Math.pow(FRICTION,factor);
 o.vx*=friction;
 o.vy*=friction;
 
-// Stop very slow objects completely.
 if(Math.hypot(o.vx,o.vy)<STOP_SPEED){
 o.vx=0;
 o.vy=0;
@@ -426,11 +446,48 @@ b.x+=nx*correction*(ib/total);
 b.y+=ny*correction*(ib/total);
 }
 
-function checkPocket(o){
+// Nearest point on the object's movement path to a pocket.
+function segmentDistance(px,py,x1,y1,x2,y2){
+const dx=x2-x1;
+const dy=y2-y1;
+const len2=dx*dx+dy*dy;
+
+if(len2===0)return Math.hypot(px-x1,py-y1);
+
+let t=((px-x1)*dx+(py-y1)*dy)/len2;
+t=Math.max(0,Math.min(1,t));
+
+const cx=x1+t*dx;
+const cy=y1+t*dy;
+
+return Math.hypot(px-cx,py-cy);
+}
+
+function checkPocket(o,dt){
 if(o.pocketed)return false;
 
+let nearest=null;
+let nearestDistance=Infinity;
+let pathDistance=Infinity;
+
 for(const p of pockets){
-if(distance(o,p)<POCKET_R+o.r*.25){
+const d=Math.hypot(o.x-p.x,o.y-p.y);
+const swept=segmentDistance(
+p.x,p.y,o.prevX,o.prevY,o.x,o.y
+);
+
+if(d<nearestDistance){
+nearestDistance=d;
+nearest=p;
+}
+
+pathDistance=Math.min(pathDistance,swept);
+}
+
+// Capture if the coin crosses the pocket opening.
+if(nearestDistance<=POCKET_CAPTURE_R ||
+pathDistance<=POCKET_CAPTURE_R){
+
 o.pocketed=true;
 o.vx=0;
 o.vy=0;
@@ -441,14 +498,30 @@ updateMessage("Foul! Striker pocketed.");
 players[currentPlayer].score+=o.type==="queen"?3:1;
 updateMessage(o.type==="queen"?"Queen pocketed!":"Coin pocketed!");
 }
+
+playSound();
 return true;
 }
+
+// Pocket attraction: gently pull nearby objects inward.
+if(nearestDistance<POCKET_PULL_R){
+
+const dx=nearest.x-o.x;
+const dy=nearest.y-o.y;
+const d=Math.max(nearestDistance,1);
+
+const strength=(POCKET_PULL_R-d)*.055;
+
+o.vx+=(dx/d)*strength;
+o.vy+=(dy/d)*strength;
 }
+
 return false;
 }
 
 function physicsStep(dt){
 const objects=allObjects();
+
 objects.forEach(o=>updateObject(o,dt));
 
 for(let i=0;i<objects.length;i++){
@@ -465,7 +538,7 @@ correctCollisionPosition(objects[i],objects[j]);
 }
 }
 
-objects.forEach(checkPocket);
+objects.forEach(o=>checkPocket(o,dt));
 }
 
 function objectsMoving(){
@@ -558,6 +631,7 @@ updateMessage("💥 Powerful Strike!");
 }else{
 updateMessage("Pull the striker further to shoot.");
 }
+
 draw();
 });
 
@@ -601,6 +675,7 @@ updateMessage("🏆 "+winner.name+" Wins! Final Score: "+winner.score);
 document.getElementById("status").textContent="Game Over";
 return true;
 }
+
 return false;
 }
 
