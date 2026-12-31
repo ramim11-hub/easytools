@@ -1,0 +1,1146 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004d40">
+<title>Daily Activities & Daily Routine | English Academy</title>
+
+<style>
+:root{
+    --bg:#eef4f2;
+    --panel:#ffffff;
+    --text:#18332d;
+    --muted:#667b74;
+    --primary:#00796b;
+    --primary-dark:#005b50;
+    --border:#dce8e3;
+    --soft:#e5f4ef;
+    --good:#16834a;
+    --bad:#c0392b;
+    --shadow:0 5px 22px rgba(0,0,0,.06);
+}
+body.dark{
+    --bg:#101c19;
+    --panel:#192923;
+    --text:#e7f4ef;
+    --muted:#a5bbb1;
+    --primary:#39bba2;
+    --primary-dark:#208b77;
+    --border:#30483e;
+    --soft:#203b32;
+    --shadow:0 5px 22px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,"Noto Sans Bengali",sans-serif;
+    line-height:1.6;
+    transition:.2s;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+    background:linear-gradient(135deg,#004d40,#008577);
+    color:white;
+    padding:24px 16px;
+}
+.header-inner{
+    max-width:1100px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+}
+header h1{margin:0;font-size:25px}
+header p{margin:5px 0 0;color:#d7fff4}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.header-actions button{
+    border:1px solid #ffffff70;
+    color:white;
+    background:#ffffff18;
+    padding:9px 13px;
+    border-radius:9px;
+}
+.container{max-width:1100px;margin:22px auto;padding:0 14px}
+.panel{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:18px;
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 8px}
+.muted{color:var(--muted)}
+.progress-track{
+    height:12px;
+    background:var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+}
+.progress-fill{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#009688,#4caf50);
+    transition:.3s;
+}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+.stat{
+    background:var(--soft);
+    padding:13px;
+    border-radius:11px;
+    text-align:center;
+}
+.stat strong{display:block;font-size:23px;color:var(--primary)}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:12px;
+}
+.word-card{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:13px;
+    background:var(--panel);
+}
+.word-card .emoji{font-size:27px}
+.word-card strong{display:block;font-size:17px}
+.word-card small{color:var(--muted)}
+.word-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.btn{
+    border:0;
+    background:var(--primary);
+    color:white;
+    border-radius:8px;
+    padding:9px 13px;
+    font-weight:600;
+}
+.btn:hover{background:var(--primary-dark)}
+.btn.secondary{
+    background:var(--soft);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+.btn.danger{background:#bd4438}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.learned{
+    background:var(--good)!important;
+    color:white!important;
+}
+.tabs{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding-bottom:8px;
+    margin-bottom:14px;
+}
+.tab{
+    white-space:nowrap;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    border-radius:9px;
+    padding:9px 13px;
+}
+.tab.active{background:var(--primary);color:white;border-color:var(--primary)}
+.schedule{
+    display:grid;
+    grid-template-columns:110px 1fr;
+    gap:8px;
+    padding:10px;
+    border-bottom:1px solid var(--border);
+}
+.schedule:last-child{border:0}
+.time{font-weight:bold;color:var(--primary)}
+.phrase{
+    padding:12px;
+    border-left:4px solid var(--primary);
+    background:var(--soft);
+    border-radius:7px;
+    margin:9px 0;
+}
+input,textarea,select{
+    width:100%;
+    padding:11px;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    border-radius:9px;
+    margin:6px 0 12px;
+}
+textarea{min-height:140px;resize:vertical}
+.quiz-option{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:12px;
+    margin:8px 0;
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+.quiz-option:hover{border-color:var(--primary)}
+.quiz-option.correct{background:#d8f5e2;color:#145b30;border-color:#16834a}
+.quiz-option.wrong{background:#ffe2df;color:#8c241b;border-color:#c0392b}
+.quiz-info{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    color:var(--muted);
+    font-size:14px;
+}
+.feedback{font-weight:bold;margin:12px 0}
+.hidden{display:none!important}
+footer{
+    text-align:center;
+    color:var(--muted);
+    padding:25px 12px;
+}
+@media(max-width:600px){
+    header h1{font-size:20px}
+    .header-inner{align-items:flex-start;flex-direction:column}
+    .stats{grid-template-columns:1fr 1fr 1fr}
+    .stat{padding:9px 4px}
+    .stat strong{font-size:19px}
+    .schedule{grid-template-columns:85px 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div>
+            <h1>📅 Daily Activities & Daily Routine</h1>
+            <p>English Academy · Lesson 9</p>
+        </div>
+        <div class="header-actions">
+            <button onclick="history.back()">← Back</button>
+            <button onclick="toggleTheme()">🌙 Theme</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="panel">
+    <h2>🎯 এই লেসনে কী শিখবে?</h2>
+    <p class="muted">
+        প্রতিদিনের কাজকর্ম, সকাল থেকে রাতের রুটিন,
+        ইংরেজি বাক্য তৈরি, উচ্চারণ এবং লেখার অনুশীলন।
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="learnedCount">0</strong>
+            <small>Learned Words</small>
+        </div>
+        <div class="stat">
+            <strong id="totalWords">0</strong>
+            <small>Total Words</small>
+        </div>
+        <div class="stat">
+            <strong id="quizRounds">0</strong>
+            <small>Quiz Rounds</small>
+        </div>
+    </div>
+
+    <h3 style="margin-top:18px">Learning Progress</h3>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <p class="muted" id="progressText">0% Completed</p>
+</section>
+
+<section class="panel">
+    <h2>📚 Daily Activities Vocabulary</h2>
+    <p class="muted">শব্দ শিখো, বাংলা অর্থ জানো এবং উচ্চারণ শোনো।</p>
+
+    <div class="tabs" id="categoryTabs"></div>
+    <div class="grid" id="wordGrid"></div>
+</section>
+
+<section class="panel">
+    <h2>🌅 Daily Routine Schedule</h2>
+    <p class="muted">একটি সাধারণ দিনের সময়সূচি।</p>
+
+    <div class="schedule">
+        <div class="time">6:00 AM</div>
+        <div>Wake up — ঘুম থেকে ওঠা</div>
+    </div>
+    <div class="schedule">
+        <div class="time">6:15 AM</div>
+        <div>Brush my teeth — দাঁত ব্রাশ করা</div>
+    </div>
+    <div class="schedule">
+        <div class="time">6:30 AM</div>
+        <div>Take a bath — গোসল করা</div>
+    </div>
+    <div class="schedule">
+        <div class="time">7:00 AM</div>
+        <div>Have breakfast — সকালের নাশতা খাওয়া</div>
+    </div>
+    <div class="schedule">
+        <div class="time">8:00 AM</div>
+        <div>Go to school / work — স্কুলে বা কাজে যাওয়া</div>
+    </div>
+    <div class="schedule">
+        <div class="time">1:00 PM</div>
+        <div>Have lunch — দুপুরের খাবার খাওয়া</div>
+    </div>
+    <div class="schedule">
+        <div class="time">4:00 PM</div>
+        <div>Play / Study — খেলাধুলা বা পড়াশোনা করা</div>
+    </div>
+    <div class="schedule">
+        <div class="time">7:00 PM</div>
+        <div>Read a book — বই পড়া</div>
+    </div>
+    <div class="schedule">
+        <div class="time">8:00 PM</div>
+        <div>Have dinner — রাতের খাবার খাওয়া</div>
+    </div>
+    <div class="schedule">
+        <div class="time">10:00 PM</div>
+        <div>Go to bed — ঘুমাতে যাওয়া</div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>🗣️ Useful English Sentences</h2>
+
+    <div class="phrase">
+        <strong>I wake up early in the morning.</strong><br>
+        আমি সকালে তাড়াতাড়ি ঘুম থেকে উঠি।
+        <div class="word-actions">
+            <button class="btn secondary" onclick="speak('I wake up early in the morning.')">🔊 Listen</button>
+        </div>
+    </div>
+
+    <div class="phrase">
+        <strong>I brush my teeth every morning.</strong><br>
+        আমি প্রতিদিন সকালে দাঁত ব্রাশ করি।
+        <div class="word-actions">
+            <button class="btn secondary" onclick="speak('I brush my teeth every morning.')">🔊 Listen</button>
+        </div>
+    </div>
+
+    <div class="phrase">
+        <strong>I go to school every day.</strong><br>
+        আমি প্রতিদিন স্কুলে যাই।
+        <div class="word-actions">
+            <button class="btn secondary" onclick="speak('I go to school every day.')">🔊 Listen</button>
+        </div>
+    </div>
+
+    <div class="phrase">
+        <strong>I study English in the evening.</strong><br>
+        আমি সন্ধ্যায় ইংরেজি পড়ি।
+        <div class="word-actions">
+            <button class="btn secondary" onclick="speak('I study English in the evening.')">🔊 Listen</button>
+        </div>
+    </div>
+
+    <div class="phrase">
+        <strong>I go to bed at ten o'clock.</strong><br>
+        আমি রাত দশটায় ঘুমাতে যাই।
+        <div class="word-actions">
+            <button class="btn secondary" onclick="speak('I go to bed at ten o clock.')">🔊 Listen</button>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>⏰ Time Expressions</h2>
+    <div class="grid">
+        <div class="word-card">
+            <strong>Every day</strong>
+            <small>প্রতিদিন</small>
+            <button class="btn secondary" onclick="speak('Every day')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>Always</strong>
+            <small>সবসময়</small>
+            <button class="btn secondary" onclick="speak('Always')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>Usually</strong>
+            <small>সাধারণত</small>
+            <button class="btn secondary" onclick="speak('Usually')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>Sometimes</strong>
+            <small>মাঝে মাঝে</small>
+            <button class="btn secondary" onclick="speak('Sometimes')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>Never</strong>
+            <small>কখনোই না</small>
+            <button class="btn secondary" onclick="speak('Never')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>In the morning</strong>
+            <small>সকালে</small>
+            <button class="btn secondary" onclick="speak('In the morning')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>In the afternoon</strong>
+            <small>দুপুরে</small>
+            <button class="btn secondary" onclick="speak('In the afternoon')">🔊</button>
+        </div>
+        <div class="word-card">
+            <strong>At night</strong>
+            <small>রাতে</small>
+            <button class="btn secondary" onclick="speak('At night')">🔊</button>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>✍️ Writing Practice</h2>
+    <p class="muted">
+        নিজের প্রতিদিনের কাজ সম্পর্কে ইংরেজিতে লেখার চেষ্টা করো।
+    </p>
+
+    <p><strong>Example:</strong></p>
+    <div class="phrase">
+        I wake up at 6 AM. I brush my teeth and have breakfast.
+        Then I go to school. I study in the afternoon.
+        At night, I have dinner and go to bed.
+    </div>
+
+    <label for="routineWriting">Write about your daily routine:</label>
+    <textarea id="routineWriting" placeholder="I wake up at..."></textarea>
+
+    <div class="word-actions">
+        <button class="btn" onclick="saveWriting()">💾 Save Writing</button>
+        <button class="btn secondary" onclick="speakWriting()">🔊 Listen</button>
+        <button class="btn secondary" onclick="clearWriting()">Clear</button>
+    </div>
+    <p class="muted" id="writingStatus"></p>
+</section>
+
+<section class="panel" id="quizSection">
+    <h2>🧠 Unlimited Practice Quiz</h2>
+    <p class="muted">
+        প্রতিটি রাউন্ডে ১০টি প্রশ্ন। নতুন রাউন্ড শুরু করলে প্রশ্নের
+        ক্রম ও ধরন পরিবর্তিত হবে। প্রশ্নের ভাণ্ডার শেষ হলে আবার
+        নতুন মিশ্রণে অনুশীলন করতে পারবে।
+    </p>
+
+    <div id="quizStart">
+        <div class="stats">
+            <div class="stat">
+                <strong>10</strong>
+                <small>Questions</small>
+            </div>
+            <div class="stat">
+                <strong>∞</strong>
+                <small>Practice Rounds</small>
+            </div>
+        </div>
+        <button class="btn" style="margin-top:15px" onclick="startQuiz()">
+            ▶ Start Quiz
+        </button>
+    </div>
+
+    <div id="quizArea" class="hidden">
+        <div class="quiz-info">
+            <span id="questionNumber">Question 1/10</span>
+            <span id="quizScore">Score: 0</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="quizProgress"></div>
+        </div>
+
+        <h3 id="questionText"></h3>
+        <div id="optionsArea"></div>
+        <p class="feedback" id="quizFeedback"></p>
+
+        <button class="btn hidden" id="nextQuestion" onclick="nextQuestion()">
+            Next Question →
+        </button>
+    </div>
+
+    <div id="quizResult" class="hidden">
+        <h3>🎉 Quiz Completed!</h3>
+        <p id="resultText"></p>
+        <button class="btn" onclick="startQuiz()">🔄 Play Again</button>
+        <button class="btn secondary" onclick="showQuizStart()">Close</button>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    English Academy · EasyTools<br>
+    Learn English Step by Step
+</footer>
+
+<script>
+"use strict";
+
+/* =========================
+   VOCABULARY DATA
+========================= */
+
+const words = [
+    {id:"wake",cat:"Morning",emoji:"🌅",en:"Wake up",bn:"ঘুম থেকে ওঠা"},
+    {id:"brush",cat:"Morning",emoji:"🪥",en:"Brush my teeth",bn:"দাঁত ব্রাশ করা"},
+    {id:"wash",cat:"Morning",emoji:"🚿",en:"Wash my face",bn:"মুখ ধোয়া"},
+    {id:"bath",cat:"Morning",emoji:"🛁",en:"Take a bath",bn:"গোসল করা"},
+    {id:"dress",cat:"Morning",emoji:"👕",en:"Get dressed",bn:"পোশাক পরা"},
+    {id:"breakfast",cat:"Morning",emoji:"🍳",en:"Have breakfast",bn:"সকালের নাশতা খাওয়া"},
+    {id:"pray",cat:"Morning",emoji:"🙏",en:"Pray",bn:"প্রার্থনা করা"},
+    {id:"comb",cat:"Morning",emoji:"💇",en:"Comb my hair",bn:"চুল আঁচড়ানো"},
+
+    {id:"study",cat:"Daytime",emoji:"📚",en:"Study",bn:"পড়াশোনা করা"},
+    {id:"work",cat:"Daytime",emoji:"💼",en:"Work",bn:"কাজ করা"},
+    {id:"school",cat:"Daytime",emoji:"🏫",en:"Go to school",bn:"স্কুলে যাওয়া"},
+    {id:"read",cat:"Daytime",emoji:"📖",en:"Read a book",bn:"বই পড়া"},
+    {id:"write",cat:"Daytime",emoji:"✍️",en:"Write",bn:"লেখা"},
+    {id:"eat",cat:"Daytime",emoji:"🍽️",en:"Eat lunch",bn:"দুপুরের খাবার খাওয়া"},
+    {id:"play",cat:"Daytime",emoji:"⚽",en:"Play",bn:"খেলাধুলা করা"},
+    {id:"exercise",cat:"Daytime",emoji:"🏃",en:"Exercise",bn:"ব্যায়াম করা"},
+    {id:"walk",cat:"Daytime",emoji:"🚶",en:"Go for a walk",bn:"হাঁটতে যাওয়া"},
+    {id:"rest",cat:"Daytime",emoji:"🛋️",en:"Take a rest",bn:"বিশ্রাম নেওয়া"},
+
+    {id:"dinner",cat:"Night",emoji:"🍛",en:"Have dinner",bn:"রাতের খাবার খাওয়া"},
+    {id:"sleep",cat:"Night",emoji:"😴",en:"Go to bed",bn:"ঘুমাতে যাওয়া"},
+    {id:"homework",cat:"Night",emoji:"📝",en:"Do homework",bn:"বাড়ির কাজ করা"},
+    {id:"tv",cat:"Night",emoji:"📺",en:"Watch TV",bn:"টিভি দেখা"},
+    {id:"music",cat:"Night",emoji:"🎵",en:"Listen to music",bn:"গান শোনা"},
+    {id:"prepare",cat:"Night",emoji:"🎒",en:"Prepare my bag",bn:"ব্যাগ প্রস্তুত করা"},
+
+    {id:"clean",cat:"Household",emoji:"🧹",en:"Clean the room",bn:"ঘর পরিষ্কার করা"},
+    {id:"cook",cat:"Household",emoji:"🍳",en:"Cook food",bn:"রান্না করা"},
+    {id:"sweep",cat:"Household",emoji:"🧹",en:"Sweep the floor",bn:"মেঝে ঝাড়ু দেওয়া"},
+    {id:"washclothes",cat:"Household",emoji:"👚",en:"Wash clothes",bn:"কাপড় ধোয়া"},
+    {id:"dishes",cat:"Household",emoji:"🍽️",en:"Wash the dishes",bn:"বাসন ধোয়া"},
+    {id:"water",cat:"Household",emoji:"🪴",en:"Water the plants",bn:"গাছে পানি দেওয়া"},
+    {id:"shop",cat:"Household",emoji:"🛒",en:"Go shopping",bn:"কেনাকাটা করতে যাওয়া"},
+    {id:"help",cat:"Household",emoji:"🤝",en:"Help my family",bn:"পরিবারকে সাহায্য করা"}
+];
+
+const categories = ["All","Morning","Daytime","Night","Household"];
+const learnedKey = "ea_daily_activities_learned";
+const roundsKey = "ea_daily_activities_rounds";
+const writingKey = "ea_daily_activities_writing";
+
+let learned = loadJSON(learnedKey,[]);
+let rounds = Number(localStorage.getItem(roundsKey)) || 0;
+let activeCategory = "All";
+
+function loadJSON(key,fallback){
+    try{
+        const value = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(value) ? value : fallback;
+    }catch{
+        return fallback;
+    }
+}
+
+/* =========================
+   THEME
+========================= */
+
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+    localStorage.setItem(
+        "ea_daily_theme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+    );
+}
+
+if(localStorage.getItem("ea_daily_theme")==="dark"){
+    document.body.classList.add("dark");
+}
+
+/* =========================
+   SPEECH
+========================= */
+
+function speak(text){
+    if(!("speechSynthesis" in window)){
+        alert("এই ব্রাউজারে Text-to-Speech সমর্থিত নয়।");
+        return;
+    }
+
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.85;
+    speechSynthesis.speak(utterance);
+}
+
+/* =========================
+   PROGRESS
+========================= */
+
+function updateProgress(){
+    const count = learned.length;
+    const total = words.length;
+    const percent = Math.round((count/total)*100);
+
+    document.getElementById("learnedCount").textContent = count;
+    document.getElementById("totalWords").textContent = total;
+    document.getElementById("quizRounds").textContent = rounds;
+    document.getElementById("progressFill").style.width = percent+"%";
+    document.getElementById("progressText").textContent =
+        percent+"% Completed";
+}
+
+function toggleLearned(id){
+    if(learned.includes(id)){
+        learned = learned.filter(item=>item!==id);
+    }else{
+        learned.push(id);
+    }
+
+    localStorage.setItem(learnedKey,JSON.stringify(learned));
+    renderWords();
+    updateProgress();
+}
+
+/* =========================
+   CATEGORY & WORD CARDS
+========================= */
+
+function renderCategories(){
+    const container = document.getElementById("categoryTabs");
+    container.innerHTML = "";
+
+    categories.forEach(cat=>{
+        const button = document.createElement("button");
+        button.className = "tab"+(activeCategory===cat?" active":"");
+        button.textContent = cat==="All" ? "All Words" : cat;
+
+        button.addEventListener("click",()=>{
+            activeCategory = cat;
+            renderCategories();
+            renderWords();
+        });
+
+        container.appendChild(button);
+    });
+}
+
+function renderWords(){
+    const container = document.getElementById("wordGrid");
+    container.innerHTML = "";
+
+    const filtered = words.filter(word=>
+        activeCategory==="All" || word.cat===activeCategory
+    );
+
+    filtered.forEach(word=>{
+        const isLearned = learned.includes(word.id);
+
+        const card = document.createElement("div");
+        card.className = "word-card";
+
+        const emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.textContent = word.emoji;
+
+        const title = document.createElement("strong");
+        title.textContent = word.en;
+
+        const meaning = document.createElement("small");
+        meaning.textContent = word.bn;
+
+        const actions = document.createElement("div");
+        actions.className = "word-actions";
+
+        const listen = document.createElement("button");
+        listen.className = "btn secondary";
+        listen.textContent = "🔊 Listen";
+        listen.addEventListener("click",()=>speak(word.en));
+
+        const mark = document.createElement("button");
+        mark.className = "btn "+(isLearned?"learned":"");
+        mark.textContent = isLearned?"✓ Learned":"Mark Learned";
+        mark.addEventListener("click",()=>toggleLearned(word.id));
+
+        actions.append(listen,mark);
+        card.append(emoji,title,meaning,actions);
+        container.appendChild(card);
+    });
+}
+
+/* =========================
+   WRITING PRACTICE
+========================= */
+
+const writingArea = document.getElementById("routineWriting");
+writingArea.value = localStorage.getItem(writingKey) || "";
+
+function saveWriting(){
+    localStorage.setItem(writingKey,writingArea.value);
+    document.getElementById("writingStatus").textContent =
+        "তোমার লেখা এই ব্রাউজারে সেভ হয়েছে।";
+}
+
+function clearWriting(){
+    if(!confirm("তোমার লেখা মুছে ফেলতে চাও?")) return;
+    writingArea.value = "";
+    localStorage.removeItem(writingKey);
+    document.getElementById("writingStatus").textContent =
+        "লেখা মুছে ফেলা হয়েছে।";
+}
+
+function speakWriting(){
+    const text = writingArea.value.trim();
+    if(!text){
+        alert("আগে কিছু ইংরেজি লেখো।");
+        return;
+    }
+    speak(text);
+}
+
+/* =========================
+   QUIZ QUESTION GENERATOR
+========================= */
+
+let questionBank = [];
+let seenQuestionIds = new Set();
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+function shuffle(array){
+    const result = [...array];
+    for(let i=result.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [result[i],result[j]]=[result[j],result[i]];
+    }
+    return result;
+}
+
+function makeOptions(correct,allValues){
+    const unique = [...new Set(allValues)]
+        .filter(value=>value!==correct);
+
+    return shuffle([
+        correct,
+        ...shuffle(unique).slice(0,3)
+    ]);
+}
+
+function addQuestion(id,question,correct,allValues,explanation){
+    const options = makeOptions(correct,allValues);
+
+    if(options.length!==4) return;
+
+    questionBank.push({
+        id,
+        question,
+        correct,
+        options,
+        explanation
+    });
+}
+
+function buildQuestionBank(){
+    questionBank = [];
+
+    const englishWords = words.map(w=>w.en);
+    const banglaWords = words.map(w=>w.bn);
+
+    words.forEach((word,index)=>{
+        addQuestion(
+            "en-bn-"+word.id,
+            `"${word.en}" এর বাংলা অর্থ কী?`,
+            word.bn,
+            banglaWords,
+            word.en+" = "+word.bn
+        );
+
+        addQuestion(
+            "bn-en-"+word.id,
+            `"${word.bn}" এর ইংরেজি কী?`,
+            word.en,
+            englishWords,
+            word.bn+" = "+word.en
+        );
+    });
+
+    const frequency = [
+        {en:"Always",bn:"সবসময়"},
+        {en:"Usually",bn:"সাধারণত"},
+        {en:"Sometimes",bn:"মাঝে মাঝে"},
+        {en:"Never",bn:"কখনোই না"},
+        {en:"Every day",bn:"প্রতিদিন"},
+        {en:"In the morning",bn:"সকালে"},
+        {en:"At night",bn:"রাতে"},
+        {en:"In the afternoon",bn:"দুপুরে"}
+    ];
+
+    frequency.forEach((item,index)=>{
+        addQuestion(
+            "time-en-"+index,
+            `"${item.en}" এর বাংলা অর্থ কী?`,
+            item.bn,
+            frequency.map(x=>x.bn),
+            item.en+" = "+item.bn
+        );
+
+        addQuestion(
+            "time-bn-"+index,
+            `"${item.bn}" এর ইংরেজি কী?`,
+            item.en,
+            frequency.map(x=>x.en),
+            item.bn+" = "+item.en
+        );
+    });
+
+    const grammar = [
+        {
+            id:"g1",
+            q:"I _____ up early every day.",
+            a:"wake",
+            e:"I wake up early every day."
+        },
+        {
+            id:"g2",
+            q:"She _____ breakfast every morning.",
+            a:"has",
+            e:"She has breakfast every morning."
+        },
+        {
+            id:"g3",
+            q:"They _____ to school every day.",
+            a:"go",
+            e:"They go to school every day."
+        },
+        {
+            id:"g4",
+            q:"He _____ English in the evening.",
+            a:"studies",
+            e:"He studies English in the evening."
+        },
+        {
+            id:"g5",
+            q:"I _____ my teeth every morning.",
+            a:"brush",
+            e:"I brush my teeth every morning."
+        },
+        {
+            id:"g6",
+            q:"We _____ dinner at night.",
+            a:"have",
+            e:"We have dinner at night."
+        },
+        {
+            id:"g7",
+            q:"She _____ a book every day.",
+            a:"reads",
+            e:"She reads a book every day."
+        },
+        {
+            id:"g8",
+            q:"He _____ TV at night.",
+            a:"watches",
+            e:"He watches TV at night."
+        },
+        {
+            id:"g9",
+            q:"They _____ football in the afternoon.",
+            a:"play",
+            e:"They play football in the afternoon."
+        },
+        {
+            id:"g10",
+            q:"I _____ to bed at ten.",
+            a:"go",
+            e:"I go to bed at ten."
+        },
+        {
+            id:"g11",
+            q:"My mother _____ food.",
+            a:"cooks",
+            e:"My mother cooks food."
+        },
+        {
+            id:"g12",
+            q:"We _____ our room.",
+            a:"clean",
+            e:"We clean our room."
+        }
+    ];
+
+    const grammarChoices = [
+        "wake","wakes","waking","woke",
+        "has","have","having","had",
+        "go","goes","going","went",
+        "study","studies","studying","studied",
+        "brush","brushes","brushing","brushed",
+        "read","reads","reading","read",
+        "watch","watches","watching","watched",
+        "play","plays","playing","played",
+        "cook","cooks","cooking","cooked",
+        "clean","cleans","cleaning","cleaned"
+    ];
+
+    grammar.forEach(item=>{
+        addQuestion(
+            item.id,
+            item.q,
+            item.a,
+            grammarChoices,
+            item.e
+        );
+    });
+
+    const sentenceQuestions = [
+        {
+            id:"s1",
+            q:"Which sentence is correct?",
+            a:"I wake up early.",
+            options:["I wake up early.","I wakes up early.","I waking up early.","I wake early up."]
+        },
+        {
+            id:"s2",
+            q:"Which sentence is correct?",
+            a:"She goes to school.",
+            options:["She go to school.","She goes to school.","She going to school.","She gone to school."]
+        },
+        {
+            id:"s3",
+            q:"Which sentence is correct?",
+            a:"He reads a book.",
+            options:["He read a book every day.","He reads a book.","He reading a book.","He are read a book."]
+        },
+        {
+            id:"s4",
+            q:"Which sentence means 'আমি রাতে ঘুমাতে যাই'?",
+            a:"I go to bed at night.",
+            options:["I go to bed at night.","I wake up at night.","I eat at night.","I play at night."]
+        },
+        {
+            id:"s5",
+            q:"Which sentence means 'আমি প্রতিদিন পড়াশোনা করি'?",
+            a:"I study every day.",
+            options:["I sleep every day.","I study every day.","I cook every day.","I walk every day."]
+        },
+        {
+            id:"s6",
+            q:"Which sentence is correct?",
+            a:"They play football.",
+            options:["They plays football.","They playing football.","They play football.","They is play football."]
+        },
+        {
+            id:"s7",
+            q:"Which sentence means 'সে খাবার রান্না করে'?",
+            a:"She cooks food.",
+            options:["She cleans food.","She cooks food.","She reads food.","She washes food."]
+        },
+        {
+            id:"s8",
+            q:"Which sentence is correct?",
+            a:"We have breakfast in the morning.",
+            options:["We has breakfast in the morning.","We have breakfast in the morning.","We having breakfast in the morning.","We is have breakfast."]
+        }
+    ];
+
+    sentenceQuestions.forEach(item=>{
+        addQuestion(
+            item.id,
+            item.q,
+            item.a,
+            item.options,
+            item.a
+        );
+    });
+
+    const activityPairs = [
+        ["Morning","সকাল"],
+        ["Afternoon","দুপুর"],
+        ["Evening","সন্ধ্যা"],
+        ["Night","রাত"]
+    ];
+
+    activityPairs.forEach((item,index)=>{
+        addQuestion(
+            "period-"+index,
+            `"${item[0]}" এর বাংলা অর্থ কী?`,
+            item[1],
+            activityPairs.map(x=>x[1]),
+            item[0]+" = "+item[1]
+        );
+    });
+}
+
+buildQuestionBank();
+
+/* =========================
+   QUIZ CONTROL
+========================= */
+
+function startQuiz(){
+    if(questionBank.length<10){
+        alert("প্রশ্ন তৈরি করতে সমস্যা হয়েছে। পেজটি রিফ্রেশ করো।");
+        return;
+    }
+
+    let available = questionBank.filter(q=>!seenQuestionIds.has(q.id));
+
+    if(available.length<10){
+        seenQuestionIds.clear();
+        available = [...questionBank];
+        alert("প্রশ্নের একটি সেট শেষ হয়েছে। নতুন মিশ্রণে আবার শুরু হচ্ছে!");
+    }
+
+    currentQuestions = shuffle(available).slice(0,10);
+
+    currentQuestions.forEach(q=>seenQuestionIds.add(q.id));
+
+    currentIndex = 0;
+    score = 0;
+    answered = false;
+
+    document.getElementById("quizStart").classList.add("hidden");
+    document.getElementById("quizResult").classList.add("hidden");
+    document.getElementById("quizArea").classList.remove("hidden");
+
+    showQuestion();
+}
+
+function showQuestion(){
+    const question = currentQuestions[currentIndex];
+
+    answered = false;
+
+    document.getElementById("questionNumber").textContent =
+        "Question "+(currentIndex+1)+"/10";
+
+    document.getElementById("quizScore").textContent =
+        "Score: "+score;
+
+    document.getElementById("quizProgress").style.width =
+        ((currentIndex+1)/10*100)+"%";
+
+    document.getElementById("questionText").textContent =
+        question.question;
+
+    document.getElementById("quizFeedback").textContent = "";
+
+    document.getElementById("nextQuestion").classList.add("hidden");
+
+    const optionsArea = document.getElementById("optionsArea");
+    optionsArea.innerHTML = "";
+
+    shuffle(question.options).forEach(option=>{
+        const button = document.createElement("button");
+        button.className = "quiz-option";
+        button.textContent = option;
+
+        button.addEventListener("click",()=>{
+            checkAnswer(button,option,question);
+        });
+
+        optionsArea.appendChild(button);
+    });
+}
+
+function checkAnswer(button,selected,question){
+    if(answered) return;
+    answered = true;
+
+    const buttons = document.querySelectorAll(".quiz-option");
+
+    buttons.forEach(btn=>{
+        btn.disabled = true;
+
+        if(btn.textContent===question.correct){
+            btn.classList.add("correct");
+        }
+    });
+
+    const feedback = document.getElementById("quizFeedback");
+
+    if(selected===question.correct){
+        score++;
+        feedback.textContent = "✅ সঠিক উত্তর! "+question.explanation;
+        feedback.style.color = "var(--good)";
+    }else{
+        button.classList.add("wrong");
+        feedback.textContent =
+            "❌ সঠিক উত্তর: "+question.correct+
+            " | "+question.explanation;
+        feedback.style.color = "var(--bad)";
+    }
+
+    document.getElementById("quizScore").textContent =
+        "Score: "+score;
+
+    document.getElementById("nextQuestion").classList.remove("hidden");
+}
+
+function nextQuestion(){
+    currentIndex++;
+
+    if(currentIndex<10){
+        showQuestion();
+    }else{
+        finishQuiz();
+    }
+}
+
+function finishQuiz(){
+    rounds++;
+    localStorage.setItem(roundsKey,String(rounds));
+    updateProgress();
+
+    document.getElementById("quizArea").classList.add("hidden");
+    document.getElementById("quizResult").classList.remove("hidden");
+
+    const percent = score*10;
+    let message = "";
+
+    if(score===10){
+        message = "অসাধারণ! সবগুলো উত্তর সঠিক হয়েছে।";
+    }else if(score>=7){
+        message = "খুব ভালো! আরও অনুশীলন করলে উন্নতি হবে।";
+    }else if(score>=5){
+        message = "ভালো চেষ্টা! আবার অনুশীলন করো।";
+    }else{
+        message = "চিন্তা নেই। শব্দগুলো আবার পড়ে চেষ্টা করো।";
+    }
+
+    document.getElementById("resultText").textContent =
+        "তোমার স্কোর: "+score+"/10 ("+percent+"%). "+message;
+}
+
+function showQuizStart(){
+    document.getElementById("quizArea").classList.add("hidden");
+    document.getElementById("quizResult").classList.add("hidden");
+    document.getElementById("quizStart").classList.remove("hidden");
+}
+
+/* =========================
+   INITIALIZE
+========================= */
+
+renderCategories();
+renderWords();
+updateProgress();
+
+</script>
+</body>
+</html>
