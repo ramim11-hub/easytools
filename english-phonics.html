@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#004d40">
+<title>English Phonics | English Academy</title>
+
+<style>
+:root {
+    --bg:#eef5f3;
+    --panel:#fff;
+    --text:#17332d;
+    --muted:#71817b;
+    --primary:#00796b;
+    --dark:#004d40;
+    --border:#dce8e4;
+    --correct:#16834a;
+    --wrong:#d84343;
+}
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+header {
+    background:var(--dark);
+    color:white;
+    text-align:center;
+    padding:23px 15px;
+}
+header h1 { margin:0 0 8px; }
+header p { margin:0;color:#c8e6df; }
+.container {
+    width:min(950px,94%);
+    margin:22px auto;
+}
+.top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+}
+.back {
+    color:var(--primary);
+    text-decoration:none;
+    font-weight:bold;
+}
+.card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:20px;
+    margin-bottom:18px;
+    box-shadow:0 4px 15px #17332d0b;
+}
+h2 { margin-top:0; }
+button {
+    border:0;
+    border-radius:10px;
+    padding:11px 16px;
+    background:var(--primary);
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+button:hover { opacity:.88; }
+button:disabled { opacity:.55;cursor:not-allowed; }
+.center { text-align:center; }
+.muted { color:var(--muted);line-height:1.6; }
+.progress {
+    background:#dce8e4;
+    height:12px;
+    border-radius:20px;
+    overflow:hidden;
+}
+.progress-fill {
+    height:100%;
+    width:0;
+    background:#16a085;
+    transition:.3s;
+}
+.progress-text {
+    color:var(--muted);
+    font-size:14px;
+    margin:8px 0 15px;
+}
+.sound-display {
+    text-align:center;
+    padding:15px 5px;
+}
+.big-letter {
+    font-size:clamp(75px,17vw,125px);
+    font-weight:bold;
+    color:var(--primary);
+    line-height:1.1;
+}
+.sound-text {
+    font-size:clamp(24px,6vw,36px);
+    font-weight:bold;
+    margin:12px 0;
+}
+.word {
+    font-size:clamp(30px,8vw,48px);
+    font-weight:bold;
+}
+.meaning {
+    color:var(--muted);
+    font-size:18px;
+    margin:8px 0;
+}
+.emoji {
+    font-size:65px;
+    margin:12px;
+}
+.actions {
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:16px;
+}
+.letter-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(45px,1fr));
+    gap:8px;
+}
+.letter-btn {
+    padding:12px 4px;
+    background:#e6f3ef;
+    color:var(--dark);
+    font-size:18px;
+    border:2px solid transparent;
+}
+.letter-btn.active {
+    background:var(--primary);
+    color:white;
+}
+.letter-btn.learned {
+    border-color:var(--correct);
+}
+.example-box {
+    background:#eaf5f1;
+    border-radius:12px;
+    padding:15px;
+    margin-top:15px;
+    line-height:1.7;
+}
+.feedback {
+    min-height:25px;
+    text-align:center;
+    font-weight:bold;
+    margin-top:12px;
+}
+.quiz-question {
+    font-size:23px;
+    font-weight:bold;
+    text-align:center;
+    margin:22px 0;
+}
+.options {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+}
+.options button {
+    background:#e7f3ef;
+    color:var(--text);
+    border:2px solid var(--border);
+    font-size:20px;
+    padding:16px 8px;
+}
+.options button.correct {
+    background:#d9f5e5;
+    border-color:var(--correct);
+}
+.options button.wrong {
+    background:#ffe1e1;
+    border-color:var(--wrong);
+}
+.hidden { display:none; }
+footer {
+    text-align:center;
+    color:var(--muted);
+    padding:20px;
+    font-size:13px;
+}
+@media(max-width:500px) {
+    .card { padding:15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 English Academy</h1>
+    <p>Lesson 3: English Phonics & Pronunciation</p>
+</header>
+
+<main class="container">
+
+    <div class="top">
+        <a class="back" href="english-academy.html">← Back to Academy</a>
+        <strong id="learnedCount">Learned: 0 / 26</strong>
+    </div>
+
+    <section class="card">
+        <h2>📖 Learn Phonics Sounds</h2>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">0% Completed</div>
+
+        <div class="sound-display">
+            <div class="big-letter" id="letter">A a</div>
+            <div class="sound-text" id="sound">/æ/</div>
+            <div class="emoji" id="emoji">🍎</div>
+            <div class="word" id="word">Apple</div>
+            <div class="meaning" id="meaning">বাংলা অর্থ: আপেল</div>
+
+            <button onclick="speakWord()">🔊 Listen to Word</button>
+            <button onclick="speakSound()">🔊 Listen to Sound</button>
+        </div>
+
+        <div class="example-box">
+            <strong>Example Sentence:</strong>
+            <div id="sentence">A is for Apple.</div>
+            <div class="actions">
+                <button onclick="speakSentence()">🔊 Listen to Sentence</button>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button onclick="previousLetter()">← Previous</button>
+            <button onclick="markLearned()">✓ Mark Learned</button>
+            <button onclick="nextLetter()">Next →</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>🔤 Choose a Letter</h2>
+        <p class="muted">Select a letter to learn its phonics sound.</p>
+        <div class="letter-grid" id="letterGrid"></div>
+    </section>
+
+    <section class="card">
+        <h2>🎮 Sound Matching Game</h2>
+        <p class="muted">Match the letter with the correct example word.</p>
+
+        <div class="quiz-question" id="matchQuestion">A → ?</div>
+        <div class="options" id="matchOptions"></div>
+        <div class="feedback" id="matchFeedback"></div>
+
+        <p class="center" id="matchScore">Score: 0</p>
+
+        <div class="actions">
+            <button onclick="newMatch()">Next Question</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>📝 Phonics Quiz</h2>
+        <p class="muted">Choose the correct answer.</p>
+
+        <div id="quizArea">
+            <div class="quiz-question" id="quizQuestion"></div>
+            <div class="options" id="quizOptions"></div>
+            <div class="feedback" id="quizFeedback"></div>
+            <p class="center" id="quizProgress"></p>
+        </div>
+
+        <div id="quizResult" class="hidden center">
+            <h2>🎉 Quiz Completed!</h2>
+            <div class="big-letter" id="finalScore">0/10</div>
+            <p id="resultMessage"></p>
+            <button onclick="startQuiz()">Play Again</button>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    English Academy | EasyTools
+</footer>
+
+<script>
+"use strict";
+
+const phonics = [
+    {l:"A",s:"/æ/",w:"Apple",m:"আপেল",e:"🍎",sentence:"A is for Apple."},
+    {l:"B",s:"/b/",w:"Ball",m:"বল",e:"⚽",sentence:"B is for Ball."},
+    {l:"C",s:"/k/",w:"Cat",m:"বিড়াল",e:"🐱",sentence:"C is for Cat."},
+    {l:"D",s:"/d/",w:"Dog",m:"কুকুর",e:"🐶",sentence:"D is for Dog."},
+    {l:"E",s:"/e/",w:"Egg",m:"ডিম",e:"🥚",sentence:"E is for Egg."},
+    {l:"F",s:"/f/",w:"Fish",m:"মাছ",e:"🐟",sentence:"F is for Fish."},
+    {l:"G",s:"/g/",w:"Goat",m:"ছাগল",e:"🐐",sentence:"G is for Goat."},
+    {l:"H",s:"/h/",w:"Hat",m:"টুপি",e:"🎩",sentence:"H is for Hat."},
+    {l:"I",s:"/ɪ/",w:"Ink",m:"কালি",e:"🖋️",sentence:"I is for Ink."},
+    {l:"J",s:"/dʒ/",w:"Jam",m:"জ্যাম",e:"🍓",sentence:"J is for Jam."},
+    {l:"K",s:"/k/",w:"Kite",m:"ঘুড়ি",e:"🪁",sentence:"K is for Kite."},
+    {l:"L",s:"/l/",w:"Lion",m:"সিংহ",e:"🦁",sentence:"L is for Lion."},
+    {l:"M",s:"/m/",w:"Moon",m:"চাঁদ",e:"🌙",sentence:"M is for Moon."},
+    {l:"N",s:"/n/",w:"Nest",m:"পাখির বাসা",e:"🪺",sentence:"N is for Nest."},
+    {l:"O",s:"/ɒ/",w:"Orange",m:"কমলা",e:"🍊",sentence:"O is for Orange."},
+    {l:"P",s:"/p/",w:"Pen",m:"কলম",e:"🖊️",sentence:"P is for Pen."},
+    {l:"Q",s:"/kw/",w:"Queen",m:"রানি",e:"👑",sentence:"Q is for Queen."},
+    {l:"R",s:"/r/",w:"Rabbit",m:"খরগোশ",e:"🐰",sentence:"R is for Rabbit."},
+    {l:"S",s:"/s/",w:"Sun",m:"সূর্য",e:"☀️",sentence:"S is for Sun."},
+    {l:"T",s:"/t/",w:"Tiger",m:"বাঘ",e:"🐯",sentence:"T is for Tiger."},
+    {l:"U",s:"/ʌ/",w:"Umbrella",m:"ছাতা",e:"☂️",sentence:"U is for Umbrella."},
+    {l:"V",s:"/v/",w:"Van",m:"ভ্যান গাড়ি",e:"🚐",sentence:"V is for Van."},
+    {l:"W",s:"/w/",w:"Water",m:"পানি",e:"💧",sentence:"W is for Water."},
+    {l:"X",s:"/ks/",w:"Box",m:"বাক্স",e:"📦",sentence:"X is for Box. X is at the end."},
+    {l:"Y",s:"/j/",w:"Yak",m:"ইয়াক",e:"🐂",sentence:"Y is for Yak."},
+    {l:"Z",s:"/z/",w:"Zoo",m:"চিড়িয়াখানা",e:"🦓",sentence:"Z is for Zoo."}
+];
+
+let currentIndex = 0;
+let learned = new Set();
+
+try {
+    const saved = JSON.parse(
+        localStorage.getItem("ea_phonics_learned") || "[]"
+    );
+
+    if (Array.isArray(saved)) {
+        learned = new Set(
+            saved.filter(x => phonics.some(item => item.l === x))
+        );
+    }
+} catch (error) {
+    learned = new Set();
+}
+
+function saveProgress() {
+    localStorage.setItem(
+        "ea_phonics_learned",
+        JSON.stringify([...learned])
+    );
+}
+
+function updateProgress() {
+    const count = learned.size;
+    const percent = Math.round(count / 26 * 100);
+
+    document.getElementById("learnedCount").textContent =
+        `Learned: ${count} / 26`;
+
+    document.getElementById("progressFill").style.width =
+        percent + "%";
+
+    document.getElementById("progressText").textContent =
+        percent + "% Completed";
+}
+
+function renderLetter() {
+    const item = phonics[currentIndex];
+
+    document.getElementById("letter").textContent =
+        item.l + " " + item.l.toLowerCase();
+
+    document.getElementById("sound").textContent = item.s;
+    document.getElementById("word").textContent = item.w;
+    document.getElementById("meaning").textContent =
+        "বাংলা অর্থ: " + item.m;
+    document.getElementById("emoji").textContent = item.e;
+    document.getElementById("sentence").textContent =
+        item.sentence;
+
+    renderGrid();
+}
+
+function renderGrid() {
+    const grid = document.getElementById("letterGrid");
+    grid.innerHTML = "";
+
+    phonics.forEach((item,index) => {
+        const btn = document.createElement("button");
+        btn.className = "letter-btn";
+        btn.textContent = item.l;
+        btn.type = "button";
+
+        if (index === currentIndex) {
+            btn.classList.add("active");
+        }
+
+        if (learned.has(item.l)) {
+            btn.classList.add("learned");
+            btn.textContent += " ✓";
+        }
+
+        btn.addEventListener("click", () => {
+            currentIndex = index;
+            renderLetter();
+        });
+
+        grid.appendChild(btn);
+    });
+}
+
+function previousLetter() {
+    currentIndex = (currentIndex + 25) % 26;
+    renderLetter();
+}
+
+function nextLetter() {
+    currentIndex = (currentIndex + 1) % 26;
+    renderLetter();
+}
+
+function markLearned() {
+    const letter = phonics[currentIndex].l;
+
+    if (learned.has(letter)) {
+        learned.delete(letter);
+    } else {
+        learned.add(letter);
+    }
+
+    saveProgress();
+    updateProgress();
+    renderGrid();
+}
+
+function speak(text) {
+    if (!("speechSynthesis" in window)) {
+        alert("Your browser does not support audio speech.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.8;
+
+    speechSynthesis.speak(utterance);
+}
+
+function speakWord() {
+    speak(phonics[currentIndex].w);
+}
+
+function speakSound() {
+    const item = phonics[currentIndex];
+
+    if (item.l === "X") {
+        speak("X says ks");
+    } else {
+        speak(item.w);
+    }
+}
+
+function speakSentence() {
+    speak(phonics[currentIndex].sentence);
+}
+
+function shuffle(array) {
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i],result[j]] = [result[j],result[i]];
+    }
+
+    return result;
+}
+
+// Sound Matching Game
+let matchAnswer = "";
+let matchScore = 0;
+let matchLocked = false;
+
+function newMatch() {
+    matchLocked = false;
+
+    const correct = phonics[
+        Math.floor(Math.random() * phonics.length)
+    ];
+
+    matchAnswer = correct.w;
+
+    document.getElementById("matchQuestion").textContent =
+        `${correct.l} → ?`;
+
+    const wrong = shuffle(
+        phonics.filter(x => x.l !== correct.l)
+    ).slice(0,3);
+
+    const choices = shuffle([correct,...wrong]);
+
+    const area = document.getElementById("matchOptions");
+    area.innerHTML = "";
+
+    choices.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = item.w;
+
+        btn.addEventListener("click", () => {
+            if (matchLocked) return;
+            matchLocked = true;
+
+            if (item.w === matchAnswer) {
+                btn.classList.add("correct");
+                matchScore++;
+
+                document.getElementById("matchFeedback").textContent =
+                    "✓ Correct! Well done!";
+                document.getElementById("matchFeedback").style.color =
+                    "var(--correct)";
+            } else {
+                btn.classList.add("wrong");
+
+                document.getElementById("matchFeedback").textContent =
+                    "Correct answer: " + matchAnswer;
+                document.getElementById("matchFeedback").style.color =
+                    "var(--wrong)";
+
+                [...area.children].forEach(option => {
+                    if (option.textContent === matchAnswer) {
+                        option.classList.add("correct");
+                    }
+                });
+            }
+
+            document.getElementById("matchScore").textContent =
+                "Score: " + matchScore;
+        });
+
+        area.appendChild(btn);
+    });
+
+    document.getElementById("matchFeedback").textContent = "";
+}
+
+// Phonics Quiz
+let quizQuestions = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizLocked = false;
+
+function makeQuestion() {
+    const item = phonics[
+        Math.floor(Math.random() * phonics.length)
+    ];
+
+    const type = Math.floor(Math.random() * 2);
+
+    let question;
+    let answer;
+    let choices;
+
+    if (type === 0) {
+        question = `Which word starts with ${item.l}?`;
+        answer = item.w;
+
+        choices = shuffle([
+            item,
+            ...shuffle(phonics.filter(x => x.l !== item.l)).slice(0,3)
+        ]).map(x => x.w);
+
+    } else {
+        question = `Which letter is used for ${item.w}?`;
+        answer = item.l;
+
+        choices = shuffle([
+            item.l,
+            ...shuffle(phonics.filter(x => x.l !== item.l))
+                .slice(0,3)
+                .map(x => x.l)
+        ]);
+    }
+
+    return {question,answer,choices};
+}
+
+function startQuiz() {
+    quizQuestions = Array.from({length:10},makeQuestion);
+    quizIndex = 0;
+    quizScore = 0;
+    quizLocked = false;
+
+    document.getElementById("quizArea").classList.remove("hidden");
+    document.getElementById("quizResult").classList.add("hidden");
+
+    showQuestion();
+}
+
+function showQuestion() {
+    const q = quizQuestions[quizIndex];
+
+    quizLocked = false;
+
+    document.getElementById("quizQuestion").textContent =
+        q.question;
+
+    document.getElementById("quizProgress").textContent =
+        `Question ${quizIndex + 1} / 10`;
+
+    document.getElementById("quizFeedback").textContent = "";
+
+    const area = document.getElementById("quizOptions");
+    area.innerHTML = "";
+
+    q.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = choice;
+
+        btn.addEventListener("click", () => {
+            answerQuestion(choice,btn);
+        });
+
+        area.appendChild(btn);
+    });
+}
+
+function answerQuestion(choice,selectedButton) {
+    if (quizLocked) return;
+
+    quizLocked = true;
+
+    const q = quizQuestions[quizIndex];
+    const buttons = [
+        ...document.getElementById("quizOptions").children
+    ];
+
+    buttons.forEach(btn => {
+        btn.disabled = true;
+
+        if (btn.textContent === q.answer) {
+            btn.classList.add("correct");
+        }
+    });
+
+    if (choice === q.answer) {
+        quizScore++;
+
+        document.getElementById("quizFeedback").textContent =
+            "✓ Correct!";
+        document.getElementById("quizFeedback").style.color =
+            "var(--correct)";
+    } else {
+        selectedButton.classList.add("wrong");
+
+        document.getElementById("quizFeedback").textContent =
+            "Correct answer: " + q.answer;
+        document.getElementById("quizFeedback").style.color =
+            "var(--wrong)";
+    }
+
+    setTimeout(() => {
+        quizIndex++;
+
+        if (quizIndex < quizQuestions.length) {
+            showQuestion();
+        } else {
+            finishQuiz();
+        }
+    },1100);
+}
+
+function finishQuiz() {
+    document.getElementById("quizArea").classList.add("hidden");
+    document.getElementById("quizResult").classList.remove("hidden");
+
+    document.getElementById("finalScore").textContent =
+        quizScore + "/10";
+
+    document.getElementById("resultMessage").textContent =
+        quizScore >= 8
+            ? "Excellent! Your phonics knowledge is great!"
+            : quizScore >= 5
+                ? "Good work! Keep practising."
+                : "Keep learning. Practice makes progress!";
+}
+
+renderLetter();
+updateProgress();
+newMatch();
+startQuiz();
+</script>
+
+</body>
+</html>
