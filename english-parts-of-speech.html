@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,698 +8,317 @@
 
 <style>
 :root{
- --bg:#f2f7f5;--card:#fff;--text:#19332e;--muted:#647873;
- --primary:#087f69;--border:#dce9e4;--soft:#e8f5f0;
- --good:#16834b;--bad:#d43d3d;
+  --bg:#f2f7f5;
+  --card:#fff;
+  --text:#19332e;
+  --muted:#647873;
+  --primary:#087f69;
+  --border:#dce9e4;
+  --soft:#e8f5f0;
+  --good:#16834b;
+  --bad:#d43d3d;
 }
+
 body.dark{
- --bg:#101b19;--card:#192824;--text:#e8f5ef;--muted:#a6bbb2;
- --primary:#35c49d;--border:#30443d;--soft:#203a31;
- --good:#4bd58a;--bad:#ff7777;
+  --bg:#101b19;
+  --card:#192824;
+  --text:#e8f5ef;
+  --muted:#a6bbb2;
+  --primary:#35c49d;
+  --border:#30443d;
+  --soft:#203a31;
+  --good:#4bd58a;
+  --bad:#ff7777;
 }
+
 *{box-sizing:border-box}
+
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.7;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  line-height:1.7;
 }
+
 header{
- background:linear-gradient(135deg,#075e54,#079b78);
- color:white;text-align:center;padding:30px 15px;
+  background:linear-gradient(135deg,#075e54,#079b78);
+  color:white;
+  text-align:center;
+  padding:30px 15px;
 }
+
 header h1{margin:0;font-size:28px}
-.container{max-width:1050px;margin:auto;padding:20px 15px 45px}
-.topbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+
+.container{
+  max-width:1050px;
+  margin:auto;
+  padding:20px 15px 45px;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
 button,.btn{
- border:0;border-radius:9px;background:var(--primary);color:white;
- padding:10px 15px;cursor:pointer;font-size:14px;font-weight:600;
- text-decoration:none;display:inline-block;
+  border:0;
+  border-radius:9px;
+  background:var(--primary);
+  color:white;
+  padding:10px 15px;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  display:inline-block;
 }
-button:disabled{opacity:.6;cursor:not-allowed}
+
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
 .secondary{background:#647873}
+
 .card{
- background:var(--card);border:1px solid var(--border);
- border-radius:15px;padding:20px;margin-bottom:18px;
- box-shadow:0 5px 20px rgba(0,0,0,.05);
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:18px;
+  box-shadow:0 5px 20px rgba(0,0,0,.05);
 }
+
 h2{font-size:22px;margin:0 0 12px}
 h3{font-size:18px;margin:14px 0 8px}
 .muted{color:var(--muted)}
+
 .highlight{
- background:var(--soft);border-left:4px solid var(--primary);
- padding:13px;border-radius:8px;margin:12px 0;
+  background:var(--soft);
+  border-left:4px solid var(--primary);
+  padding:13px;
+  border-radius:8px;
+  margin:12px 0;
 }
-.formula{
- text-align:center;font-size:21px;font-weight:bold;
- padding:15px;background:var(--soft);color:var(--primary);
- border-radius:10px;margin:12px 0;
+
+.example{
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin:9px 0;
 }
-.example{padding:12px;border:1px solid var(--border);border-radius:9px;margin:9px 0}
+
 .example strong{color:var(--primary)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.mini{background:var(--soft);padding:14px;border-radius:10px}
-.mini h3{color:var(--primary);margin-top:0}
-table{width:100%;border-collapse:collapse;margin:12px 0}
-th,td{border:1px solid var(--border);padding:10px;text-align:left}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:12px;
+}
+
+.mini{
+  background:var(--soft);
+  padding:14px;
+  border-radius:10px;
+}
+
+.mini h3{
+  color:var(--primary);
+  margin-top:0;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0;
+}
+
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+
 th{background:var(--soft)}
-.progress-track{height:10px;background:var(--border);border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:var(--primary);transition:.3s}
-.progress-info{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:7px}
+
+.progress-track{
+  height:10px;
+  background:var(--border);
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  width:0;
+  background:var(--primary);
+  transition:.3s;
+}
+
+.progress-info{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:7px;
+}
+
 input,select{
- width:100%;padding:12px;border:1px solid var(--border);
- border-radius:8px;background:var(--card);color:var(--text);
- font-size:15px;margin:7px 0;
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--card);
+  color:var(--text);
+  font-size:15px;
+  margin:7px 0;
 }
+
 .option{
- display:block;width:100%;text-align:left;margin:8px 0;
- background:var(--soft);color:var(--text);border:1px solid var(--border);
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:8px 0;
+  background:var(--soft);
+  color:var(--text);
+  border:1px solid var(--border);
 }
-.option.correct{background:#d9f5e4;color:#126b3c;border-color:var(--good)}
-.option.wrong{background:#ffe3e3;color:#a52b2b;border-color:var(--bad)}
-body.dark .option.correct{background:#194a32;color:#a5f3c4}
-body.dark .option.wrong{background:#542b2b;color:#ffb4b4}
-.answer-box{padding:12px;border-radius:8px;background:var(--soft);margin-top:12px}
-.tag{display:inline-block;background:var(--soft);color:var(--primary);padding:3px 9px;border-radius:20px;font-size:12px}
-.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-footer{text-align:center;color:var(--muted);padding:20px}
+
+.option.correct{
+  background:#d9f5e4;
+  color:#126b3c;
+  border-color:var(--good);
+}
+
+.option.wrong{
+  background:#ffe3e3;
+  color:#a52b2b;
+  border-color:var(--bad);
+}
+
+body.dark .option.correct{
+  background:#194a32;
+  color:#a5f3c4;
+}
+
+body.dark .option.wrong{
+  background:#542b2b;
+  color:#ffb4b4;
+}
+
+.answer-box{
+  padding:12px;
+  border-radius:8px;
+  background:var(--soft);
+  margin-top:12px;
+}
+
+.tag{
+  display:inline-block;
+  background:var(--soft);
+  color:var(--primary);
+  padding:3px 9px;
+  border-radius:20px;
+  font-size:12px;
+}
+
+.action-row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:20px;
+}
+
+/* PICTURE-BASED LEARNING */
+.scene-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:14px;
+  margin:15px 0;
+}
+
+.scene-card{
+  border:1px solid var(--border);
+  border-radius:13px;
+  overflow:hidden;
+  background:var(--card);
+}
+
+.scene-art{
+  min-height:175px;
+  padding:18px;
+  background:linear-gradient(145deg,#dff4e8,#d9ecff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  flex-wrap:wrap;
+  font-size:42px;
+  text-align:center;
+}
+
+.scene-art .big-emoji{font-size:64px}
+.scene-art .small-emoji{font-size:35px}
+
+.scene-content{padding:15px}
+
+.scene-content h3{
+  margin-top:0;
+  color:var(--primary);
+}
+
+.word-chip{
+  display:inline-block;
+  padding:4px 9px;
+  margin:4px 3px;
+  border-radius:7px;
+  background:var(--soft);
+  font-weight:700;
+}
+
+.scene-sentence{
+  padding:11px;
+  border-left:4px solid var(--primary);
+  background:var(--soft);
+  border-radius:7px;
+  margin:9px 0;
+}
+
+.scene-task{
+  padding:12px;
+  background:var(--soft);
+  border-radius:9px;
+  margin-top:10px;
+}
+
+.scene-task label{
+  display:block;
+  font-weight:600;
+  margin-top:8px;
+}
+
+.scene-task select{margin-bottom:5px}
+
+body.dark .scene-art{
+  background:linear-gradient(145deg,#25463a,#243c53);
+}
+
 @media(max-width:600px){
- header h1{font-size:23px}.card{padding:15px}h2{font-size:19px}
- table{font-size:13px}th,td{padding:7px}
+  header h1{font-size:23px}
+  .card{padding:15px}
+  h2{font-size:19px}
+  table{font-size:13px}
+  th,td{padding:7px}
 }
 </style>
 </head>
-
-<body>
-
-<header>
- <h1>📘 English Academy</h1>
- <p>Lesson 20: Parts of Speech</p>
- <p>ইংরেজি ব্যাকরণ – পদের প্রকারভেদ</p>
-</header>
-
-<div class="container">
-
-<div class="topbar">
- <a class="btn" href="english-academy.html">← Back to Academy</a>
- <button class="secondary" onclick="toggleTheme()">🌙 Theme</button>
-</div>
-
-<div class="card">
- <h2>📊 Learning Progress</h2>
- <div class="progress-info">
-  <span>Topics completed</span>
-  <span id="progressText">0 / 9</span>
- </div>
- <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
- <p class="muted" id="progressMessage">Start learning to track your progress.</p>
-</div>
-
-<!-- INTRODUCTION -->
-<section class="card">
- <h2>1. What are Parts of Speech? (Parts of Speech কী?)</h2>
-
- <p><strong>English:</strong> Parts of Speech are the different classes of words according to their functions in a sentence.</p>
- <p><strong>বাংলা:</strong> বাক্যের মধ্যে শব্দের কাজ বা ভূমিকা অনুযায়ী শব্দগুলোকে বিভিন্ন শ্রেণিতে ভাগ করা হয়। এই শ্রেণিগুলোকে Parts of Speech বলে।</p>
-
- <div class="example">
-  <strong>Rahim reads a good book carefully.</strong><br>
-  রহিম মনোযোগ দিয়ে একটি ভালো বই পড়ে।
- </div>
-
- <table>
-  <tr><th>Word</th><th>Part of Speech</th><th>বাংলা অর্থ</th></tr>
-  <tr><td>Rahim</td><td>Noun</td><td>নামবাচক শব্দ</td></tr>
-  <tr><td>reads</td><td>Verb</td><td>ক্রিয়া</td></tr>
-  <tr><td>a</td><td>Article / Determiner</td><td>নির্দেশক</td></tr>
-  <tr><td>good</td><td>Adjective</td><td>বিশেষণ</td></tr>
-  <tr><td>book</td><td>Noun</td><td>নামবাচক শব্দ</td></tr>
-  <tr><td>carefully</td><td>Adverb</td><td>ক্রিয়া বিশেষণ</td></tr>
- </table>
-
- <div class="highlight">
-  **Remember:** A word's part of speech depends on how it is used in a sentence.<br>
-  মনে রাখবে: একটি শব্দ বাক্যে কীভাবে ব্যবহার হচ্ছে, তার ওপর তার Part of Speech নির্ভর করে।
- </div>
-
- <button onclick="markTopic(1,this)">✓ Mark as Learned</button>
-</section>
-
-<!-- NOUN -->
-<section class="card">
- <h2>2. Noun (বিশেষ্য)</h2>
- <span class="tag">Name of a person, place, thing or idea</span>
-
- <p><strong>English:</strong> A noun is a word that names a person, place, thing or idea.</p>
- <p><strong>বাংলা:</strong> ব্যক্তি, স্থান, বস্তু, প্রাণী বা কোনো ধারণার নাম বোঝায় এমন শব্দকে Noun বলে।</p>
-
- <div class="grid">
-  <div class="mini"><h3>Person (ব্যক্তি)</h3>Rahim, teacher, mother</div>
-  <div class="mini"><h3>Place (স্থান)</h3>Dhaka, school, village</div>
-  <div class="mini"><h3>Thing (বস্তু)</h3>Book, pen, table</div>
-  <div class="mini"><h3>Idea (ধারণা)</h3>Love, honesty, happiness</div>
- </div>
-
- <h3>Types of Noun (Noun-এর প্রকারভেদ)</h3>
- <table>
-  <tr><th>Type</th><th>বাংলা</th><th>Example</th></tr>
-  <tr><td>Proper Noun</td><td>নির্দিষ্ট নাম</td><td>Rahim, Bangladesh</td></tr>
-  <tr><td>Common Noun</td><td>সাধারণ নাম</td><td>Boy, country</td></tr>
-  <tr><td>Collective Noun</td><td>সমষ্টিবাচক নাম</td><td>Team, family</td></tr>
-  <tr><td>Material Noun</td><td>বস্তুবাচক নাম</td><td>Gold, water</td></tr>
-  <tr><td>Abstract Noun</td><td>ভাববাচক নাম</td><td>Honesty, kindness</td></tr>
- </table>
-
- <div class="example"><strong>Rahim is a student.</strong><br>রহিম একজন শিক্ষার্থী।</div>
- <div class="example"><strong>Honesty is important.</strong><br>সততা গুরুত্বপূর্ণ।</div>
-
- <div class="highlight">
-  **Rule:** Proper Nouns usually begin with a capital letter.<br>
-  নির্দিষ্ট ব্যক্তির বা স্থানের নাম সাধারণত Capital Letter দিয়ে শুরু হয়।
- </div>
-
- <button onclick="markTopic(2,this)">✓ Mark as Learned</button>
-</section>
-
-<!-- PRONOUN -->
-<section class="card">
- <h2>3. Pronoun (সর্বনাম)</h2>
-
- <p><strong>English:</strong> A pronoun is a word used instead of a noun.</p>
- <p><strong>বাংলা:</strong> Noun-এর পরিবর্তে যে শব্দ ব্যবহার করা হয় তাকে Pronoun বলে।</p>
-
- <table>
-  <tr><th>Pronoun</th><th>বাংলা অর্থ</th><th>Example</th></tr>
-  <tr><td>I</td><td>আমি</td><td>I am happy.</td></tr>
-  <tr><td>You</td><td>তুমি / আপনি</td><td>You are kind.</td></tr>
-  <tr><td>He</td><td>সে (ছেলে)</td><td>He is a student.</td></tr>
-  <tr><td>She</td><td>সে (মেয়ে)</td><td>She is a teacher.</td></tr>
-  <tr><td>It</td><td>এটি / ওটি</td><td>It is a cat.</td></tr>
-  <tr><td>We</td><td>আমরা</td><td>We are friends.</td></tr>
-  <tr><td>They</td><td>তারা</td><td>They are playing.</td></tr>
- </table>
-
- <h3>More Types of Pronoun</h3>
- <ul>
-  <li><strong>Personal:</strong> I, you, he, she — ব্যক্তিবাচক</li>
-  <li><strong>Possessive:</strong> mine, yours, hers — অধিকারবাচক</li>
-  <li><strong>Reflexive:</strong> myself, yourself — আত্মবাচক</li>
-  <li><strong>Demonstrative:</strong> this, that, these, those — নির্দেশক</li>
-  <li><strong>Interrogative:</strong> who, what, which — প্রশ্নবাচক</li>
- </ul>
-
- <div class="example">
-  <strong>Rahim is my friend. He is honest.</strong><br>
-  রহিম আমার বন্ধু। সে সৎ।<br>
-  এখানে He শব্দটি Rahim-এর পরিবর্তে ব্যবহৃত হয়েছে।
- </div>
-
- <button onclick="markTopic(3,this)">✓ Mark as Learned</button>
-</section>
-
-<!-- VERB -->
-<section class="card">
- <h2>4. Verb (ক্রিয়া)</h2>
-
- <p><strong>English:</strong> A verb expresses an action, occurrence or state.</p>
- <p><strong>বাংলা:</strong> কোনো কাজ, ঘটনা বা অবস্থা বোঝায় এমন শব্দকে Verb বলে।</p>
-
- <div class="grid">
-  <div class="mini"><h3>Action Verb</h3>Eat, run, write, play<br><span class="muted">কাজ বোঝায়</span></div>
-  <div class="mini"><h3>Be Verb</h3>Am, is, are, was, were<br><span class="muted">অবস্থা বোঝায়</span></div>
-  <div class="mini"><h3>Helping Verb</h3>Do, does, have, will<br><span class="muted">মূল Verb-কে সাহায্য করে</span></div>
-  <div class="mini"><h3>Linking Verb</h3>Be, seem, become<br><span class="muted">Subject-এর অবস্থা বা পরিচয় যুক্ত করে</span></div>
- </div>
-
- <h3>Examples (উদাহরণ)</h3>
- <div class="example"><strong>I eat rice.</strong><br>আমি ভাত খাই।</div>
- <div class="example"><strong>She is happy.</strong><br>সে খুশি।</div>
- <div class="example"><strong>They are playing.</strong><br>তারা খেলছে।</div>
-
- <h3>Three Basic Verb Forms</h3>
- <table>
-  <tr><th>Base Form</th><th>Past Form</th><th>Past Participle</th><th>বাংলা</th></tr>
-  <tr><td>Go</td><td>Went</td><td>Gone</td><td>যাওয়া</td></tr>
-  <tr><td>Eat</td><td>Ate</td><td>Eaten</td><td>খাওয়া</td></tr>
-  <tr><td>Write</td><td>Wrote</td><td>Written</td><td>লেখা</td></tr>
-  <tr><td>Play</td><td>Played</td><td>Played</td><td>খেলা</td></tr>
-  <tr><td>See</td><td>Saw</td><td>Seen</td><td>দেখা</td></tr>
- </table>
-
- <button onclick="markTopic(4,this)">✓ Mark as Learned</button>
-</section>
-
-<!-- ADJECTIVE -->
-<section class="card">
- <h2>5. Adjective (বিশেষণ)</h2>
-
- <p><strong>English:</strong> An adjective describes or gives more information about a noun or pronoun.</p>
- <p><strong>বাংলা:</strong> Noun বা Pronoun-এর গুণ, অবস্থা, সংখ্যা বা বৈশিষ্ট্য প্রকাশ করে যে শব্দ তাকে Adjective বলে।</p>
-
- <div class="grid">
-  <div class="mini"><h3>Quality</h3>Good, beautiful, honest<br>ভালো, সুন্দর, সৎ</div>
-  <div class="mini"><h3>Size</h3>Big, small, tall<br>বড়, ছোট, লম্বা</div>
-  <div class="mini"><h3>Color</h3>Red, blue, green<br>লাল, নীল, সবুজ</div>
-  <div class="mini"><h3>Number</h3>One, two, many<br>এক, দুই, অনেক</div>
- </div>
-
- <div class="example">
-  <strong>She is a beautiful girl.</strong><br>
-  সে একজন সুন্দর মেয়ে।<br>
-  Beautiful = Adjective
- </div>
- <div class="example">
-  <strong>I have three books.</strong><br>
-  আমার তিনটি বই আছে।<br>
-  Three = Adjective (সংখ্যা নির্দেশক)
- </div>
-
- <h3>Degrees of Adjective</h3>
- <table>
-  <tr><th>Positive</th><th>Comparative</th><th>Superlative</th></tr>
-  <tr><td>Small</td><td>Smaller</td><td>Smallest</td></tr>
-  <tr><td>Big</td><td>Bigger</td><td>Biggest</td></tr>
-  <tr><td>Beautiful</td><td>More beautiful</td><td>Most beautiful</td></tr>
-  <tr><td>Good</td><td>Better</td><td>Best</td></tr>
- </table>
-
- <button onclick="markTopic(5,this)">✓ Mark as Learned</button>
-</section>
-
-<!-- ADVERB -->
-<section class="card">
- <h2>6. Adverb (ক্রিয়া বিশেষণ)</h2>
-
- <p><strong>English:</strong> An adverb modifies a verb, an adjective, or another adverb.</p>
- <p><strong>বাংলা:</strong> Adverb সাধারণত Verb, Adjective অথবা অন্য Adverb সম্পর্কে অতিরিক্ত তথ্য দেয়।</p>
-
- <table>
-  <tr><th>Type</th><th>Example</th><th>বাংলা অর্থ</th></tr>
-  <tr><td>Manner (কীভাবে)</td><td>Slowly, quickly</td><td>ধীরে, দ্রুত</td></tr>
-  <tr><td>Time (কখন)</td><td>Today, yesterday</td><td>আজ, গতকাল</td></tr>
-  <tr><td>Place (কোথায়)</td><td>Here, there</td><td>এখানে, সেখানে</td></tr>
-  <tr><td>Frequency (কতবার)</td><td>Always, often</td><td>সবসময়, প্রায়ই</td></tr>
-  <tr><td>Degree (কতটা)</td><td>Very, too</td><td>খুব, অতিরিক্ত</td></tr>
- </table>
-
- <div class="example">
-  <strong>He runs quickly.</strong><br>
-  সে দ্রুত দৌড়ায়।<br>
-  Quickly = Adverb (কীভাবে দৌড়ায়?)
- </div>
-
- <div class="example">
-  <strong>She is very beautiful.</strong><br>
-  সে খুব সুন্দর।<br>
-  Very = Adverb (কতটা সুন্দর?)
- </div>
-
- <div class="highlight">
-  **Note:** Many Adverbs end in -ly, but not all of them do.<br>
-  অনেক Adverb-এর শেষে -ly থাকে, কিন্তু সব Adverb-এর শেষে -ly থাকে না।
- </div>
-
- <button onclick="markTopic(6,this)">✓ Mark as Learned</button>
-</section>
-
-<!-- PREPOSITION -->
-<section class="card">
- <h2>7. Preposition (পদান্বয়ী অব্যয়)</h2>
-
- <p><strong>English:</strong> A preposition shows the relationship of a noun or pronoun to another word in a sentence.</p>
- <p><strong>বাংলা:</strong> Noun বা Pronoun-এর সঙ্গে বাক্যের অন্য শব্দের সম্পর্ক বোঝায় যে শব্দ তাকে Preposition বলে।</p>
-
- <h3>Common Prepositions</h3>
- <table>
-  <tr><th>Word</th><th>বাংলা অর্থ</th><th>Example</th></tr>
-  <tr><td>In</td><td>ভিতরে</td><td>The book is in the bag.</td></tr>
-  <tr><td>On</td><td>উপরে</td><td>The book is on the table.</td></tr>
-  <tr><td>Under</td><td>নিচে</td><td>The cat is under the table.</td></tr>
-  <tr><td>Beside</td><td>পাশে</td><td>He sits beside me.</td></tr>
-  <tr><td>Behind</td><td>পেছনে</td><td>The car is behind the house.</td></tr>
-  <tr><td>Between</td><td>দুইয়ের মধ্যে</td><td>He sits between two friends.</td></tr>
-  <tr><td>At</td><td>নির্দিষ্ট স্থানে/সময়ে</td><td>I am at school.</td></tr>
-  <tr><td>From</td><td>থেকে</td><td>I am from Bangladesh.</td></tr>
- </table>
-
- <h3>Time Prepositions</h3>
- <ul>
-  <li><strong>At:</strong> At 7 o'clock — ৭টায়।</li>
-  <li><strong>On:</strong> On Monday — সোমবারে।</li>
-  <li><strong>In:</strong> In January — জানুয়ারিতে।</li>
- </ul>
-
- <button onclick="markTopic(7,this)">✓ Mark as Learned</button>
-</section>
-
-<!-- CONJUNCTION -->
-<section class="card">
- <h2>8. Conjunction (সংযোজক অব্যয়)</h2>
-
- <p><strong>English:</strong> A conjunction joins words, phrases or clauses.</p>
- <p><strong>বাংলা:</strong> শব্দ, শব্দগুচ্ছ অথবা বাক্যের অংশকে যুক্ত করে যে শব্দ তাকে Conjunction বলে।</p>
-
- <table>
-  <tr><th>Conjunction</th><th>বাংলা অর্থ</th><th>Example</th></tr>
-  <tr><td>And</td><td>এবং</td><td>Rahim and Karim are friends.</td></tr>
-  <tr><td>But</td><td>কিন্তু</td><td>I am poor but happy.</td></tr>
-  <tr><td>Or</td><td>অথবা</td><td>Tea or coffee?</td></tr>
-  <tr><td>Because</td><td>কারণ</td><td>I stayed home because it rained.</td></tr>
-  <tr><td>Although</td><td>যদিও</td><td>Although he is tired, he works.</td></tr>
-  <tr><td>So</td><td>তাই</td><td>It was late, so I slept.</td></tr>
- </table>
-
- <div class="example">
-  <strong>I like tea and coffee.</strong><br>
-  আমি চা এবং কফি পছন্দ করি।
- </div>
- <div class="example">
-  <strong>He is poor but honest.</strong><br>
-  সে দরিদ্র কিন্তু সৎ।
- </div>
-
- <button onclick="markTopic(8,this)">✓ Mark as Learned</button>
-</section>
-
-<!-- INTERJECTION -->
-<section class="card">
- <h2>9. Interjection (আবেগসূচক অব্যয়)</h2>
-
- <p><strong>English:</strong> An interjection expresses a sudden feeling or emotion.</p>
- <p><strong>বাংলা:</strong> হঠাৎ আনন্দ, দুঃখ, বিস্ময় বা অন্য কোনো আবেগ প্রকাশ করে যে শব্দ তাকে Interjection বলে।</p>
-
- <table>
-  <tr><th>Interjection</th><th>বাংলা অর্থ</th><th>Example</th></tr>
-  <tr><td>Wow!</td><td>বাহ!</td><td>Wow! What a beautiful place!</td></tr>
-  <tr><td>Alas!</td><td>হায়!</td><td>Alas! He lost the game.</td></tr>
-  <tr><td>Hurrah!</td><td>হুররে!</td><td>Hurrah! We won!</td></tr>
-  <tr><td>Oh!</td><td>ওহ!</td><td>Oh! I forgot my book.</td></tr>
-  <tr><td>Ouch!</td><td>আহ!</td><td>Ouch! That hurts.</td></tr>
-  <tr><td>Bravo!</td><td>সাবাশ!</td><td>Bravo! Well done!</td></tr>
- </table>
-
- <div class="highlight">
-  **Remember:** An interjection is often followed by an exclamation mark (!).<br>
-  Interjection-এর পরে প্রায়ই Exclamation Mark (!) বসে।
- </div>
-
- <button onclick="markTopic(9,this)">✓ Mark as Learned</button>
-</section>
-
-<!-- SUMMARY -->
-<section class="card">
- <h2>📚 Quick Revision (এক নজরে পুনরাবৃত্তি)</h2>
- <table>
-  <tr><th>Parts of Speech</th><th>বাংলা</th><th>Example</th></tr>
-  <tr><td>Noun</td><td>বিশেষ্য</td><td>Rahim</td></tr>
-  <tr><td>Pronoun</td><td>সর্বনাম</td><td>He</td></tr>
-  <tr><td>Verb</td><td>ক্রিয়া</td><td>Play</td></tr>
-  <tr><td>Adjective</td><td>বিশেষণ</td><td>Beautiful</td></tr>
-  <tr><td>Adverb</td><td>ক্রিয়া বিশেষণ</td><td>Quickly</td></tr>
-  <tr><td>Preposition</td><td>পদান্বয়ী অব্যয়</td><td>Under</td></tr>
-  <tr><td>Conjunction</td><td>সংযোজক অব্যয়</td><td>And</td></tr>
-  <tr><td>Interjection</td><td>আবেগসূচক অব্যয়</td><td>Wow!</td></tr>
- </table>
-</section>
-
-<!-- PRACTICE -->
-<section class="card">
- <h2>✍️ Practice Exercise (অনুশীলন)</h2>
- <p>নিচের বাক্যে চিহ্নিত শব্দটির Part of Speech লেখো।</p>
-
- <div class="example"><strong>1. Rahim</strong> plays football. — Rahim কী?</div>
- <select id="p1">
-  <option value="">Select answer</option>
-  <option>Noun</option><option>Pronoun</option><option>Verb</option><option>Adjective</option>
- </select>
-
- <div class="example">2. <strong>She</strong> is my sister. — She কী?</div>
- <select id="p2">
-  <option value="">Select answer</option>
-  <option>Noun</option><option>Pronoun</option><option>Verb</option><option>Adjective</option>
- </select>
-
- <div class="example">3. Birds <strong>fly</strong>. — fly কী?</div>
- <select id="p3">
-  <option value="">Select answer</option>
-  <option>Noun</option><option>Pronoun</option><option>Verb</option><option>Adjective</option>
- </select>
-
- <div class="example">4. It is a <strong>beautiful</strong> flower. — beautiful কী?</div>
- <select id="p4">
-  <option value="">Select answer</option>
-  <option>Noun</option><option>Pronoun</option><option>Verb</option><option>Adjective</option>
- </select>
-
- <div class="example">5. He runs <strong>quickly</strong>. — quickly কী?</div>
- <select id="p5">
-  <option value="">Select answer</option>
-  <option>Adverb</option><option>Noun</option><option>Verb</option><option>Conjunction</option>
- </select>
-
- <button onclick="checkPractice()">Check Answers</button>
- <div id="practiceResult" class="answer-box" style="display:none"></div>
-</section>
-
-<!-- QUIZ -->
-<section class="card" id="quiz">
- <h2>🧠 Lesson 20 – Parts of Speech Quiz</h2>
- <p>প্রতি রাউন্ডে ১০টি প্রশ্ন থাকবে। প্রতিবার প্রশ্নগুলো এলোমেলোভাবে নির্বাচন করা হবে।</p>
-
- <div class="progress-info">
-  <span id="questionNumber">Question 1 / 10</span>
-  <span id="quizScore">Score: 0</span>
- </div>
- <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
-
- <h3 id="questionText">Question</h3>
- <div id="options"></div>
- <div id="quizFeedback"></div>
-
- <div class="action-row">
-  <button id="nextBtn" onclick="nextQuestion()" style="display:none">Next Question →</button>
-  <button id="restartBtn" class="secondary" onclick="startQuiz()" style="display:none">New Round ↻</button>
- </div>
-</section>
-
-<div class="card">
- <h2>🎉 Lesson 20 Completed!</h2>
- <p>আজ তুমি ইংরেজি ভাষার ৮টি Parts of Speech শিখেছো।</p>
- <p>You have learned the eight traditional Parts of Speech.</p>
- <div class="highlight">
-  প্রতিদিন উদাহরণ তৈরি করো এবং অনুশীলন করো। ধীরে ধীরে Grammar আরও সহজ হয়ে যাবে।
- </div>
- <a class="btn" href="english-academy.html">← Back to English Academy</a>
-</div>
-
-</div>
-
-<footer>
- <p>© 2026 English Academy | EasyTools</p>
- <p>Learn English Step by Step</p>
-</footer>
-
-<script>
-/* THEME */
-function toggleTheme(){
- document.body.classList.toggle("dark");
- localStorage.setItem("ea20_theme",
-  document.body.classList.contains("dark")?"dark":"light");
-}
-if(localStorage.getItem("ea20_theme")==="dark"){
- document.body.classList.add("dark");
-}
-
-/* PROGRESS */
-const TOTAL_TOPICS=9;
-let learnedTopics=JSON.parse(localStorage.getItem("ea20_topics")||"[]");
-
-function updateProgress(){
- learnedTopics=[...new Set(learnedTopics)];
- document.getElementById("progressText").textContent=
-  learnedTopics.length+" / "+TOTAL_TOPICS;
- document.getElementById("progressBar").style.width=
-  Math.min(100,learnedTopics.length/TOTAL_TOPICS*100)+"%";
- document.getElementById("progressMessage").textContent=
-  learnedTopics.length===TOTAL_TOPICS
-  ?"Excellent! All topics completed! 🎉"
-  :"আরও "+(TOTAL_TOPICS-learnedTopics.length)+"টি Topic শেখা বাকি।";
-
- document.querySelectorAll("[data-topic]").forEach(btn=>{
-  const id=Number(btn.dataset.topic);
-  if(learnedTopics.includes(id)){
-   btn.textContent="✓ Learned";
-   btn.disabled=true;
-  }
- });
-}
-function markTopic(id,button){
- if(!learnedTopics.includes(id)){
-  learnedTopics.push(id);
-  localStorage.setItem("ea20_topics",JSON.stringify(learnedTopics));
- }
- updateProgress();
-}
-document.querySelectorAll("button[onclick^='markTopic']").forEach(btn=>{
- const match=btn.getAttribute("onclick").match(/markTopic\((\d+)/);
- if(match)btn.dataset.topic=match[1];
-});
-updateProgress();
-
-/* PRACTICE */
-function checkPractice(){
- const answers=["Noun","Pronoun","Verb","Adjective","Adverb"];
- let score=0,output="";
- answers.forEach((answer,index)=>{
-  const selected=document.getElementById("p"+(index+1)).value;
-  if(selected===answer){
-   score++;
-   output+="<p>Question "+(index+1)+": ✅ Correct</p>";
-  }else{
-   output+="<p>Question "+(index+1)+": ❌ Correct answer: "+answer+"</p>";
-  }
- });
- const result=document.getElementById("practiceResult");
- result.style.display="block";
- result.innerHTML="<strong>Score: "+score+" / 5</strong>"+output;
-}
-
-/* QUIZ */
-const questionBank=[
- {q:"What is a Noun?",o:["A naming word","An action word","A joining word","A feeling word"],a:0,e:"Noun names a person, place, thing or idea."},
- {q:"Which one is a Proper Noun?",o:["Boy","City","Bangladesh","Country"],a:2,e:"Bangladesh is a specific country name."},
- {q:"Which one is a Pronoun?",o:["Rahim","She","School","Book"],a:1,e:"She is a Pronoun."},
- {q:"Which one is a Verb?",o:["Beautiful","Quickly","Write","Red"],a:2,e:"Write expresses an action."},
- {q:"Which one is an Adjective?",o:["Beautiful","Slowly","Under","And"],a:0,e:"Beautiful describes a noun."},
- {q:"Which one is an Adverb?",o:["Book","Quickly","Teacher","Blue"],a:1,e:"Quickly modifies a verb or action."},
- {q:"Which one is a Preposition?",o:["And","Wow","Under","Beautiful"],a:2,e:"Under shows a relationship of place."},
- {q:"Which one is a Conjunction?",o:["But","Book","Quickly","He"],a:0,e:"But joins words or clauses."},
- {q:"Which one is an Interjection?",o:["Wow!","Table","Run","Under"],a:0,e:"Wow expresses sudden emotion."},
- {q:"What is the Bengali meaning of Noun?",o:["সর্বনাম","বিশেষ্য","ক্রিয়া","বিশেষণ"],a:1,e:"Noun-এর বাংলা অর্থ বিশেষ্য।"},
- {q:"What is the Bengali meaning of Pronoun?",o:["বিশেষণ","ক্রিয়া","সর্বনাম","অব্যয়"],a:2,e:"Pronoun-এর বাংলা অর্থ সর্বনাম।"},
- {q:"Which word describes a noun?",o:["Verb","Adjective","Conjunction","Preposition"],a:1,e:"Adjective describes a noun or pronoun."},
- {q:"Which word can join two clauses?",o:["Conjunction","Noun","Adjective","Interjection"],a:0,e:"Conjunction joins words, phrases or clauses."},
- {q:"Which is a Collective Noun?",o:["Honesty","Team","Gold","Rahim"],a:1,e:"Team is a Collective Noun."},
- {q:"Which is an Abstract Noun?",o:["Table","Water","Honesty","School"],a:2,e:"Honesty is an idea or quality."},
- {q:"Which is a Possessive Pronoun?",o:["My","Mine","I","Me"],a:1,e:"Mine is a Possessive Pronoun."},
- {q:"Which one is a Be Verb?",o:["Play","Write","Are","Read"],a:2,e:"Are is a Be Verb."},
- {q:"Which one is an Adverb of Time?",o:["Yesterday","Quickly","Under","Beautiful"],a:0,e:"Yesterday tells us when something happened."},
- {q:"Which preposition fits: The book is ___ the table.",o:["On","And","Very","Wow"],a:0,e:"On shows the position of the book."},
- {q:"Which word expresses emotion?",o:["Interjection","Noun","Verb","Adjective"],a:0,e:"Interjection expresses emotion."},
- {q:"What is the Past Form of Go?",o:["Gone","Going","Went","Goes"],a:2,e:"Go – Went – Gone."},
- {q:"Which word is a Demonstrative Pronoun?",o:["This","Quickly","Play","Happy"],a:0,e:"This can be used as a Demonstrative Pronoun."},
- {q:"Which one is a Linking Verb?",o:["Seem","Jump","Write","Eat"],a:0,e:"Seem can link a subject with a description."},
- {q:"Which is an Adjective of Color?",o:["Quickly","Green","Under","Because"],a:1,e:"Green describes color."},
- {q:"Which word is a Conjunction?",o:["Because","Slowly","He","Table"],a:0,e:"Because introduces a reason."},
- {q:"What is the Bengali meaning of Adverb?",o:["ক্রিয়া বিশেষণ","বিশেষ্য","সর্বনাম","সংযোজক"],a:0,e:"Adverb-এর বাংলা অর্থ ক্রিয়া বিশেষণ।"},
- {q:"Which one is a Material Noun?",o:["Gold","Team","Happiness","Teacher"],a:0,e:"Gold is a Material Noun."},
- {q:"Which one is a Personal Pronoun?",o:["Myself","They","Mine","These"],a:1,e:"They is a Personal Pronoun."},
- {q:"Which word modifies an adjective in 'very good'?",o:["Very","Good","A","None"],a:0,e:"Very modifies the adjective good."},
- {q:"Which one is an Adverb of Frequency?",o:["Always","Blue","School","Under"],a:0,e:"Always tells how frequently something happens."}
-];
-
-let quizQuestions=[];
-let currentQuestion=0;
-let score=0;
-let answered=false;
-
-function shuffle(array){
- const copy=[...array];
- for(let i=copy.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [copy[i],copy[j]]=[copy[j],copy[i]];
- }
- return copy;
-}
-
-function startQuiz(){
- quizQuestions=shuffle(questionBank).slice(0,10);
- currentQuestion=0;
- score=0;
- document.getElementById("restartBtn").style.display="none";
- document.getElementById("nextBtn").style.display="none";
- showQuestion();
-}
-
-function showQuestion(){
- answered=false;
- const q=quizQuestions[currentQuestion];
- document.getElementById("questionNumber").textContent=
-  "Question "+(currentQuestion+1)+" / 10";
- document.getElementById("quizScore").textContent="Score: "+score;
- document.getElementById("quizProgress").style.width=
-  (currentQuestion/10*100)+"%";
- document.getElementById("questionText").textContent=q.q;
- document.getElementById("quizFeedback").textContent="";
- document.getElementById("nextBtn").style.display="none";
-
- const options=document.getElementById("options");
- options.innerHTML="";
-
- q.o.forEach((option,index)=>{
-  const btn=document.createElement("button");
-  btn.className="option";
-  btn.textContent=String.fromCharCode(65+index)+". "+option;
-  btn.addEventListener("click",()=>checkAnswer(index,btn));
-  options.appendChild(btn);
- });
-}
-
-function checkAnswer(selected,button){
- if(answered)return;
- answered=true;
- const q=quizQuestions[currentQuestion];
- const buttons=document.querySelectorAll("#options button");
-
- buttons.forEach((btn,index)=>{
-  btn.disabled=true;
-  if(index===q.a)btn.classList.add("correct");
- });
-
- const feedback=document.getElementById("quizFeedback");
- if(selected===q.a){
-  score++;
-  feedback.style.color="var(--good)";
-  feedback.textContent="✅ Correct! "+q.e;
- }else{
-  button.classList.add("wrong");
-  feedback.style.color="var(--bad)";
-  feedback.textContent="❌ Incorrect. "+q.e;
- }
- document.getElementById("quizScore").textContent="Score: "+score;
- document.getElementById("nextBtn").style.display="inline-block";
- document.getElementById("nextBtn").textContent=
-  currentQuestion===9?"See Result":"Next Question →";
-}
-
-function nextQuestion(){
- if(!answered)return;
- currentQuestion++;
- if(currentQuestion>=10){
-  showResult();
- }else{
-  showQuestion();
- }
-}
-
-function showResult(){
- document.getElementById("questionNumber").textContent="Quiz Completed";
- document.getElementById("questionText").textContent="🎉 Your Final Result";
- document.getElementById("quizProgress").style.width="100%";
- document.getElementById("quizScore").textContent="Score: "+score+"/10";
- document.getElementById("options").innerHTML="";
-
- let message=score===10?"Excellent! Perfect score! 🏆":
- score>=8?"Very good! Keep practicing! 🌟":
- score>=5?"Good effort! Practice more. 👍":
- "Keep learning. You can improve! 💪";
-
- document.getElementById("quizFeedback").style.color="var(--primary)";
- document.getElementById("quizFeedback").innerHTML=
-  "<h3>"+score+" / 10</h3><p>"+message+"</p>";
- document.getElementById("nextBtn").style.display="none";
- document.getElementById("restartBtn").style.display="inline-block";
-}
-
-startQuiz();
-</script>
-</body>
-</html>
