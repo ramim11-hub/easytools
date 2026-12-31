@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Picture Description & Visual English | English Academy</title>
+
+<style>
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --text:#172033;
+  --muted:#64748b;
+  --primary:#6558e8;
+  --border:#e2e8f0;
+  --soft:#eeeaff;
+  --green:#16a34a;
+}
+body.dark{
+  --bg:#101827;
+  --card:#1c293b;
+  --text:#edf2ff;
+  --muted:#aab8cc;
+  --border:#334155;
+  --soft:#302c55;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:linear-gradient(135deg,#5545d8,#9285ff);
+  color:white;
+  padding:35px 18px;
+  text-align:center;
+}
+header h1{margin:0 0 8px;font-size:30px}
+header p{margin:0}
+.container{max-width:1050px;margin:auto;padding:20px}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+  margin:18px 0;
+}
+h2{color:var(--primary);font-size:22px}
+h3{margin-bottom:5px}
+.muted{color:var(--muted)}
+button,select{
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  cursor:pointer;
+  font-size:14px;
+}
+button{background:var(--primary);color:white}
+button.secondary{background:var(--soft);color:var(--text)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:hover{opacity:.88}
+input,textarea,select{
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+textarea{
+  width:100%;
+  min-height:130px;
+  padding:13px;
+  border-radius:10px;
+  resize:vertical;
+  font:inherit;
+}
+select{padding:10px;border-radius:8px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.scene{
+  background:linear-gradient(180deg,#bde7ff,#eaf8ff 65%,#8bcf79 65%);
+  color:#172033;
+  min-height:190px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:15px;
+  font-size:48px;
+  overflow:hidden;
+}
+.scene small{font-size:14px;color:#172033;font-weight:bold}
+.word{
+  display:inline-block;
+  background:var(--soft);
+  padding:5px 10px;
+  border-radius:7px;
+  margin:4px;
+}
+.example{
+  background:var(--soft);
+  border-left:4px solid var(--primary);
+  padding:13px;
+  border-radius:8px;
+  margin:10px 0;
+}
+.progress-bg{
+  height:10px;
+  background:var(--border);
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  background:var(--green);
+  width:0%;
+  transition:.3s;
+}
+.topic{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px solid var(--border);
+}
+.topic input{width:18px;height:18px;margin-top:5px}
+.answer{
+  padding:12px;
+  border-radius:9px;
+  margin-top:10px;
+  display:none;
+}
+.correct{background:#dcfce7;color:#166534}
+.wrong{background:#fee2e2;color:#991b1b}
+body.dark .correct{background:#153c2a;color:#a7f3c0}
+body.dark .wrong{background:#49252b;color:#fecaca}
+.quiz-option{
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:8px 0;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+.quiz-option:disabled{opacity:1}
+footer{text-align:center;padding:25px;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:600px){
+  header h1{font-size:23px}
+  .container{padding:12px}
+  .card{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🖼️ Picture Description</h1>
+  <p>ছবি দেখে ইংরেজি বলা, লেখা ও বর্ণনা করা শিখি</p>
+  <p>English Academy | Beginner to Advanced</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+  <h2>📚 Course Introduction</h2>
+  <p><b>Picture Description</b> means describing what we can see in a picture using English sentences.</p>
+  <p><b>বাংলা:</b> কোনো ছবি দেখে সেখানে কী আছে, কারা আছে, তারা কী করছে এবং কোথায় কী ঘটছে—এসব ইংরেজিতে বর্ণনা করাকে Picture Description বলে।</p>
+
+  <div class="example">
+    <b>Example:</b><br>
+    I can see a boy. He is playing football.<br>
+    <span class="muted">আমি একটি ছেলেকে দেখতে পাচ্ছি। সে ফুটবল খেলছে।</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2>📈 Your Learning Progress</h2>
+  <p id="progressText">0% completed</p>
+  <div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div>
+  <p class="muted">প্রতিটি Topic শেষ হলে চেকবক্সে টিক দাও।</p>
+</div>
+
+<div class="card">
+  <h2>🎯 Course Topics</h2>
+  <div id="topics"></div>
+</div>
+
+<div class="card">
+  <h2>1. Basic Picture Vocabulary</h2>
+  <p>ছবি বর্ণনা করতে প্রথমে ছবিতে থাকা জিনিসগুলোর ইংরেজি নাম জানতে হবে।</p>
+
+  <div class="grid">
+    <div><span class="word">Person</span> ব্যক্তি</div>
+    <div><span class="word">People</span> মানুষজন</div>
+    <div><span class="word">Boy</span> ছেলে</div>
+    <div><span class="word">Girl</span> মেয়ে</div>
+    <div><span class="word">Child</span> শিশু</div>
+    <div><span class="word">Tree</span> গাছ</div>
+    <div><span class="word">Sky</span> আকাশ</div>
+    <div><span class="word">Cloud</span> মেঘ</div>
+    <div><span class="word">Building</span> ভবন</div>
+    <div><span class="word">Road</span> রাস্তা</div>
+    <div><span class="word">River</span> নদী</div>
+    <div><span class="word">Mountain</span> পাহাড়</div>
+    <div><span class="word">Flower</span> ফুল</div>
+    <div><span class="word">Animal</span> প্রাণী</div>
+    <div><span class="word">Bird</span> পাখি</div>
+    <div><span class="word">Vehicle</span> যানবাহন</div>
+  </div>
+  <button class="secondary" onclick="speak('Person, People, Boy, Girl, Child, Tree, Sky, Cloud, Building, Road, River, Mountain, Flower, Animal, Bird, Vehicle')">🔊 Listen Vocabulary</button>
+</div>
+
+<div class="card">
+  <h2>2. Useful Action Words</h2>
+  <p>ছবিতে কে কী করছে তা বোঝাতে Action Words ব্যবহার করতে হয়।</p>
+  <div class="grid">
+    <div><b>Playing</b> — খেলছে</div>
+    <div><b>Walking</b> — হাঁটছে</div>
+    <div><b>Running</b> — দৌড়াচ্ছে</div>
+    <div><b>Reading</b> — পড়ছে</div>
+    <div><b>Writing</b> — লিখছে</div>
+    <div><b>Eating</b> — খাচ্ছে</div>
+    <div><b>Drinking</b> — পান করছে</div>
+    <div><b>Talking</b> — কথা বলছে</div>
+    <div><b>Sleeping</b> — ঘুমাচ্ছে</div>
+    <div><b>Working</b> — কাজ করছে</div>
+    <div><b>Cooking</b> — রান্না করছে</div>
+    <div><b>Swimming</b> — সাঁতার কাটছে</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>3. Sentence Structure</h2>
+  <p>ছবি দেখে বাক্য তৈরি করার জন্য নিচের Structure-গুলো শিখে নাও।</p>
+
+  <div class="example">
+    <b>Structure 1: I can see + Object</b><br>
+    I can see a tree.<br>
+    <span class="muted">আমি একটি গাছ দেখতে পাচ্ছি।</span>
+  </div>
+
+  <div class="example">
+    <b>Structure 2: Subject + is/am/are + Verb-ing</b><br>
+    A boy is playing.<br>
+    <span class="muted">একটি ছেলে খেলছে।</span>
+  </div>
+
+  <div class="example">
+    <b>Structure 3: There is + Singular Noun</b><br>
+    There is a river.<br>
+    <span class="muted">সেখানে একটি নদী আছে।</span>
+  </div>
+
+  <div class="example">
+    <b>Structure 4: There are + Plural Noun</b><br>
+    There are many trees.<br>
+    <span class="muted">সেখানে অনেক গাছ আছে।</span>
+  </div>
+
+  <div class="example">
+    <b>Structure 5: The picture shows + Scene</b><br>
+    The picture shows a beautiful village.<br>
+    <span class="muted">ছবিটিতে একটি সুন্দর গ্রাম দেখা যাচ্ছে।</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2>4. Describing Position & Location</h2>
+  <div class="grid">
+    <div><b>In the picture</b> — ছবিতে</div>
+    <div><b>At the top</b> — উপরের দিকে</div>
+    <div><b>At the bottom</b> — নিচের দিকে</div>
+    <div><b>In the middle</b> — মাঝখানে</div>
+    <div><b>On the left</b> — বাম পাশে</div>
+    <div><b>On the right</b> — ডান পাশে</div>
+    <div><b>In the background</b> — পেছনের অংশে</div>
+    <div><b>In the foreground</b> — সামনের অংশে</div>
+    <div><b>Next to</b> — পাশে</div>
+    <div><b>Behind</b> — পেছনে</div>
+    <div><b>In front of</b> — সামনে</div>
+    <div><b>Near</b> — কাছে</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>5. Beginner Practice: Describe the Picture</h2>
+  <p>ছবিটি দেখো এবং ইংরেজিতে কী কী দেখতে পাচ্ছ তা বলার চেষ্টা করো।</p>
+
+  <div class="scene">
+    ☀️
+    <div style="font-size:55px">🌳 🧒 ⚽ 👧 🌳</div>
+    <small>A beautiful park</small>
+  </div>
+
+  <div class="example">
+    <b>Sample Description:</b><br>
+    This is a park. I can see two children. They are playing football. There are many trees. The sky is sunny. It is a beautiful place.
+    <hr>
+    <span class="muted">এটি একটি পার্ক। আমি দুটি শিশুকে দেখতে পাচ্ছি। তারা ফুটবল খেলছে। সেখানে অনেক গাছ আছে। আকাশ পরিষ্কার ও রৌদ্রোজ্জ্বল। এটি একটি সুন্দর জায়গা।</span>
+  </div>
+
+  <button onclick="speak('This is a park. I can see two children. They are playing football. There are many trees. The sky is sunny. It is a beautiful place.')">🔊 Listen Description</button>
+</div>
+
+<div class="card">
+  <h2>6. Intermediate Practice: Family Picture</h2>
+
+  <div class="scene">
+    <div style="font-size:65px">👨‍👩‍👧‍👦</div>
+    <small>A happy family</small>
+  </div>
+
+  <div class="example">
+    <b>Sample Description:</b><br>
+    This picture shows a happy family. There are four people in the picture. They are spending time together. They look happy. The family is sitting in a comfortable room.
+    <hr>
+    <span class="muted">এই ছবিতে একটি সুখী পরিবার দেখা যাচ্ছে। ছবিতে চারজন মানুষ আছে। তারা একসঙ্গে সময় কাটাচ্ছে। তাদের খুশি দেখাচ্ছে। পরিবারটি একটি আরামদায়ক ঘরে বসে আছে।</span>
+  </div>
+  <button onclick="speak('This picture shows a happy family. There are four people in the picture. They are spending time together. They look happy. The family is sitting in a comfortable room.')">🔊 Listen Description</button>
+</div>
+
+<div class="card">
+  <h2>7. Advanced Practice: City Scene</h2>
+
+  <div class="scene">
+    <div style="font-size:55px">🏢 🚗 🚦 🚌 🏬</div>
+    <small>A busy city street</small>
+  </div>
+
+  <div class="example">
+    <b>Sample Description:</b><br>
+    The picture shows a busy city street. Several buildings and shops can be seen on both sides of the road. Cars and buses are moving along the street. A traffic light helps control the traffic. Many people are going about their daily activities. The scene represents urban life.
+    <hr>
+    <span class="muted">ছবিতে একটি ব্যস্ত শহরের রাস্তা দেখা যাচ্ছে। রাস্তার দুই পাশে বেশ কয়েকটি ভবন ও দোকান রয়েছে। গাড়ি ও বাস রাস্তা দিয়ে চলাচল করছে। ট্রাফিক লাইট যানবাহন নিয়ন্ত্রণে সাহায্য করছে। অনেক মানুষ তাদের দৈনন্দিন কাজ করছে। দৃশ্যটি শহুরে জীবনকে তুলে ধরছে।</span>
+  </div>
+  <button onclick="speak('The picture shows a busy city street. Several buildings and shops can be seen on both sides of the road. Cars and buses are moving along the street. A traffic light helps control the traffic. Many people are going about their daily activities. The scene represents urban life.')">🔊 Listen Description</button>
+</div>
+
+<div class="card">
+  <h2>8. How to Write a Full Picture Description</h2>
+  <p>একটি পূর্ণাঙ্গ Picture Description লেখার সময় এই ধাপগুলো অনুসরণ করতে পারো।</p>
+
+  <ol>
+    <li><b>Introduction:</b> ছবিটি কী নিয়ে?</li>
+    <li><b>Main Objects:</b> ছবিতে কী কী আছে?</li>
+    <li><b>People & Actions:</b> কারা কী করছে?</li>
+    <li><b>Location:</b> জিনিসগুলো কোথায় আছে?</li>
+    <li><b>Background:</b> পেছনে কী দেখা যাচ্ছে?</li>
+    <li><b>Feeling:</b> ছবিটি কেমন অনুভূতি তৈরি করছে?</li>
+    <li><b>Conclusion:</b> ছবিটি সম্পর্কে শেষ মন্তব্য।</li>
+  </ol>
+
+  <div class="example">
+    <b>Useful Linking Words:</b><br>
+    Also — এছাড়াও<br>
+    Moreover — তাছাড়া<br>
+    In addition — উপরন্তু<br>
+    Meanwhile — এদিকে<br>
+    Finally — সবশেষে
+  </div>
+</div>
+
+<div class="card">
+  <h2>9. Writing Practice</h2>
+  <p>নিচের ছবিটি দেখে নিজের ভাষায় ৫–৮টি ইংরেজি বাক্য লেখার চেষ্টা করো।</p>
+
+  <div class="scene">
+    <div style="font-size:65px">🏫 👩‍🏫 📚 🧑‍🎓 🧑‍🎓</div>
+    <small>Students in a classroom</small>
+  </div>
+
+  <textarea id="writing" placeholder="Write your picture description in English here..."></textarea>
+
+  <div class="actions">
+    <button onclick="countWords()">Count Words</button>
+    <button class="secondary" onclick="clearWriting()">Clear</button>
+  </div>
+  <p id="wordCount" class="muted">Words: 0</p>
+  <p class="muted">নিজের লেখা পরীক্ষা করতে দেখো: বাক্যগুলো সম্পূর্ণ হয়েছে কি না, সঠিক Tense ব্যবহার হয়েছে কি না এবং বানান ঠিক আছে কি না। এই অনুশীলনটি স্বয়ংক্রিয় Grammar Checker নয়।</p>
+</div>
+
+<div class="card">
+  <h2>10. Speaking Practice</h2>
+  <p>যেকোনো একটি বিষয় নির্বাচন করে ৩০–৬০ সেকেন্ড ইংরেজিতে বর্ণনা করার চেষ্টা করো।</p>
+
+  <select id="speakingTopic">
+    <option value="Describe a beautiful park.">A Beautiful Park</option>
+    <option value="Describe your classroom.">My Classroom</option>
+    <option value="Describe a family picture.">A Family Picture</option>
+    <option value="Describe a village scene.">A Village Scene</option>
+    <option value="Describe a busy city street.">A Busy City Street</option>
+    <option value="Describe a rainy day.">A Rainy Day</option>
+  </select>
+
+  <div class="example" id="speakingPrompt">Describe a beautiful park.</div>
+  <button onclick="showSpeakingTopic()">Show Topic</button>
+  <p class="muted">নিজের কণ্ঠে বলার অনুশীলন করো। এই পেজে মাইক্রোফোন রেকর্ডিং নেই।</p>
+</div>
+
+<div class="card">
+  <h2>11. Picture Description Quiz</h2>
+  <p>প্রতি রাউন্ডে ১০টি Random প্রশ্ন আসবে।</p>
+
+  <div id="quizArea">
+    <p id="quizProgress">প্রশ্ন শুরু করতে Start Quiz চাপো।</p>
+    <h3 id="question"></h3>
+    <div id="options"></div>
+    <div id="quizFeedback" class="answer"></div>
+    <div class="actions">
+      <button id="startQuiz" onclick="startQuiz()">Start Quiz</button>
+      <button id="nextQuestion" onclick="nextQuestion()" style="display:none">Next Question</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>12. Final Learning Checklist</h2>
+  <p>কোর্সটি শেষ করার আগে নিজেকে যাচাই করো:</p>
+  <div id="finalChecklist"></div>
+</div>
+
+<div class="card">
+  <h2>🎓 Final Advice</h2>
+  <p>প্রতিদিন একটি ছবি নির্বাচন করে অন্তত পাঁচটি ইংরেজি বাক্য লেখো। তারপর বাক্যগুলো জোরে জোরে পড়ো। ধীরে ধীরে ৫টি বাক্য থেকে ১০টি বাক্য এবং পরে সম্পূর্ণ Paragraph বর্ণনা করার চেষ্টা করো।</p>
+</div>
+
+</div>
+
+<footer>
+  English Academy | Picture Description & Visual English
+  <br><br>
+  <a href="english-academy.html" style="color:var(--primary)">← Back to English Academy</a>
+</footer>
+
+<script>
+const topics=[
+ "Basic Picture Vocabulary",
+ "Useful Action Words",
+ "Sentence Structure",
+ "Position and Location",
+ "Beginner Picture Description",
+ "Family Picture Description",
+ "City Scene Description",
+ "Full Paragraph Writing",
+ "Writing Practice",
+ "Speaking Practice",
+ "Picture Description Quiz",
+ "Final Assessment"
+];
+
+const finalItems=[
+ "I can identify objects in a picture.",
+ "I can describe people and their actions.",
+ "I can describe the location of objects.",
+ "I can use Present Continuous correctly.",
+ "I can write 5–8 sentences about a picture.",
+ "I can speak about a picture for 30–60 seconds."
+];
+
+const topicBox=document.getElementById("topics");
+const checklist=document.getElementById("finalChecklist");
+
+function getProgress(){
+ return JSON.parse(localStorage.getItem("ea_picture_progress")||"[]");
+}
+function saveProgress(){
+ const checked=[...document.querySelectorAll(".topic input:checked")].map(x=>Number(x.dataset.index));
+ localStorage.setItem("ea_picture_progress",JSON.stringify(checked));
+ updateProgress();
+}
+function updateProgress(){
+ const checked=getProgress();
+ const percent=Math.round(checked.length/topics.length*100);
+ document.getElementById("progressText").textContent=percent+"% completed ("+checked.length+"/"+topics.length+")";
+ document.getElementById("progressFill").style.width=percent+"%";
+}
+topics.forEach((topic,i)=>{
+ const div=document.createElement("label");
+ div.className="topic";
+ const input=document.createElement("input");
+ input.type="checkbox";
+ input.dataset.index=i;
+ input.checked=getProgress().includes(i);
+ input.addEventListener("change",saveProgress);
+ const span=document.createElement("span");
+ span.textContent=(i+1)+". "+topic;
+ div.append(input,span);
+ topicBox.appendChild(div);
+});
+finalItems.forEach(item=>{
+ const label=document.createElement("label");
+ label.className="topic";
+ const input=document.createElement("input");
+ input.type="checkbox";
+ const span=document.createElement("span");
+ span.textContent=item;
+ label.append(input,span);
+ checklist.appendChild(label);
+});
+updateProgress();
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("Your browser does not support Text-to-Speech.");
+  return;
+ }
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="en-US";
+ utterance.rate=.85;
+ speechSynthesis.speak(utterance);
+}
+function countWords(){
+ const text=document.getElementById("writing").value.trim();
+ const count=text?text.split(/\s+/).length:0;
+ document.getElementById("wordCount").textContent="Words: "+count;
+}
+function clearWriting(){
+ document.getElementById("writing").value="";
+ countWords();
+}
+function showSpeakingTopic(){
+ document.getElementById("speakingPrompt").textContent=document.getElementById("speakingTopic").value;
+}
+
+// Quiz
+const questionBank=[
+ {q:"Which sentence describes an action happening now?",o:["A boy plays every day.","A boy is playing.","A boy played yesterday.","A boy will play."],a:1},
+ {q:"What does 'in the background' mean?",o:["সামনের অংশে","পেছনের অংশে","বাম পাশে","মাঝখানে"],a:1},
+ {q:"Which sentence is correct?",o:["There is many trees.","There are many trees.","There are a tree.","There is trees."],a:1},
+ {q:"How do you say 'একটি মেয়ে দৌড়াচ্ছে'?",o:["A girl is running.","A girl are running.","A girl run yesterday.","A girl running."],a:0},
+ {q:"Which word means 'পেছনে'?",o:["Beside","Behind","Above","Near"],a:1},
+ {q:"Which sentence is suitable for a picture description?",o:["I can see a river.","I see yesterday river.","River can I.","I seeing river."],a:0},
+ {q:"What does 'foreground' mean?",o:["পেছনের অংশ","সামনের অংশ","আকাশ","মাঝখান"],a:1},
+ {q:"Choose the correct sentence.",o:["The children is playing.","The children are playing.","The children am playing.","The children playing are."],a:1},
+ {q:"What does 'The picture shows a village' mean?",o:["ছবিটি একটি গ্রাম দেখায়","ছবিটি একটি শহর দেখায়","ছবিটি একটি স্কুল দেখায়","ছবিটি একটি নদী দেখায়"],a:0},
+ {q:"Which is an action word?",o:["Beautiful","Tree","Walking","Blue"],a:2},
+ {q:"Which phrase means 'ডান পাশে'?",o:["On the left","On the right","At the bottom","Behind"],a:1},
+ {q:"Choose the correct sentence.",o:["There are a building.","There is a building.","There is buildings.","There are building."],a:1},
+ {q:"Which sentence describes a place?",o:["It is a beautiful park.","He is eating.","She is running.","They are reading."],a:0},
+ {q:"What does 'Several people' mean?",o:["একজন মানুষ","কয়েকজন মানুষ","কোনো মানুষ নয়","একটি শিশু"],a:1},
+ {q:"Which word means 'মাঝখানে'?",o:["In the middle","Behind","Near","At the top"],a:0},
+ {q:"How do you say 'ছবিতে অনেক গাছ আছে'?",o:["There are many trees in the picture.","There is many trees picture.","Many tree are picture.","Picture has tree many."],a:0},
+ {q:"Which sentence is correct?",o:["A boy are reading.","A boy is reading.","A boy am reading.","A boy reading is."],a:1},
+ {q:"What is the first step in describing a picture?",o:["Write a conclusion immediately.","Identify the main scene.","Ignore the picture.","Write unrelated sentences."],a:1},
+ {q:"Which word means 'আকাশ'?",o:["Ground","Sky","Road","River"],a:1},
+ {q:"What does 'in front of' mean?",o:["সামনে","পেছনে","উপরে","নিচে"],a:0},
+ {q:"Choose the correct sentence.",o:["The sky are blue.","The sky is blue.","The sky am blue.","The sky be blue."],a:1},
+ {q:"Which is a useful picture-description opening?",o:["The picture shows...","Yesterday I went...","I will sleep...","Because I am..."],a:0},
+ {q:"What does 'walking' mean?",o:["দৌড়াচ্ছে","হাঁটছে","ঘুমাচ্ছে","খাচ্ছে"],a:1},
+ {q:"Which sentence uses Present Continuous?",o:["They play.","They played.","They are playing.","They will play."],a:2},
+ {q:"Which word means 'সামনের অংশে'?",o:["Background","Foreground","Behind","Below"],a:1}
+];
+
+let quizQuestions=[];
+let current=0;
+let score=0;
+let answered=false;
+
+function shuffle(arr){
+ const copy=[...arr];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
+}
+function startQuiz(){
+ quizQuestions=shuffle(questionBank).slice(0,10);
+ current=0;
+ score=0;
+ document.getElementById("startQuiz").style.display="none";
+ showQuestion();
+}
+function showQuestion(){
+ answered=false;
+ const q=quizQuestions[current];
+ document.getElementById("quizProgress").textContent="Question "+(current+1)+" of 10 | Score: "+score;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("quizFeedback").style.display="none";
+ document.getElementById("nextQuestion").style.display="none";
+ const options=document.getElementById("options");
+ options.innerHTML="";
+ q.o.forEach((option,i)=>{
+  const btn=document.createElement("button");
+  btn.className="quiz-option";
+  btn.textContent=String.fromCharCode(65+i)+". "+option;
+  btn.addEventListener("click",()=>checkAnswer(i,btn));
+  options.appendChild(btn);
+ });
+}
+function checkAnswer(index,button){
+ if(answered)return;
+ answered=true;
+ const q=quizQuestions[current];
+ const feedback=document.getElementById("quizFeedback");
+ const buttons=document.querySelectorAll(".quiz-option");
+ buttons.forEach(b=>b.disabled=true);
+ if(index===q.a){
+  score++;
+  feedback.className="answer correct";
+  feedback.textContent="Correct! সঠিক উত্তর।";
+ }else{
+  feedback.className="answer wrong";
+  feedback.textContent="Incorrect. Correct answer: "+q.o[q.a];
+ }
+ feedback.style.display="block";
+ document.getElementById("quizProgress").textContent="Question "+(current+1)+" of 10 | Score: "+score;
+ document.getElementById("nextQuestion").style.display="inline-block";
+}
+function nextQuestion(){
+ current++;
+ if(current>=10){
+  document.getElementById("question").textContent="Quiz Completed!";
+  document.getElementById("options").innerHTML="";
+  document.getElementById("quizFeedback").className="answer correct";
+  document.getElementById("quizFeedback").textContent="Your score: "+score+"/10";
+  document.getElementById("quizFeedback").style.display="block";
+  document.getElementById("quizProgress").textContent="Round completed.";
+  document.getElementById("nextQuestion").style.display="none";
+  document.getElementById("startQuiz").style.display="inline-block";
+  document.getElementById("startQuiz").textContent="Start New Round";
+  return;
+ }
+ showQuestion();
+}
+
+// Theme
+const savedTheme=localStorage.getItem("ea_picture_theme");
+if(savedTheme==="dark")document.body.classList.add("dark");
+</script>
+
+</body>
+</html>
