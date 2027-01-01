@@ -80,11 +80,17 @@ input[type="range"]{width:100%}
    <button class="tool" data-tool="line">📏 Scale / Line</button>
    <button class="tool" data-tool="circle">🧭 Compass</button>
    <button class="tool" data-tool="arrow">➡ Arrow</button>
-   <button class="tool" data-tool="text">T Text</button>
+   <button class="tool" data-tool="text">T Add Text</button>
+   <button class="tool" data-tool="select">↖ Select / Move</button>
   </div>
   <label class="control">Colour <span class="colorrow"><input id="color" type="color" value="#123f91"><span id="colorValue">#123f91</span></span></label>
   <label class="control">Size / Thickness <input id="size" type="range" min="1" max="24" value="3"><span id="sizeValue">3 px</span></label>
   <label class="control">Eraser size <input id="eraserSize" type="range" min="8" max="70" value="24"></label>
+  <hr style="border:0;border-top:1px solid #e1eaf5">
+  <h3>🔤 Selected Text</h3>
+  <label class="control">Text content<input id="selectedTextValue" type="text" placeholder="Select a text first"></label>
+  <label class="control">Text size <input id="textSize" type="range" min="12" max="120" value="32"><span id="textSizeValue">32 px</span></label>
+  <div class="tools"><button class="tool" id="applyText">Apply Text</button><button class="tool" id="bringFront">Bring Forward</button><button class="tool" id="sendBack">Send Backward</button><button class="tool" id="deleteText">Delete Text</button></div>
   <hr style="border:0;border-top:1px solid #e1eaf5">
   <h3>📖 Notebook Details</h3>
   <label class="control">Notebook title<input id="bookTitle" type="text" value="My Notebook"></label>
@@ -139,17 +145,19 @@ input[type="range"]{width:100%}
 const $=id=>document.getElementById(id);
 const paper=$('paper'), canvas=$('drawCanvas'), ctx=canvas.getContext('2d');
 let pages=[{image:null,strokes:[],texts:[],date:'',number:1}], current=-1, tool='pen',color='#123f91',size=3,zoom=1;
-let drawing=false,start=null,last=null,activeStroke=null,undoStack=[],redoStack=[];
+let drawing=false,start=null,last=null,activeStroke=null,undoStack=[],redoStack=[],selectedTextIndex=-1,draggingText=false,edgeSwipe=null;
 const page=()=>pages[current];
 function fitCanvas(){const r=paper.getBoundingClientRect();const w=Math.round(r.width*2),h=Math.round(r.height*2);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;renderPage();}}
 function setCurrent(n){if(n>=pages.length)n=pages.length-1;if(n< -1)n=-1;current=n;const isCover=n===-1;
  $('cover').classList.toggle('hidden',!isCover);$('pageHead').classList.toggle('hidden',isCover);$('rules').classList.toggle('hidden',isCover);$('footer').classList.toggle('hidden',isCover);canvas.classList.toggle('hidden',isCover);
- $('status').textContent=isCover?'Cover':`Page ${n+1}`;$('pageCount').textContent=isCover?'Cover':`Page ${n+1} of ${pages.length}`;
+ selectedTextIndex=-1;syncSelectedText();$('status').textContent=isCover?'Cover':`Page ${n+1}`;$('pageCount').textContent=isCover?'Cover':`Page ${n+1} of ${pages.length}`;
  $('pageNumber').value=isCover?1:pages[n].number;$('pageNoView').value=isCover?1:pages[n].number;$('dateInput').value=isCover?'':pages[n].date||'';
  $('prev').disabled=isCover;$('next').disabled=n===pages.length-1;renderPage();}
 function saveHistory(){if(current<0)return;undoStack.push(JSON.stringify({strokes:page().strokes,texts:page().texts}));if(undoStack.length>50)undoStack.shift();redoStack=[];}
 function renderPage(){if(current<0)return;ctx.clearRect(0,0,canvas.width,canvas.height);const p=page();if(p.image){const im=new Image();im.onload=()=>{ctx.drawImage(im,0,0,canvas.width,canvas.height);drawAll();};im.src=p.image;}else drawAll();}
-function drawAll(){if(current<0)return;const p=page();for(const s of p.strokes)drawStroke(s);for(const t of p.texts){ctx.fillStyle=t.color;ctx.font=`${t.bold?'bold ':''}${t.fontSize}px Arial`;ctx.fillText(t.text,t.x,t.y);}}
+function drawAll(){if(current<0)return;const p=page();for(const s of p.strokes)drawStroke(s);for(let i=0;i<p.texts.length;i++){const t=p.texts[i];ctx.fillStyle=t.color;ctx.font=`${t.bold?'bold ':''}${t.fontSize}px Arial`;ctx.fillText(t.text,t.x,t.y);if(i===selectedTextIndex){const w=ctx.measureText(t.text).width;ctx.save();ctx.strokeStyle='#ed9b00';ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.strokeRect(t.x-5,t.y-t.fontSize-5,w+10,t.fontSize+12);ctx.restore();}}}
+function syncSelectedText(){const t=current>=0&&selectedTextIndex>=0?page().texts[selectedTextIndex]:null;$('selectedTextValue').value=t?t.text:'';$('textSize').value=t?t.fontSize:32;$('textSizeValue').textContent=(t?t.fontSize:32)+' px';const disabled=!t;['applyText','bringFront','sendBack','deleteText','textSize','selectedTextValue'].forEach(id=>$(id).disabled=disabled);}
+function hitText(p){if(current<0)return -1;for(let i=page().texts.length-1;i>=0;i--){const t=page().texts[i];ctx.font=`${t.bold?'bold ':''}${t.fontSize}px Arial`;const w=ctx.measureText(t.text).width;if(p.x>=t.x-10&&p.x<=t.x+w+10&&p.y>=t.y-t.fontSize-10&&p.y<=t.y+10)return i;}return -1;}
 function drawStroke(s){if(!s.points||!s.points.length)return;ctx.save();ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=s.tool==='eraser'?s.size:s.size;ctx.lineCap='round';ctx.lineJoin='round';if(s.tool==='marker')ctx.globalAlpha=.42;if(s.tool==='eraser')ctx.globalCompositeOperation='destination-out';
  const a=s.points[0],b=s.points[s.points.length-1];ctx.beginPath();
  if(s.tool==='circle'){const rad=Math.hypot(b.x-a.x,b.y-a.y);ctx.arc(a.x,a.y,rad,0,Math.PI*2);ctx.stroke();}
@@ -158,12 +166,45 @@ function drawStroke(s){if(!s.points||!s.points.length)return;ctx.save();ctx.stro
  else{ctx.moveTo(a.x,a.y);for(let i=1;i<s.points.length;i++)ctx.lineTo(s.points[i].x,s.points[i].y);ctx.stroke();}
  ctx.restore();}
 function pos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
-canvas.addEventListener('pointerdown',e=>{if(current<0)return;canvas.setPointerCapture(e.pointerId);const p=pos(e);if(tool==='text'){const txt=prompt('এখানে কী লিখবে?');if(txt){saveHistory();page().texts.push({text:txt,x:p.x,y:p.y,color,fontSize:Math.max(18,size*8)});renderPage();}return;}drawing=true;start=p;last=p;saveHistory();activeStroke={tool,color,size:tool==='eraser'?+$('eraserSize').value:size,points:[p]};if(['pen','pencil','marker','eraser'].includes(tool)){page().strokes.push(activeStroke);}});
-canvas.addEventListener('pointermove',e=>{if(!drawing||!activeStroke)return;const p=pos(e);if(['pen','pencil','marker','eraser'].includes(tool))activeStroke.points.push(p);else activeStroke.points=[start,p];last=p;renderPage();});
-function stopDraw(){if(!drawing)return;drawing=false;activeStroke=null;renderPage();}
+canvas.addEventListener('pointerdown',e=>{
+ if(current<0)return;
+ const p=pos(e);
+ // Page-turn gesture is only recognised from the narrow outer edge, never during normal drawing.
+ if(e.pointerType==='touch' && (p.x<canvas.width*.035 || p.x>canvas.width*.965)){
+  edgeSwipe={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);return;
+ }
+ canvas.setPointerCapture(e.pointerId);
+ if(tool==='text'){
+  const txt=prompt('এখানে কী লিখবে?');
+  if(txt){saveHistory();page().texts.push({text:txt,x:p.x,y:p.y,color,fontSize:+$('textSize').value||32});selectedTextIndex=page().texts.length-1;syncSelectedText();renderPage();}
+  return;
+ }
+ if(tool==='select'){
+  const hit=hitText(p);selectedTextIndex=hit;syncSelectedText();
+  if(hit>=0){saveHistory();draggingText=true;start=p;}
+  renderPage();return;
+ }
+ drawing=true;start=p;last=p;saveHistory();activeStroke={tool,color,size:tool==='eraser'?+$('eraserSize').value:size,points:[p]};
+ if(['pen','pencil','marker','eraser'].includes(tool))page().strokes.push(activeStroke);
+});
+canvas.addEventListener('pointermove',e=>{
+ if(edgeSwipe)return;
+ if(draggingText&&selectedTextIndex>=0){const p=pos(e),t=page().texts[selectedTextIndex];t.x+=p.x-start.x;t.y+=p.y-start.y;start=p;renderPage();return;}
+ if(!drawing||!activeStroke)return;const p=pos(e);if(['pen','pencil','marker','eraser'].includes(tool))activeStroke.points.push(p);else activeStroke.points=[start,p];last=p;renderPage();
+});
+function stopDraw(e){
+ if(edgeSwipe){const dx=e.clientX-edgeSwipe.x,dy=e.clientY-edgeSwipe.y;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){if(dx<0)setCurrent(Math.min(pages.length-1,current+1));else setCurrent(Math.max(-1,current-1));}edgeSwipe=null;return;}
+ if(draggingText){draggingText=false;renderPage();return;}
+ if(!drawing)return;drawing=false;activeStroke=null;renderPage();
+}
 canvas.addEventListener('pointerup',stopDraw);canvas.addEventListener('pointercancel',stopDraw);
-$('tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;tool=b.dataset.tool;document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x===b));});
+$('tools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(!b)return;tool=b.dataset.tool;document.querySelectorAll('.tool[data-tool]').forEach(x=>x.classList.toggle('active',x===b));if(tool!=='select'&&tool!=='text'){selectedTextIndex=-1;syncSelectedText();}});
 $('color').oninput=e=>{color=e.target.value;$('colorValue').textContent=color;};$('size').oninput=e=>{$('sizeValue').textContent=e.target.value+' px';size=+e.target.value;};
+$('textSize').oninput=e=>{$('textSizeValue').textContent=e.target.value+' px';if(current>=0&&selectedTextIndex>=0){saveHistory();page().texts[selectedTextIndex].fontSize=+e.target.value;renderPage();}};
+$('applyText').onclick=()=>{if(current<0||selectedTextIndex<0)return;saveHistory();page().texts[selectedTextIndex].text=$('selectedTextValue').value;renderPage();};
+$('bringFront').onclick=()=>{if(current<0||selectedTextIndex<0)return;saveHistory();const a=page().texts;a.push(a.splice(selectedTextIndex,1)[0]);selectedTextIndex=a.length-1;syncSelectedText();renderPage();};
+$('sendBack').onclick=()=>{if(current<0||selectedTextIndex<0)return;saveHistory();const a=page().texts;a.unshift(a.splice(selectedTextIndex,1)[0]);selectedTextIndex=0;syncSelectedText();renderPage();};
+$('deleteText').onclick=()=>{if(current<0||selectedTextIndex<0)return;saveHistory();page().texts.splice(selectedTextIndex,1);selectedTextIndex=-1;syncSelectedText();renderPage();};
 $('newPage').onclick=()=>{pages.push({image:null,strokes:[],texts:[],date:'',number:pages.length+1});setCurrent(pages.length-1);};
 $('prev').onclick=()=>setCurrent(current-1);$('next').onclick=()=>setCurrent(current+1);
 $('deletePage').onclick=()=>{if(current<0)return;if(!confirm('এই পৃষ্ঠা মুছে ফেলবে?'))return;pages.splice(current,1);pages.forEach((p,i)=>p.number=i+1);setCurrent(Math.min(current-1,pages.length-1));};
@@ -174,12 +215,12 @@ $('spacing').oninput=e=>{$('rules').style.background=`repeating-linear-gradient(
 $('bookTitle').oninput=e=>{$('coverTitle').innerHTML='<span>'+escapeHtml(e.target.value.split(' ')[0]||'My')+'</span> '+escapeHtml(e.target.value.split(' ').slice(1).join(' ')||'Notebook');};
 [['coverName','coverNameView'],['coverClass','coverClassView'],['coverSubject','coverSubjectView'],['coverSession','coverSessionView']].forEach(([a,b])=>{$(a).oninput=e=>$(b).value=e.target.value;$(b).oninput=e=>$(a).value=e.target.value;});
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('undo').onclick=()=>{if(!undoStack.length||current<0)return;redoStack.push(JSON.stringify({strokes:page().strokes,texts:page().texts}));const s=JSON.parse(undoStack.pop());page().strokes=s.strokes;page().texts=s.texts;renderPage();};
-$('redo').onclick=()=>{if(!redoStack.length||current<0)return;undoStack.push(JSON.stringify({strokes:page().strokes,texts:page().texts}));const s=JSON.parse(redoStack.pop());page().strokes=s.strokes;page().texts=s.texts;renderPage();};
+$('undo').onclick=()=>{if(!undoStack.length||current<0)return;redoStack.push(JSON.stringify({strokes:page().strokes,texts:page().texts}));const s=JSON.parse(undoStack.pop());page().strokes=s.strokes;page().texts=s.texts;selectedTextIndex=-1;syncSelectedText();renderPage();};
+$('redo').onclick=()=>{if(!redoStack.length||current<0)return;undoStack.push(JSON.stringify({strokes:page().strokes,texts:page().texts}));const s=JSON.parse(redoStack.pop());page().strokes=s.strokes;page().texts=s.texts;selectedTextIndex=-1;syncSelectedText();renderPage();};
 function setZoom(){paper.style.width=(Math.min(720,window.innerWidth-30)*zoom)+'px';fitCanvas();}
 $('zoomIn').onclick=()=>{zoom=Math.min(1.8,zoom+.1);setZoom();};$('zoomOut').onclick=()=>{zoom=Math.max(.55,zoom-.1);setZoom();};$('zoomReset').onclick=()=>{zoom=1;setZoom();};
 $('searchBtn').onclick=()=>{const q=$('searchText').value.trim().toLowerCase();if(!q){alert('Search করার জন্য লেখা দাও।');return;}const found=[];pages.forEach((p,i)=>p.texts.forEach(t=>{if(t.text.toLowerCase().includes(q))found.push(i+1);}));alert(found.length?'পাওয়া গেছে: Page '+[...new Set(found)].join(', '):'এই খাতায় যোগ করা Text-এর মধ্যে পাওয়া যায়নি।');};
-let touchX=0;paper.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX},{passive:true});paper.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>65){if(dx<0)setCurrent(Math.min(pages.length-1,current+1));else setCurrent(Math.max(-1,current-1));}},{passive:true});
+// Swipe navigation is handled by the canvas edge gesture above to prevent drawing and page-turn gestures colliding.
 $('uploadPdf').onclick=()=>$('pdfFile').click();
 $('pdfFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(!window.pdfjsLib){alert('PDF reader library load হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করো।');return;}try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const buf=await file.arrayBuffer();const pdf=await pdfjsLib.getDocument({data:buf}).promise;pages=[];for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),vp=pg.getViewport({scale:1.5});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;pages.push({image:c.toDataURL('image/jpeg',.92),strokes:[],texts:[],date:'',number:i});}setCurrent(0);alert('PDF import হয়েছে। এখন পৃষ্ঠার ওপর annotation ও লেখা যোগ করতে পারবে।');}catch(err){console.error(err);alert('PDF খোলা যায়নি।');}e.target.value='';};
 $('download').onclick=async()=>{if(!window.jspdf||!window.html2canvas){alert('PDF export library load হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করো।');return;}const {jsPDF}=window.jspdf;const doc=new jsPDF('p','mm','a4');const old=current;
