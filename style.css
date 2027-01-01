@@ -94,6 +94,7 @@ header {
     color: white;
     font-size: 22px;
     margin: 0;
+    flex-shrink: 0;
 }
 
 /* Header Actions */
@@ -103,10 +104,11 @@ header {
     justify-content: flex-end;
     gap: 8px;
     margin-left: auto;
+    flex-shrink: 0;
 }
 
-/* Theme Icon Button - Home Page */
-#themeToggle.header-theme-btn {
+/* Theme Icon Button - Home Header */
+.main-header #themeToggle.header-theme-btn {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -129,14 +131,12 @@ header {
     box-shadow: none;
 }
 
-#themeToggle.header-theme-btn:hover {
+.main-header #themeToggle.header-theme-btn:hover {
     background: #ffffff20;
 }
 
 /* Menu Button */
 .menu-btn {
-    order: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -145,6 +145,7 @@ header {
     height: 42px;
 
     padding: 0;
+    margin: 0;
 
     background: transparent;
     color: white;
@@ -156,6 +157,7 @@ header {
     line-height: 1;
 
     box-shadow: none;
+    flex-shrink: 0;
 }
 
 .menu-btn:hover {
@@ -630,10 +632,11 @@ button:disabled {
 }
 
 /* =========================
-   Settings
+   Settings Theme Button
    ========================= */
 
-#themeToggle {
+/* Only non-header theme buttons */
+body:not(.home-page) #themeToggle:not(.header-theme-btn) {
     background: #FFFFFF;
     color: #004D40;
 
@@ -645,7 +648,7 @@ button:disabled {
     margin-bottom: 12px;
 }
 
-#themeToggle:hover {
+body:not(.home-page) #themeToggle:not(.header-theme-btn):hover {
     background: #DDEBE8;
 }
 
@@ -862,28 +865,29 @@ body.dark {
     background: #35685E;
 }
 
-.dark-mode #themeToggle,
-.dark #themeToggle {
+/* Other page theme button */
+body:not(.home-page).dark-mode #themeToggle:not(.header-theme-btn),
+body:not(.home-page).dark #themeToggle:not(.header-theme-btn) {
     background: #214A42;
     color: #80CBC4;
     border-color: #365E55;
 }
 
-.dark-mode #themeToggle:hover,
-.dark #themeToggle:hover {
+body:not(.home-page).dark-mode #themeToggle:not(.header-theme-btn):hover,
+body:not(.home-page).dark #themeToggle:not(.header-theme-btn):hover {
     background: #28564D;
 }
 
-/* Header Theme Button Dark Mode */
-.dark-mode #themeToggle.header-theme-btn,
-.dark #themeToggle.header-theme-btn {
+/* Home header theme button */
+.dark-mode .main-header #themeToggle.header-theme-btn,
+.dark .main-header #themeToggle.header-theme-btn {
     background: transparent;
     color: white;
     border-color: #ffffff70;
 }
 
-.dark-mode #themeToggle.header-theme-btn:hover,
-.dark #themeToggle.header-theme-btn:hover {
+.dark-mode .main-header #themeToggle.header-theme-btn:hover,
+.dark .main-header #themeToggle.header-theme-btn:hover {
     background: #ffffff20;
 }
 
@@ -959,13 +963,13 @@ body.dark {
         gap: 7px;
     }
 
-    #themeToggle.header-theme-btn,
-    .menu-btn {
+    .main-header #themeToggle.header-theme-btn,
+    .main-header .menu-btn {
         width: 40px;
         height: 40px;
     }
 
-    .menu-btn {
+    .main-header .menu-btn {
         font-size: 22px;
     }
 
