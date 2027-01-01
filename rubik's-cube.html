@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyTools | Rubik's Cube</title>
+<style>
+:root{--bg:#eef2f8;--panel:#fff;--text:#182235;--muted:#667085;--accent:#2563eb;--border:#dce3ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+body.dark{--bg:#111827;--panel:#1f2937;--text:#f3f4f6;--muted:#aab4c4;--border:#374151;--accent:#60a5fa}
+header{padding:15px 18px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:20px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:4px}
+main{max-width:1050px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:15px;box-shadow:0 5px 18px #0000000a}
+#stage{height:440px;position:relative;overflow:hidden;border-radius:12px;background:radial-gradient(circle at 50% 38%,#34445f,#111827 72%);touch-action:none}
+canvas{display:block;width:100%;height:100%}
+.status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:14px}
+.status strong{color:var(--text)}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button,select{border:1px solid var(--border);border-radius:9px;padding:10px 12px;background:var(--panel);color:var(--text);font-weight:600;font-size:14px;cursor:pointer}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:active{transform:scale(.98)}
+h2{font-size:16px;margin:0 0 12px}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.moves button{font-size:17px;padding:12px 5px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.row select{flex:1;min-width:110px}
+.note{font-size:12px;line-height:1.55;color:var(--muted);margin-top:12px}
+#message{min-height:22px;color:var(--accent);font-weight:700;font-size:13px;margin:9px 0}
+.tutorial{padding:10px;background:var(--bg);border-radius:9px;color:var(--muted);font-size:13px;line-height:1.6;display:none}
+.tutorial.show{display:block}
+@media(max-width:760px){main{grid-template-columns:1fr}#stage{height:360px}}
+@media(max-width:420px){#stage{height:310px}.controls{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>🧩 Rubik's Cube</h1><div class="sub">EasyTools Game Zone</div></div>
+ <div class="row" style="margin:0"><button id="themeBtn">🌙 Dark Mode</button><button id="fullBtn">⛶ Fullscreen</button></div>
+</header>
+<main>
+ <section class="panel">
+  <div id="stage"><canvas id="game"></canvas></div>
+  <div class="status">
+   <span>সময়: <strong id="timer">00:00.0</strong></span>
+   <span>চাল: <strong id="movesCount">0</strong></span>
+   <span>অবস্থা: <strong id="state">Ready</strong></span>
+  </div>
+  <div id="message">Start চাপো অথবা Scramble দিয়ে খেলা শুরু করো।</div>
+  <div class="controls">
+   <button class="primary" id="startBtn">▶ Start</button>
+   <button id="scrambleBtn">🔀 Scramble</button>
+   <button id="resetBtn">↻ Reset</button>
+   <button id="pauseBtn">Ⅱ Pause</button>
+   <button id="undoBtn">↶ Undo</button>
+   <button id="hintBtn">💡 Hint</button>
+   <button id="tutorialBtn">📘 Tutorial</button>
+   <button id="soundBtn">🔊 Sound: On</button>
+  </div>
+  <div id="tutorial" class="tutorial">
+   <b>কীভাবে খেলবে</b><br>
+   • কিউবের ওপর আঙুল/মাউস টেনে পুরো কিউব ঘোরাও।<br>
+   • নিচের R, L, U, D, F, B বাটন দিয়ে নির্দিষ্ট স্তর ঘোরাও।<br>
+   • একই পাশের বাটনে আবার চাপলে বিপরীত দিকের চাল হবে।<br>
+   • লক্ষ্য: প্রতিটি পাশে এক রঙের ৯টি স্টিকার সাজানো।
+  </div>
+ </section>
+ <aside class="panel">
+  <h2>কিউব ঘোরাও</h2>
+  <div class="moves" id="moveButtons">
+   <button data-move="R">R</button><button data-move="R'">R′</button><button data-move="L">L</button>
+   <button data-move="L'">L′</button><button data-move="U">U</button><button data-move="U'">U′</button>
+   <button data-move="D">D</button><button data-move="D'">D′</button><button data-move="F">F</button>
+   <button data-move="F'">F′</button><button data-move="B">B</button><button data-move="B'">B′</button>
+  </div>
+  <div class="row"><label for="difficulty">Scramble level</label><select id="difficulty"><option value="8">Easy · 8 moves</option><option value="18" selected>Medium · 18 moves</option><option value="30">Hard · 30 moves</option></select></div>
+  <div class="row"><button id="showMovesBtn">Move Guide</button><button id="resetViewBtn">Reset View</button></div>
+  <div class="tutorial" id="moveGuide">
+   <b>Notation:</b> R = ডান, L = বাম, U = ওপর, D = নিচ, F = সামনে, B = পেছন।<br>
+   ′ চিহ্ন মানে বিপরীত দিকে ৯০° ঘোরানো।
+  </div>
+  <p class="note">টিপস: প্রথমে সাদা ক্রস, তারপর সাদা কর্নার, মাঝের স্তর এবং শেষে হলুদ পাশ সাজানোর চেষ্টা করো।</p>
+ </aside>
+</main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const canvas=document.getElementById('game');
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(36,1,.1,100);
+camera.position.set(5.8,5.2,7.5);camera.lookAt(0,0,0);
+scene.add(new THREE.AmbientLight(0xffffff,2.0));
+const light=new THREE.DirectionalLight(0xffffff,2.2);light.position.set(5,8,6);scene.add(light);
+const cubeRoot=new THREE.Group();scene.add(cubeRoot);
+const colors={R:0xd92727,L:0xff8a19,U:0xf7f7f2,D:0xffd500,F:0x16a34a,B:0x2563eb};
+const spacing=1.035, cubieSize=.98, cubies=[];
+const black=new THREE.MeshStandardMaterial({color:0x171717,roughness:.8});
+const mats={};
+for(const [k,c] of Object.entries(colors))mats[k]=new THREE.MeshStandardMaterial({color:c,roughness:.48});
+const faceDefs=[
+ {dir:new THREE.Vector3(1,0,0),key:'R',rot:[0,Math.PI/2,0]},
+ {dir:new THREE.Vector3(-1,0,0),key:'L',rot:[0,-Math.PI/2,0]},
+ {dir:new THREE.Vector3(0,1,0),key:'U',rot:[-Math.PI/2,0,0]},
+ {dir:new THREE.Vector3(0,-1,0),key:'D',rot:[Math.PI/2,0,0]},
+ {dir:new THREE.Vector3(0,0,1),key:'F',rot:[0,0,0]},
+ {dir:new THREE.Vector3(0,0,-1),key:'B',rot:[0,Math.PI,0]}
+];
+const stickerGeo=new THREE.PlaneGeometry(.82,.82);
+function makeCubie(x,y,z){
+ const group=new THREE.Group();group.position.set(x*spacing,y*spacing,z*spacing);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(cubieSize,cubieSize,cubieSize),black);group.add(body);
+ for(const f of faceDefs){
+  if((f.key==='R'&&x===1)||(f.key==='L'&&x===-1)||(f.key==='U'&&y===1)||(f.key==='D'&&y===-1)||(f.key==='F'&&z===1)||(f.key==='B'&&z===-1)){
+   const sticker=new THREE.Mesh(stickerGeo,mats[f.key]);sticker.position.copy(f.dir.clone().multiplyScalar(cubieSize/2+.006));sticker.rotation.set(...f.rot);group.add(sticker);
+  }
+ }
+ group.userData.coord={x,y,z};cubeRoot.add(group);cubies.push(group);
+}
+function buildCube(){for(const c of [...cubies])cubeRoot.remove(c);cubies.length=0;for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)makeCubie(x,y,z)}
+buildCube();
+let busy=false,paused=false,started=false,elapsed=0,startStamp=0,moveCount=0,history=[],sound=true,dragging=false,lastX=0,lastY=0;
+let viewYaw=-.55,viewPitch=.42;
+const timerEl=document.getElementById('timer');
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);resize();
+function updateView(){cubeRoot.rotation.order='YXZ';cubeRoot.rotation.y=viewYaw;cubeRoot.rotation.x=viewPitch}
+updateView();
+function render(){requestAnimationFrame(render);renderer.render(scene,camera)}render();
+function fmt(ms){let t=Math.max(0,ms)/1000;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')+'.'+Math.floor(t%1*10)}
+function updateHUD(){timerEl.textContent=fmt(elapsed+(started&&!paused?performance.now()-startStamp:0));document.getElementById('movesCount').textContent=moveCount;document.getElementById('state').textContent=paused?'Paused':started?'Playing':'Ready';document.getElementById('undoBtn').disabled=busy||history.length===0}
+setInterval(updateHUD,100);
+function tone(){if(!sound)return;try{const C=window.AudioContext||window.webkitAudioContext;const a=new C(),o=a.createOscillator(),g=a.createGain();o.frequency.value=420;g.gain.value=.035;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.045);o.onended=()=>a.close()}catch{}}
+const axes={R:{axis:'x',layer:1,angle:-Math.PI/2},L:{axis:'x',layer:-1,angle:Math.PI/2},U:{axis:'y',layer:1,angle:-Math.PI/2},D:{axis:'y',layer:-1,angle:Math.PI/2},F:{axis:'z',layer:1,angle:-Math.PI/2},B:{axis:'z',layer:-1,angle:Math.PI/2}};
+function rotateVector(v,axis,angle){const m=new THREE.Matrix4().makeRotationAxis(axis,angle);return v.clone().applyMatrix4(m)}
+function performMove(notation,record=true){
+ if(busy||paused)return Promise.resolve(false);
+ const base=notation[0],def=axes[base];if(!def)return Promise.resolve(false);
+ const angle=notation.includes("'")?-def.angle:def.angle;
+ const axisVec=def.axis==='x'?new THREE.Vector3(1,0,0):def.axis==='y'?new THREE.Vector3(0,1,0):new THREE.Vector3(0,0,1);
+ const selected=cubies.filter(c=>Math.round(c.position[def.axis]/spacing)===def.layer);
+ if(record)history.push(notation);
+ busy=true;
+ const pivot=new THREE.Group();cubeRoot.add(pivot);
+ for(const c of selected){cubeRoot.remove(c);pivot.add(c)}
+ const duration=170,t0=performance.now();
+ return new Promise(resolve=>{
+  function anim(now){
+   const p=Math.min(1,(now-t0)/duration);const eased=1-Math.pow(1-p,3);
+   pivot.rotation.set(0,0,0);if(def.axis==='x')pivot.rotation.x=angle*eased;if(def.axis==='y')pivot.rotation.y=angle*eased;if(def.axis==='z')pivot.rotation.z=angle*eased;
+   if(p<1){requestAnimationFrame(anim);return}
+   pivot.rotation.set(0,0,0);
+   const rot=new THREE.Matrix4().makeRotationAxis(axisVec,angle);
+   for(const c of selected){
+    const worldPos=c.position.clone().applyMatrix4(rot);
+    c.position.set(Math.round(worldPos.x/spacing)*spacing,Math.round(worldPos.y/spacing)*spacing,Math.round(worldPos.z/spacing)*spacing);
+    c.quaternion.premultiply(new THREE.Quaternion().setFromRotationMatrix(rot));
+    pivot.remove(c);cubeRoot.add(c);
+   }
+   cubeRoot.remove(pivot);busy=false;moveCount++;tone();updateHUD();
+   if(isSolved()){document.getElementById('message').textContent='🎉 অভিনন্দন! কিউব Solve হয়েছে!';started=false;elapsed+=performance.now()-startStamp}
+   resolve(true);
+  }requestAnimationFrame(anim);
+ });
+}
+function isSolved(){
+ const faces=[['x',1,'R'],['x',-1,'L'],['y',1,'U'],['y',-1,'D'],['z',1,'F'],['z',-1,'B']];
+ for(const [axis,side,key] of faces){
+  const target=colors[key];
+  const stickers=[];
+  for(const c of cubies){
+   if(Math.round(c.position[axis]/spacing)!==side)continue;
+   for(const child of c.children){
+    if(child.isMesh&&child.geometry===stickerGeo){
+     const normal=new THREE.Vector3(0,0,1).applyQuaternion(child.getWorldQuaternion(new THREE.Quaternion()));
+     const wanted=axis==='x'?new THREE.Vector3(side,0,0):axis==='y'?new THREE.Vector3(0,side,0):new THREE.Vector3(0,0,side);
+     if(normal.dot(wanted)>.9)stickers.push(child.material.color.getHex());
+    }
+   }
+  }
+  if(stickers.length!==9||stickers.some(c=>c!==target))return false;
+ }
+ return true;
+}
+async function sequence(list){for(const m of list){while(busy)await new Promise(r=>setTimeout(r,20));await performMove(m,true)}}
+function start(){if(started)return;started=true;paused=false;startStamp=performance.now();document.getElementById('message').textContent='খেলা চলছে — কিউব Solve করো!';updateHUD()}
+document.getElementById('startBtn').onclick=()=>{start();document.getElementById('message').textContent='খেলা শুরু হয়েছে। কিউব Solve করো!'};
+document.getElementById('scrambleBtn').onclick=async()=>{if(busy)return;started=false;paused=false;elapsed=0;moveCount=0;history=[];document.getElementById('message').textContent='Scrambling...';const n=+document.getElementById('difficulty').value;const faces=Object.keys(axes);let prev='';const seq=[];for(let i=0;i<n;i++){let f;do{f=faces[Math.floor(Math.random()*6)]}while(f===prev);prev=f;seq.push(f+(Math.random()<.5?"'":''))}await sequence(seq);history=[];moveCount=0;elapsed=0;start();document.getElementById('message').textContent='Scramble complete! এখন Solve করো।'};
+document.getElementById('resetBtn').onclick=()=>{if(busy)return;buildCube();started=false;paused=false;elapsed=0;moveCount=0;history=[];document.getElementById('message').textContent='কিউব Reset হয়েছে।';updateHUD()};
+document.getElementById('pauseBtn').onclick=()=>{if(!started&&!paused)return;if(!paused){elapsed+=performance.now()-startStamp;paused=true;document.getElementById('pauseBtn').textContent='▶ Resume'}else{paused=false;started=true;startStamp=performance.now();document.getElementById('pauseBtn').textContent='Ⅱ Pause'}updateHUD()};
+document.getElementById('undoBtn').onclick=async()=>{if(busy||!history.length)return;const last=history.pop();await performMove(last.endsWith("'")?last[0]:last[0]+"'",false);moveCount=Math.max(0,moveCount-2);document.getElementById('message').textContent='শেষ চালটি ফিরিয়ে নেওয়া হয়েছে।';updateHUD()};
+document.getElementById('hintBtn').onclick=()=>{document.getElementById('message').textContent=isSolved()?'কিউব ইতিমধ্যে Solve হয়েছে!':'Hint: প্রথমে সাদা কেন্দ্রের চারপাশে সাদা Cross বানানোর চেষ্টা করো।';};
+document.getElementById('tutorialBtn').onclick=()=>document.getElementById('tutorial').classList.toggle('show');
+document.getElementById('soundBtn').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊 Sound: On':'🔇 Sound: Off';if(sound)tone()};
+document.getElementById('themeBtn').onclick=e=>{document.body.classList.toggle('dark');e.target.textContent=document.body.classList.contains('dark')?'☀️ Light Mode':'🌙 Dark Mode'};
+document.getElementById('fullBtn').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{document.getElementById('message').textContent='এই ডিভাইসে Fullscreen চালু করা যায়নি।'}};
+document.getElementById('resetViewBtn').onclick=()=>{viewYaw=-.55;viewPitch=.42;updateView()};
+document.getElementById('showMovesBtn').onclick=()=>document.getElementById('moveGuide').classList.toggle('show');
+document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{if(!started)start();performMove(b.dataset.move)});
+let pointerDown=false;
+canvas.addEventListener('pointerdown',e=>{pointerDown=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!pointerDown)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;viewYaw+=dx*.009;viewPitch=Math.max(-1.35,Math.min(1.35,viewPitch+dy*.009));updateView()});
+canvas.addEventListener('pointerup',()=>pointerDown=false);canvas.addEventListener('pointercancel',()=>pointerDown=false);
+updateHUD();
+</script>
+</body>
+</html>
