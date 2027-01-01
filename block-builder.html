@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyTools | Block Builder</title>
+<style>
+:root{--bg:#eef2f8;--panel:#fff;--text:#172033;--muted:#667085;--line:#d9e1ec;--accent:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body.dark{--bg:#101827;--panel:#1d2939;--text:#f3f6fb;--muted:#a8b3c4;--line:#39465a;--accent:#60a5fa}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:4px}
+main{max-width:1100px;margin:16px auto;padding:0 13px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 5px 18px #0000000a}
+#world{display:block;width:100%;height:auto;aspect-ratio:1.45;border-radius:11px;background:#a8d9f4;touch-action:none;cursor:crosshair}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+button,select{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--panel);color:var(--text);font-size:13px;font-weight:650;cursor:pointer}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.active{outline:2px solid var(--accent);outline-offset:1px}button:disabled{opacity:.45;cursor:not-allowed}
+h2{font-size:16px;margin:0 0 10px}.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.block{display:flex;align-items:center;justify-content:center;gap:6px;min-height:47px;padding:7px 4px}
+.swatch{width:17px;height:17px;border-radius:4px;border:1px solid #0003;display:inline-block}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.row select{flex:1}
+.help{display:none;background:var(--bg);padding:10px;border-radius:9px;color:var(--muted);font-size:13px;line-height:1.6}.help.show{display:block}
+.info{font-size:12px;color:var(--muted);line-height:1.55}.stats{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;margin-top:8px}
+@media(max-width:760px){main{grid-template-columns:1fr}#world{aspect-ratio:1.1}}
+@media(max-width:390px){.blocks{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>🧱 Block Builder</h1><div class="sub">EasyTools Game Zone · Build your own world</div></div>
+ <div class="toolbar" style="margin:0"><button id="themeBtn">🌙 Dark Mode</button><button id="fullBtn">⛶ Fullscreen</button></div>
+</header>
+<main>
+<section class="panel" id="buildPanel">
+ <canvas id="world" width="1000" height="690" aria-label="Block building canvas"></canvas>
+ <div class="stats"><span>ব্লক: <b id="count">0</b></span><span>নির্বাচিত: <b id="selectedName">Grass</b></span><span id="saveState">Unsaved changes</span></div>
+ <div class="toolbar">
+  <button class="primary" id="saveBtn">💾 Save World</button>
+  <button id="loadBtn">📂 Load World</button>
+  <button id="undoBtn">↶ Undo</button>
+  <button id="redoBtn">↷ Redo</button>
+  <button id="clearBtn">🗑 Clear</button>
+ </div>
+ <div class="toolbar">
+  <button id="rotateBtn">⟳ Rotate View</button>
+  <button id="zoomInBtn">＋ Zoom</button>
+  <button id="zoomOutBtn">－ Zoom</button>
+  <button id="gridBtn" class="active">▦ Grid: On</button>
+  <button id="nightBtn">🌙 Night</button>
+ </div>
+</section>
+<aside class="panel">
+ <h2>ব্লক নির্বাচন</h2>
+ <div class="blocks" id="blockPalette">
+  <button class="block active" data-type="grass"><i class="swatch" style="background:#55ad4c"></i>Grass</button>
+  <button class="block" data-type="dirt"><i class="swatch" style="background:#96603a"></i>Dirt</button>
+  <button class="block" data-type="stone"><i class="swatch" style="background:#9299a3"></i>Stone</button>
+  <button class="block" data-type="wood"><i class="swatch" style="background:#a96b35"></i>Wood</button>
+  <button class="block" data-type="brick"><i class="swatch" style="background:#b94f43"></i>Brick</button>
+  <button class="block" data-type="glass"><i class="swatch" style="background:#8ddce8"></i>Glass</button>
+  <button class="block" data-type="sand"><i class="swatch" style="background:#e4ca78"></i>Sand</button>
+  <button class="block" data-type="leaf"><i class="swatch" style="background:#268b4b"></i>Leaves</button>
+  <button class="block" data-type="gold"><i class="swatch" style="background:#e9b72d"></i>Gold</button>
+ </div>
+ <div class="row"><label for="layer">উচ্চতা (Layer)</label><select id="layer"><option value="0">Ground · 0</option><option value="1">Layer 1</option><option value="2">Layer 2</option><option value="3">Layer 3</option><option value="4">Layer 4</option><option value="5">Layer 5</option></select></div>
+ <div class="row"><button id="eraseBtn">🧽 Eraser</button><button id="fillBtn">▧ Fill Ground</button></div>
+ <div class="row"><button id="houseBtn">🏠 Build Sample House</button><button id="treeBtn">🌳 Add Tree</button></div>
+ <div class="help" id="help">
+  • ব্লক বসাতে ক্যানভাসের ঘরে ট্যাপ/ক্লিক করো।<br>
+  • Layer বদলে উপরের তলায় ব্লক বসাতে পারো।<br>
+  • Eraser চালু করে কোনো ব্লকে ক্লিক করলে সেটি মুছে যাবে।<br>
+  • Rotate View দিয়ে চারদিকের ভিউ ঘোরাও; Zoom দিয়ে কাছে/দূরে দেখো।<br>
+  • Save World করলে এই ব্রাউজারে সংরক্ষণ হবে।
+ </div>
+ <div class="row"><button id="helpBtn">📘 How to Play</button><button id="newBtn">✨ New World</button></div>
+ <p class="info">এটি একটি creative building game। নিজের মতো করে ঘর, টাওয়ার, গাছ ও ছোট শহর বানাও। Save World এই ডিভাইসের ব্রাউজারে সংরক্ষণ করে।</p>
+</aside>
+</main>
+<script>
+(()=>{
+'use strict';
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const types={
+ grass:{top:'#65bd55',left:'#438a3c',right:'#347332',name:'Grass'},
+ dirt:{top:'#aa744b',left:'#80502f',right:'#694027',name:'Dirt'},
+ stone:{top:'#b2bac4',left:'#858d98',right:'#68717d',name:'Stone'},
+ wood:{top:'#c58a4b',left:'#99602e',right:'#75451f',name:'Wood'},
+ brick:{top:'#d16a58',left:'#a84b3f',right:'#81372f',name:'Brick'},
+ glass:{top:'#b4eff5',left:'#70cbd8',right:'#4aa5b6',name:'Glass'},
+ sand:{top:'#f0d88d',left:'#c4a85e',right:'#a88a46',name:'Sand'},
+ leaf:{top:'#48aa61',left:'#278348',right:'#1d6838',name:'Leaves'},
+ gold:{top:'#ffdc50',left:'#d5a51e',right:'#aa7c10',name:'Gold'}
+};
+let blocks=new Map(),selected='grass',layer=0,erase=false,showGrid=true,night=false,rotation=0,zoom=1,history=[],redoStack=[],dirty=true;
+const center={x:500,y:420},tileW=62,tileH=32,blockH=35;
+const key=(x,y,z)=>`${x},${y},${z}`;
+function snapshot(){return [...blocks.entries()].map(([k,v])=>[k,v])}
+function pushHistory(){history.push(snapshot());if(history.length>60)history.shift();redoStack=[];dirty=true;updateButtons()}
+function restore(data){blocks=new Map(data);dirty=true;draw();updateStats();updateButtons()}
+function updateStats(){$('count').textContent=blocks.size;$('selectedName').textContent=erase?'Eraser':types[selected].name;$('saveState').textContent=dirty?'Unsaved changes':'Saved'}
+function updateButtons(){$('undoBtn').disabled=!history.length;$('redoBtn').disabled=!redoStack.length}
+function rotateXY(x,y){let a=rotation%4;while(a--){[x,y]=[-y,x]}return [x,y]}
+function project(x,y,z){[x,y]=rotateXY(x,y);return {x:center.x+(x-y)*tileW/2*zoom,y:center.y+(x+y)*tileH/2*zoom-z*blockH*zoom}}
+function diamond(x,y,w,h,fill,stroke='#00000025'){ctx.beginPath();ctx.moveTo(x,y-h/2);ctx.lineTo(x+w/2,y);ctx.lineTo(x,y+h/2);ctx.lineTo(x-w/2,y);ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}
+function drawBlock(x,y,z,type){const p=project(x,y,z),t=types[type],w=tileW*zoom,h=tileH*zoom,b=blockH*zoom;
+ ctx.beginPath();ctx.moveTo(p.x-w/2,p.y);ctx.lineTo(p.x,p.y+h/2);ctx.lineTo(p.x,p.y+h/2+b);ctx.lineTo(p.x-w/2,p.y+b);ctx.closePath();ctx.fillStyle=t.left;ctx.fill();ctx.strokeStyle='#00000030';ctx.stroke();
+ ctx.beginPath();ctx.moveTo(p.x,p.y+h/2);ctx.lineTo(p.x+w/2,p.y);ctx.lineTo(p.x+w/2,p.y+b);ctx.lineTo(p.x,p.y+h/2+b);ctx.closePath();ctx.fillStyle=t.right;ctx.fill();ctx.stroke();
+ diamond(p.x,p.y,w,h,t.top);
+}
+function draw(){const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle=night?'#172338':'#a8d9f4';ctx.fillRect(0,0,w,h);
+ // distant scenery
+ ctx.fillStyle=night?'#253b54':'#8bc5dc';ctx.beginPath();ctx.arc(835,100,night?32:45,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=night?'#20394a':'#7cbd75';ctx.beginPath();ctx.moveTo(0,390);ctx.lineTo(170,270);ctx.lineTo(330,390);ctx.lineTo(520,255);ctx.lineTo(740,390);ctx.lineTo(900,285);ctx.lineTo(1000,365);ctx.lineTo(1000,690);ctx.lineTo(0,690);ctx.fill();
+ // ground grid
+ for(let x=-7;x<=7;x++)for(let y=-7;y<=7;y++){const p=project(x,y,0);diamond(p.x,p.y,tileW*zoom,tileH*zoom,showGrid?(night?'#45614d':'#6eb96a'):(night?'#365443':'#5aa85d'),'#ffffff20')}
+ const sorted=[...blocks.entries()].map(([k,v])=>{const [x,y,z]=k.split(',').map(Number);return{x,y,z,v}}).sort((a,b)=>(a.x+a.y+a.z)-(b.x+b.y+b.z));
+ for(const b of sorted)drawBlock(b.x,b.y,b.z,b.v);
+ if(!blocks.size){ctx.fillStyle=night?'#fff':'#17324a';ctx.font='bold 25px Arial';ctx.textAlign='center';ctx.fillText('Tap the ground to build!',500,590)}
+}
+function canvasPoint(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+function screenToGrid(px,py,z){
+ let best=null,bestD=Infinity;
+ for(let x=-8;x<=8;x++)for(let y=-8;y<=8;y++){const p=project(x,y,z),dx=(px-p.x)/(tileW*zoom*.5),dy=(py-p.y)/(tileH*zoom*.5);const d=dx*dx+dy*dy;if(Math.abs(dx)+Math.abs(dy)<=1.08&&d<bestD){bestD=d;best={x,y}}}
+ return best;
+}
+function placeAt(e){const p=canvasPoint(e),g=screenToGrid(p.x,p.y,layer);if(!g)return;
+ const k=key(g.x,g.y,layer);
+ if(erase){if(blocks.has(k)){pushHistory();blocks.delete(k)}}else{if(blocks.get(k)!==selected){pushHistory();blocks.set(k,selected)}}
+ draw();updateStats();
+}
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();placeAt(e)});
+function choose(type){selected=type;erase=false;$('eraseBtn').classList.remove('active');document.querySelectorAll('[data-type]').forEach(b=>b.classList.toggle('active',b.dataset.type===type));updateStats()}
+document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>choose(b.dataset.type));
+$('layer').onchange=e=>{layer=+e.target.value};
+$('eraseBtn').onclick=()=>{erase=!erase;$('eraseBtn').classList.toggle('active',erase);updateStats()};
+$('fillBtn').onclick=()=>{pushHistory();for(let x=-3;x<=3;x++)for(let y=-3;y<=3;y++)blocks.set(key(x,y,0),selected);draw();updateStats()};
+function addHouse(){pushHistory();for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)blocks.set(key(x,y,0),'brick');for(let z=1;z<=2;z++)for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++){if(x===-2||x===2||y===-2||y===2){if(!(z===1&&x===0&&y===-2))blocks.set(key(x,y,z),'wood')}}for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)blocks.set(key(x,y,3),'wood');draw();updateStats()}
+function addTree(){pushHistory();for(let z=0;z<3;z++)blocks.set(key(4,1,z),'wood');for(let x=3;x<=5;x++)for(let y=0;y<=2;y++)for(let z=2;z<=4;z++)if(Math.abs(x-4)+Math.abs(y-1)+(z===4?1:0)<=3)blocks.set(key(x,y,z),'leaf');draw();updateStats()}
+$('houseBtn').onclick=addHouse;$('treeBtn').onclick=addTree;
+$('saveBtn').onclick=()=>{try{localStorage.setItem('easytools_block_builder_world',JSON.stringify(snapshot()));dirty=false;updateStats();$('saveState').textContent='Saved on this device'}catch{$('saveState').textContent='Save unavailable'}};
+$('loadBtn').onclick=()=>{try{const data=JSON.parse(localStorage.getItem('easytools_block_builder_world')||'null');if(!Array.isArray(data)){alert('কোনো সংরক্ষিত World পাওয়া যায়নি।');return}history.push(snapshot());redoStack=[];restore(data);dirty=false;updateStats()}catch{alert('Saved World লোড করা যায়নি।')}};
+$('undoBtn').onclick=()=>{if(!history.length)return;redoStack.push(snapshot());restore(history.pop())};
+$('redoBtn').onclick=()=>{if(!redoStack.length)return;history.push(snapshot());restore(redoStack.pop())};
+$('clearBtn').onclick=()=>{if(!blocks.size)return;pushHistory();blocks.clear();draw();updateStats()};
+$('newBtn').onclick=()=>{if(blocks.size&&!confirm('বর্তমান World মুছে নতুন World শুরু করবে?'))return;pushHistory();blocks.clear();layer=0;$('layer').value='0';draw();updateStats()};
+$('rotateBtn').onclick=()=>{rotation=(rotation+1)%4;draw()};
+$('zoomInBtn').onclick=()=>{zoom=Math.min(1.65,zoom+.12);draw()};
+$('zoomOutBtn').onclick=()=>{zoom=Math.max(.55,zoom-.12);draw()};
+$('gridBtn').onclick=()=>{showGrid=!showGrid;$('gridBtn').textContent=showGrid?'▦ Grid: On':'▦ Grid: Off';$('gridBtn').classList.toggle('active',showGrid);draw()};
+$('nightBtn').onclick=()=>{night=!night;$('nightBtn').textContent=night?'☀️ Day':'🌙 Night';draw()};
+$('helpBtn').onclick=()=>$('help').classList.toggle('show');
+$('themeBtn').onclick=e=>{document.body.classList.toggle('dark');e.target.textContent=document.body.classList.contains('dark')?'☀️ Light Mode':'🌙 Dark Mode'};
+$('fullBtn').onclick=async()=>{try{if(!document.fullscreenElement)await $('buildPanel').requestFullscreen();else await document.exitFullscreen()}catch{alert('এই ডিভাইসে Fullscreen চালু করা যায়নি।')}};
+draw();updateStats();updateButtons();
+})();
+</script>
+</body>
+</html>
