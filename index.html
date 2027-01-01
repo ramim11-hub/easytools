@@ -1,10 +1,9 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="google-site-verification" content="CO_UYELIdVtW8C3Dp2UK2nosFsjfxWJvwl9iPtiArwQ">
 
+    
+    <meta name="google-site-verification" content="CO_UYELIdVtW8C3Dp2UK2nosFsjfxWJvwl9iPtiArwQ">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -15,6 +14,7 @@
     <title>EasyTools - Free Online Tools</title>
 
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
@@ -147,11 +147,26 @@
             🎓 <span data-en="English Academy" data-bn="ইংলিশ একাডেমি">English Academy</span>
         </a>
 
+        <!-- New Games -->
+
+        <a class="card" href="animal-identification.html">
+            🐾 <span data-en="Animal Identification Game" data-bn="প্রাণী শনাক্তকরণ গেম">Animal Identification Game</span>
+        </a>
+
+        <a class="card" href="english-vocabulary.html">
+            📚 <span data-en="English Vocabulary Game" data-bn="ইংরেজি শব্দভান্ডার গেম">English Vocabulary Game</span>
+        </a>
+
+        <a class="card" href="robway-runner.html">
+            🤖 <span data-en="ROBWAY RUNNER" data-bn="রোবওয়ে রানার">ROBWAY RUNNER</span>
+        </a>
+
     </main>
 
     <!-- Home Page Language -->
     <script>
     (function () {
+
         const bangla = localStorage.getItem("language") === "bn";
 
         document.documentElement.lang = bangla ? "bn" : "en";
@@ -170,22 +185,27 @@
         };
 
         Object.keys(translations).forEach(function (id) {
+
             const element = document.getElementById(id);
 
             if (element) {
                 element.textContent = translations[id][bangla ? 1 : 0];
             }
+
         });
 
         document.querySelectorAll("[data-en][data-bn]").forEach(function (element) {
+
             element.textContent = bangla
                 ? element.dataset.bn
                 : element.dataset.en;
+
         });
 
         document.title = bangla
             ? "EasyTools - ফ্রি অনলাইন টুলস"
             : "EasyTools - Free Online Tools";
+
     })();
     </script>
 
