@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Calculator | EasyTools</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.0.1/math.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #e8ebef;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 10px;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 440px;
+    background: #30343a;
+    border-radius: 22px;
+    padding: 20px 17px 24px;
+    box-shadow: 0 12px 35px #0004;
+    border: 2px solid #454b53;
+}
+
+.brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    margin-bottom: 13px;
+}
+
+.brand h2 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    font-size: 10px;
+    color: #bfc8d1;
+}
+
+.model {
+    color: #d6dce3;
+    font-size: 11px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.screen {
+    background: #c8d2b4;
+    border: 5px solid #181c20;
+    border-radius: 5px;
+    height: 115px;
+    padding: 9px 10px;
+    margin-bottom: 16px;
+    color: #17221a;
+    overflow: hidden;
+    font-family: "Courier New", monospace;
+    display: flex;
+    flex-direction: column;
+}
+
+.screen-status {
+    height: 18px;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    gap: 12px;
+}
+
+.expression {
+    font-size: 17px;
+    height: 42px;
+    overflow-x: auto;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+}
+
+.result {
+    font-size: 25px;
+    font-weight: bold;
+    text-align: right;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.key {
+    height: 51px;
+    border: none;
+    border-radius: 7px;
+    background: #e7e9ed;
+    color: #17191c;
+    font-size: 15px;
+    font-weight: bold;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #9da3aa;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.key:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #9da3aa;
+}
+
+.key small {
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    font-size: 8px;
+    color: #f2c34b;
+    font-weight: bold;
+}
+
+.key sup {
+    font-size: 9px;
+}
+
+.key.function {
+    background: #b9c1ca;
+}
+
+.key.shift {
+    background: #e6b94f;
+    color: #222;
+}
+
+.key.alpha {
+    background: #d98a91;
+    color: #222;
+}
+
+.key.mode {
+    background: #aab4c1;
+}
+
+.key.number {
+    background: #f4f5f6;
+    font-size: 19px;
+}
+
+.key.operator {
+    background: #d0d5dc;
+    font-size: 19px;
+}
+
+.key.equal {
+    background: #e3ae48;
+    color: #171717;
+}
+
+.key.clear {
+    background: #bd6666;
+    color: white;
+}
+
+.key.active {
+    outline: 2px solid #f5d16a;
+}
+
+.key.wide {
+    grid-column: span 2;
+}
+
+.footer {
+    text-align: center;
+    color: #b9c1ca;
+    font-size: 10px;
+    margin-top: 17px;
+}
+
+.history-panel {
+    background: #22272c;
+    color: white;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 12px;
+    max-height: 150px;
+    overflow-y: auto;
+    display: none;
+}
+
+.history-panel h3 {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.history-item {
+    padding: 7px 2px;
+    border-bottom: 1px solid #444;
+    font-size: 12px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.history-item:hover {
+    color: #f1c65e;
+}
+
+@media(max-width:380px) {
+    .calculator {
+        padding: 15px 10px 20px;
+    }
+
+    .keypad {
+        gap: 6px;
+    }
+
+    .key {
+        height: 46px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <div class="brand">
+        <h2>EasyTools</h2>
+        <span>SCIENTIFIC CALCULATOR</span>
+    </div>
+
+    <div class="model">ADVANCED SCIENTIFIC • ES STYLE</div>
+
+    <div class="screen">
+
+        <div class="screen-status">
+            <span id="shiftStatus"></span>
+            <span id="alphaStatus"></span>
+            <span id="angleStatus">DEG</span>
+            <span id="memoryStatus"></span>
+        </div>
+
+        <div class="expression" id="expression">0</div>
+        <div class="result" id="result">0</div>
+
+    </div>
+
+    <div class="history-panel" id="historyPanel">
+        <h3>Calculation History</h3>
+        <div id="historyList"></div>
+    </div>
+
+    <div class="keypad" id="keypad">
+
+        <button class="key shift" data-action="shift">SHIFT</button>
+        <button class="key alpha" data-action="alpha">ALPHA</button>
+        <button class="key mode" data-action="mode">MODE</button>
+        <button class="key function" data-insert="DEL">DEL</button>
+        <button class="key clear" data-action="ac">AC</button>
+
+        <button class="key function" data-insert="abs(">Abs</button>
+        <button class="key function" data-insert="x^3">x³</button>
+        <button class="key function" data-insert="x^2">x²</button>
+        <button class="key function" data-insert="^">xʸ</button>
+        <button class="key function" data-insert="1/(">x⁻¹</button>
+
+        <button class="key function" data-insert="sqrt(">√</button>
+        <button class="key function" data-insert="cbrt(">∛</button>
+        <button class="key function" data-insert="log(">log</button>
+        <button class="key function" data-insert="ln(">ln</button>
+        <button class="key function" data-insert="!">x!</button>
+
+        <button class="key function" data-insert="sin(">sin</button>
+        <button class="key function" data-insert="cos(">cos</button>
+        <button class="key function" data-insert="tan(">tan</button>
+        <button class="key function" data-insert="(">(</button>
+        <button class="key function" data-insert=")">)</button>
+
+        <button class="key function" data-insert="asin(">sin⁻¹</button>
+        <button class="key function" data-insert="acos(">cos⁻¹</button>
+        <button class="key function" data-insert="atan(">tan⁻¹</button>
+        <button class="key function" data-insert="pi">π</button>
+        <button class="key function" data-insert="e">e</button>
+
+        <button class="key function" data-insert="sinh(">sinh</button>
+        <button class="key function" data-insert="cosh(">cosh</button>
+        <button class="key function" data-insert="tanh(">tanh</button>
+        <button class="key function" data-insert="Ans">Ans</button>
+        <button class="key function" data-action="angle">DRG</button>
+
+        <button class="key number" data-insert="7">7</button>
+        <button class="key number" data-insert="8">8</button>
+        <button class="key number" data-insert="9">9</button>
+        <button class="key operator" data-insert="/">÷</button>
+        <button class="key function" data-insert="mod(">mod</button>
+
+        <button class="key number" data-insert="4">4</button>
+        <button class="key number" data-insert="5">5</button>
+        <button class="key number" data-insert="6">6</button>
+        <button class="key operator" data-insert="*">×</button>
+        <button class="key function" data-insert="10^">10ˣ</button>
+
+        <button class="key number" data-insert="1">1</button>
+        <button class="key number" data-insert="2">2</button>
+        <button class="key number" data-insert="3">3</button>
+        <button class="key operator" data-insert="-">−</button>
+        <button class="key function" data-insert="exp(">eˣ</button>
+
+        <button class="key number" data-insert="0">0</button>
+        <button class="key number" data-insert=".">.</button>
+        <button class="key function" data-insert="*10^">×10ˣ</button>
+        <button class="key operator" data-insert="+">+</button>
+        <button class="key equal" data-action="calculate">=</button>
+
+        <button class="key function wide" data-action="history">HISTORY</button>
+        <button class="key function" data-action="memory">M+</button>
+        <button class="key function" data-action="memoryRecall">MR</button>
+        <button class="key function" data-action="memoryClear">MC</button>
+
+    </div>
+
+    <div class="footer">
+        EasyTools Scientific Calculator
+    </div>
+
+</div>
+
+<script>
+const expressionBox = document.getElementById("expression");
+const resultBox = document.getElementById("result");
+const angleStatus = document.getElementById("angleStatus");
+const shiftStatus = document.getElementById("shiftStatus");
+const alphaStatus = document.getElementById("alphaStatus");
+const memoryStatus = document.getElementById("memoryStatus");
+
+let expression = "";
+let answer = 0;
+let memory = 0;
+let angleMode = "DEG";
+let shiftOn = false;
+let alphaOn = false;
+let history = [];
+
+const keypad = document.getElementById("keypad");
+
+function updateScreen() {
+    expressionBox.textContent = expression || "0";
+    angleStatus.textContent = angleMode;
+    shiftStatus.textContent = shiftOn ? "S" : "";
+    alphaStatus.textContent = alphaOn ? "A" : "";
+    memoryStatus.textContent = memory !== 0 ? "M" : "";
+}
+
+function showResult(value) {
+    if (typeof value === "number") {
+        if (!Number.isFinite(value)) return "Math Error";
+        return math.format(value, {
+            precision: 12
+        });
+    }
+
+    return String(value);
+}
+
+function insertValue(value) {
+
+    if (value === "DEL") {
+        expression = expression.slice(0, -1);
+        updateScreen();
+        return;
+    }
+
+    if (value === "Ans") {
+        value = "(" + answer + ")";
+    }
+
+    if (value === "10^") {
+        value = "10^(";
+    }
+
+    if (value === "x^2") {
+        expression += "^2";
+        updateScreen();
+        return;
+    }
+
+    if (value === "x^3") {
+        expression += "^3";
+        updateScreen();
+        return;
+    }
+
+    if (value === "1/(") {
+        value = "1/(";
+    }
+
+    expression += value;
+    updateScreen();
+}
+
+function prepareExpression(input) {
+
+    let exp = input;
+
+    exp = exp.replace(/×/g, "*");
+    exp = exp.replace(/÷/g, "/");
+    exp = exp.replace(/π/g, "pi");
+
+    if (angleMode === "DEG") {
+        exp = exp.replace(/\basin\(/g, "asin(");
+        exp = exp.replace(/\bacos\(/g, "acos(");
+        exp = exp.replace(/\batan\(/g, "atan(");
+
+        exp = exp.replace(/\bsin\(/g, "sin(");
+        exp = exp.replace(/\bcos\(/g, "cos(");
+        exp = exp.replace(/\btan\(/g, "tan(");
+
+        exp = exp.replace(
+            /\b(sin|cos|tan)\(([^()]*)\)/g,
+            function(match, fn, value) {
+                return fn + "((" + value + ")*pi/180)";
+            }
+        );
+
+        exp = exp.replace(
+            /\b(a?sin|a?cos|a?tan)\(([^()]*)\)/g,
+            function(match, fn, value) {
+                if (fn.startsWith("a")) {
+                    return "(" + fn + "(" + value + ")*180/pi)";
+                }
+                return match;
+            }
+        );
+    }
+
+    return exp;
+}
+
+function calculate() {
+
+    if (!expression.trim()) return;
+
+    try {
+
+        const prepared = prepareExpression(expression);
+
+        const value = math.evaluate(prepared);
+
+        const formatted = showResult(value);
+
+        resultBox.textContent = formatted;
+
+        if (typeof value === "number" && Number.isFinite(value)) {
+            answer = value;
+        }
+
+        history.unshift({
+            expression: expression,
+            result: formatted
+        });
+
+        history = history.slice(0, 50);
+
+        renderHistory();
+
+    } catch (error) {
+        resultBox.textContent = "Syntax Error";
+    }
+}
+
+function renderHistory() {
+
+    const list = document.getElementById("historyList");
+
+    list.innerHTML = "";
+
+    history.forEach(item => {
+
+        const div = document.createElement("div");
+
+        div.className = "history-item";
+
+        div.textContent =
+            item.expression + " = " + item.result;
+
+        div.addEventListener("click", () => {
+            expression = item.expression;
+            resultBox.textContent = item.result;
+            updateScreen();
+        });
+
+        list.appendChild(div);
+
+    });
+}
+
+function clearAll() {
+    expression = "";
+    resultBox.textContent = "0";
+    updateScreen();
+}
+
+function toggleHistory() {
+
+    const panel = document.getElementById("historyPanel");
+
+    panel.style.display =
+        panel.style.display === "block" ? "none" : "block";
+
+}
+
+function changeAngle() {
+
+    angleMode =
+        angleMode === "DEG" ? "RAD" :
+        angleMode === "RAD" ? "GRA" : "DEG";
+
+    updateScreen();
+}
+
+function handleMemory() {
+
+    try {
+
+        const value = math.evaluate(
+            prepareExpression(expression || "0")
+        );
+
+        if (typeof value === "number") {
+            memory += value;
+        }
+
+    } catch (error) {
+        resultBox.textContent = "Math Error";
+    }
+
+    updateScreen();
+}
+
+function recallMemory() {
+    expression += "(" + memory + ")";
+    updateScreen();
+}
+
+function clearMemory() {
+    memory = 0;
+    updateScreen();
+}
+
+function toggleShift() {
+    shiftOn = !shiftOn;
+    alphaOn = false;
+    updateScreen();
+}
+
+function toggleAlpha() {
+    alphaOn = !alphaOn;
+    shiftOn = false;
+    updateScreen();
+}
+
+function openMode() {
+
+    const mode = prompt(
+        "Select Mode:\n" +
+        "1. COMP\n" +
+        "2. CMPLX\n" +
+        "3. STAT\n" +
+        "4. BASE-N\n" +
+        "5. EQN\n" +
+        "6. MATRIX\n" +
+        "7. TABLE\n\n" +
+        "Enter mode number:"
+    );
+
+    if (mode === null) return;
+
+    const modes = {
+        "1": "COMP",
+        "2": "CMPLX",
+        "3": "STAT",
+        "4": "BASE-N",
+        "5": "EQN",
+        "6": "MATRIX",
+        "7": "TABLE"
+    };
+
+    if (modes[mode]) {
+        resultBox.textContent = modes[mode] + " MODE";
+    }
+
+    if (mode && !modes[mode]) {
+        resultBox.textContent = "Invalid Mode";
+    }
+}
+
+keypad.addEventListener("click", function(event) {
+
+    const button = event.target.closest("button");
+
+    if (!button) return;
+
+    const action = button.dataset.action;
+    const value = button.dataset.insert;
+
+    if (action === "shift") {
+        toggleShift();
+        return;
+    }
+
+    if (action === "alpha") {
+        toggleAlpha();
+        return;
+    }
+
+    if (action === "mode") {
+        openMode();
+        return;
+    }
+
+    if (action === "ac") {
+        clearAll();
+        return;
+    }
+
+    if (action === "calculate") {
+        calculate();
+        return;
+    }
+
+    if (action === "angle") {
+        changeAngle();
+        return;
+    }
+
+    if (action === "history") {
+        toggleHistory();
+        return;
+    }
+
+    if (action === "memory") {
+        handleMemory();
+        return;
+    }
+
+    if (action === "memoryRecall") {
+        recallMemory();
+        return;
+    }
+
+    if (action === "memoryClear") {
+        clearMemory();
+        return;
+    }
+
+    if (value !== undefined) {
+        insertValue(value);
+    }
+
+    shiftOn = false;
+    alphaOn = false;
+    updateScreen();
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    const key = event.key;
+
+    if (/^[0-9.]$/.test(key)) {
+        insertValue(key);
+        return;
+    }
+
+    if (["+", "-", "*", "/", "^", "(", ")"].includes(key)) {
+        insertValue(key);
+        return;
+    }
+
+    if (key === "Enter" || key === "=") {
+        event.preventDefault();
+        calculate();
+        return;
+    }
+
+    if (key === "Backspace") {
+        insertValue("DEL");
+        return;
+    }
+
+    if (key === "Escape") {
+        clearAll();
+        return;
+    }
+
+});
+
+updateScreen();
+</script>
+
+</body>
+</html>
