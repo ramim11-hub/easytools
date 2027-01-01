@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyTools | Penalty Shootout</title>
+<style>
+:root{--bg:#edf2f8;--panel:#fff;--text:#172033;--muted:#667085;--line:#d9e1ec;--blue:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body.dark{--bg:#101827;--panel:#1d2939;--text:#f3f6fb;--muted:#a8b3c4;--line:#39465a;--blue:#60a5fa}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:4px}
+main{max-width:980px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr);gap:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 5px 18px #0000000a}
+#field{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:11px;background:#197b42;touch-action:manipulation}
+.scoreboard{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+.stat{background:var(--bg);border-radius:9px;padding:9px 5px;text-align:center}
+.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.stat strong{font-size:19px}
+#message{min-height:24px;color:var(--blue);font-weight:700;font-size:14px;margin:8px 0}
+h2{font-size:16px;margin:0 0 11px}button,select{border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:var(--panel);color:var(--text);font-size:14px;font-weight:650;cursor:pointer}
+button.primary{background:var(--blue);border-color:var(--blue);color:white}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.aimgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.aimgrid button{padding:13px 4px}
+.power{width:100%;accent-color:var(--blue)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.row select{flex:1}
+.badge{font-size:12px;color:var(--muted)}.help{display:none;background:var(--bg);border-radius:9px;padding:10px;font-size:13px;line-height:1.6;color:var(--muted)}.help.show{display:block}
+.note{font-size:12px;color:var(--muted);line-height:1.55}
+@media(max-width:720px){main{grid-template-columns:1fr}.scoreboard{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:400px){.stat strong{font-size:16px}.stat{padding:7px 2px}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>⚽ Penalty Shootout</h1><div class="sub">EasyTools Game Zone</div></div>
+ <div class="row" style="margin:0"><button id="themeBtn">🌙 Dark Mode</button><button id="fullBtn">⛶ Fullscreen</button></div>
+</header>
+<main>
+<section class="panel">
+ <canvas id="field" width="960" height="600" aria-label="Penalty shootout game field"></canvas>
+ <div class="scoreboard">
+  <div class="stat"><small>তোমার গোল</small><strong id="goals">0</strong></div>
+  <div class="stat"><small>গোলকিপারের সেভ</small><strong id="saves">0</strong></div>
+  <div class="stat"><small>শট বাকি</small><strong id="left">5</strong></div>
+  <div class="stat"><small>রাউন্ড</small><strong id="round">1 / 5</strong></div>
+ </div>
+ <div id="message">Start চাপো, তারপর লক্ষ্য নির্বাচন করে শট নাও।</div>
+ <div class="actions">
+  <button class="primary" id="startBtn">▶ Start Game</button>
+  <button id="shootBtn" disabled>⚽ Shoot</button>
+  <button id="nextBtn" disabled>Next Round</button>
+  <button id="resetBtn">↻ New Game</button>
+ </div>
+</section>
+<aside class="panel">
+ <h2>শটের লক্ষ্য নির্বাচন</h2>
+ <div class="aimgrid">
+  <button data-aim="top-left">↖ উপরে বামে</button>
+  <button data-aim="top">⬆ উপরে</button>
+  <button data-aim="top-right">↗ উপরে ডানে</button>
+  <button data-aim="left">⬅ বামে</button>
+  <button data-aim="center">● মাঝখানে</button>
+  <button data-aim="right">➡ ডানে</button>
+  <button data-aim="bottom-left">↙ নিচে বামে</button>
+  <button data-aim="bottom">⬇ নিচে</button>
+  <button data-aim="bottom-right">↘ নিচে ডানে</button>
+ </div>
+ <div class="row"><label for="power">শটের শক্তি: <b id="powerValue">70%</b></label></div>
+ <input class="power" id="power" type="range" min="30" max="100" value="70">
+ <div class="row"><label for="difficulty">Difficulty</label><select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div>
+ <div class="row"><button id="helpBtn">📘 How to Play</button><button id="soundBtn">🔊 Sound: On</button></div>
+ <div class="help" id="help">
+  ১. Start Game চাপো।<br>
+  ২. গোলপোস্টের কোন দিকে শট নেবে তা বেছে নাও।<br>
+  ৩. Power স্লাইডার দিয়ে শটের শক্তি ঠিক করো।<br>
+  ৪. Shoot চাপলে গোলকিপার সেভ করার চেষ্টা করবে।<br>
+  ৫. পাঁচটি শট শেষে ফলাফল দেখাবে। চাইলে New Game দিয়ে আবার খেলবে।
+ </div>
+ <p class="note">টিপস: কোণার দিকে শট নিলে গোল হওয়ার সম্ভাবনা বাড়তে পারে, তবে শক্তি ও গোলকিপারের অবস্থানও গুরুত্বপূর্ণ।</p>
+</aside>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('field'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+let active=false,animating=false,round=0,goals=0,saves=0,aim='center',power=70,sound=true,keeperX=480,ball={x:480,y:505,r:17},shotTarget=null,animationStart=0,animationDuration=650;
+const aimPoints={
+ 'top-left':[330,185],'top':[480,185],'top-right':[630,185],
+ 'left':[330,285],'center':[480,285],'right':[630,285],
+ 'bottom-left':[330,370],'bottom':[480,370],'bottom-right':[630,370]
+};
+function draw(){
+ const w=960,h=600;ctx.clearRect(0,0,w,h);
+ const grd=ctx.createLinearGradient(0,0,0,h);grd.addColorStop(0,'#238b4b');grd.addColorStop(1,'#116438');ctx.fillStyle=grd;ctx.fillRect(0,0,w,h);
+ for(let i=0;i<8;i++){ctx.fillStyle=i%2?'#ffffff08':'#00000008';ctx.fillRect(i*120,0,120,h)}
+ ctx.strokeStyle='#ffffffcc';ctx.lineWidth=5;
+ // penalty area and goal box
+ ctx.strokeRect(205,45,550,210);ctx.strokeRect(330,45,300,110);
+ // goal frame
+ ctx.fillStyle='#e9f1f7';ctx.fillRect(290,28,380,18);ctx.fillRect(290,28,13,135);ctx.fillRect(657,28,13,135);
+ ctx.strokeStyle='#e7edf5aa';ctx.lineWidth=2;
+ for(let x=305;x<660;x+=28){ctx.beginPath();ctx.moveTo(x,48);ctx.lineTo(x,155);ctx.stroke()}
+ for(let y=55;y<155;y+=22){ctx.beginPath();ctx.moveTo(302,y);ctx.lineTo(658,y);ctx.stroke()}
+ ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.arc(480,255,8,0,Math.PI*2);ctx.stroke();
+ ctx.beginPath();ctx.arc(480,490,90,Math.PI,Math.PI*2);ctx.stroke();
+ // keeper
+ ctx.save();ctx.translate(keeperX,145);ctx.fillStyle='#f5c542';ctx.fillRect(-35,-25,70,65);ctx.fillStyle='#f1c6a5';ctx.beginPath();ctx.arc(0,-42,20,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#172033';ctx.lineWidth=13;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-28,-12);ctx.lineTo(-58,8);ctx.moveTo(28,-12);ctx.lineTo(58,8);ctx.stroke();ctx.restore();
+ // kicker
+ ctx.fillStyle='#e8eef7';ctx.beginPath();ctx.arc(480,545,15,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1e40af';ctx.fillRect(465,560,30,35);
+ // ball
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#1d2939';ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle='#1d2939';ctx.beginPath();ctx.arc(ball.x,ball.y,6,0,Math.PI*2);ctx.fill();
+ if(!active&&!animating){ctx.fillStyle='#fff';ctx.font='bold 25px Arial';ctx.textAlign='center';ctx.fillText(round>=5?'MATCH FINISHED':'PENALTY SHOOTOUT',480,350)}
+}
+function hud(){$('goals').textContent=goals;$('saves').textContent=saves;$('left').textContent=Math.max(0,5-round);$('round').textContent=Math.min(round+1,5)+' / 5';$('shootBtn').disabled=!active||animating;$('nextBtn').disabled=round<5||animating}
+function say(t){$('message').textContent=t}
+function reset(){active=false;animating=false;round=0;goals=0;saves=0;keeperX=480;ball={x:480,y:505,r:17};shotTarget=null;aim='center';hud();draw();say('নতুন ম্যাচের জন্য Start Game চাপো।')}
+function start(){if(animating)return;reset();active=true;say('লক্ষ্য বেছে নিয়ে Shoot চাপো!');hud();draw()}
+function tone(freq=440){if(!sound)return;try{const A=window.AudioContext||window.webkitAudioContext,a=new A(),o=a.createOscillator(),g=a.createGain();o.frequency.value=freq;g.gain.value=.035;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.11);o.onended=()=>a.close()}catch{}}
+function shoot(){
+ if(!active||animating||round>=5)return;
+ const target=aimPoints[aim],p=power/100,diff=$('difficulty').value;
+ const saveChance=(diff==='easy'?.22:diff==='hard'?.52:.37)+(p>.9?.08:0);
+ const keeperGuess=Math.random()<saveChance;
+ let tx=target[0],ty=target[1];
+ // High-power shots are harder to save, but not guaranteed.
+ const saved=keeperGuess && (Math.abs(tx-480)<210 || Math.random()<.7);
+ if(saved){keeperX=tx<480?390:tx>480?570:480;tx=keeperX;ty=target[1]+(target[1]<230?20:0)}
+ shotTarget={x:tx,y:ty,saved};ball={x:480,y:505,r:17};animating=true;active=false;animationStart=performance.now();animationDuration=650+(100-power)*2;
+ hud();requestAnimationFrame(animate);
+}
+function animate(now){
+ const t=Math.min(1,(now-animationStart)/animationDuration),e=1-Math.pow(1-t,3);
+ ball.x=480+(shotTarget.x-480)*e;ball.y=505+(shotTarget.y-505)*e;ball.r=17-6*e;
+ draw();
+ if(t<1){requestAnimationFrame(animate);return}
+ animating=false;round++;
+ if(shotTarget.saved){saves++;say('🧤 গোলকিপার সেভ করেছে!');tone(220)}else{goals++;say('⚽ GOAL! দারুণ শট!');tone(660)}
+ ball={x:480,y:505,r:17};keeperX=480;hud();draw();
+ if(round>=5){active=false;const result=goals>=4?'অসাধারণ ম্যাচ!':goals>=3?'ভালো খেলেছ!':'আবার চেষ্টা করো!';say(`ম্যাচ শেষ! তোমার গোল ${goals}/5। ${result}`);$('nextBtn').disabled=true;$('shootBtn').disabled=true}
+ else{active=true;$('shootBtn').disabled=false}
+}
+document.querySelectorAll('[data-aim]').forEach(b=>b.addEventListener('click',()=>{aim=b.dataset.aim;document.querySelectorAll('[data-aim]').forEach(x=>x.style.outline='');b.style.outline='3px solid var(--blue)';if(active)say('লক্ষ্য ঠিক হয়েছে। এবার Shoot চাপো।')}));
+$('power').addEventListener('input',e=>{power=+e.target.value;$('powerValue').textContent=power+'%'});
+$('startBtn').onclick=start;$('resetBtn').onclick=reset;$('shootBtn').onclick=shoot;
+$('nextBtn').onclick=()=>{if(round>=5)start()};
+$('helpBtn').onclick=()=>$('help').classList.toggle('show');
+$('soundBtn').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊 Sound: On':'🔇 Sound: Off';if(sound)tone()};
+$('themeBtn').onclick=e=>{document.body.classList.toggle('dark');e.target.textContent=document.body.classList.contains('dark')?'☀️ Light Mode':'🌙 Dark Mode'};
+$('fullBtn').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{say('এই ডিভাইসে Fullscreen চালু করা যায়নি।')}};
+window.addEventListener('resize',draw);reset();
+})();
+</script>
+</body>
+</html>
