@@ -70,13 +70,14 @@ body.dark{background:#101827;color:#e5edf8}body.dark .panel{background:#1c293b;b
   <button class="tool" data-tool="line">📏 Scale / Line</button><button class="tool" data-tool="circle">🧭 Compass</button>
   <button class="tool" data-tool="arrow">➡ Arrow</button><button class="tool" data-tool="text">T Add Text</button>
  </div>
+ <label class="control">Text to add<input id="textInput" type="text" placeholder="এখানে লেখা লিখে পাতায় ট্যাপ করো"></label>
  <label class="control">Colour <span class="colorrow"><input id="color" type="color" value="#123f91"><span id="colorValue">#123f91</span></span></label>
  <label class="control">Size / Thickness <input id="size" type="range" min="1" max="24" value="3"><span id="sizeValue">3 px</span></label>
  <label class="control">Eraser size <input id="eraserSize" type="range" min="8" max="70" value="24"></label>
  <hr>
  <h3>🔤 লেখার সেটিংস</h3>
  <label class="control">Text size <input id="textSize" type="range" min="12" max="120" value="32"><span id="textSizeValue">32 px</span></label>
- <div class="hint">খাতার পাতায় Pen/Pencil/Colour Pen দিয়ে সরাসরি আঙুল বা মাউস দিয়ে লিখো। Text বাটনে চাপ দিয়ে পাতার যেকোনো জায়গায় টাইপ করা লেখা যোগ করতে পারবে।</div>
+ <div class="hint">খাতার পাতায় Pen/Pencil/Colour Pen দিয়ে সরাসরি আঙুল বা মাউস দিয়ে লিখো। Text বাটনে চাপ দিয়ে উপরের Text to add ঘরে লেখা লিখো, তারপর পাতার যে জায়গায় বসাতে চাও সেখানে ট্যাপ করো। কোনো popup আর আসবে না।</div>
  <hr>
  <h3>📖 Notebook Details</h3>
  <label class="control">Notebook title<input id="bookTitle" type="text" value="My Notebook"></label>
@@ -147,8 +148,9 @@ canvas.addEventListener('pointerdown',e=>{
  e.preventDefault();try{canvas.setPointerCapture(e.pointerId);}catch(_){}
  const p=pos(e);
  if(tool==='text'){
-  const txt=prompt('খাতার পাতায় কী লিখবে?');
-  if(txt&&txt.trim()){saveHistory();page().texts.push({text:txt.trim(),x:p.x,y:p.y,color,fontSize:+$('textSize').value||32});renderPage();}
+  const txt=$('textInput').value.trim();
+  if(!txt){$('textInput').focus();return;}
+  saveHistory();page().texts.push({text:txt,x:p.x,y:p.y,color,fontSize:+$('textSize').value||32});renderPage();
   return;
  }
  drawing=true;start=p;saveHistory();activeStroke={tool,color,size:tool==='eraser'?+$('eraserSize').value:size,points:[p]};page().strokes.push(activeStroke);
