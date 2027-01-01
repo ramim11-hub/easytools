@@ -115,12 +115,24 @@ header{
 }
 .footer{text-align:center;padding:25px;color:var(--muted)}
 .hidden{display:none!important}
+
+/* Mobile Layout: Course Contents First */
 @media(max-width:800px){
- .container{grid-template-columns:1fr}
- header{padding:12px 3%}
- .hero{padding:27px 4%}
- .sidebar{order:2}
- .content{order:1}
+ .container{
+  grid-template-columns:1fr;
+ }
+ .sidebar{
+  order:1;
+ }
+ .content{
+  order:2;
+ }
+ header{
+  padding:12px 3%;
+ }
+ .hero{
+  padding:27px 4%;
+ }
 }
 </style>
 </head>
