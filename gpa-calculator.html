@@ -8,34 +8,23 @@
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--text:#182033;--muted:#687386;--border:#e1e6ef;--primary:#4f46e5;--soft:#eef0ff;--input:#fff}
 body.dark{--bg:#101522;--card:#1a2232;--text:#edf1fa;--muted:#a2aec2;--border:#303b50;--primary:#818cf8;--soft:#282d4d;--input:#141c2b}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{background:var(--card);border-bottom:1px solid var(--border);padding:15px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--card);border-bottom:1px solid var(--border);padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{font-size:23px;font-weight:800;color:var(--primary)}
 button{border:0;border-radius:8px;padding:10px 15px;font-weight:600;cursor:pointer}
-.primary{background:var(--primary);color:white}
-.secondary{background:var(--soft);color:var(--primary)}
-.danger{background:#fee2e2;color:#b91c1c}
-.container{width:min(950px,92%);margin:30px auto}
-.hero{text-align:center;margin-bottom:25px}
-.hero h1{font-size:34px;margin:0 0 10px}
-.hero p{color:var(--muted)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:var(--primary);color:white}.secondary{background:var(--soft);color:var(--primary)}.danger{background:#fee2e2;color:#b91c1c}
+.container{width:min(950px,92%);margin:30px auto}.hero{text-align:center;margin-bottom:25px}.hero h1{font-size:34px;margin:0 0 10px}.hero p{color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:20px}
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{background:var(--soft);padding:18px;text-align:center;border-radius:10px}
-.stat span{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
-.stat strong{font-size:27px;color:var(--primary)}
-.table-wrap{overflow-x:auto}
-table{width:100%;min-width:650px;border-collapse:collapse}
-th,td{padding:10px 7px;border-bottom:1px solid var(--border);text-align:left}
-th{font-size:13px;color:var(--muted)}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:var(--soft);padding:18px;text-align:center;border-radius:10px}
+.stat span{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}.stat strong{font-size:27px;color:var(--primary)}
+.table-wrap{overflow-x:auto}table{width:100%;min-width:650px;border-collapse:collapse}
+th,td{padding:10px 7px;border-bottom:1px solid var(--border);text-align:left}th{font-size:13px;color:var(--muted)}
 input,select{width:100%;padding:10px 8px;border:1px solid var(--border);border-radius:7px;background:var(--input);color:var(--text)}
-.grade-point{text-align:center;font-weight:bold;color:var(--primary)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.settings{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.settings label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.point{text-align:center;font-weight:bold;color:var(--primary)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.settings{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.settings label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 .notice{background:var(--soft);padding:12px;border-radius:8px;color:var(--muted);font-size:13px;line-height:1.6;margin-top:15px}
-.error{color:#dc2626;font-size:13px;margin-top:12px}
+.error{color:#dc2626;font-size:13px;margin-top:12px;line-height:1.5}.ok{color:#16a34a}
 footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 @media(max-width:600px){.summary{grid-template-columns:1fr}.settings{grid-template-columns:repeat(2,1fr)}.card{padding:14px}.hero h1{font-size:28px}}
 @media print{header,.no-print,footer{display:none!important}body{background:white;color:black}.container{width:100%;margin:0}.card{box-shadow:none}input,select{border:0;background:white;color:black}}
@@ -46,15 +35,12 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 <div class="logo">EasyTools</div>
 <div class="no-print">
 <a href="index.html"><button class="secondary">⌂ Home</button></a>
-<button class="secondary" id="themeBtn">🌙 Theme</button>
+<button class="secondary" id="themeBtn" type="button">🌙 Theme</button>
 </div>
 </header>
 
 <main class="container">
-<div class="hero">
-<h1>GPA Calculator</h1>
-<p>Calculate your Semester GPA using Course Credits and Grades.</p>
-</div>
+<div class="hero"><h1>GPA Calculator</h1><p>Calculate your Semester GPA using Course Credits and Grades.</p></div>
 
 <section class="card">
 <h2>📊 GPA Result</h2>
@@ -75,93 +61,143 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 </table>
 </div>
 <div class="actions no-print">
-<button class="primary" id="addBtn">+ Add Course</button>
-<button class="secondary" id="printBtn">🖨️ Print Result</button>
-<button class="danger" id="resetBtn">↻ Reset</button>
+<button class="primary" id="addBtn" type="button">+ Add Course</button>
+<button class="secondary" id="printBtn" type="button">🖨️ Print Result</button>
+<button class="danger" id="resetBtn" type="button">↻ Reset</button>
 </div>
 </section>
 
 <section class="card">
 <h2>⚙️ Grade Point Settings</h2>
 <div class="settings" id="settings"></div>
-<button class="secondary no-print" id="defaultBtn" style="margin-top:14px">Restore Default</button>
-<div class="notice">Default grading scale is an example. Change the points according to your university's official grading policy.</div>
+<button class="secondary no-print" id="defaultBtn" type="button" style="margin-top:14px">Restore Default</button>
+<div class="notice">Default grade points are examples. Change them according to your university's official grading policy.</div>
 </section>
 </main>
 <footer>© 2027 EasyTools | GPA Calculator</footer>
 
 <script>
 "use strict";
-const defaults={"A+":4,"A":3.75,"A-":3.5,"B+":3.25,"B":3,"B-":2.75,"C+":2.5,"C":2.25,"D":2,"F":0};
-let scale={...defaults};
-let courses=[];
-let nextId=1;
+const DEFAULTS={"A+":4,"A":3.75,"A-":3.5,"B+":3.25,"B":3,"B-":2.75,"C+":2.5,"C":2.25,"D":2,"F":0};
+let scale={...DEFAULTS},courses=[],nextId=1;
 const $=id=>document.getElementById(id);
-function addCourse(){courses.push({id:nextId++,name:"",code:"",credit:"",grade:""});render();}
+
+function newCourse(){return{id:nextId++,name:"",code:"",credit:"",grade:""};}
+
 function renderSettings(){
-$("settings").innerHTML="";
-Object.keys(scale).forEach(g=>{
+const box=$("settings");box.replaceChildren();
+Object.keys(scale).forEach(grade=>{
 const wrap=document.createElement("div");
-const label=document.createElement("label");label.textContent=g+" Point";
-const input=document.createElement("input");input.type="number";input.min=0;input.max=4;input.step=".01";input.value=scale[g];
+const label=document.createElement("label");label.textContent=grade+" Point";
+const input=document.createElement("input");
+input.type="number";input.min="0";input.max="4";input.step="0.01";input.value=scale[grade];
 input.addEventListener("change",()=>{
-const v=Number(input.value);
-if(input.value.trim()===""||!Number.isFinite(v)||v<0||v>4){alert("Enter a value between 0 and 4.");input.value=scale[g];return;}
-scale[g]=v;render();
+const value=Number(input.value);
+if(input.value.trim()===""||!Number.isFinite(value)||value<0||value>4){
+alert("Grade point must be between 0.00 and 4.00.");input.value=scale[grade];return;
+}
+scale[grade]=value;updateResults();
 });
-wrap.append(label,input);$("settings").append(wrap);
+wrap.append(label,input);box.append(wrap);
 });
 }
+
 function calculate(){
-let weighted=0,total=0,count=0,errors=[];
-courses.forEach((c,i)=>{
-let empty=!c.name.trim()&&!c.code.trim()&&!String(c.credit).trim()&&!c.grade;
+let weighted=0,totalCredits=0,count=0,errors=[];
+courses.forEach((c,index)=>{
+const empty=!c.name.trim()&&!c.code.trim()&&!String(c.credit).trim()&&!c.grade;
 if(empty)return;
-if(!c.name.trim()||!c.code.trim()||!String(c.credit).trim()||!c.grade){errors.push("Course "+(i+1)+": Complete all fields.");return;}
-let cr=Number(c.credit),point=scale[c.grade];
-if(!Number.isFinite(cr)||cr<=0){errors.push("Course "+(i+1)+": Invalid credit.");return;}
-weighted+=cr*point;total+=cr;count++;
+if(!c.name.trim()||!c.code.trim()||!String(c.credit).trim()||!c.grade){
+errors.push("Course "+(index+1)+": Complete all fields.");return;
+}
+const credit=Number(c.credit);
+if(!Number.isFinite(credit)||credit<=0){
+errors.push("Course "+(index+1)+": Credit must be greater than zero.");return;
+}
+weighted+=credit*scale[c.grade];totalCredits+=credit;count++;
 });
-$("gpa").textContent=(total?weighted/total:0).toFixed(2);
-$("credits").textContent=total.toFixed(2);
-$("courses").textContent=count;
-$("error").textContent=errors.join(" ");
-return errors;
+return{gpa:totalCredits?weighted/totalCredits:0,totalCredits,count,errors};
 }
-function render(){
-$("courseRows").innerHTML="";
-courses.forEach(c=>{
-let tr=document.createElement("tr");
-function cell(element){let td=document.createElement("td");td.append(element);tr.append(td);return td;}
-function field(type,placeholder,value,handler){
-let el=document.createElement(type);
-if(type==="input"){el.type="text";el.placeholder=placeholder;el.value=value;}
-el.addEventListener("input",()=>{handler(el.value);calculate();});
-return el;
+
+function updateResults(){
+const result=calculate();
+$("gpa").textContent=result.errors.length?"—":result.gpa.toFixed(2);
+$("credits").textContent=result.totalCredits.toFixed(2);
+$("courses").textContent=result.count;
+$("error").textContent=result.errors.join(" ");
+document.querySelectorAll("[data-point-id]").forEach(el=>{
+const course=courses.find(c=>c.id===Number(el.dataset.pointId));
+el.textContent=course&&course.grade?scale[course.grade].toFixed(2):"—";
+});
 }
-cell(field("input","Course Name",c.name,v=>c.name=v)).querySelector("input").className="course-name";
-cell(field("input","Course Code",c.code,v=>c.code=v));
-let credit=document.createElement("input");credit.type="number";credit.min=".01";credit.step=".01";credit.placeholder="Credit";credit.value=c.credit;
-credit.addEventListener("input",()=>{c.credit=credit.value;calculate();});cell(credit);
-let select=document.createElement("select");
-let blank=document.createElement("option");blank.value="";blank.textContent="Select";select.append(blank);
-Object.keys(scale).forEach(g=>{let o=document.createElement("option");o.value=g;o.textContent=g;select.append(o);});
-select.value=c.grade;select.addEventListener("change",()=>{c.grade=select.value;render();});cell(select);
-let point=document.createElement("td");point.className="grade-point";point.textContent=c.grade?Number(scale[c.grade]).toFixed(2):"—";tr.append(point);
-let action=document.createElement("td");action.className="no-print";
-let remove=document.createElement("button");remove.className="danger";remove.textContent="✕";remove.setAttribute("aria-label","Remove course");
-remove.addEventListener("click",()=>{if(courses.length===1){alert("At least one course row is required.");return;}courses=courses.filter(x=>x.id!==c.id);render();});
+
+function renderCourses(){
+const tbody=$("courseRows");tbody.replaceChildren();
+courses.forEach(course=>{
+const tr=document.createElement("tr");
+
+function makeInput(placeholder,value,onInput){
+const input=document.createElement("input");
+input.placeholder=placeholder;input.value=value;
+input.addEventListener("input",()=>{onInput(input.value);updateResults();});
+return input;
+}
+function addCell(element){const td=document.createElement("td");td.append(element);tr.append(td);return td;}
+
+addCell(makeInput("Course Name",course.name,v=>course.name=v));
+addCell(makeInput("Course Code",course.code,v=>course.code=v));
+
+const credit=document.createElement("input");
+credit.type="number";credit.min="0.01";credit.step="0.01";credit.placeholder="Credit";credit.value=course.credit;
+credit.addEventListener("input",()=>{course.credit=credit.value;updateResults();});
+addCell(credit);
+
+const select=document.createElement("select");
+const blank=document.createElement("option");blank.value="";blank.textContent="Select Grade";select.append(blank);
+Object.keys(scale).forEach(grade=>{
+const option=document.createElement("option");option.value=grade;option.textContent=grade;select.append(option);
+});
+select.value=course.grade;
+select.addEventListener("change",()=>{course.grade=select.value;updateResults();});
+addCell(select);
+
+const point=document.createElement("td");point.className="point";
+point.dataset.pointId=course.id;point.textContent=course.grade?scale[course.grade].toFixed(2):"—";tr.append(point);
+
+const action=document.createElement("td");action.className="no-print";
+const remove=document.createElement("button");remove.type="button";remove.className="danger";remove.textContent="✕";remove.setAttribute("aria-label","Remove course");
+remove.addEventListener("click",()=>{
+if(courses.length===1){alert("At least one course row must remain.");return;}
+courses=courses.filter(item=>item.id!==course.id);renderCourses();updateResults();
+});
 action.append(remove);tr.append(action);
-$("courseRows").append(tr);
+tbody.append(tr);
 });
-calculate();
+updateResults();
 }
-$("addBtn").addEventListener("click",addCourse);
-$("resetBtn").addEventListener("click",()=>{if(confirm("Reset all course information?")){courses=[];nextId=1;addCourse();}});
-$("defaultBtn").addEventListener("click",()=>{if(confirm("Restore default grade points?")){scale={...defaults};renderSettings();render();}});
-$("printBtn").addEventListener("click",()=>{if(calculate().length){alert("Complete or correct all course entries first.");return;}window.print();});
-$("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀️ Theme":"🌙 Theme";});
-renderSettings();addCourse();
+
+$("addBtn").addEventListener("click",()=>{
+courses.push(newCourse());renderCourses();
+});
+$("resetBtn").addEventListener("click",()=>{
+if(!confirm("Reset all course information?"))return;
+courses=[newCourse()];nextId=courses[0].id;renderCourses();
+});
+$("defaultBtn").addEventListener("click",()=>{
+if(!confirm("Restore default grade points?"))return;
+scale={...DEFAULTS};renderSettings();renderCourses();
+});
+$("printBtn").addEventListener("click",()=>{
+const result=calculate();
+if(result.errors.length){updateResults();alert("Please complete or correct all course entries before printing.");return;}
+window.print();
+});
+$("themeBtn").addEventListener("click",()=>{
+document.body.classList.toggle("dark");
+$("themeBtn").textContent=document.body.classList.contains("dark")?"☀️ Theme":"🌙 Theme";
+});
+
+courses=[newCourse()];renderSettings();renderCourses();
 </script>
 </body>
 </html>
