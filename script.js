@@ -1,4 +1,3 @@
-```javascript
 // =========================
 // EasyTools - Language
 // =========================
@@ -35,6 +34,8 @@ const sideMenu = document.getElementById("sideMenu");
 
 if (menuBtn && sideMenu) {
     sideMenu.classList.remove("active");
+    sideMenu.classList.remove("open");
+
     menuBtn.setAttribute("aria-expanded", "false");
 
     menuBtn.addEventListener("click", function (event) {
@@ -44,6 +45,7 @@ if (menuBtn && sideMenu) {
         const isOpen = sideMenu.classList.toggle("active");
 
         menuBtn.setAttribute("aria-expanded", String(isOpen));
+
         menuBtn.setAttribute(
             "aria-label",
             isOpen ? "Close menu" : "Open menu"
@@ -60,6 +62,8 @@ if (menuBtn && sideMenu) {
             !menuBtn.contains(event.target)
         ) {
             sideMenu.classList.remove("active");
+            sideMenu.classList.remove("open");
+
             menuBtn.setAttribute("aria-expanded", "false");
             menuBtn.setAttribute("aria-label", "Open menu");
         }
@@ -68,6 +72,8 @@ if (menuBtn && sideMenu) {
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
             sideMenu.classList.remove("active");
+            sideMenu.classList.remove("open");
+
             menuBtn.setAttribute("aria-expanded", "false");
             menuBtn.setAttribute("aria-label", "Open menu");
         }
@@ -86,17 +92,39 @@ function applyTheme(dark) {
     document.body.classList.toggle("dark-mode", dark);
 
     if (themeToggle) {
-        themeToggle.textContent = dark
-            ? translate("Light Mode", "লাইট মোড")
-            : translate("Dark Mode", "ডার্ক মোড");
 
-        themeToggle.setAttribute(
-            "aria-label",
-            dark ? "Switch to light mode" : "Switch to dark mode"
-        );
+        // Home Page Header Icon
+        if (themeToggle.classList.contains("header-theme-btn")) {
+
+            themeToggle.textContent = dark ? "☀️" : "🌙";
+
+            themeToggle.setAttribute(
+                "aria-label",
+                dark ? "Switch to light mode" : "Switch to dark mode"
+            );
+
+            themeToggle.setAttribute(
+                "title",
+                dark ? "Light Mode" : "Dark Mode"
+            );
+
+        } else {
+
+            // Other Pages - Original Text Button
+            themeToggle.textContent = dark
+                ? translate("Light Mode", "লাইট মোড")
+                : translate("Dark Mode", "ডার্ক মোড");
+
+            themeToggle.setAttribute(
+                "aria-label",
+                dark ? "Switch to light mode" : "Switch to dark mode"
+            );
+        }
     }
 }
 
+
+// Load Saved Theme
 const savedTheme = localStorage.getItem("theme");
 const savedDarkMode = localStorage.getItem("darkMode");
 
@@ -104,14 +132,18 @@ let darkEnabled = false;
 
 if (savedTheme !== null) {
     darkEnabled = savedTheme === "dark";
+
 } else if (savedDarkMode !== null) {
     darkEnabled = savedDarkMode === "true";
 }
 
 applyTheme(darkEnabled);
 
+
+// Theme Toggle Button
 if (themeToggle) {
     themeToggle.addEventListener("click", function () {
+
         const dark = !document.body.classList.contains("dark-mode");
 
         localStorage.setItem("theme", dark ? "dark" : "light");
@@ -139,24 +171,31 @@ if (shareBtn) {
 
         try {
             if (navigator.share) {
+
                 await navigator.share({
                     title: "EasyTools",
                     url: url
                 });
+
             } else if (navigator.clipboard) {
+
                 await navigator.clipboard.writeText(url);
 
                 alert(translate(
                     "Link copied!",
                     "লিংক কপি হয়েছে!"
                 ));
+
             } else {
+
                 prompt(
                     translate("Copy this link:", "লিংকটি কপি করো:"),
                     url
                 );
             }
+
         } catch (error) {
+
             if (error.name !== "AbortError") {
                 prompt(
                     translate("Copy this link:", "লিংকটি কপি করো:"),
@@ -182,6 +221,7 @@ function updateWordCount() {
 
     const text = inputText.value;
     const trimmed = text.trim();
+
     const words = trimmed ? trimmed.split(/\s+/u).length : 0;
 
     wordCount.textContent =
@@ -241,7 +281,9 @@ if (copyBtn && converterText) {
                 copyStatus.textContent =
                     translate("Copied!", "কপি হয়েছে!");
             }
+
         } catch (error) {
+
             if (copyStatus) {
                 copyStatus.textContent = translate(
                     "Copy failed. Select the text to copy.",
@@ -317,6 +359,7 @@ function calculate() {
     let answer;
 
     switch (operation.value) {
+
         case "+":
             answer = a + b;
             break;
@@ -330,6 +373,7 @@ function calculate() {
             break;
 
         case "/":
+
             if (b === 0) {
                 result.textContent = translate(
                     "Cannot divide by zero.",
@@ -416,6 +460,7 @@ function generateQR() {
         if (downloadBtn) downloadBtn.hidden = false;
 
     } catch (error) {
+
         result.replaceChildren();
 
         result.textContent = translate(
@@ -538,7 +583,9 @@ function updateGameTurn() {
 }
 
 cells.forEach(function (cell, index) {
+
     cell.addEventListener("click", function () {
+
         if (gameOver || board[index]) return;
 
         board[index] = currentPlayer;
@@ -567,13 +614,17 @@ cells.forEach(function (cell, index) {
             gameOver = true;
 
             if (gameStatus) {
-                gameStatus.textContent = translate("Draw!", "ড্র!");
+                gameStatus.textContent = translate(
+                    "Draw!",
+                    "ড্র!"
+                );
             }
 
             return;
         }
 
         currentPlayer = currentPlayer === "X" ? "O" : "X";
+
         updateGameTurn();
     });
 });
@@ -584,6 +635,7 @@ if (cells.length === 9) {
 
 if (resetGame) {
     resetGame.addEventListener("click", function () {
+
         board = Array(9).fill("");
         currentPlayer = "X";
         gameOver = false;
@@ -604,9 +656,11 @@ if (resetGame) {
 const speechText = document.getElementById("speechText");
 const speechLanguage = document.getElementById("speechLanguage");
 const speechRate = document.getElementById("speechRate");
+
 const speechPlay = document.getElementById("speechPlay");
 const speechPause = document.getElementById("speechPause");
 const speechStop = document.getElementById("speechStop");
+
 const speechStatus = document.getElementById("speechStatus");
 
 let currentUtterance = null;
@@ -618,7 +672,9 @@ function setSpeechStatus(message) {
 }
 
 if (speechPlay && speechText) {
+
     if (!("speechSynthesis" in window)) {
+
         speechPlay.disabled = true;
 
         if (speechPause) speechPause.disabled = true;
@@ -630,9 +686,12 @@ if (speechPlay && speechText) {
         ));
 
     } else {
+
         const synth = window.speechSynthesis;
 
+        // Play Button
         speechPlay.addEventListener("click", function () {
+
             const text = speechText.value.trim();
 
             if (!text) {
@@ -644,6 +703,7 @@ if (speechPlay && speechText) {
             }
 
             if (synth.paused && currentUtterance) {
+
                 synth.resume();
 
                 setSpeechStatus(
@@ -672,6 +732,7 @@ if (speechPlay && speechText) {
                     : 1;
 
             const voices = synth.getVoices();
+
             const language = utterance.lang.toLowerCase();
             const baseLanguage = language.split("-")[0];
 
@@ -681,9 +742,14 @@ if (speechPlay && speechText) {
                 return v.lang.toLowerCase().split("-")[0] === baseLanguage;
             });
 
-            if (voice) utterance.voice = voice;
+            if (voice) {
+                utterance.voice = voice;
+            }
+
+            currentUtterance = utterance;
 
             utterance.onstart = function () {
+
                 if (currentUtterance !== utterance) return;
 
                 setSpeechStatus(
@@ -692,10 +758,88 @@ if (speechPlay && speechText) {
             };
 
             utterance.onend = function () {
+
                 if (currentUtterance !== utterance) return;
 
                 currentUtterance = null;
 
                 setSpeechStatus(
                     translate("Finished.", "পড়া শেষ।")
-               
+                );
+            };
+
+            utterance.onerror = function () {
+
+                if (currentUtterance !== utterance) return;
+
+                currentUtterance = null;
+
+                setSpeechStatus(
+                    translate(
+                        "Speech could not be completed.",
+                        "লেখাটি পড়া সম্ভব হয়নি।"
+                    )
+                );
+            };
+
+            setSpeechStatus(
+                translate("Starting...", "শুরু হচ্ছে...")
+            );
+
+            synth.speak(utterance);
+        });
+
+
+        // Pause / Resume Button
+        if (speechPause) {
+
+            speechPause.addEventListener("click", function () {
+
+                if (!currentUtterance) {
+                    setSpeechStatus(
+                        translate(
+                            "Nothing is playing.",
+                            "কিছু পড়া হচ্ছে না।"
+                        )
+                    );
+                    return;
+                }
+
+                if (synth.paused) {
+
+                    synth.resume();
+
+                    setSpeechStatus(
+                        translate("Playing...", "পড়া হচ্ছে...")
+                    );
+
+                } else if (synth.speaking) {
+
+                    synth.pause();
+
+                    setSpeechStatus(
+                        translate("Paused.", "বিরতি দেওয়া হয়েছে।")
+                    );
+                }
+            });
+        }
+
+
+        // Stop Button
+        if (speechStop) {
+
+            speechStop.addEventListener("click", function () {
+
+                if (synth.speaking || synth.paused) {
+                    synth.cancel();
+                }
+
+                currentUtterance = null;
+
+                setSpeechStatus(
+                    translate("Stopped.", "বন্ধ করা হয়েছে।")
+                );
+            });
+        }
+    }
+}
