@@ -9,484 +9,668 @@
 <style>
 :root{
     --bg:#f4f6fb;
-    --card:#fff;
+    --card:#ffffff;
     --text:#182033;
     --muted:#687386;
     --border:#e1e6ef;
     --primary:#4f46e5;
-    --soft:#eef0ff;
-    --input:#fff;
+    --primary-hover:#4338ca;
+    --input:#ffffff;
+    --danger:#dc2626;
+    --success:#059669;
 }
+
 body.dark{
     --bg:#101522;
-    --card:#1a2232;
-    --text:#edf1fa;
-    --muted:#a2aec2;
-    --border:#303b50;
+    --card:#1b2434;
+    --text:#edf2ff;
+    --muted:#a0abc0;
+    --border:#344057;
     --primary:#818cf8;
-    --soft:#282d4d;
-    --input:#141c2b;
+    --primary-hover:#6366f1;
+    --input:#111a29;
+    --danger:#f87171;
+    --success:#34d399;
 }
-*{box-sizing:border-box}
-body{
+
+*{
+    box-sizing:border-box;
     margin:0;
+    padding:0;
+}
+
+body{
     font-family:Arial,sans-serif;
     background:var(--bg);
     color:var(--text);
+    padding:20px;
+    transition:.2s;
 }
-header{
-    background:var(--card);
-    border-bottom:1px solid var(--border);
-    padding:15px 5%;
+
+.container{
+    max-width:950px;
+    margin:auto;
+}
+
+.header{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    gap:10px;
-    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:22px;
 }
-.logo{font-size:23px;font-weight:800;color:var(--primary)}
-button{
-    border:0;
-    border-radius:8px;
-    padding:10px 15px;
-    font-weight:600;
+
+.header h1{
+    font-size:27px;
+}
+
+.header p{
+    color:var(--muted);
+    margin-top:6px;
+    font-size:14px;
+}
+
+.theme-btn{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    padding:10px 14px;
+    border-radius:9px;
     cursor:pointer;
+    font-size:17px;
 }
-.primary{background:var(--primary);color:white}
-.secondary{background:var(--soft);color:var(--primary)}
-.danger{background:#fee2e2;color:#b91c1c}
-.container{width:min(950px,92%);margin:30px auto}
-.hero{text-align:center;margin-bottom:25px}
-.hero h1{font-size:34px;margin:0 0 10px}
-.hero p{color:var(--muted)}
+
 .card{
     background:var(--card);
     border:1px solid var(--border);
     border-radius:14px;
     padding:20px;
-    margin-bottom:20px;
+    margin-bottom:18px;
+    box-shadow:0 4px 15px rgba(0,0,0,.04);
 }
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{background:var(--soft);padding:18px;text-align:center;border-radius:10px}
-.stat span{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
-.stat strong{font-size:27px;color:var(--primary)}
-.table-wrap{overflow-x:auto}
-table{width:100%;min-width:650px;border-collapse:collapse}
-th,td{padding:10px 7px;border-bottom:1px solid var(--border);text-align:left}
-th{font-size:13px;color:var(--muted)}
-input,select{
-    width:100%;
-    padding:10px 8px;
+
+.card h2{
+    font-size:19px;
+    margin-bottom:16px;
+}
+
+.grade-info{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(100px,1fr));
+    gap:10px;
+}
+
+.grade-item{
+    background:var(--bg);
     border:1px solid var(--border);
-    border-radius:7px;
-    background:var(--input);
-    color:var(--text);
-}
-.point{text-align:center;font-weight:bold;color:var(--primary)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.settings{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.settings label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-.notice{
-    background:var(--soft);
     padding:12px;
-    border-radius:8px;
+    border-radius:9px;
+    text-align:center;
+}
+
+.grade-item strong{
+    display:block;
+    font-size:17px;
+    margin-bottom:5px;
+}
+
+.grade-item span{
     color:var(--muted);
     font-size:13px;
-    line-height:1.6;
-    margin-top:15px;
 }
-.error{color:#dc2626;font-size:13px;margin-top:12px;line-height:1.6}
-.message{font-size:13px;margin-top:12px;color:var(--primary);min-height:18px}
-footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:390px;
+}
+
+th,td{
+    padding:12px 9px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    vertical-align:middle;
+}
+
+th{
+    color:var(--muted);
+    font-size:13px;
+    font-weight:600;
+}
+
+input,select{
+    width:100%;
+    padding:11px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--input);
+    color:var(--text);
+    outline:none;
+    font-size:14px;
+}
+
+input:focus,select:focus{
+    border-color:var(--primary);
+}
+
+.subject-input{
+    min-width:150px;
+}
+
+.grade-select{
+    min-width:100px;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:600;
+    padding:11px 15px;
+    transition:.2s;
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+.primary-btn{
+    background:var(--primary);
+    color:white;
+}
+
+.primary-btn:hover{
+    background:var(--primary-hover);
+}
+
+.secondary-btn{
+    background:var(--bg);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+
+.remove-btn{
+    background:#fee2e2;
+    color:#b91c1c;
+    padding:10px 12px;
+    width:100%;
+    min-width:105px;
+    font-size:12px;
+    white-space:nowrap;
+}
+
+.remove-btn:hover{
+    background:#fecaca;
+}
+
+body.dark .remove-btn{
+    background:#45252d;
+    color:#fca5a5;
+}
+
+body.dark .remove-btn:hover{
+    background:#5a303a;
+}
+
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:17px;
+}
+
+.results{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+    margin-bottom:18px;
+}
+
+.result-card{
+    text-align:center;
+    padding:25px 15px;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+    color:white;
+    border-radius:14px;
+}
+
+.result-card.without-fail{
+    background:linear-gradient(135deg,#059669,#0d9488);
+}
+
+.result-card h2{
+    font-size:16px;
+    margin-bottom:12px;
+}
+
+.gpa-value{
+    font-size:42px;
+    font-weight:bold;
+}
+
+.result-card p{
+    margin-top:8px;
+    font-size:13px;
+    opacity:.95;
+}
+
+.status{
+    margin-top:14px;
+    font-size:14px;
+    color:var(--muted);
+    min-height:20px;
+}
+
+.status.success{
+    color:var(--success);
+}
+
+.status.error{
+    color:var(--danger);
+}
+
+.footer-note{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    margin:20px 0;
+}
 
 @media(max-width:600px){
-    .summary{grid-template-columns:1fr}
-    .settings{grid-template-columns:repeat(2,1fr)}
-    .card{padding:14px}
-    .hero h1{font-size:28px}
+    body{
+        padding:12px;
+    }
+
+    .header h1{
+        font-size:22px;
+    }
+
+    .card{
+        padding:15px;
+    }
+
+    .actions button{
+        flex:1 1 40%;
+    }
+
+    .results{
+        grid-template-columns:1fr;
+    }
 }
+
 @media print{
-    header,.no-print,footer{display:none!important}
-    body{background:white!important;color:black!important}
-    .container{width:100%;margin:0}
-    .card{box-shadow:none;break-inside:avoid;background:white!important;color:black!important}
-    .stat{background:#f1f1f1!important}
-    .stat strong{color:black!important}
-    input,select{border:0;background:white;color:black}
-    .error,.message{display:none}
+    body{
+        background:white;
+        color:black;
+        padding:0;
+    }
+
+    .theme-btn,
+    .actions,
+    .remove-btn,
+    .footer-note,
+    .status{
+        display:none!important;
+    }
+
+    .card{
+        box-shadow:none;
+        border:1px solid #ddd;
+        break-inside:avoid;
+    }
+
+    input,select{
+        border:none;
+        color:black;
+        background:white;
+        padding:4px;
+    }
+
+    .result-card{
+        print-color-adjust:exact;
+        -webkit-print-color-adjust:exact;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">EasyTools</div>
-    <div class="no-print">
-        <a href="index.html"><button class="secondary" type="button">⌂ Home</button></a>
-        <button class="secondary" id="themeBtn" type="button">🌙 Theme</button>
-    </div>
-</header>
+<div class="container">
 
-<main class="container">
-
-    <div class="hero">
-        <h1>GPA Calculator</h1>
-        <p>Calculate your Semester GPA using Course Credits and Grades.</p>
-    </div>
-
-    <section class="card">
-        <h2>📊 GPA Result</h2>
-        <div class="summary">
-            <div class="stat">
-                <span>Semester GPA</span>
-                <strong id="gpa">0.00</strong>
-            </div>
-            <div class="stat">
-                <span>Total Credits</span>
-                <strong id="credits">0.00</strong>
-            </div>
-            <div class="stat">
-                <span>Total Courses</span>
-                <strong id="courses">0</strong>
-            </div>
+    <div class="header">
+        <div>
+            <h1>GPA Calculator</h1>
+            <p>Calculate your GPA on a 5.00 scale</p>
         </div>
-        <div class="error" id="error" role="alert"></div>
-    </section>
 
-    <section class="card">
-        <h2>📚 Course Details</h2>
+        <button class="theme-btn" id="themeBtn" type="button">🌙</button>
+    </div>
+
+    <div class="card">
+        <h2>Grading System (5.00 Scale)</h2>
+
+        <div class="grade-info">
+            <div class="grade-item"><strong>A+</strong><span>5.00</span></div>
+            <div class="grade-item"><strong>A</strong><span>4.00</span></div>
+            <div class="grade-item"><strong>A−</strong><span>3.50</span></div>
+            <div class="grade-item"><strong>B</strong><span>3.00</span></div>
+            <div class="grade-item"><strong>C</strong><span>2.00</span></div>
+            <div class="grade-item"><strong>D</strong><span>1.00</span></div>
+            <div class="grade-item"><strong>F</strong><span>0.00</span></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Enter Your Subjects</h2>
+
         <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th>Course Name</th>
-                        <th>Course Code</th>
-                        <th>Credit</th>
+                        <th>Subject</th>
                         <th>Grade</th>
-                        <th>Point</th>
-                        <th class="no-print">Action</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
-                <tbody id="courseRows"></tbody>
+
+                <tbody id="courseList"></tbody>
             </table>
         </div>
 
-        <div class="actions no-print">
-            <button class="primary" id="addBtn" type="button">+ Add Course</button>
-            <button class="secondary" id="printBtn" type="button">🖨️ Print Result</button>
-            <button class="danger" id="resetBtn" type="button">↻ Reset</button>
+        <div class="actions">
+            <button class="primary-btn" id="addBtn" type="button">+ Add Subject</button>
+            <button class="secondary-btn" id="resetBtn" type="button">Reset</button>
+            <button class="secondary-btn" id="restoreBtn" type="button">Restore Default</button>
+            <button class="secondary-btn" id="printBtn" type="button">Print Result</button>
         </div>
-        <div class="message" id="message" aria-live="polite"></div>
-    </section>
 
-    <section class="card">
-        <h2>⚙️ Grade Point Settings</h2>
-        <div class="settings" id="settings"></div>
+        <div class="status" id="status"></div>
+    </div>
 
-        <button class="secondary no-print" id="defaultBtn" type="button" style="margin-top:14px">
-            Restore Default
-        </button>
+    <div class="results">
 
-        <div class="notice">
-            Default grade points are examples. Change them according to your university's official grading policy.
+        <div class="result-card" id="finalResultCard">
+            <h2>Final GPA</h2>
+            <div class="gpa-value" id="finalGPA">0.00</div>
+            <p id="finalText">Enter all subject grades</p>
         </div>
-    </section>
 
-</main>
+        <div class="result-card without-fail">
+            <h2>GPA Without Failed Subjects</h2>
+            <div class="gpa-value" id="withoutFailGPA">0.00</div>
+            <p id="withoutFailText">Failed subjects excluded</p>
+        </div>
 
-<footer>© 2027 EasyTools | GPA Calculator</footer>
+    </div>
+
+    <div class="footer-note">
+        EasyTools - Free Online GPA Calculator
+    </div>
+
+</div>
 
 <script>
 "use strict";
 
-const DEFAULTS = {
-    "A+":4,
-    "A":3.75,
-    "A-":3.5,
-    "B+":3.25,
-    "B":3,
-    "B-":2.75,
-    "C+":2.5,
-    "C":2.25,
-    "D":2,
-    "F":0
+const gradePoints = {
+    "A+": 5.00,
+    "A": 4.00,
+    "A-": 3.50,
+    "B": 3.00,
+    "C": 2.00,
+    "D": 1.00,
+    "F": 0.00
 };
 
-let scale = {...DEFAULTS};
-let courses = [];
-let nextId = 1;
+const courseList = document.getElementById("courseList");
+const finalGPA = document.getElementById("finalGPA");
+const finalText = document.getElementById("finalText");
+const withoutFailGPA = document.getElementById("withoutFailGPA");
+const withoutFailText = document.getElementById("withoutFailText");
+const finalResultCard = document.getElementById("finalResultCard");
+const statusBox = document.getElementById("status");
 
-const $ = id => document.getElementById(id);
+let courseId = 0;
 
-function showMessage(text){
-    $("message").textContent = text;
+function showStatus(message,type="success"){
+    statusBox.textContent = message;
+    statusBox.className = "status " + type;
 }
 
-function newCourse(){
-    return {
-        id:nextId++,
-        name:"",
-        code:"",
-        credit:"",
-        grade:""
-    };
+function createCourse(){
+    courseId++;
+
+    const row = document.createElement("tr");
+    row.dataset.id = courseId;
+
+    row.innerHTML = `
+        <td>
+            <input
+                type="text"
+                class="subject-input"
+                placeholder="Enter subject"
+                aria-label="Subject name"
+            >
+        </td>
+
+        <td>
+            <select class="grade-select" aria-label="Select grade">
+                <option value="">Select Grade</option>
+                <option value="A+">A+</option>
+                <option value="A">A</option>
+                <option value="A-">A-</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="F">F</option>
+            </select>
+        </td>
+
+        <td>
+            <button
+                type="button"
+                class="remove-btn"
+                aria-label="Remove subject"
+            >Remove Subject</button>
+        </td>
+    `;
+
+    courseList.appendChild(row);
 }
 
-function renderSettings(){
-    const box = $("settings");
-    box.replaceChildren();
+function calculateGPA(){
+    const rows = [...courseList.querySelectorAll("tr")];
 
-    Object.keys(DEFAULTS).forEach(grade=>{
-        const wrap = document.createElement("div");
+    let totalPoints = 0;
+    let totalSubjects = 0;
+    let passedPoints = 0;
+    let passedSubjects = 0;
+    let failedSubjects = 0;
+    let incomplete = false;
 
-        const label = document.createElement("label");
-        label.textContent = grade + " Point";
+    rows.forEach(row => {
+        const grade = row.querySelector(".grade-select").value;
 
-        const input = document.createElement("input");
-        input.type = "number";
-        input.min = "0";
-        input.max = "4";
-        input.step = "0.01";
-        input.value = scale[grade];
-
-        input.addEventListener("change",()=>{
-            const value = Number(input.value);
-
-            if(input.value.trim()==="" || !Number.isFinite(value) || value<0 || value>4){
-                input.value = scale[grade];
-                showMessage("Grade point must be between 0 and 4.");
-                return;
-            }
-
-            scale[grade] = value;
-            updateResults();
-            showMessage("Grade point updated successfully.");
-        });
-
-        wrap.append(label,input);
-        box.append(wrap);
-    });
-}
-
-function calculate(){
-    let weighted = 0;
-    let totalCredits = 0;
-    let count = 0;
-    const errors = [];
-
-    courses.forEach((course,index)=>{
-        const empty =
-            !course.name.trim() &&
-            !course.code.trim() &&
-            !String(course.credit).trim() &&
-            !course.grade;
-
-        if(empty) return;
-
-        if(!course.name.trim() || !course.code.trim() || !String(course.credit).trim() || !course.grade){
-            errors.push("Course "+(index+1)+": Complete all fields.");
+        if(!grade || gradePoints[grade] === undefined){
+            incomplete = true;
             return;
         }
 
-        const credit = Number(course.credit);
+        const point = gradePoints[grade];
 
-        if(!Number.isFinite(credit) || credit<=0){
-            errors.push("Course "+(index+1)+": Credit must be greater than zero.");
-            return;
-        }
+        totalPoints += point;
+        totalSubjects++;
 
-        weighted += credit * scale[course.grade];
-        totalCredits += credit;
-        count++;
-    });
-
-    return {
-        gpa:totalCredits ? weighted/totalCredits : 0,
-        totalCredits,
-        count,
-        errors
-    };
-}
-
-function updateResults(){
-    const result = calculate();
-
-    $("gpa").textContent = result.errors.length ? "—" : result.gpa.toFixed(2);
-    $("credits").textContent = result.totalCredits.toFixed(2);
-    $("courses").textContent = result.count;
-    $("error").textContent = result.errors.join(" ");
-
-    courses.forEach(course=>{
-        const point = document.querySelector('[data-point-id="'+course.id+'"]');
-        if(point){
-            point.textContent = course.grade ? scale[course.grade].toFixed(2) : "—";
+        if(grade === "F"){
+            failedSubjects++;
+        }else{
+            passedPoints += point;
+            passedSubjects++;
         }
     });
-}
 
-function renderCourses(){
-    const tbody = $("courseRows");
-    tbody.replaceChildren();
+    if(totalSubjects === 0){
+        finalGPA.textContent = "0.00";
+        finalText.textContent = "Enter all subject grades";
 
-    courses.forEach(course=>{
-        const tr = document.createElement("tr");
+        withoutFailGPA.textContent = "0.00";
+        withoutFailText.textContent = "Failed subjects excluded";
 
-        function addCell(element){
-            const td = document.createElement("td");
-            td.append(element);
-            tr.append(td);
-        }
+        finalResultCard.style.background =
+            "linear-gradient(135deg,#4f46e5,#7c3aed)";
 
-        function makeInput(placeholder,value,callback){
-            const input = document.createElement("input");
-            input.placeholder = placeholder;
-            input.value = value;
-
-            input.addEventListener("input",()=>{
-                callback(input.value);
-                updateResults();
-            });
-
-            return input;
-        }
-
-        addCell(makeInput("Course Name",course.name,value=>{
-            course.name = value;
-        }));
-
-        addCell(makeInput("Course Code",course.code,value=>{
-            course.code = value;
-        }));
-
-        const credit = document.createElement("input");
-        credit.type = "number";
-        credit.min = "0.01";
-        credit.step = "0.01";
-        credit.placeholder = "Credit";
-        credit.value = course.credit;
-
-        credit.addEventListener("input",()=>{
-            course.credit = credit.value;
-            updateResults();
-        });
-
-        addCell(credit);
-
-        const select = document.createElement("select");
-        const blank = document.createElement("option");
-        blank.value = "";
-        blank.textContent = "Select Grade";
-        select.append(blank);
-
-        Object.keys(DEFAULTS).forEach(grade=>{
-            const option = document.createElement("option");
-            option.value = grade;
-            option.textContent = grade;
-            select.append(option);
-        });
-
-        select.value = course.grade;
-
-        select.addEventListener("change",()=>{
-            course.grade = select.value;
-            updateResults();
-        });
-
-        addCell(select);
-
-        const point = document.createElement("td");
-        point.className = "point";
-        point.dataset.pointId = course.id;
-        point.textContent = course.grade ? scale[course.grade].toFixed(2) : "—";
-        tr.append(point);
-
-        const action = document.createElement("td");
-        action.className = "no-print";
-
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.className = "danger";
-        remove.textContent = "✕";
-        remove.setAttribute("aria-label","Remove course");
-
-        remove.addEventListener("click",()=>{
-            courses = courses.filter(item=>item.id!==course.id);
-
-            if(courses.length===0){
-                courses.push(newCourse());
-            }
-
-            renderCourses();
-            showMessage("Course removed successfully.");
-        });
-
-        action.append(remove);
-        tr.append(action);
-        tbody.append(tr);
-    });
-
-    updateResults();
-}
-
-/* ADD COURSE */
-$("addBtn").addEventListener("click",()=>{
-    courses.push(newCourse());
-    renderCourses();
-    showMessage("New course added.");
-});
-
-/* REMOVE COURSE is handled by each row's button */
-
-/* RESET */
-$("resetBtn").addEventListener("click",()=>{
-    courses = [newCourse()];
-    renderCourses();
-    showMessage("All course information has been reset.");
-});
-
-/* RESTORE DEFAULT */
-$("defaultBtn").addEventListener("click",()=>{
-    scale = {...DEFAULTS};
-    renderSettings();
-    updateResults();
-    showMessage("Default grade points restored.");
-});
-
-/* PRINT */
-$("printBtn").addEventListener("click",()=>{
-    const result = calculate();
-
-    if(result.errors.length){
-        updateResults();
-        showMessage("Please complete or correct all course entries before printing.");
         return;
     }
 
-    if(result.count===0){
-        showMessage("Please enter at least one course before printing.");
+    const overallAverage = totalPoints / totalSubjects;
+    const passedAverage = passedSubjects > 0
+        ? passedPoints / passedSubjects
+        : 0;
+
+    if(incomplete){
+        finalGPA.textContent = overallAverage.toFixed(2);
+        finalText.textContent = "Partial result — complete all grades";
+
+        withoutFailGPA.textContent = passedSubjects > 0
+            ? passedAverage.toFixed(2)
+            : "N/A";
+
+        withoutFailText.textContent = "Partial result — complete all grades";
+
+        finalResultCard.style.background =
+            "linear-gradient(135deg,#4f46e5,#7c3aed)";
+
         return;
     }
 
-    showMessage("Opening print dialog...");
+    if(failedSubjects > 0){
+        finalGPA.textContent = "0.00";
+        finalText.textContent = "FAIL — " + failedSubjects + " subject(s) failed";
+
+        finalResultCard.style.background =
+            "linear-gradient(135deg,#dc2626,#991b1b)";
+    }else{
+        finalGPA.textContent = overallAverage.toFixed(2);
+        finalText.textContent = "PASS — All subjects passed";
+
+        finalResultCard.style.background =
+            "linear-gradient(135deg,#4f46e5,#7c3aed)";
+    }
+
+    if(passedSubjects > 0){
+        withoutFailGPA.textContent = passedAverage.toFixed(2);
+        withoutFailText.textContent =
+            failedSubjects > 0
+            ? failedSubjects + " failed subject(s) excluded"
+            : "No failed subjects";
+    }else{
+        withoutFailGPA.textContent = "N/A";
+        withoutFailText.textContent = "No passed subjects";
+    }
+}
+
+function addCourse(){
+    createCourse();
+    calculateGPA();
+    showStatus("New subject added.");
+}
+
+function resetCalculator(){
+    courseList.innerHTML = "";
+    courseId = 0;
+
+    createCourse();
+    calculateGPA();
+
+    showStatus("Calculator has been reset.");
+}
+
+function restoreDefault(){
+    courseList.innerHTML = "";
+    courseId = 0;
+
+    createCourse();
+
+    document.body.classList.remove("dark");
+    document.getElementById("themeBtn").textContent = "🌙";
+
+    calculateGPA();
+    showStatus("Default settings restored.");
+}
+
+courseList.addEventListener("click",function(event){
+    const button = event.target.closest(".remove-btn");
+
+    if(!button) return;
+
+    const row = button.closest("tr");
+
+    if(row){
+        row.remove();
+    }
+
+    if(courseList.children.length === 0){
+        createCourse();
+    }
+
+    calculateGPA();
+    showStatus("Subject removed.");
+});
+
+courseList.addEventListener("input",function(event){
+    if(event.target.matches("input,select")){
+        calculateGPA();
+    }
+});
+
+courseList.addEventListener("change",function(event){
+    if(event.target.matches("input,select")){
+        calculateGPA();
+    }
+});
+
+document.getElementById("addBtn").addEventListener("click",addCourse);
+
+document.getElementById("resetBtn").addEventListener("click",resetCalculator);
+
+document.getElementById("restoreBtn").addEventListener("click",restoreDefault);
+
+document.getElementById("printBtn").addEventListener("click",function(){
+    const rows = [...courseList.querySelectorAll("tr")];
+
+    const incomplete = rows.some(row => {
+        const subject = row.querySelector(".subject-input").value.trim();
+        const grade = row.querySelector(".grade-select").value;
+
+        return !subject || !grade;
+    });
+
+    if(incomplete){
+        showStatus("Please enter every subject and select its grade.","error");
+        return;
+    }
+
+    calculateGPA();
     window.print();
 });
 
-/* THEME */
-$("themeBtn").addEventListener("click",()=>{
+document.getElementById("themeBtn").addEventListener("click",function(){
     document.body.classList.toggle("dark");
 
-    $("themeBtn").textContent =
-        document.body.classList.contains("dark")
-        ? "☀️ Theme"
-        : "🌙 Theme";
+    this.textContent = document.body.classList.contains("dark")
+        ? "☀️"
+        : "🌙";
 });
 
-/* INITIAL LOAD */
-courses = [newCourse()];
-renderSettings();
-renderCourses();
-
+createCourse();
+calculateGPA();
 </script>
+
 </body>
 </html>
