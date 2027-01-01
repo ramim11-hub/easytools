@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyTools - AI Text to Video Maker</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--text:#182033;--muted:#667085;--line:#e5e9f2;--primary:#6658e8;--primary2:#8b5cf6;--shadow:0 12px 35px rgba(24,32,51,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#30236f,#6d55df 60%,#a855f7);color:#fff;padding:22px 18px}
+.head{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800}.tag{font-size:12px;opacity:.85;margin-top:5px}
+.wrap{max-width:1180px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:360px 1fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow)}
+h2{font-size:16px;margin:0 0 14px}label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px}
+textarea,input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;color:var(--text);background:var(--panel);outline:none}
+textarea{min-height:180px;resize:vertical;line-height:1.5}textarea:focus,input:focus,select:focus{border-color:var(--primary)}
+.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}
+button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;background:#ecebff;color:#493cc2}
+button.primary{background:var(--primary);color:white}button.dark{background:#252b3c;color:white}button.soft{background:#eef1f7;color:#344054}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.actions button{flex:1}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:9px}
+.stage{background:#101321;border-radius:14px;overflow:hidden;position:relative}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#17172a}
+.preview-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.pill{font-size:12px;background:#f0efff;color:#5143bd;padding:6px 10px;border-radius:30px;font-weight:700}
+.timeline{display:flex;gap:7px;overflow:auto;padding:12px 1px 3px}
+.scene{min-width:105px;border:1px solid var(--line);padding:8px;border-radius:9px;font-size:12px;cursor:pointer;background:var(--panel)}
+.scene.active{border:2px solid var(--primary);padding:7px}.scene b{display:block;margin-bottom:4px}
+.progress{height:6px;background:#e9eaf1;border-radius:9px;overflow:hidden;margin-top:10px}.bar{height:100%;width:0;background:var(--primary)}
+.status{font-size:12px;color:var(--muted);margin-top:7px;min-height:16px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 15px 25px}
+body.dark{--bg:#10131d;--panel:#191f2d;--text:#eef1fa;--muted:#a6afc1;--line:#30384a;--shadow:0 12px 35px rgba(0,0,0,.22)}
+body.dark button.soft{background:#2b3447;color:#e9edfa}body.dark .pill{background:#302b55;color:#d7d1ff}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}.panel{padding:14px}.brand{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="brand">🎬 EasyTools AI Text to Video Maker</div><div class="tag">Turn your words into an animated story video</div></div><button class="soft" id="themeBtn">🌙 Dark Mode</button></div></header>
+<main class="wrap">
+<section class="panel">
+<h2>✍️ Your Story</h2>
+<label for="story">Enter text / script</label>
+<textarea id="story" placeholder="একদিন একটি ছোট্ট ছেলে জঙ্গলে একটি হারানো কুকুর খুঁজে পেল। তারা একসঙ্গে বাড়ি ফেরার পথ খুঁজতে লাগল...">একদিন একটি ছোট্ট ছেলে জঙ্গলে একটি হারানো কুকুর খুঁজে পেল। ছেলেটি কুকুরটিকে সাহায্য করার সিদ্ধান্ত নিল। তারা একসঙ্গে বাড়ি ফেরার পথ খুঁজতে লাগল। অবশেষে তারা একটি সুন্দর গ্রামের কাছে পৌঁছে গেল।</textarea>
+<div class="row">
+<div><label for="style">Video style</label><select id="style"><option value="cinematic">Cinematic</option><option value="cartoon">Cartoon</option><option value="anime">Anime</option><option value="minimal">Minimal</option><option value="fantasy">Fantasy</option><option value="funny">Funny</option></select></div>
+<div><label for="ratio">Aspect ratio</label><select id="ratio"><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Portrait</option><option value="1:1">1:1 Square</option></select></div>
+</div>
+<div class="row">
+<div><label for="duration">Seconds / scene</label><select id="duration"><option>4</option><option selected>5</option><option>6</option><option>8</option><option>10</option></select></div>
+<div><label for="voice">Voice language</label><select id="voiceLang"><option value="bn-BD">বাংলা</option><option value="en-US">English</option><option value="hi-IN">हिन्दी</option></select></div>
+</div>
+<label for="voiceSelect">Voice (available on this device)</label><select id="voiceSelect"><option value="">Default device voice</option></select>
+<div class="actions"><button class="primary" id="generateBtn">✨ Generate Scenes</button><button class="soft" id="voiceBtn">🔊 Read Story</button></div>
+<div class="note">Voice preview uses your browser/device speech service. Voice audio is not included in the exported MP4 in this free browser-only version.</div>
+<h2 style="margin-top:22px">⚙️ Video Controls</h2>
+<div class="row"><button class="primary" id="playBtn">▶ Play</button><button class="soft" id="pauseBtn">Ⅱ Pause</button><button class="soft" id="restartBtn">↺ Restart</button></div>
+<div class="actions"><button class="dark" id="exportBtn">⬇ Export MP4</button><button class="soft" id="downloadScriptBtn">Download Script</button></div>
+<div class="progress"><div class="bar" id="progressBar"></div></div>
+<div class="status" id="status" aria-live="polite">Enter your text and generate scenes.</div>
+</section>
+<section class="panel">
+<div class="preview-top"><h2 style="margin:0">🎞️ Video Preview</h2><span class="pill" id="sceneCount">0 scenes</span></div>
+<div class="stage"><canvas id="videoCanvas" width="1280" height="720"></canvas></div>
+<div class="timeline" id="timeline"></div>
+<div class="note">Scenes are created by splitting your text into sentences. Choose a scene below to preview it. Export captures the animated canvas as a video file; browser support determines whether MP4 or WebM is available.</div>
+</section>
+</main>
+<footer>EasyTools • Free browser-based animated video maker • No API key required</footer>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const canvas=$('videoCanvas'),ctx=canvas.getContext('2d');
+let scenes=[],current=0,playing=false,raf=0,sceneStart=0,elapsed=0,lastTime=0,recorder=null,recorded=[],stream=null;
+let particles=[],voiceList=[];
+const palettes={
+cinematic:[['#101a35','#394a78'],['#201b3c','#7b4d6d'],['#102d3b','#287c82'],['#39233e','#a65b58']],
+cartoon:[['#58c6ef','#e6f7a5'],['#f6a65c','#f8dc8b'],['#8dd6a5','#e2f2c1'],['#b5a2ed','#f3c6db']],
+anime:[['#171b46','#6654a8'],['#252b5d','#d36b8b'],['#12465a','#49a6a6'],['#45234f','#bd6e9b']],
+minimal:[['#dce8f2','#a9bdd4'],['#f1e5d7','#d6bda8'],['#d8eee6','#a8cfc3'],['#e6ddf5','#b9a8d8']],
+fantasy:[['#172b4d','#386b82'],['#35214f','#a34e87'],['#1e3b36','#5b966d'],['#30204c','#8265b4']],
+funny:[['#ff9a8b','#ffcc70'],['#72d6c9','#e4f68c'],['#a18cd1','#fbc2eb'],['#f6bd60','#f7ede2']]
+};
+const icons={cinematic:['🌄','🏙️','🌌','🌅'],cartoon:['🐻','🌳','🏡','☀️'],anime:['🌸','🏯','🌙','⛩️'],minimal:['◯','△','□','✦'],fantasy:['🐉','🏰','✨','🌲'],funny:['🤪','🍌','🐸','🎈']};
+function splitText(t){return t.replace(/\s+/g,' ').trim().split(/(?<=[.!?।])\s+/).filter(Boolean)}
+function setStatus(t){$('status').textContent=t}
+function updateVoices(){voiceList=speechSynthesis.getVoices();const sel=$('voiceSelect'),old=sel.value;sel.innerHTML='<option value="">Default device voice</option>';voiceList.filter(v=>v.lang.toLowerCase().startsWith($('voiceLang').value.slice(0,2).toLowerCase())).forEach(v=>{let o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});if([...sel.options].some(o=>o.value===old))sel.value=old}
+if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=updateVoices;updateVoices()}
+$('voiceLang').addEventListener('change',updateVoices);
+function generate(){const t=$('story').value.trim();if(!t){setStatus('Please enter some text first.');return}const bits=splitText(t);if(!bits.length){setStatus('Could not find any sentences.');return}scenes=bits.map((text,i)=>({text,title:'Scene '+(i+1),index:i}));current=0;elapsed=0;renderTimeline();drawScene(0);$('sceneCount').textContent=scenes.length+' scenes';$('progressBar').style.width='0%';setStatus(scenes.length+' scenes generated successfully.');}
+function renderTimeline(){const tl=$('timeline');tl.innerHTML='';scenes.forEach((s,i)=>{const b=document.createElement('button');b.className='scene'+(i===current?' active':'');b.innerHTML='<b>Scene '+(i+1)+'</b>'+escapeHtml(s.text.slice(0,48))+(s.text.length>48?'…':'');b.addEventListener('click',()=>{pause();current=i;elapsed=0;drawScene(i);renderTimeline();});tl.appendChild(b)})}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function wrap(text,maxWidth,font){ctx.font=font;const words=text.split(/\s+/);let lines=[],line='';for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);return lines}
+function drawScene(i,progress=0){if(!scenes.length){drawEmpty();return}const s=scenes[i],style=$('style').value,ratio=$('ratio').value;const pal=palettes[style]||palettes.cinematic;const p=pal[i%pal.length];let g=ctx.createLinearGradient(0,0,canvas.width,canvas.height);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);
+const time=performance.now()/1000;const isPortrait=ratio==='9:16';const cx=640,cy=330;
+for(let n=0;n<45;n++){const x=(n*197+Math.sin(time+n)*22)%1280,y=(n*113+Math.cos(time*.7+n)*18)%720;ctx.globalAlpha=.12+(n%4)*.05;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,2+(n%3),0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+ctx.fillStyle='rgba(0,0,0,.12)';ctx.beginPath();ctx.ellipse(cx,570,360,90,0,0,Math.PI*2);ctx.fill();
+const em=(icons[style]||icons.cinematic)[i%4];ctx.font=(isPortrait?150:170)+'px Arial';ctx.textAlign='center';ctx.fillText(em,cx,cy+50+Math.sin(time*1.5)*13);
+ctx.fillStyle='rgba(0,0,0,.35)';roundRect(95,470,1090,170,24);ctx.fill();
+ctx.fillStyle='#fff';ctx.textAlign='center';const font='bold 36px Arial';const lines=wrap(s.text,990,font);ctx.font=font;const maxLines=3;const shown=lines.slice(0,maxLines);let y=535-(shown.length-1)*23;shown.forEach(line=>{ctx.fillText(line,cx,y);y+=48});
+ctx.font='bold 20px Arial';ctx.fillStyle='rgba(255,255,255,.8)';ctx.fillText('EASYTOOLS  •  '+s.title.toUpperCase(),640,80);
+ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='18px Arial';ctx.fillText((i+1)+' / '+scenes.length,640,685);
+}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawEmpty(){let g=ctx.createLinearGradient(0,0,1280,720);g.addColorStop(0,'#24204c');g.addColorStop(1,'#6d55df');ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 54px Arial';ctx.fillText('Your story video starts here',640,320);ctx.font='28px Arial';ctx.fillText('Enter text and click Generate Scenes',640,380)}
+function pause(){playing=false;if(raf)cancelAnimationFrame(raf);raf=0;$('playBtn').textContent='▶ Play'}
+function tick(now){if(!playing)return;if(!lastTime)lastTime=now;const dt=(now-lastTime)/1000;lastTime=now;elapsed+=dt;const dur=Number($('duration').value);if(elapsed>=dur){elapsed=0;current++;if(current>=scenes.length){current=0;pause();setStatus('Playback finished.');$('progressBar').style.width='100%';return}renderTimeline()}drawScene(current,elapsed/dur);$('progressBar').style.width=((current+elapsed/dur)/scenes.length*100)+'%';raf=requestAnimationFrame(tick)}
+function play(){if(!scenes.length)generate();if(!scenes.length)return;if(playing)return;playing=true;lastTime=0;$('playBtn').textContent='▶ Playing';setStatus('Playing preview…');raf=requestAnimationFrame(tick)}
+function readStory(){if(!('speechSynthesis'in window)){setStatus('Speech synthesis is not supported by this browser.');return}const text=$('story').value.trim();if(!text){setStatus('Enter text to read.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=$('voiceLang').value;const v=voiceList.find(x=>x.name===$('voiceSelect').value);if(v)u.voice=v;u.rate=1;u.onstart=()=>setStatus('Reading story aloud…');u.onend=()=>setStatus('Voice preview finished.');u.onerror=()=>setStatus('Voice preview could not start.');speechSynthesis.speak(u)}
+function resizeCanvas(){const r=$('ratio').value;if(r==='9:16'){canvas.width=720;canvas.height=1280}else if(r==='1:1'){canvas.width=900;canvas.height=900}else{canvas.width=1280;canvas.height=720}if(scenes.length)drawScene(current);else drawEmpty()}
+async function exportVideo(){if(!scenes.length)generate();if(!scenes.length)return;if(!canvas.captureStream||!window.MediaRecorder){setStatus('Video export is not supported in this browser. Try a recent desktop Chrome or Edge.');return}
+pause();current=0;elapsed=0;drawScene(0);const fps=30;stream=canvas.captureStream(fps);recorded=[];let mime='';for(const m of ['video/mp4;codecs=h264','video/mp4','video/webm;codecs=vp9','video/webm'])if(MediaRecorder.isTypeSupported(m)){mime=m;break}if(!mime){setStatus('This browser cannot encode a supported video format.');return}
+try{recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000})}catch(e){setStatus('Could not start video encoder: '+e.message);stream.getTracks().forEach(t=>t.stop());return}
+recorder.ondataavailable=e=>{if(e.data&&e.data.size)recorded.push(e.data)};
+recorder.onstop=()=>{const blob=new Blob(recorded,{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');const ext=mime.includes('mp4')?'mp4':'webm';a.href=url;a.download='easytools-story-video.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);stream.getTracks().forEach(t=>t.stop());setStatus('Video exported: '+ext.toUpperCase()+' ('+(blob.size/1024/1024).toFixed(2)+' MB).')};
+recorder.start(250);setStatus('Exporting video… keep this tab open.');const dur=Number($('duration').value);for(let i=0;i<scenes.length;i++){current=i;renderTimeline();const start=performance.now();await new Promise(resolve=>{function frame(now){const p=Math.min(1,(now-start)/(dur*1000));drawScene(i,p);$('progressBar').style.width=((i+p)/scenes.length*100)+'%';if(p<1)requestAnimationFrame(frame);else resolve()}requestAnimationFrame(frame)})}recorder.stop();renderTimeline();}
+$('generateBtn').addEventListener('click',generate);$('playBtn').addEventListener('click',play);$('pauseBtn').addEventListener('click',()=>{pause();setStatus('Preview paused.')});$('restartBtn').addEventListener('click',()=>{pause();current=0;elapsed=0;drawScene(0);renderTimeline();$('progressBar').style.width='0%';setStatus('Preview restarted.')});$('voiceBtn').addEventListener('click',readStory);$('exportBtn').addEventListener('click',exportVideo);$('ratio').addEventListener('change',resizeCanvas);$('style').addEventListener('change',()=>scenes.length?drawScene(current):drawEmpty());$('downloadScriptBtn').addEventListener('click',()=>{const blob=new Blob([$('story').value],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='easytools-video-script.txt';a.click();URL.revokeObjectURL(u)});$('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀️ Light Mode':'🌙 Dark Mode'});drawEmpty();
+})();
+</script>
+</body>
+</html>
