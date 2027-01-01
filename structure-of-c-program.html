@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Structure of a C Program - C Programming Academy</title>
+<style>
+:root{--bg:#f3f6fc;--card:#fff;--text:#172033;--muted:#64748b;--primary:#2563eb;--border:#e2e8f0;--soft:#eff6ff;--code:#111827}
+body.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#a8b5c7;--primary:#60a5fa;--border:#334155;--soft:#172554;--code:#020617}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 Arial;background:var(--bg);color:var(--text)}
+header{padding:14px 5%;background:var(--card);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+a,.btn{background:var(--primary);color:white;padding:9px 13px;border:0;border-radius:8px;text-decoration:none;cursor:pointer;font-weight:bold}
+.wrap{width:min(900px,94%);margin:25px auto;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:clamp(16px,4vw,30px)}
+.muted{color:var(--muted);font-size:14px}h1{line-height:1.25}h2{margin-top:25px;font-size:20px}
+.block{background:var(--soft);padding:15px;border-left:4px solid var(--primary);border-radius:8px;margin:12px 0}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tab{padding:8px 12px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text);cursor:pointer}
+.tab.active{background:var(--primary);color:white}.panel{display:none}.panel.active{display:block}
+pre{white-space:pre-wrap;overflow:auto;background:var(--code);color:#e5e7eb;padding:16px;border-radius:9px}
+.output{padding:12px;border:1px dashed var(--border);border-radius:8px;white-space:pre-wrap}
+.option{display:block;width:100%;text-align:left;padding:11px;margin:8px 0;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);cursor:pointer}
+.option.correct{background:#dcfce7;color:#14532d;border-color:#16a34a}.option.wrong{background:#fee2e2;color:#991b1b;border-color:#ef4444}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:25px}
+@media(max-width:550px){header{padding:12px 3%}header a{font-size:13px;padding:8px}}
+</style></head>
+<body>
+<header><strong style="color:var(--primary)">EasyTools | C Academy</strong>
+<div><a href="c-programming-academy.html">← Course Contents</a> <button class="btn" onclick="toggleTheme()">🌙/☀️</button></div></header>
+<main class="wrap">
+<p class="muted">MODULE 1 · LESSON 6 OF 8 · BEGINNER</p>
+<h1>Structure of a C Program</h1><p>A basic C program commonly contains header files, the main function, statements and a return statement.</p>
+<div class="block"><strong>বাংলায় বুঝি</strong><p>একটি সাধারণ C program-এ Header File, main() Function, Statement এবং return statement থাকে।</p></div>
+<h2>Learning Methods</h2>
+<div class="tabs">
+<button class="tab active" onclick="showTab('easy',this)">Easy Method</button>
+<button class="tab" onclick="showTab('short',this)">Short Method</button>
+<button class="tab" onclick="showTab('detail',this)">Detailed Method</button></div>
+<div id="easy" class="panel active"><div class="block"><b>English</b><p>The main() function is where execution of a hosted C program begins.</p></div><div class="block"><b>বাংলা</b><p>সাধারণ hosted C program-এর execution main() function থেকে শুরু হয়।</p></div></div>
+<div id="short" class="panel"><div class="block"><b>English</b><p>Basic parts: #include, main(), braces, statements and return.</p></div><div class="block"><b>বাংলা</b><p>প্রধান অংশ: #include, main(), curly braces, statements এবং return।</p></div></div>
+<div id="detail" class="panel"><div class="block"><b>English</b><p>The #include directive makes declarations from a header available. Braces define a block, and semicolons terminate most statements.</p></div><div class="block"><b>বাংলা</b><p>#include directive header-এর declaration ব্যবহার করতে সাহায্য করে। Curly braces block তৈরি করে এবং অধিকাংশ statement-এর শেষে semicolon দিতে হয়.</p></div></div>
+<h2>Code Example</h2><pre id="code">#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("My first C program");
+    return 0;
+}</pre><button class="btn" onclick="copyCode()">Copy Code</button>
+<h2>Expected Output</h2><div class="output">My first C program</div>
+<div class="block"><b>Code Explanation</b><p>#include &lt;stdio.h&gt; দিয়ে printf() ব্যবহারের declaration পাওয়া যায়।</p></div>
+<h2>Quick Quiz</h2><p><b>Which function is the usual entry point of a hosted C program?</b></p><button class="option" onclick="answer(0,this)">A. start()</button>
+<button class="option" onclick="answer(1,this)">B. main()</button>
+<button class="option" onclick="answer(2,this)">C. run()</button>
+<button class="option" onclick="answer(3,this)">D. print()</button>
+<p id="feedback" aria-live="polite"></p>
+<div class="actions">
+<a href="compiler-and-interpreter.html">← Previous</a>
+<a href="your-first-c-program.html">Next →</a>
+</div>
+</main>
+<script>
+const correct=1;
+function showTab(id,btn){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active')}
+function answer(n,btn){if(document.querySelector('.option:disabled'))return;document.querySelectorAll('.option').forEach((x,i)=>{x.disabled=true;if(i===correct)x.classList.add('correct')});if(n!==correct)btn.classList.add('wrong');document.getElementById('feedback').textContent=n===correct?'Correct! Hosted C program-এর সাধারণ entry point হলো main()।':'Not quite. Hosted C program-এর সাধারণ entry point হলো main()।'}
+function copyCode(){navigator.clipboard?.writeText(document.getElementById('code').innerText).then(()=>alert('Code copied!')).catch(()=>alert('Select and copy the code manually.'))}
+function toggleTheme(){document.body.classList.toggle('dark');localStorage.setItem('cAcademyTheme',document.body.classList.contains('dark')?'dark':'light')}
+if(localStorage.getItem('cAcademyTheme')==='dark')document.body.classList.add('dark');
+</script></body></html>
