@@ -154,15 +154,49 @@ function selectedLineY(){const first=paper.clientHeight*.09+29,step=+$('spacing'
 function updateLineGuide(){if(current<0)return;const first=paper.clientHeight*.09+29,step=+$('spacing').value,y=first+(+$('lineSelect').value-1)*step;$('lineGuide').style.top=y+'px';$('lineGuide').classList.toggle('visible',$('snapLines').checked);$('lineValue').textContent=$('snapLines').checked?'Line '+$('lineSelect').value:'Free writing';}
 function snapPoint(p){if(!$('snapLines').checked||!['pen','pencil','marker'].includes(tool))return p;return {...p,y:selectedLineY()};}
 function syncSelectedText(){let t=current>=0&&selectedTextIndex>=0?page().texts[selectedTextIndex]:null;$('selectedTextValue').value=t?.text||'';$('textSize').value=t?.fontSize||32;$('textSizeValue').textContent=(t?.fontSize||32)+' px';['applyText','bringFront','sendBack','deleteText','textSize','selectedTextValue'].forEach(id=>$(id).disabled=!t);}
-function hitText(p){if(current<0)return -1;for(let i=page().texts.length-1;i>=0;i--){let t=page().texts[i];ctx.font=`${t.fontSize*scaleY()}px Arial`;let h=t.fontSize*scaleY(),w=ctx.measureText(t.text).width;if(p.x>=t.x-12&&p.x<=t.x+w+12&&p.y>=t.y-h-12&&p.y<=t.y+12)return i;}return -1;}
-canvas.addEventListener('pointerdown',e=>{if(current<0)return;canvas.setPointerCapture(e.pointerId);let p=pos(e);
- if(tool==='text'){let txt=prompt('এখানে কী লিখবে?');if(txt){saveHistory();page().texts.push({text:txt,x:p.x,y:p.y,color,fontSize:+$('textSize').value||32});selectedTextIndex=page().texts.length-1;syncSelectedText();renderPage();}return;}
- if(tool==='select'){selectedTextIndex=hitText(p);syncSelectedText();if(selectedTextIndex>=0){saveHistory();draggingText=true;start=p;}renderPage();return;}
- p=snapPoint(p);drawing=true;start=p;saveHistory();activeStroke={tool,color,size:tool==='eraser'?+$('eraserSize').value:size,points:[p]};page().strokes.push(activeStroke);});
-canvas.addEventListener('pointermove',e=>{let p=pos(e);if(draggingText&&selectedTextIndex>=0){let t=page().texts[selectedTextIndex];t.x+=p.x-start.x;t.y+=p.y-start.y;start=p;renderPage();return;}if(!drawing||!activeStroke)return;p=snapPoint(p);if(['pen','pencil','marker','eraser'].includes(tool))activeStroke.points.push(p);else activeStroke.points=[start,p];renderPage();});
-function finishDraw(){if(draggingText){draggingText=false;return;}if(drawing){drawing=false;activeStroke=null;renderPage();}}
-canvas.addEventListener('pointerup',finishDraw);canvas.addEventListener('pointercancel',finishDraw);
-$('tools').addEventListener('click',e=>{let b=e.target.closest('[data-tool]');if(!b)return;tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));if(!['select','text'].includes(tool)){selectedTextIndex=-1;syncSelectedText();}});
+function hitText(p){
+ if(current<0)return -1;
+ const items=page().texts;
+ for(let i=items.length-1;i>=0;i--){
+  const t=items[i];
+  ctx.save();ctx.font=`${t.bold?'bold ':''}${Math.max(1,t.fontSize*scaleY())}px Arial`;
+  const m=ctx.measureText(t.text||' '),w=Math.max(m.width,24),asc=m.actualBoundingBoxAscent||t.fontSize*scaleY(),desc=m.actualBoundingBoxDescent||8;
+  ctx.restore();
+  const pad=18;
+  if(p.x>=t.x-pad&&p.x<=t.x+w+pad&&p.y>=t.y-asc-pad&&p.y<=t.y+desc+pad)return i;
+ }
+ return -1;
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(current<0)return;
+ e.preventDefault();try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+ let p=pos(e);
+ if(tool==='text'){
+  let txt=prompt('এখানে কী লিখবে?');
+  if(txt&&txt.trim()){saveHistory();page().texts.push({text:txt.trim(),x:p.x,y:p.y,color,fontSize:+$('textSize').value||32});selectedTextIndex=page().texts.length-1;syncSelectedText();renderPage();}
+  return;
+ }
+ if(tool==='select'){
+  const found=hitText(p);
+  selectedTextIndex=found;syncSelectedText();
+  if(found>=0){saveHistory();draggingText=true;start=p;canvas.style.cursor='grabbing';}
+  else{canvas.style.cursor='default';}
+  renderPage();return;
+ }
+ p=snapPoint(p);drawing=true;start=p;saveHistory();activeStroke={tool,color,size:tool==='eraser'?+$('eraserSize').value:size,points:[p]};page().strokes.push(activeStroke);
+});
+canvas.addEventListener('pointermove',e=>{
+ let p=pos(e);
+ if(draggingText&&selectedTextIndex>=0){let t=page().texts[selectedTextIndex];t.x+=p.x-start.x;t.y+=p.y-start.y;start=p;renderPage();return;}
+ if(!drawing||!activeStroke)return;
+ p=snapPoint(p);if(['pen','pencil','marker','eraser'].includes(tool))activeStroke.points.push(p);else activeStroke.points=[start,p];renderPage();
+});
+function finishDraw(){
+ if(draggingText){draggingText=false;canvas.style.cursor=tool==='select'?'grab':'crosshair';renderPage();}
+ if(drawing){drawing=false;activeStroke=null;renderPage();}
+}
+canvas.addEventListener('pointerup',finishDraw);canvas.addEventListener('pointercancel',finishDraw);canvas.addEventListener('lostpointercapture',finishDraw);
+$('tools').addEventListener('click',e=>{let b=e.target.closest('[data-tool]');if(!b)return;tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));canvas.style.cursor=tool==='select'?'grab':(tool==='text'?'text':'crosshair');if(!['select','text'].includes(tool)){selectedTextIndex=-1;syncSelectedText();}else if(tool==='select'){syncSelectedText();}});
 $('color').oninput=e=>{color=e.target.value;$('colorValue').textContent=color;};$('size').oninput=e=>{size=+e.target.value;$('sizeValue').textContent=size+' px';};
 $('lineSelect').oninput=()=>updateLineGuide();
 $('spacing').oninput=e=>{$('spacingValue').textContent=e.target.value+' px';updateRules();updateLineGuide();};
