@@ -4,1673 +4,618 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f3f6fc">
 <title>C Programming Academy - EasyTools</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
 :root{
- --bg:#f3f6fc;
- --card:#ffffff;
- --text:#172033;
- --muted:#68758b;
- --border:#e1e7f0;
- --primary:#2563eb;
- --primary2:#1d4ed8;
- --soft:#eaf1ff;
- --code:#101827;
- --green:#16a34a;
- --shadow:0 5px 20px rgba(25,45,80,.07);
+ --bg:#f3f6fc;--card:#fff;--text:#172033;--muted:#64748b;
+ --primary:#2563eb;--border:#e2e8f0;--code:#111827;
+ --soft:#eff6ff;--green:#16a34a;
 }
-
 body.dark{
- --bg:#0e1421;
- --card:#182235;
- --text:#edf2ff;
- --muted:#a1aec4;
- --border:#2a3850;
- --primary:#60a5fa;
- --primary2:#3b82f6;
- --soft:#243653;
- --code:#090f1b;
+ --bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#a8b5c7;
+ --primary:#60a5fa;--border:#334155;--code:#020617;--soft:#172554;
  --green:#4ade80;
- --shadow:0 5px 20px rgba(0,0,0,.2);
 }
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- font-family:Arial,Helvetica,sans-serif;
- background:var(--bg);
- color:var(--text);
- line-height:1.6;
- transition:.2s;
+ font-family:Arial,sans-serif;background:var(--bg);color:var(--text);
+ line-height:1.65;transition:.2s;
 }
-
 button,input{font:inherit}
-button{cursor:pointer}
-
-.topbar{
- background:var(--card);
- border-bottom:1px solid var(--border);
- position:sticky;
- top:0;
- z-index:50;
+header{
+ background:var(--card);border-bottom:1px solid var(--border);
+ padding:13px 5%;display:flex;align-items:center;
+ justify-content:space-between;gap:12px;position:sticky;top:0;z-index:20;
 }
-
-.nav{
- max-width:1400px;
- margin:auto;
- padding:12px 20px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
+.brand{font-size:20px;font-weight:800;color:var(--primary)}
+.header-actions{display:flex;gap:8px}
+.btn{
+ border:0;border-radius:8px;padding:9px 13px;cursor:pointer;
+ background:var(--primary);color:white;font-weight:700;
 }
-
-.brand{
- display:flex;
- align-items:center;
- gap:10px;
- font-size:20px;
- font-weight:800;
-}
-
-.logo{
- width:38px;
- height:38px;
- border-radius:11px;
- background:#16a34a;
- color:white;
- display:grid;
- place-items:center;
- font-size:23px;
- font-weight:900;
-}
-
-.nav-actions{display:flex;gap:8px}
-
-.icon-btn{
- width:40px;
- height:40px;
- border:1px solid var(--border);
- border-radius:10px;
- background:var(--card);
- color:var(--text);
- font-size:19px;
-}
-
-.container{
- max-width:1400px;
- margin:auto;
- padding:22px 18px 50px;
-}
-
+.btn.secondary{background:var(--soft);color:var(--text);border:1px solid var(--border)}
 .hero{
- background:linear-gradient(125deg,#123c91,#2563eb,#0e7490);
- border-radius:20px;
- padding:35px;
+ padding:35px 5%;background:linear-gradient(120deg,#1d4ed8,#06b6d4);
  color:white;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:20px;
- overflow:hidden;
 }
-
-.hero h1{
- font-size:clamp(25px,4vw,39px);
- line-height:1.2;
- margin-bottom:12px;
+.hero h1{font-size:clamp(27px,5vw,42px);margin-bottom:8px}
+.hero p{max-width:750px}
+.container{
+ width:min(1200px,94%);margin:25px auto;
+ display:grid;grid-template-columns:280px 1fr;gap:22px;
 }
-
-.hero p{color:#e0ebff;max-width:650px}
-
-.hero-tag{
- display:inline-block;
- background:#ffffff20;
- padding:6px 12px;
- border-radius:30px;
- margin-bottom:15px;
- font-size:12px;
+.sidebar,.content{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:13px;padding:18px;min-width:0;
 }
-
-.hero-logo{
- font-size:90px;
- font-weight:900;
- color:#86efac;
- padding:0 20px;
-}
-
-.stats{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:13px;
- margin:20px 0;
-}
-
-.stat{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:13px;
- padding:17px;
- box-shadow:var(--shadow);
-}
-
-.stat strong{
- display:block;
- font-size:25px;
- color:var(--primary);
-}
-
-.stat span{font-size:13px;color:var(--muted)}
-
-.progress-wrap{
- background:var(--border);
- height:8px;
- border-radius:20px;
- overflow:hidden;
- margin-top:9px;
-}
-
-.progress-bar{
- height:100%;
- width:0;
- background:var(--green);
- transition:.3s;
-}
-
-.layout{
- display:grid;
- grid-template-columns:285px minmax(0,1fr);
- gap:20px;
- align-items:start;
-}
-
-.sidebar{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:15px;
- padding:16px;
- position:sticky;
- top:78px;
- max-height:calc(100vh - 95px);
- overflow:auto;
-}
-
-.side-title{
- font-size:17px;
- font-weight:800;
- margin-bottom:12px;
-}
-
+.sidebar h2{font-size:19px;margin-bottom:12px}
 .search{
- width:100%;
- padding:11px 12px;
- border:1px solid var(--border);
- border-radius:9px;
- background:var(--bg);
- color:var(--text);
- outline:none;
- margin-bottom:14px;
+ width:100%;padding:11px;border:1px solid var(--border);
+ border-radius:8px;background:var(--bg);color:var(--text);margin-bottom:14px;
 }
-
-.search:focus{border-color:var(--primary)}
-
-.module{
- border:1px solid var(--border);
- border-radius:10px;
- margin-bottom:9px;
- overflow:hidden;
+.module-title{
+ font-weight:800;padding:10px 8px;background:var(--soft);
+ border-radius:7px;margin:12px 0 7px;
 }
-
-.module-head{
- width:100%;
- padding:12px;
- background:var(--card);
- color:var(--text);
- border:0;
- display:flex;
- align-items:center;
- gap:9px;
- text-align:left;
- font-weight:700;
-}
-
-.module-head:hover{background:var(--soft)}
-
-.module-number{
- width:28px;
- height:28px;
- border-radius:8px;
- background:var(--soft);
- color:var(--primary);
- display:grid;
- place-items:center;
- flex-shrink:0;
- font-size:12px;
-}
-
-.module-head .arrow{margin-left:auto;color:var(--muted)}
-
-.module-lessons{
- display:none;
- border-top:1px solid var(--border);
- padding:6px;
-}
-
-.module.open .module-lessons{display:block}
-
 .lesson-link{
- display:block;
- width:100%;
- padding:9px 10px;
- border:0;
- border-radius:7px;
- background:transparent;
- color:var(--muted);
- text-align:left;
- font-size:13px;
+ display:block;width:100%;text-align:left;padding:9px 10px;
+ border:0;border-radius:7px;background:transparent;
+ color:var(--text);cursor:pointer;margin:3px 0;
 }
-
-.lesson-link:hover,.lesson-link.active{
- background:var(--soft);
- color:var(--primary);
- font-weight:700;
-}
-
-.lesson-link.done::after{
- content:" ✓";
- color:var(--green);
- font-weight:bold;
-}
-
-.main{
- min-width:0;
-}
-
-.panel{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:15px;
- padding:23px;
- margin-bottom:18px;
- box-shadow:var(--shadow);
-}
-
-.breadcrumb{
- font-size:13px;
- color:var(--muted);
- margin-bottom:9px;
-}
-
-.lesson-title{
- font-size:clamp(23px,3vw,31px);
- margin-bottom:5px;
-}
-
-.subtitle{
- color:var(--muted);
- font-size:14px;
- margin-bottom:20px;
-}
-
-.section-title{
- font-size:19px;
- margin:23px 0 10px;
-}
-
-.bilingual{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-
-.info-box{
- background:var(--bg);
- border:1px solid var(--border);
- border-radius:11px;
- padding:15px;
-}
-
-.info-box h4{
- color:var(--primary);
- margin-bottom:7px;
-}
-
-.info-box p{font-size:14px}
-
-.example-box{
+.lesson-link:hover,.lesson-link.active{background:var(--soft);color:var(--primary)}
+.lesson-link.completed::after{content:" ✓";color:var(--green);font-weight:bold}
+.progress-wrap{margin:12px 0 18px}
+.progress-info{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.progress-bar{height:9px;background:var(--border);border-radius:20px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;width:0;background:var(--green);transition:.3s}
+.content h2{font-size:25px;margin-bottom:8px}
+.content h3{font-size:18px;margin:20px 0 8px}
+.meta{color:var(--muted);font-size:13px;margin-bottom:15px}
+.block{
+ background:var(--soft);padding:15px;border-radius:9px;margin:12px 0;
  border-left:4px solid var(--primary);
- background:var(--soft);
- padding:14px;
- border-radius:7px;
- margin:12px 0;
- font-size:14px;
 }
-
-.method-tabs{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- margin:13px 0;
-}
-
+.block p{margin:5px 0}
+.method-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
 .tab{
- border:1px solid var(--border);
- background:var(--card);
- color:var(--text);
- padding:9px 15px;
- border-radius:8px;
- font-weight:700;
- font-size:13px;
+ padding:8px 12px;border:1px solid var(--border);
+ border-radius:7px;background:var(--card);color:var(--text);cursor:pointer;
 }
-
-.tab.active{
- background:var(--primary);
- color:white;
- border-color:var(--primary);
-}
-
-.method-content{display:none}
-.method-content.active{display:block}
-
+.tab.active{background:var(--primary);color:white;border-color:var(--primary)}
+.method-panel{display:none}
+.method-panel.active{display:block}
 .codebox{
- background:var(--code);
- border-radius:11px;
- overflow:hidden;
- margin:10px 0;
+ background:var(--code);color:#e5e7eb;border-radius:9px;
+ padding:15px;margin:12px 0;overflow:auto;position:relative;
 }
-
-.code-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:10px 13px;
- color:#d5e2f6;
- font-size:12px;
- border-bottom:1px solid #ffffff18;
-}
-
-.copy-btn{
- background:#ffffff18;
- color:white;
- border:1px solid #ffffff30;
- padding:5px 10px;
- border-radius:6px;
- font-size:12px;
-}
-
-pre{
- padding:16px;
- overflow-x:auto;
- color:#d5e2f6;
- font-family:Consolas,monospace;
- font-size:13px;
- line-height:1.7;
- white-space:pre;
-}
-
+.codebox pre{white-space:pre;overflow-x:auto;font:14px/1.7 Consolas,monospace}
+.copy-btn{position:absolute;right:9px;top:8px}
 .output{
- background:#101827;
- color:#86efac;
- padding:12px 15px;
- border-radius:9px;
- font-family:Consolas,monospace;
- font-size:13px;
- margin-top:9px;
+ background:var(--bg);border:1px dashed var(--border);
+ border-radius:8px;padding:12px;margin:10px 0;
+ font-family:Consolas,monospace;white-space:pre-wrap;
 }
-
-.output-label{
- color:#9caec7;
- font-size:11px;
- margin-bottom:4px;
+.quiz{
+ border:1px solid var(--border);padding:15px;border-radius:10px;margin-top:20px;
 }
-
-.tip{
- background:#ecfdf5;
- color:#166534;
- border:1px solid #bbf7d0;
- padding:13px;
- border-radius:9px;
- margin:13px 0;
- font-size:14px;
-}
-
-body.dark .tip{
- background:#123324;
- color:#a7f3d0;
- border-color:#24583c;
-}
-
 .quiz-option{
- width:100%;
- padding:12px;
- border:1px solid var(--border);
- border-radius:9px;
- background:var(--card);
- color:var(--text);
- text-align:left;
- margin:6px 0;
+ display:block;width:100%;text-align:left;padding:10px;
+ border:1px solid var(--border);border-radius:7px;
+ background:var(--bg);color:var(--text);margin:8px 0;cursor:pointer;
 }
-
 .quiz-option:hover{border-color:var(--primary)}
-.quiz-option.correct{border-color:#16a34a;background:#dcfce7;color:#166534}
-.quiz-option.wrong{border-color:#dc2626;background:#fee2e2;color:#991b1b}
-
-body.dark .quiz-option.correct{background:#123324;color:#a7f3d0}
-body.dark .quiz-option.wrong{background:#451b23;color:#fecaca}
-
-.quiz-feedback{
- font-size:14px;
- margin-top:10px;
- font-weight:700;
-}
-
+.quiz-option.correct{border-color:var(--green);background:#dcfce7;color:#14532d}
+.quiz-option.wrong{border-color:#ef4444;background:#fee2e2;color:#991b1b}
+.feedback{font-weight:700;margin-top:10px}
 .lesson-actions{
- display:flex;
- justify-content:space-between;
- gap:10px;
- margin-top:22px;
- flex-wrap:wrap;
+ display:flex;justify-content:space-between;gap:10px;
+ flex-wrap:wrap;margin-top:25px;padding-top:18px;
+ border-top:1px solid var(--border);
 }
-
-.primary-btn,.secondary-btn{
- padding:11px 17px;
- border:0;
- border-radius:9px;
- font-weight:700;
-}
-
-.primary-btn{background:var(--primary);color:white}
-.primary-btn:hover{background:var(--primary2)}
-.secondary-btn{background:var(--soft);color:var(--primary)}
-
-.footer{
- text-align:center;
- padding:25px 10px;
- color:var(--muted);
- font-size:13px;
-}
-
-.mobile-menu{display:none}
-
-.empty{
- padding:25px;
- text-align:center;
- color:var(--muted);
-}
-
-@media(max-width:850px){
- .layout{grid-template-columns:1fr}
- .sidebar{
-  position:static;
-  max-height:none;
- }
- .stats{grid-template-columns:repeat(2,1fr)}
- .hero-logo{font-size:65px}
-}
-
-@media(max-width:520px){
- .container{padding:13px 11px 35px}
- .hero{padding:23px 18px}
- .hero-logo{font-size:48px;padding:0}
- .hero p{font-size:13px}
- .panel{padding:16px}
- .bilingual{grid-template-columns:1fr}
- .stats{gap:8px}
- .stat{padding:12px}
- .stat strong{font-size:21px}
- .brand{font-size:17px}
- .lesson-actions button{flex:1}
+.footer{text-align:center;padding:25px;color:var(--muted)}
+.hidden{display:none!important}
+@media(max-width:800px){
+ .container{grid-template-columns:1fr}
+ header{padding:12px 3%}
+ .hero{padding:27px 4%}
+ .sidebar{order:2}
+ .content{order:1}
 }
 </style>
 </head>
 
 <body>
-
-<header class="topbar">
- <div class="nav">
-  <div class="brand">
-   <div class="logo">C</div>
-   <span>EasyTools <span style="color:var(--primary)">Academy</span></span>
-  </div>
-  <div class="nav-actions">
-   <button class="icon-btn" id="themeBtn" title="Toggle Theme">🌙</button>
-   <button class="icon-btn" id="menuBtn" title="Toggle Menu">☰</button>
-  </div>
+<header>
+ <div class="brand">EasyTools | C Academy</div>
+ <div class="header-actions">
+  <button class="btn secondary" onclick="toggleTheme()" id="themeBtn">🌙</button>
+  <button class="btn secondary" onclick="scrollToLessons()">☰ Lessons</button>
  </div>
 </header>
 
+<section class="hero">
+ <h1>C Programming Academy</h1>
+ <p>Learn C Programming from absolute beginner to advanced level.
+ English + বাংলা explanation, examples, practice and quizzes.</p>
+</section>
+
 <div class="container">
-
- <section class="hero">
-  <div>
-   <span class="hero-tag">LEARN • PRACTICE • MASTER</span>
-   <h1>C Programming<br>Academy</h1>
-   <p>Learn C Programming from Zero to Advanced. Step-by-step lessons, easy methods, short methods and practical examples.</p>
-   <p style="margin-top:12px;font-weight:bold">শূন্য থেকে C Programming শিখুন সহজ বাংলায়!</p>
+ <aside class="sidebar" id="lessonSidebar">
+  <h2>Course Contents</h2>
+  <div class="progress-wrap">
+   <div class="progress-info">
+    <span>Your Progress</span>
+    <span id="progressText">0 / 8</span>
+   </div>
+   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
   </div>
-  <div class="hero-logo">C</div>
- </section>
+  <input class="search" id="searchInput" placeholder="Search lessons..." oninput="renderLessonList()">
+  <div id="lessonList"></div>
+ </aside>
 
- <section class="stats">
-  <div class="stat">
-   <strong>12</strong>
-   <span>Learning Modules</span>
-  </div>
-  <div class="stat">
-   <strong id="completedCount">0</strong>
-   <span>Completed Lessons</span>
-  </div>
-  <div class="stat">
-   <strong id="progressPercent">0%</strong>
-   <span>Overall Progress</span>
-  </div>
-  <div class="stat">
-   <strong>EN + BN</strong>
-   <span>Bilingual Learning</span>
-  </div>
- </section>
-
- <div class="progress-wrap">
-  <div class="progress-bar" id="progressBar"></div>
- </div>
-
- <div class="layout" style="margin-top:20px">
-
-  <aside class="sidebar" id="sidebar">
-   <div class="side-title">📚 Course Contents</div>
-   <input type="search" class="search" id="searchInput" placeholder="Search lessons...">
-   <div id="moduleList"></div>
-  </aside>
-
-  <main class="main">
-   <section class="panel" id="lessonPanel">
-    <div id="lessonContent"></div>
-   </section>
-  </main>
-
- </div>
-
- <footer class="footer">
-  <strong>EasyTools C Programming Academy</strong>
-  <p>Learn Today. Code Tomorrow.</p>
-  <p style="margin-top:5px">© 2027 EasyTools</p>
- </footer>
-
+ <main class="content">
+  <div id="lessonContent"></div>
+ </main>
 </div>
 
+<div class="footer">EasyTools C Programming Academy</div>
+
 <script>
-const courses = [
-
+const lessons = [
 {
-title:"Introduction to C",
-lessons:[
-{
-title:"What is C Programming?",
-en:"C is a general-purpose, procedural programming language. It is widely used for system programming, embedded systems and software development.",
-bn:"C হলো একটি General-purpose এবং Procedural Programming Language। এটি Operating System, Embedded System এবং বিভিন্ন Software তৈরিতে ব্যবহৃত হয়।",
-concept:"C Programming দিয়ে কম্পিউটারকে নির্দিষ্ট কাজ করার নির্দেশ দেওয়া যায়। এটি দ্রুত কাজ করে এবং কম্পিউটারের Memory নিয়ে সরাসরি কাজ করার সুবিধা দেয়।",
-example:"C was developed by Dennis Ritchie at Bell Labs in the early 1970s.",
-easy:{
-title:"A simple C program",
-code:`#include <stdio.h>
+ title:"What is C Programming?",
+ level:"Beginner",
+ intro:"C is a general-purpose, procedural programming language. It is widely used in system programming, embedded systems and software development.",
+ bangla:"C হলো একটি general-purpose programming language। এটি দিয়ে কম্পিউটারকে বিভিন্ন কাজ করার নির্দেশ দেওয়া যায়। Operating System, Embedded System এবং অনেক সফটওয়্যার তৈরিতে C ব্যবহৃত হয়।",
+ easy:{
+  en:"Think of C as a language for giving instructions to a computer. You write instructions, and a compiler translates them into a form the computer can execute.",
+  bn:"সহজভাবে ভাবো, C হলো কম্পিউটারকে নির্দেশ দেওয়ার একটি ভাষা। তুমি কোড লিখবে, Compiler সেটিকে কম্পিউটারের চালানোর উপযোগী করবে।"
+ },
+ short:{
+  en:"C is a compiled, procedural, general-purpose programming language.",
+  bn:"C একটি compiled, procedural এবং general-purpose programming language।"
+ },
+ detailed:{
+  en:"C was developed by Dennis Ritchie at Bell Labs in the early 1970s. It provides low-level memory access through pointers while also supporting structured programming. C is influential in the design of many later programming languages.",
+  bn:"C তৈরি করেন Dennis Ritchie। ১৯৭০-এর দশকের শুরুতে Bell Labs-এ ভাষাটি তৈরি হয়। C-তে Pointer-এর মাধ্যমে memory নিয়ে কাজ করা যায় এবং structured programming করা যায়। পরবর্তী অনেক programming language-এর ওপর C-এর প্রভাব রয়েছে।"
+ },
+ code:`#include <stdio.h>
 
-int main() {
+int main(void) {
+    printf("Hello, C Programming!");
+    return 0;
+}`,
+ output:"Hello, C Programming!",
+ explanation:"এই প্রোগ্রামটি স্ক্রিনে একটি বাক্য দেখায়।",
+ quiz:{
+  q:"Who developed the C programming language?",
+  options:["James Gosling","Dennis Ritchie","Bjarne Stroustrup","Guido van Rossum"],
+  answer:1,
+  why:"Dennis Ritchie Bell Labs-এ C তৈরি করেন।"
+ }
+},
+{
+ title:"History of C Language",
+ level:"Beginner",
+ intro:"C was developed at Bell Labs in the early 1970s by Dennis Ritchie.",
+ bangla:"C ভাষার ইতিহাস শুরু হয় ১৯৭০-এর দশকের শুরুতে। Dennis Ritchie Bell Labs-এ এটি তৈরি করেন। UNIX operating system তৈরিতেও C গুরুত্বপূর্ণ ভূমিকা পালন করে।",
+ easy:{
+  en:"C was created to help build system software efficiently. It became popular because it is powerful and portable.",
+  bn:"System software সহজে ও কার্যকরভাবে তৈরির জন্য C তৈরি করা হয়েছিল। শক্তিশালী এবং বিভিন্ন কম্পিউটারে ব্যবহারযোগ্য হওয়ায় এটি জনপ্রিয় হয়।"
+ },
+ short:{
+  en:"Creator: Dennis Ritchie. Place: Bell Labs. Period: Early 1970s.",
+  bn:"নির্মাতা: Dennis Ritchie। প্রতিষ্ঠান: Bell Labs। সময়: ১৯৭০-এর দশকের শুরু।"
+ },
+ detailed:{
+  en:"C evolved from earlier languages, especially B. It became closely associated with the development of UNIX. The ANSI C standard was published in 1989, followed by the ISO standard in 1990.",
+  bn:"C-এর আগে B-এর মতো ভাষা ছিল, যেগুলো C তৈরিতে প্রভাব ফেলেছিল। UNIX তৈরির সঙ্গে C গভীরভাবে যুক্ত। ANSI C standard প্রকাশিত হয় ১৯৮৯ সালে এবং ISO standard আসে ১৯৯০ সালে।"
+ },
+ code:`#include <stdio.h>
+
+int main(void) {
+    printf("C was developed by Dennis Ritchie.");
+    return 0;
+}`,
+ output:"C was developed by Dennis Ritchie.",
+ explanation:"এখানে C ভাষার নির্মাতার নাম দেখানো হয়েছে।",
+ quiz:{
+  q:"Where was C developed?",
+  options:["Microsoft","Bell Labs","Google","Apple"],
+  answer:1,
+  why:"C Bell Labs-এ তৈরি হয়েছিল।"
+ }
+},
+{
+ title:"Features of C",
+ level:"Beginner",
+ intro:"C is known for speed, portability, structured programming and efficient memory handling.",
+ bangla:"C-এর গুরুত্বপূর্ণ বৈশিষ্ট্য হলো দ্রুত কাজ করা, portability, structured programming এবং memory ব্যবস্থাপনার সুবিধা।",
+ easy:{
+  en:"C is fast, flexible and useful for building many kinds of software.",
+  bn:"C দ্রুত, নমনীয় এবং বিভিন্ন ধরনের সফটওয়্যার তৈরির জন্য উপযোগী।"
+ },
+ short:{
+  en:"Main features: Fast, portable, structured, procedural, efficient and extensible.",
+  bn:"প্রধান বৈশিষ্ট্য: দ্রুত, portable, structured, procedural, efficient এবং extensible।"
+ },
+ detailed:{
+  en:"C provides operators, functions, arrays, pointers, structures and a standard library. It gives programmers significant control over memory and system resources. Portability depends on the use of standard C features and platform-specific code.",
+  bn:"C-তে Operator, Function, Array, Pointer, Structure এবং Standard Library রয়েছে। এটি programmer-কে memory ও system resources নিয়ন্ত্রণের সুবিধা দেয়। Standard C ব্যবহার করলে বিভিন্ন platform-এ program নেওয়া সহজ হয়।"
+ },
+ code:`#include <stdio.h>
+
+int main(void) {
+    int a = 10;
+    int b = 20;
+
+    printf("Sum = %d", a + b);
+    return 0;
+}`,
+ output:"Sum = 30",
+ explanation:"এই উদাহরণে C-এর arithmetic operation দেখানো হয়েছে।",
+ quiz:{
+  q:"Which feature allows C programs to run on different platforms with suitable compilation?",
+  options:["Portability","Animation","Web hosting","Database"],
+  answer:0,
+  why:"Portability বলতে বিভিন্ন platform-এ program ব্যবহার করার সক্ষমতাকে বোঝায়।"
+ }
+},
+{
+ title:"Where is C Used?",
+ level:"Beginner",
+ intro:"C is used in operating systems, embedded devices, compilers, drivers and performance-focused software.",
+ bangla:"Operating System, Embedded Device, Compiler, Device Driver এবং দ্রুতগতির software তৈরিতে C ব্যবহৃত হয়।",
+ easy:{
+  en:"C is useful when software needs speed and direct control over computer resources.",
+  bn:"যেসব software-এ গতি এবং computer resources-এর ওপর নিয়ন্ত্রণ দরকার, সেখানে C উপকারী।"
+ },
+ short:{
+  en:"Uses: Operating systems, embedded systems, compilers, drivers and libraries.",
+  bn:"ব্যবহার: Operating System, Embedded System, Compiler, Driver এবং Library।"
+ },
+ detailed:{
+  en:"Parts of operating systems and hardware-related software are commonly written in C. It is also used in microcontrollers and networking software. The exact choice depends on hardware, performance and project requirements.",
+  bn:"Operating System-এর বিভিন্ন অংশ এবং hardware-সম্পর্কিত software-এ C ব্যবহৃত হয়। Microcontroller এবং networking software-এও C দেখা যায়। কোন ভাষা ব্যবহার হবে তা hardware, performance এবং project-এর প্রয়োজনের ওপর নির্ভর করে।"
+ },
+ code:`#include <stdio.h>
+
+int main(void) {
+    printf("C is useful in embedded systems.");
+    return 0;
+}`,
+ output:"C is useful in embedded systems.",
+ explanation:"এটি C-এর একটি ব্যবহারক্ষেত্রের উদাহরণ।",
+ quiz:{
+  q:"Which area commonly uses C?",
+  options:["Embedded systems","Only photo editing","Only presentation design","Only social media posts"],
+  answer:0,
+  why:"Embedded systems তৈরিতে C বহুল ব্যবহৃত হয়।"
+ }
+},
+{
+ title:"Compiler and Interpreter",
+ level:"Beginner",
+ intro:"A compiler translates source code into an executable form. An interpreter executes program instructions through an interpreter system.",
+ bangla:"Compiler source code-কে executable বা object code-এ রূপান্তর করে। Interpreter সাধারণত program-এর instruction ব্যাখ্যা করে চালায়। C সাধারণত Compiler দিয়ে compile করা হয়।",
+ easy:{
+  en:"A compiler is like a translator. It translates your C code so the computer can run it.",
+  bn:"Compiler-কে অনুবাদক ভাবতে পারো। এটি তোমার C code-কে কম্পিউটারের চালানোর উপযোগী করে।"
+ },
+ short:{
+  en:"C is normally a compiled language. GCC and Clang are examples of C compilers.",
+  bn:"C সাধারণত compiled language। GCC এবং Clang হলো C Compiler-এর উদাহরণ।"
+ },
+ detailed:{
+  en:"A typical C build process includes preprocessing, compilation, assembly and linking. The exact toolchain may combine some stages. The result is an executable program for the target platform.",
+  bn:"C program তৈরির সাধারণ ধাপ হলো Preprocessing, Compilation, Assembly এবং Linking। ব্যবহৃত toolchain অনুযায়ী কিছু ধাপ একসঙ্গে হতে পারে। শেষে target platform-এর জন্য executable তৈরি হয়।"
+ },
+ code:`#include <stdio.h>
+
+int main(void) {
+    printf("Compiled C Program");
+    return 0;
+}`,
+ output:"Compiled C Program",
+ explanation:"একটি C Compiler দিয়ে এই source code compile করে চালানো যায়।",
+ quiz:{
+  q:"Which tool translates C source code into an executable form?",
+  options:["Compiler","Image editor","Web browser","Text reader"],
+  answer:0,
+  why:"Compiler C source code compile করতে ব্যবহৃত হয়।"
+ }
+},
+{
+ title:"Structure of a C Program",
+ level:"Beginner",
+ intro:"A basic C program commonly contains header files, the main function, statements and a return statement.",
+ bangla:"একটি সাধারণ C program-এ Header File, main() Function, Statement এবং return statement থাকে।",
+ easy:{
+  en:"The main() function is where execution of a hosted C program begins.",
+  bn:"সাধারণ hosted C program-এর execution main() function থেকে শুরু হয়।"
+ },
+ short:{
+  en:"Basic parts: #include, main(), braces, statements and return.",
+  bn:"প্রধান অংশ: #include, main(), curly braces, statements এবং return।"
+ },
+ detailed:{
+  en:"The #include directive makes declarations from a header available. The main function is the program entry point in a hosted environment. Braces define a block, and semicolons terminate most statements.",
+  bn:"#include directive header-এর declaration ব্যবহার করতে সাহায্য করে। Hosted environment-এ main function হলো program-এর entry point। Curly braces block তৈরি করে এবং অধিকাংশ statement-এর শেষে semicolon দিতে হয়।"
+ },
+ code:`#include <stdio.h>
+
+int main(void) {
+    printf("My first C program");
+    return 0;
+}`,
+ output:"My first C program",
+ explanation:"#include <stdio.h> দিয়ে printf() ব্যবহারের declaration পাওয়া যায়।",
+ quiz:{
+  q:"Which function is the usual entry point of a hosted C program?",
+  options:["start()","main()","run()","print()"],
+  answer:1,
+  why:"Hosted C program-এর সাধারণ entry point হলো main()।"
+ }
+},
+{
+ title:"Your First C Program",
+ level:"Beginner",
+ intro:"Let's write and understand a simple Hello World program.",
+ bangla:"এবার আমরা প্রথম C program লিখব। এটি screen-এ Hello World দেখাবে।",
+ easy:{
+  en:"Write the code, compile it with a C compiler, and run the resulting program.",
+  bn:"Code লিখবে, C Compiler দিয়ে compile করবে, তারপর তৈরি হওয়া program চালাবে।"
+ },
+ short:{
+  en:"printf() displays formatted output. The text is placed inside double quotation marks.",
+  bn:"printf() screen-এ output দেখায়। Text double quotation mark-এর মধ্যে লিখতে হয়।"
+ },
+ detailed:{
+  en:"The program includes stdio.h for printf(). main(void) defines the entry function without parameters. The printf call displays text, and return 0 indicates successful termination.",
+  bn:"printf() ব্যবহারের জন্য stdio.h যুক্ত করা হয়েছে। main(void) function-এ কোনো parameter নেই। printf() text দেখায় এবং return 0 সফলভাবে program শেষ হওয়ার সংকেত দেয়।"
+ },
+ code:`#include <stdio.h>
+
+int main(void) {
     printf("Hello World!");
     return 0;
 }`,
-output:"Hello World!"
+ output:"Hello World!",
+ explanation:"প্রথম লাইনে header যুক্ত হয়েছে। এরপর main() function-এর ভেতরে printf() output দেখিয়েছে।",
+ quiz:{
+  q:"Which function is used here to display text?",
+  options:["scanf()","printf()","main()","return"],
+  answer:1,
+  why:"printf() formatted output দেখায়।"
+ }
 },
-short:{
-title:"A shorter way to write the same program",
-code:`#include <stdio.h>
-int main(){printf("Hello World!");return 0;}`,
-output:"Hello World!"
-},
-detailed:{
-title:"Print multiple lines",
-code:`#include <stdio.h>
-
-int main() {
-    printf("Hello World!\\n");
-    printf("Welcome to C Programming!\\n");
-    printf("Welcome to EasyTools Academy!");
-    return 0;
-}`,
-output:"Hello World!\nWelcome to C Programming!\nWelcome to EasyTools Academy!"
-},
-tip:"C language-এর প্রতিটি program সাধারণত main() function থেকে execution শুরু করে।",
-quiz:{
-q:"Who developed the C programming language?",
-options:["James Gosling","Dennis Ritchie","Bjarne Stroustrup","Guido van Rossum"],
-answer:1,
-explain:"Dennis Ritchie C Programming Language তৈরি করেন।"
-}
-}
-]
-},
-
 {
-title:"C Fundamentals",
-lessons:[
-{
-title:"Variables and Data Types",
-en:"A variable is a named memory location used to store data. A data type determines what kind of value a variable can hold.",
-bn:"Variable হলো Memory-তে ডেটা রাখার একটি নামযুক্ত জায়গা। Data Type নির্ধারণ করে সেখানে কী ধরনের ডেটা রাখা যাবে।",
-concept:"যেমন int দিয়ে পূর্ণসংখ্যা, float দিয়ে দশমিক সংখ্যা এবং char দিয়ে একটি character রাখা যায়।",
-example:"int age = 20;  এখানে age একটি variable এবং 20 তার value।",
-easy:{
-title:"Integer variable",
-code:`#include <stdio.h>
+ title:"How to Compile and Run C",
+ level:"Beginner",
+ intro:"A C source file is usually saved with the .c extension, compiled, and then executed.",
+ bangla:"C source file সাধারণত .c extension দিয়ে save করা হয়। এরপর Compiler দিয়ে compile করে program চালানো হয়।",
+ easy:{
+  en:"Save your program as hello.c. Compile it with a C compiler, then run the generated executable.",
+  bn:"Program-টি hello.c নামে save করো। C Compiler দিয়ে compile করো, এরপর তৈরি হওয়া executable চালাও।"
+ },
+ short:{
+  en:"Typical GCC command: gcc hello.c -o hello. Run on Linux/macOS: ./hello. On Windows, run hello.exe.",
+  bn:"GCC command: gcc hello.c -o hello। Linux/macOS-এ চালাও ./hello দিয়ে। Windows-এ hello.exe চালাও।"
+ },
+ detailed:{
+  en:"The command gcc hello.c -o hello asks GCC to compile hello.c and name the output executable hello. If compilation reports errors, read the line number and diagnostic, fix the source and compile again. Compiler commands can vary by operating system and installed toolchain.",
+  bn:"gcc hello.c -o hello command দিয়ে GCC-কে hello.c compile করে hello নামে executable তৈরি করতে বলা হয়। Error দেখালে line number ও error message দেখে code ঠিক করে আবার compile করতে হবে। Operating System ও Compiler অনুযায়ী command কিছুটা ভিন্ন হতে পারে।"
+ },
+ code:`#include <stdio.h>
 
-int main() {
-    int age = 20;
-    printf("Age = %d", age);
+int main(void) {
+    printf("C is working!");
     return 0;
 }`,
-output:"Age = 20"
-},
-short:{
-title:"Direct variable output",
-code:`#include <stdio.h>
-int main(){int a=20;printf("%d",a);return 0;}`,
-output:"20"
-},
-detailed:{
-title:"Different data types",
-code:`#include <stdio.h>
-
-int main() {
-    int age = 20;
-    float price = 25.50;
-    char grade = 'A';
-
-    printf("Age = %d\\n", age);
-    printf("Price = %.2f\\n", price);
-    printf("Grade = %c", grade);
-
-    return 0;
-}`,
-output:"Age = 20\nPrice = 25.50\nGrade = A"
-},
-tip:"Variable ব্যবহার করার আগে তার Data Type ঘোষণা করতে হয়।",
-quiz:{
-q:"Which data type is used for a whole number?",
-options:["float","char","int","double"],
-answer:2,
-explain:"int সাধারণত পূর্ণসংখ্যা রাখার জন্য ব্যবহার করা হয়।"
+ output:"C is working!",
+ explanation:"এই source file compile করলে program-টি চালিয়ে C is working! দেখা যাবে।",
+ quiz:{
+  q:"What is the common file extension for a C source file?",
+  options:[".html",".css",".c",".jpg"],
+  answer:2,
+  why:"C source file-এর সাধারণ extension হলো .c।"
+ }
 }
-}
-]
-},
-
-{
-title:"Input & Output",
-lessons:[
-{
-title:"printf() and scanf()",
-en:"printf() displays output on the screen. scanf() reads input entered by the user.",
-bn:"printf() দিয়ে Screen-এ Output দেখানো হয়। scanf() দিয়ে User-এর কাছ থেকে Input নেওয়া হয়।",
-concept:"User Input নেওয়ার জন্য scanf() এবং Result দেখানোর জন্য printf() ব্যবহার করা হয়।",
-example:"scanf(\"%d\", &age); — User-এর কাছ থেকে একটি Integer নেয়।",
-easy:{
-title:"Display a message",
-code:`#include <stdio.h>
-
-int main() {
-    printf("Welcome!");
-    return 0;
-}`,
-output:"Welcome!"
-},
-short:{
-title:"Display a number",
-code:`#include <stdio.h>
-int main(){printf("%d",100);return 0;}`,
-output:"100"
-},
-detailed:{
-title:"Take input from the user",
-code:`#include <stdio.h>
-
-int main() {
-    int age;
-
-    printf("Enter your age: ");
-    scanf("%d", &age);
-
-    printf("Your age is %d", age);
-
-    return 0;
-}`,
-output:"Example Input: 18\nYour age is 18"
-},
-tip:"scanf() দিয়ে সাধারণ variable-এর input নেওয়ার সময় variable-এর আগে & ব্যবহার করতে হয়।",
-quiz:{
-q:"Which function is used to take input?",
-options:["printf()","scanf()","main()","return"],
-answer:1,
-explain:"scanf() ব্যবহার করে User-এর কাছ থেকে Input নেওয়া হয়।"
-}
-}
-]
-},
-
-{
-title:"Operators",
-lessons:[
-{
-title:"Arithmetic Operators",
-en:"Operators are symbols used to perform operations on values and variables.",
-bn:"Operator হলো এমন কিছু Symbol, যেগুলো দিয়ে Variable ও Value-এর ওপর বিভিন্ন কাজ করা হয়।",
-concept:"Arithmetic Operators দিয়ে যোগ, বিয়োগ, গুণ, ভাগ এবং ভাগশেষ বের করা যায়।",
-example:"+ Addition, - Subtraction, * Multiplication, / Division, % Modulus",
-easy:{
-title:"Addition",
-code:`#include <stdio.h>
-
-int main() {
-    int a = 10, b = 5;
-    int sum = a + b;
-
-    printf("%d", sum);
-    return 0;
-}`,
-output:"15"
-},
-short:{
-title:"Direct calculation",
-code:`#include <stdio.h>
-int main(){printf("%d",10+5);return 0;}`,
-output:"15"
-},
-detailed:{
-title:"All basic arithmetic operators",
-code:`#include <stdio.h>
-
-int main() {
-    int a = 10, b = 3;
-
-    printf("Addition = %d\\n", a+b);
-    printf("Subtraction = %d\\n", a-b);
-    printf("Multiplication = %d\\n", a*b);
-    printf("Division = %d\\n", a/b);
-    printf("Modulus = %d\\n", a%b);
-
-    return 0;
-}`,
-output:"Addition = 13\nSubtraction = 7\nMultiplication = 30\nDivision = 3\nModulus = 1"
-},
-tip:"দুটি Integer ভাগ করলে ফলাফলও Integer হতে পারে। দশমিক ফলাফলের জন্য float বা double ব্যবহার করো।",
-quiz:{
-q:"Which operator gives the remainder?",
-options:["+","/","%","*"],
-answer:2,
-explain:"% হলো Modulus Operator, যা ভাগশেষ দেয়।"
-}
-}
-]
-},
-
-{
-title:"Conditional Statements",
-lessons:[
-{
-title:"if and else",
-en:"Conditional statements allow a program to make decisions based on conditions.",
-bn:"Conditional Statement ব্যবহার করে নির্দিষ্ট শর্ত অনুযায়ী Program-কে সিদ্ধান্ত নিতে বলা যায়।",
-concept:"শর্ত সত্য হলে if-এর ভিতরের Code চলে। শর্ত মিথ্যা হলে else-এর Code চলে।",
-example:"if (age >= 18) — বয়স ১৮ বা তার বেশি কি না পরীক্ষা করে।",
-easy:{
-title:"Check a number",
-code:`#include <stdio.h>
-
-int main() {
-    int number = 10;
-
-    if(number > 0) {
-        printf("Positive");
-    }
-
-    return 0;
-}`,
-output:"Positive"
-},
-short:{
-title:"if-else in short form",
-code:`#include <stdio.h>
-int main(){int n=5;if(n>0)printf("Positive");else printf("Not Positive");return 0;}`,
-output:"Positive"
-},
-detailed:{
-title:"Check even or odd",
-code:`#include <stdio.h>
-
-int main() {
-    int number;
-
-    printf("Enter a number: ");
-    scanf("%d", &number);
-
-    if(number % 2 == 0) {
-        printf("Even Number");
-    } else {
-        printf("Odd Number");
-    }
-
-    return 0;
-}`,
-output:"Example Input: 8\nEven Number"
-},
-tip:"একটি সংখ্যাকে ২ দিয়ে ভাগ করলে ভাগশেষ ০ হলে সেটি Even Number।",
-quiz:{
-q:"Which keyword is used when an if condition is false?",
-options:["for","else","while","break"],
-answer:1,
-explain:"if-এর শর্ত মিথ্যা হলে else block চালানো যায়।"
-}
-}
-]
-},
-
-{
-title:"Loops",
-lessons:[
-{
-title:"for, while and do-while",
-en:"Loops are used to execute a block of code repeatedly while a condition is satisfied.",
-bn:"একই Code বারবার চালানোর জন্য Loop ব্যবহার করা হয়।",
-concept:"for, while এবং do-while হলো C-এর প্রধান তিনটি Loop।",
-example:"এক থেকে পাঁচ পর্যন্ত সংখ্যা দেখানোর জন্য Loop ব্যবহার করা যায়।",
-easy:{
-title:"Print numbers using for loop",
-code:`#include <stdio.h>
-
-int main() {
-    int i;
-
-    for(i = 1; i <= 5; i++) {
-        printf("%d\\n", i);
-    }
-
-    return 0;
-}`,
-output:"1\n2\n3\n4\n5"
-},
-short:{
-title:"Compact for loop",
-code:`#include <stdio.h>
-int main(){for(int i=1;i<=5;i++)printf("%d ",i);return 0;}`,
-output:"1 2 3 4 5"
-},
-detailed:{
-title:"Print numbers using while loop",
-code:`#include <stdio.h>
-
-int main() {
-    int i = 1;
-
-    while(i <= 5) {
-        printf("%d\\n", i);
-        i++;
-    }
-
-    return 0;
-}`,
-output:"1\n2\n3\n4\n5"
-},
-tip:"Loop-এর ভিতরে প্রয়োজন অনুযায়ী counter update করতে হবে, নইলে Infinite Loop হতে পারে।",
-quiz:{
-q:"Which loop is commonly used when the number of repetitions is known?",
-options:["for","switch","if","return"],
-answer:0,
-explain:"Repetition-এর সংখ্যা জানা থাকলে for loop একটি সুবিধাজনক পদ্ধতি।"
-}
-}
-]
-},
-
-{
-title:"Functions",
-lessons:[
-{
-title:"Introduction to Functions",
-en:"A function is a reusable block of code that performs a specific task.",
-bn:"Function হলো নির্দিষ্ট কাজ করার জন্য তৈরি করা Code-এর একটি অংশ, যা প্রয়োজন অনুযায়ী বারবার ব্যবহার করা যায়।",
-concept:"Function ব্যবহার করলে বড় Program-কে ছোট ছোট অংশে ভাগ করা যায়।",
-example:"int add(int a, int b) একটি Function, যা দুটি Integer যোগ করতে পারে।",
-easy:{
-title:"Create a simple function",
-code:`#include <stdio.h>
-
-void greet() {
-    printf("Hello!");
-}
-
-int main() {
-    greet();
-    return 0;
-}`,
-output:"Hello!"
-},
-short:{
-title:"Simple function call",
-code:`#include <stdio.h>
-void hi(){printf("Hi!");}
-int main(){hi();return 0;}`,
-output:"Hi!"
-},
-detailed:{
-title:"Function with parameters",
-code:`#include <stdio.h>
-
-int add(int a, int b) {
-    return a + b;
-}
-
-int main() {
-    int result = add(10, 20);
-
-    printf("Sum = %d", result);
-
-    return 0;
-}`,
-output:"Sum = 30"
-},
-tip:"Function-এর return type যদি void হয়, তাহলে সেটি কোনো Value return করে না।",
-quiz:{
-q:"Which keyword indicates that a function returns no value?",
-options:["int","return","void","char"],
-answer:2,
-explain:"void বোঝায় Function কোনো Value return করে না।"
-}
-}
-]
-},
-
-{
-title:"Arrays & Strings",
-lessons:[
-{
-title:"Introduction to Arrays",
-en:"An array stores multiple values of the same data type under a single variable name.",
-bn:"একই Data Type-এর একাধিক Value একটি Variable-এর অধীনে রাখার জন্য Array ব্যবহার করা হয়।",
-concept:"Array-এর Index সাধারণত 0 থেকে শুরু হয়।",
-example:"int numbers[3] = {10, 20, 30};",
-easy:{
-title:"Create an array",
-code:`#include <stdio.h>
-
-int main() {
-    int numbers[3] = {10, 20, 30};
-
-    printf("%d", numbers[0]);
-
-    return 0;
-}`,
-output:"10"
-},
-short:{
-title:"Print an array item",
-code:`#include <stdio.h>
-int main(){int a[]={10,20,30};printf("%d",a[1]);return 0;}`,
-output:"20"
-},
-detailed:{
-title:"Print all array elements",
-code:`#include <stdio.h>
-
-int main() {
-    int numbers[5] = {10,20,30,40,50};
-
-    for(int i = 0; i < 5; i++) {
-        printf("%d\\n", numbers[i]);
-    }
-
-    return 0;
-}`,
-output:"10\n20\n30\n40\n50"
-},
-tip:"Array-এর ৩টি Element থাকলে Valid Index হলো 0, 1 এবং 2।",
-quiz:{
-q:"What is the first index of a C array?",
-options:["1","0","-1","2"],
-answer:1,
-explain:"C Array-এর Index 0 থেকে শুরু হয়।"
-}
-}
-]
-},
-
-{
-title:"Pointers",
-lessons:[
-{
-title:"Pointer Basics",
-en:"A pointer is a variable that stores the memory address of another variable.",
-bn:"Pointer হলো এমন একটি Variable, যা অন্য Variable-এর Memory Address সংরক্ষণ করে।",
-concept:"& দিয়ে Variable-এর Address এবং * দিয়ে Pointer-এর মাধ্যমে Address-এ থাকা Value পাওয়া যায়।",
-example:"int *ptr = &number;",
-easy:{
-title:"Access a value using pointer",
-code:`#include <stdio.h>
-
-int main() {
-    int number = 10;
-    int *ptr = &number;
-
-    printf("%d", *ptr);
-
-    return 0;
-}`,
-output:"10"
-},
-short:{
-title:"Pointer declaration",
-code:`#include <stdio.h>
-int main(){int a=5,*p=&a;printf("%d",*p);return 0;}`,
-output:"5"
-},
-detailed:{
-title:"Display value and address",
-code:`#include <stdio.h>
-
-int main() {
-    int number = 25;
-    int *ptr = &number;
-
-    printf("Value = %d\\n", *ptr);
-    printf("Address = %p", (void*)ptr);
-
-    return 0;
-}`,
-output:"Value = 25\nAddress = A memory address (varies)"
-},
-tip:"Pointer ব্যবহার করার আগে সেটিকে একটি valid address দিয়ে initialize করা উচিত।",
-quiz:{
-q:"Which operator is used to get a variable's address?",
-options:["*","&","%","#"],
-answer:1,
-explain:"& হলো Address-of Operator।"
-}
-}
-]
-},
-
-{
-title:"Structures & Unions",
-lessons:[
-{
-title:"Introduction to Structures",
-en:"A structure is a user-defined data type that groups variables of different data types together.",
-bn:"Structure হলো User-defined Data Type, যার মাধ্যমে বিভিন্ন Data Type-এর Variable একসঙ্গে রাখা যায়।",
-concept:"একটি Student-এর Name, Age এবং Marks একসঙ্গে রাখার জন্য Structure ব্যবহার করা যায়।",
-example:"struct Student { int age; char grade; };",
-easy:{
-title:"Create a structure",
-code:`#include <stdio.h>
-
-struct Student {
-    int age;
-};
-
-int main() {
-    struct Student s;
-    s.age = 18;
-
-    printf("%d", s.age);
-
-    return 0;
-}`,
-output:"18"
-},
-short:{
-title:"Structure in compact form",
-code:`#include <stdio.h>
-struct S{int x;};
-int main(){struct S a={20};printf("%d",a.x);return 0;}`,
-output:"20"
-},
-detailed:{
-title:"Store student information",
-code:`#include <stdio.h>
-
-struct Student {
-    int age;
-    float marks;
-    char grade;
-};
-
-int main() {
-    struct Student s = {18, 85.5, 'A'};
-
-    printf("Age = %d\\n", s.age);
-    printf("Marks = %.2f\\n", s.marks);
-    printf("Grade = %c", s.grade);
-
-    return 0;
-}`,
-output:"Age = 18\nMarks = 85.50\nGrade = A"
-},
-tip:"Structure-এর Member Access করার জন্য Dot (.) Operator ব্যবহার করা হয়।",
-quiz:{
-q:"Which keyword is used to create a structure?",
-options:["union","struct","array","typedef"],
-answer:1,
-explain:"struct Keyword দিয়ে Structure তৈরি করা হয়।"
-}
-}
-]
-},
-
-{
-title:"File Handling",
-lessons:[
-{
-title:"File Reading and Writing",
-en:"File handling allows a program to create, read, write and manage files.",
-bn:"File Handling-এর মাধ্যমে Program থেকে File তৈরি, পড়া, লেখা এবং পরিচালনা করা যায়।",
-concept:"FILE Pointer এবং fopen(), fprintf(), fscanf(), fclose() ইত্যাদি Function ব্যবহার করা হয়।",
-example:"fopen(\"data.txt\", \"w\") — লেখার জন্য File খোলে।",
-easy:{
-title:"Write to a file",
-code:`#include <stdio.h>
-
-int main() {
-    FILE *fp = fopen("data.txt", "w");
-
-    if(fp == NULL) {
-        return 1;
-    }
-
-    fprintf(fp, "Hello File!");
-
-    fclose(fp);
-    return 0;
-}`,
-output:"data.txt file-এ লেখা হবে: Hello File!"
-},
-short:{
-title:"Basic file opening",
-code:`#include <stdio.h>
-int main(){FILE *f=fopen("a.txt","w");if(f){fputs("Hello",f);fclose(f);}return 0;}`,
-output:"a.txt file-এ Hello লেখা হবে।"
-},
-detailed:{
-title:"Write and close a file safely",
-code:`#include <stdio.h>
-
-int main() {
-    FILE *file;
-
-    file = fopen("student.txt", "w");
-
-    if(file == NULL) {
-        printf("File opening failed!");
-        return 1;
-    }
-
-    fprintf(file, "Student Name: Rahim\\n");
-    fprintf(file, "Age: 18");
-
-    fclose(file);
-
-    printf("File saved successfully!");
-
-    return 0;
-}`,
-output:"File saved successfully!"
-},
-tip:"File ব্যবহারের পর fclose() দিয়ে File বন্ধ করতে হবে।",
-quiz:{
-q:"Which function closes an opened file?",
-options:["fopen()","fprintf()","fclose()","fscanf()"],
-answer:2,
-explain:"fclose() দিয়ে খোলা File বন্ধ করা হয়।"
-}
-}
-]
-},
-
-{
-title:"Advanced C",
-lessons:[
-{
-title:"Dynamic Memory Allocation",
-en:"Dynamic memory allocation allows a program to request memory while it is running.",
-bn:"Program চলার সময় প্রয়োজন অনুযায়ী Memory নেওয়া বা ছেড়ে দেওয়ার পদ্ধতিকে Dynamic Memory Allocation বলে।",
-concept:"malloc(), calloc(), realloc() এবং free() হলো গুরুত্বপূর্ণ Memory Management Function।",
-example:"malloc() নির্দিষ্ট পরিমাণ Memory Allocate করে।",
-easy:{
-title:"Allocate memory",
-code:`#include <stdio.h>
-#include <stdlib.h>
-
-int main() {
-    int *p = malloc(sizeof(int));
-
-    if(p == NULL) return 1;
-
-    *p = 50;
-    printf("%d", *p);
-
-    free(p);
-    return 0;
-}`,
-output:"50"
-},
-short:{
-title:"Use calloc",
-code:`#include <stdio.h>
-#include <stdlib.h>
-int main(){int *p=calloc(3,sizeof(int));if(!p)return 1;printf("%d",p[0]);free(p);return 0;}`,
-output:"0"
-},
-detailed:{
-title:"Allocate an integer array",
-code:`#include <stdio.h>
-#include <stdlib.h>
-
-int main() {
-    int *numbers;
-    int n = 3;
-
-    numbers = malloc(n * sizeof(int));
-
-    if(numbers == NULL) {
-        printf("Memory allocation failed!");
-        return 1;
-    }
-
-    for(int i = 0; i < n; i++) {
-        numbers[i] = (i + 1) * 10;
-    }
-
-    for(int i = 0; i < n; i++) {
-        printf("%d ", numbers[i]);
-    }
-
-    free(numbers);
-
-    return 0;
-}`,
-output:"10 20 30"
-},
-tip:"malloc() বা calloc() সফল হয়েছে কি না পরীক্ষা করো এবং ব্যবহার শেষে free() করতে ভুলবে না।",
-quiz:{
-q:"Which function releases dynamically allocated memory?",
-options:["malloc()","calloc()","free()","realloc()"],
-answer:2,
-explain:"free() Dynamic Memory Release করে।"
-}
-}
-]
-}
-
 ];
 
-let currentModule = 0;
 let currentLesson = 0;
-let quizAnswered = false;
+let completed = JSON.parse(localStorage.getItem("cAcademyCompleted") || "[]");
+let selectedMethod = "easy";
 
-const $ = id => document.getElementById(id);
+function renderLessonList(){
+ const query = document.getElementById("searchInput").value.toLowerCase();
+ const list = document.getElementById("lessonList");
+ const filtered = lessons.map((lesson,index)=>({lesson,index}))
+  .filter(item=>item.lesson.title.toLowerCase().includes(query));
 
-function getCompleted(){
- try{
-  return JSON.parse(localStorage.getItem("cAcademyCompleted") || "[]");
- }catch(e){return []}
+ list.innerHTML = `
+  <div class="module-title">Module 1: Introduction to C</div>
+  ${filtered.map(item=>`
+   <button class="lesson-link ${item.index===currentLesson?'active':''} ${completed.includes(item.index)?'completed':''}"
+    onclick="openLesson(${item.index})">
+    ${item.index+1}. ${item.lesson.title}
+   </button>
+  `).join("")}
+  ${filtered.length===0?'<p style="color:var(--muted)">No lessons found.</p>':''}
+ `;
 }
-
-function saveCompleted(data){
- localStorage.setItem("cAcademyCompleted",JSON.stringify(data));
-}
-
-function lessonKey(m,l){return m+"-"+l}
 
 function updateProgress(){
- const completed = getCompleted();
- const total = courses.reduce((sum,c)=>sum+c.lessons.length,0);
- const count = completed.length;
- const percent = Math.round(count/total*100);
-
- $("completedCount").textContent=count;
- $("progressPercent").textContent=percent+"%";
- $("progressBar").style.width=percent+"%";
+ const total=lessons.length;
+ const count=completed.length;
+ document.getElementById("progressText").textContent=`${count} / ${total}`;
+ document.getElementById("progressFill").style.width=(count/total*100)+"%";
 }
 
-function renderModules(filter=""){
- const list=$("moduleList");
- list.innerHTML="";
-
- let found=false;
-
- courses.forEach((course,m)=>{
-  const matched=course.lessons
-   .map((lesson,l)=>({lesson,l}))
-   .filter(x=>(course.title+" "+x.lesson.title).toLowerCase().includes(filter.toLowerCase()));
-
-  if(filter && !matched.length)return;
-
-  found=true;
-
-  const wrapper=document.createElement("div");
-  wrapper.className="module"+(m===currentModule?" open":"");
-
-  const head=document.createElement("button");
-  head.className="module-head";
-
-  const number=document.createElement("span");
-  number.className="module-number";
-  number.textContent=String(m+1).padStart(2,"0");
-
-  const name=document.createElement("span");
-  name.textContent=course.title;
-
-  const arrow=document.createElement("span");
-  arrow.className="arrow";
-  arrow.textContent=m===currentModule?"−":"+";
-
-  head.append(number,name,arrow);
-
-  head.addEventListener("click",()=>{
-   if(filter){
-    currentModule=m;
-    currentLesson=matched[0].l;
-    renderModules();
-    renderLesson();
-   }else{
-    const wasOpen=wrapper.classList.contains("open");
-    document.querySelectorAll(".module").forEach(x=>x.classList.remove("open"));
-    if(!wasOpen)wrapper.classList.add("open");
-    arrow.textContent=wasOpen?"+":"−";
-   }
-  });
-
-  const lessonBox=document.createElement("div");
-  lessonBox.className="module-lessons";
-
-  matched.forEach(({lesson,l})=>{
-   const btn=document.createElement("button");
-   btn.className="lesson-link";
-
-   if(m===currentModule && l===currentLesson)btn.classList.add("active");
-   if(getCompleted().includes(lessonKey(m,l)))btn.classList.add("done");
-
-   btn.textContent=lesson.title;
-
-   btn.addEventListener("click",()=>{
-    currentModule=m;
-    currentLesson=l;
-    quizAnswered=false;
-    renderModules();
-    renderLesson();
-    if(window.innerWidth<=850){
-     $("lessonPanel").scrollIntoView({behavior:"smooth"});
-    }
-   });
-
-   lessonBox.appendChild(btn);
-  });
-
-  wrapper.append(head,lessonBox);
-  list.appendChild(wrapper);
- });
-
- if(!found){
-  list.innerHTML='<div class="empty">No lessons found.</div>';
- }
+function openLesson(index){
+ if(index<0 || index>=lessons.length)return;
+ currentLesson=index;
+ selectedMethod="easy";
+ renderLesson();
+ renderLessonList();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function escapeHTML(str){
- return String(str).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- }[c]));
-}
+function renderLesson(){
+ const lesson=lessons[currentLesson];
+ const content=document.getElementById("lessonContent");
 
-function codeBox(code,output){
- const safe=escapeHTML(code);
- const out=escapeHTML(output);
+ content.innerHTML=`
+  <div class="meta">MODULE 1 · LESSON ${currentLesson+1} · ${lesson.level}</div>
+  <h2>${lesson.title}</h2>
+  <p>${lesson.intro}</p>
 
- return `
- <div class="codebox">
-  <div class="code-head">
-   <span>C Programming</span>
-   <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+  <div class="block">
+   <strong>বাংলায় বুঝি</strong>
+   <p>${lesson.bangla}</p>
   </div>
-  <pre>${safe}</pre>
- </div>
- <div class="output">
-  <div class="output-label">EXPECTED OUTPUT</div>
-  <pre>${out}</pre>
- </div>`;
+
+  <h3>Learning Methods</h3>
+  <div class="method-tabs">
+   <button class="tab active" data-method="easy" onclick="showMethod('easy')">Easy Method</button>
+   <button class="tab" data-method="short" onclick="showMethod('short')">Short Method</button>
+   <button class="tab" data-method="detailed" onclick="showMethod('detailed')">Detailed Method</button>
+  </div>
+
+  <div id="method-easy" class="method-panel active">
+   <div class="block"><strong>English</strong><p>${lesson.easy.en}</p></div>
+   <div class="block"><strong>বাংলা</strong><p>${lesson.easy.bn}</p></div>
+  </div>
+
+  <div id="method-short" class="method-panel">
+   <div class="block"><strong>English</strong><p>${lesson.short.en}</p></div>
+   <div class="block"><strong>বাংলা</strong><p>${lesson.short.bn}</p></div>
+  </div>
+
+  <div id="method-detailed" class="method-panel">
+   <div class="block"><strong>English</strong><p>${lesson.detailed.en}</p></div>
+   <div class="block"><strong>বাংলা</strong><p>${lesson.detailed.bn}</p></div>
+  </div>
+
+  <h3>Code Example</h3>
+  <div class="codebox">
+   <button class="btn secondary copy-btn" onclick="copyCode()">Copy</button>
+   <pre id="codeText"></pre>
+  </div>
+
+  <h3>Expected Output</h3>
+  <div class="output" id="outputText"></div>
+
+  <div class="block">
+   <strong>Code Explanation</strong>
+   <p>${lesson.explanation}</p>
+  </div>
+
+  <div class="quiz">
+   <h3>Quick Quiz</h3>
+   <p><strong>${lesson.quiz.q}</strong></p>
+   <div id="quizOptions">
+    ${lesson.quiz.options.map((option,index)=>`
+     <button class="quiz-option" onclick="checkAnswer(${index},this)">
+      ${String.fromCharCode(65+index)}. ${option}
+     </button>
+    `).join("")}
+   </div>
+   <div class="feedback" id="quizFeedback"></div>
+  </div>
+
+  <div class="lesson-actions">
+   <button class="btn secondary" onclick="openLesson(${currentLesson-1})" ${currentLesson===0?'disabled':''}>← Previous</button>
+   <button class="btn" onclick="markComplete()">${completed.includes(currentLesson)?'✓ Completed':'Mark as Complete'}</button>
+   <button class="btn secondary" onclick="openLesson(${currentLesson+1})" ${currentLesson===lessons.length-1?'disabled':''}>Next →</button>
+  </div>
+ `;
+
+ document.getElementById("codeText").textContent=lesson.code;
+ document.getElementById("outputText").textContent=lesson.output;
 }
 
-function copyCode(btn){
- const code=btn.closest(".codebox").querySelector("pre").textContent;
+function showMethod(method){
+ document.querySelectorAll(".method-panel").forEach(panel=>panel.classList.remove("active"));
+ document.querySelectorAll(".tab").forEach(tab=>tab.classList.remove("active"));
+ document.getElementById("method-"+method).classList.add("active");
+ document.querySelector(`[data-method="${method}"]`).classList.add("active");
+ selectedMethod=method;
+}
 
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(code).then(()=>{
-   btn.textContent="Copied!";
-   setTimeout(()=>btn.textContent="Copy Code",1500);
-  }).catch(()=>fallbackCopy(code,btn));
+function checkAnswer(answer,button){
+ const lesson=lessons[currentLesson];
+ const buttons=document.querySelectorAll(".quiz-option");
+ buttons.forEach((b,index)=>{
+  b.disabled=true;
+  if(index===lesson.quiz.answer)b.classList.add("correct");
+ });
+ const feedback=document.getElementById("quizFeedback");
+
+ if(answer===lesson.quiz.answer){
+  feedback.textContent="Correct! "+lesson.quiz.why;
+  feedback.style.color="var(--green)";
  }else{
-  fallbackCopy(code,btn);
+  button.classList.add("wrong");
+  feedback.textContent="Not quite. "+lesson.quiz.why;
+  feedback.style.color="#ef4444";
  }
 }
 
-function fallbackCopy(code,btn){
+function markComplete(){
+ if(!completed.includes(currentLesson)){
+  completed.push(currentLesson);
+  localStorage.setItem("cAcademyCompleted",JSON.stringify(completed));
+ }
+ updateProgress();
+ renderLessonList();
+ renderLesson();
+}
+
+function copyCode(){
+ const code=lessons[currentLesson].code;
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(code).then(()=>alert("Code copied!"))
+   .catch(()=>fallbackCopy(code));
+ }else{
+  fallbackCopy(code);
+ }
+}
+
+function fallbackCopy(code){
  const area=document.createElement("textarea");
  area.value=code;
  document.body.appendChild(area);
  area.select();
-
  try{
   document.execCommand("copy");
-  btn.textContent="Copied!";
+  alert("Code copied!");
  }catch(e){
-  btn.textContent="Copy failed";
+  alert("Copy failed. Please select and copy manually.");
  }
-
  area.remove();
- setTimeout(()=>btn.textContent="Copy Code",1500);
 }
 
-function renderLesson(){
- const course=courses[currentModule];
- const lesson=course.lessons[currentLesson];
-
- quizAnswered=false;
-
- $("lessonContent").innerHTML=`
-  <div class="breadcrumb">
-   Home / C Programming Academy / ${escapeHTML(course.title)}
-  </div>
-
-  <h2 class="lesson-title">${escapeHTML(lesson.title)}</h2>
-  <p class="subtitle">Module ${currentModule+1} • Lesson ${currentLesson+1} • English + বাংলা</p>
-
-  <h3 class="section-title">📖 Introduction / পরিচিতি</h3>
-
-  <div class="bilingual">
-   <div class="info-box">
-    <h4>🇬🇧 English Explanation</h4>
-    <p>${escapeHTML(lesson.en)}</p>
-   </div>
-   <div class="info-box">
-    <h4>🇧🇩 বাংলা ব্যাখ্যা</h4>
-    <p>${escapeHTML(lesson.bn)}</p>
-   </div>
-  </div>
-
-  <h3 class="section-title">💡 Concept / মূল ধারণা</h3>
-  <div class="info-box">
-   <p>${escapeHTML(lesson.concept)}</p>
-  </div>
-
-  <h3 class="section-title">📝 Example / উদাহরণ</h3>
-  <div class="example-box">${escapeHTML(lesson.example)}</div>
-
-  <h3 class="section-title">💻 Coding Methods / কোড লেখার পদ্ধতি</h3>
-  <p style="color:var(--muted);font-size:13px">
-   একই বিষয় তিনটি পদ্ধতিতে শিখুন।
-  </p>
-
-  <div class="method-tabs">
-   <button class="tab active" data-method="easy">Easy Method</button>
-   <button class="tab" data-method="short">Short Method</button>
-   <button class="tab" data-method="detailed">Detailed Method</button>
-  </div>
-
-  ${["easy","short","detailed"].map((method,index)=>`
-   <div class="method-content ${index===0?"active":""}" data-content="${method}">
-    <h4>${lesson[method].title}</h4>
-    ${codeBox(lesson[method].code,lesson[method].output)}
-   </div>
-  `).join("")}
-
-  <div class="tip">
-   <strong>💡 Important Tip:</strong><br>
-   ${escapeHTML(lesson.tip)}
-  </div>
-
-  <h3 class="section-title">🧠 Quick Quiz / ছোট পরীক্ষা</h3>
-  <div class="info-box">
-   <strong>${escapeHTML(lesson.quiz.q)}</strong>
-   <div id="quizOptions"></div>
-   <div id="quizFeedback" class="quiz-feedback"></div>
-  </div>
-
-  <div class="lesson-actions">
-   <button class="secondary-btn" onclick="previousLesson()">← Previous</button>
-   <button class="primary-btn" onclick="markComplete()">✓ Mark Complete</button>
-   <button class="secondary-btn" onclick="nextLesson()">Next →</button>
-  </div>
- `;
-
- document.querySelectorAll(".tab").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
-   document.querySelectorAll(".method-content").forEach(x=>x.classList.remove("active"));
-
-   btn.classList.add("active");
-   document.querySelector(`[data-content="${btn.dataset.method}"]`).classList.add("active");
-  });
- });
-
- renderQuiz(lesson.quiz);
- updateProgress();
-}
-
-function renderQuiz(quiz){
- const options=$("quizOptions");
-
- quiz.options.forEach((option,index)=>{
-  const btn=document.createElement("button");
-  btn.className="quiz-option";
-  btn.textContent=String.fromCharCode(65+index)+". "+option;
-
-  btn.addEventListener("click",()=>{
-   if(quizAnswered)return;
-   quizAnswered=true;
-
-   const all=options.querySelectorAll("button");
-   all.forEach((item,i)=>{
-    item.disabled=true;
-    if(i===quiz.answer)item.classList.add("correct");
-   });
-
-   const feedback=$("quizFeedback");
-
-   if(index===quiz.answer){
-    feedback.style.color="var(--green)";
-    feedback.textContent="✓ Correct! "+quiz.explain;
-   }else{
-    btn.classList.add("wrong");
-    feedback.style.color="#dc2626";
-    feedback.textContent="✗ Incorrect. Correct answer: "+quiz.options[quiz.answer]+". "+quiz.explain;
-   }
-  });
-
-  options.appendChild(btn);
- });
-}
-
-function markComplete(){
- const completed=getCompleted();
- const key=lessonKey(currentModule,currentLesson);
-
- if(!completed.includes(key)){
-  completed.push(key);
-  saveCompleted(completed);
-  updateProgress();
-  renderModules();
-  alert("Lesson completed successfully!");
- }else{
-  alert("This lesson is already completed!");
- }
-}
-
-function nextLesson(){
- if(currentLesson<courses[currentModule].lessons.length-1){
-  currentLesson++;
- }else if(currentModule<courses.length-1){
-  currentModule++;
-  currentLesson=0;
- }else{
-  alert("Congratulations! You have reached the last available lesson.");
-  return;
- }
-
- renderModules();
- renderLesson();
- $("lessonPanel").scrollIntoView({behavior:"smooth"});
-}
-
-function previousLesson(){
- if(currentLesson>0){
-  currentLesson--;
- }else if(currentModule>0){
-  currentModule--;
-  currentLesson=courses[currentModule].lessons.length-1;
- }else{
-  return;
- }
-
- renderModules();
- renderLesson();
- $("lessonPanel").scrollIntoView({behavior:"smooth"});
-}
-
-$("searchInput").addEventListener("input",e=>{
- renderModules(e.target.value);
-});
-
-$("themeBtn").addEventListener("click",()=>{
+function toggleTheme(){
  document.body.classList.toggle("dark");
-
  const dark=document.body.classList.contains("dark");
  localStorage.setItem("cAcademyTheme",dark?"dark":"light");
- $("themeBtn").textContent=dark?"☀️":"🌙";
-});
+ document.getElementById("themeBtn").textContent=dark?"☀️":"🌙";
+}
 
-$("menuBtn").addEventListener("click",()=>{
- $("sidebar").scrollIntoView({behavior:"smooth"});
-});
+function scrollToLessons(){
+ document.getElementById("lessonSidebar").scrollIntoView({behavior:"smooth"});
+}
 
-(function init(){
- const theme=localStorage.getItem("cAcademyTheme");
+if(localStorage.getItem("cAcademyTheme")==="dark"){
+ document.body.classList.add("dark");
+ document.getElementById("themeBtn").textContent="☀️";
+}
 
- if(theme==="dark"){
-  document.body.classList.add("dark");
-  $("themeBtn").textContent="☀️";
- }
-
- renderModules();
- renderLesson();
- updateProgress();
-})();
+renderLessonList();
+renderLesson();
+updateProgress();
 </script>
-
 </body>
 </html>
