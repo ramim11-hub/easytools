@@ -3,234 +3,379 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scientific Calculator | EasyTools</title>
-
+<title>Scientific Calculator - EasyTools</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.0.1/math.min.js"></script>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    min-height:100vh;
+    background:#e8ebef;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px 8px;
 }
 
-body {
-    min-height: 100vh;
-    background: #e8ebef;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px 10px;
+.calculator{
+    width:100%;
+    max-width:450px;
+    background:#343a40;
+    border:2px solid #555c64;
+    border-radius:22px;
+    padding:18px 15px 22px;
+    box-shadow:0 12px 35px #0004;
 }
 
-.calculator {
-    width: 100%;
-    max-width: 440px;
-    background: #30343a;
-    border-radius: 22px;
-    padding: 20px 17px 24px;
-    box-shadow: 0 12px 35px #0004;
-    border: 2px solid #454b53;
+.brand{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+    margin-bottom:10px;
 }
 
-.brand {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #fff;
-    margin-bottom: 13px;
+.brand h2{font-size:19px}
+.brand span{font-size:9px;color:#c4ccd4}
+
+.model{
+    color:#dce1e6;
+    font-size:11px;
+    letter-spacing:1px;
+    margin-bottom:12px;
 }
 
-.brand h2 {
-    font-size: 19px;
-    letter-spacing: 1px;
+.screen{
+    height:115px;
+    background:#c9d3b7;
+    border:5px solid #171b1e;
+    border-radius:5px;
+    padding:7px 9px;
+    margin-bottom:17px;
+    font-family:"Courier New",monospace;
+    color:#18231b;
+    overflow:hidden;
 }
 
-.brand span {
-    font-size: 10px;
-    color: #bfc8d1;
+.screen-status{
+    display:flex;
+    gap:12px;
+    height:17px;
+    font-size:11px;
+    font-weight:bold;
 }
 
-.model {
-    color: #d6dce3;
-    font-size: 11px;
-    margin-bottom: 12px;
-    letter-spacing: 1px;
+.expression{
+    height:43px;
+    display:flex;
+    align-items:center;
+    gap:2px;
+    font-size:16px;
+    overflow-x:auto;
+    white-space:nowrap;
 }
 
-.screen {
-    background: #c8d2b4;
-    border: 5px solid #181c20;
-    border-radius: 5px;
-    height: 115px;
-    padding: 9px 10px;
-    margin-bottom: 16px;
-    color: #17221a;
-    overflow: hidden;
-    font-family: "Courier New", monospace;
-    display: flex;
-    flex-direction: column;
+.fraction-display{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    vertical-align:middle;
+    min-width:18px;
+    line-height:1.05;
+    padding:1px 3px;
+    font-size:15px;
 }
 
-.screen-status {
-    height: 18px;
-    font-size: 11px;
-    font-weight: bold;
-    display: flex;
-    gap: 12px;
+.fraction-numerator,
+.fraction-denominator{
+    display:block;
+    min-height:14px;
+    text-align:center;
+    padding:0 3px;
 }
 
-.expression {
-    font-size: 17px;
-    height: 42px;
-    overflow-x: auto;
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
+.fraction-line{
+    width:100%;
+    min-width:18px;
+    height:1.5px;
+    background:#18231b;
+    margin:2px 0;
 }
 
-.result {
-    font-size: 25px;
-    font-weight: bold;
-    text-align: right;
-    overflow-x: auto;
-    white-space: nowrap;
+.result{
+    text-align:right;
+    font-size:24px;
+    font-weight:bold;
+    overflow-x:auto;
+    white-space:nowrap;
 }
 
-.keypad {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:8px;
 }
 
-.key {
-    height: 51px;
-    border: none;
-    border-radius: 7px;
-    background: #e7e9ed;
-    color: #17191c;
-    font-size: 15px;
-    font-weight: bold;
-    position: relative;
-    cursor: pointer;
-    box-shadow: 0 3px 0 #9da3aa;
-    user-select: none;
-    touch-action: manipulation;
+/* Row separator */
+
+.keypad-divider{
+    grid-column:1 / -1;
+    height:3px;
+    background:#171b1e;
+    border-radius:3px;
+    margin:2px 0;
 }
 
-.key:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 #9da3aa;
+.key{
+    height:53px;
+    position:relative;
+    border:1px solid #c4cbd2;
+    border-radius:7px;
+    background:#f5f6f7;
+    color:#17191c;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 3px 0 #9da3aa;
+    user-select:none;
+    touch-action:manipulation;
+    padding-top:8px;
+    -webkit-tap-highlight-color:transparent;
 }
 
-.key small {
-    position: absolute;
-    top: 3px;
-    left: 5px;
-    font-size: 8px;
-    color: #f2c34b;
-    font-weight: bold;
+.key:active{
+    transform:translateY(2px);
+    box-shadow:0 1px 0 #9da3aa;
 }
 
-.key sup {
-    font-size: 9px;
+.key .main{
+    display:block;
+    position:relative;
+    top:5px;
 }
 
-.key.function {
-    background: #b9c1ca;
+.shift-label,.alpha-label{
+    position:absolute;
+    top:3px;
+    font-size:8px;
+    font-weight:900;
+    line-height:1;
+    z-index:2;
+    white-space:nowrap;
 }
 
-.key.shift {
-    background: #e6b94f;
-    color: #222;
+.shift-label{
+    left:4px;
+    color:#FFE68A;
+    text-shadow:
+        -1px -1px 1px #665000,
+        1px -1px 1px #665000,
+        -1px 1px 1px #665000,
+        1px 1px 1px #665000;
 }
 
-.key.alpha {
-    background: #d98a91;
-    color: #222;
+.alpha-label{
+    right:4px;
+    color:#e52f50;
+    text-shadow:0 0 1px rgba(100,0,20,.2);
 }
 
-.key.mode {
-    background: #aab4c1;
+/* Normal buttons */
+
+.key.function,
+.key.number,
+.key.operator,
+.key.mode,
+.key.clear,
+.key.equal,
+.key.alpha{
+    background:#f5f6f7;
+    color:#17191c;
 }
 
-.key.number {
-    background: #f4f5f6;
-    font-size: 19px;
+/* ALPHA red text */
+
+.key.alpha .main{
+    color:#e52f50;
 }
 
-.key.operator {
-    background: #d0d5dc;
-    font-size: 19px;
+/* SHIFT */
+
+.key.shift{
+    background:#f4d77a;
+    color:#17191c;
+    border-color:#d9bd64;
+    box-shadow:0 3px 0 #a78b38;
 }
 
-.key.equal {
-    background: #e3ae48;
-    color: #171717;
+/* Number buttons */
+
+.key.number{
+    font-size:19px;
 }
 
-.key.clear {
-    background: #bd6666;
-    color: white;
+/* Operators */
+
+.key.operator{font-size:19px}
+
+/* Wide button */
+
+.key.wide{grid-column:span 2}
+
+/* Equal button */
+
+.key.equal{
+    font-size:20px;
+    font-weight:900;
 }
 
-.key.active {
-    outline: 2px solid #f5d16a;
+.key.equal .main{
+    font-size:20px;
+    font-weight:900;
+    top:4px;
 }
 
-.key.wide {
-    grid-column: span 2;
+.key.equal .shift-label{
+    font-size:15px;
+    top:1px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#FFE68A;
 }
 
-.footer {
-    text-align: center;
-    color: #b9c1ca;
-    font-size: 10px;
-    margin-top: 17px;
+/* Active SHIFT / ALPHA */
+
+.key.selected{
+    outline:2px solid #FFE68A;
+    outline-offset:2px;
 }
 
-.history-panel {
-    background: #22272c;
-    color: white;
-    border-radius: 8px;
-    padding: 10px;
-    margin-bottom: 12px;
-    max-height: 150px;
-    overflow-y: auto;
-    display: none;
+.key.alpha.selected{outline-color:#e52f50}
+
+/* MODE MENU */
+
+.mode-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    z-index:1000;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
 }
 
-.history-panel h3 {
-    font-size: 13px;
-    margin-bottom: 8px;
+.mode-overlay.show{display:flex}
+
+.mode-box{
+    width:100%;
+    max-width:330px;
+    background:#343a40;
+    border:1px solid #626a73;
+    border-radius:15px;
+    padding:18px;
+    box-shadow:0 12px 35px #0006;
+    color:white;
 }
 
-.history-item {
-    padding: 7px 2px;
-    border-bottom: 1px solid #444;
-    font-size: 12px;
-    cursor: pointer;
-    overflow-wrap: anywhere;
+.mode-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
 }
 
-.history-item:hover {
-    color: #f1c65e;
+.mode-header h3{font-size:17px}
+
+.mode-close{
+    width:30px;
+    height:30px;
+    border:0;
+    border-radius:6px;
+    background:#505861;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
 }
 
-@media(max-width:380px) {
-    .calculator {
-        padding: 15px 10px 20px;
-    }
+.mode-option{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px;
+    margin-bottom:8px;
+    border:1px solid #59616a;
+    border-radius:8px;
+    background:#414951;
+    color:white;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+}
 
-    .keypad {
-        gap: 6px;
-    }
+.mode-option.active{
+    background:#d9e6d0;
+    color:#18231b;
+    border-color:#a9c39c;
+}
 
-    .key {
-        height: 46px;
-        font-size: 13px;
-    }
+.mode-option:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.mode-note{
+    color:#c4ccd4;
+    font-size:11px;
+    text-align:center;
+    margin-top:12px;
+    line-height:1.5;
+}
+
+/* History */
+
+.history-panel{
+    display:none;
+    background:#22272c;
+    color:white;
+    border-radius:8px;
+    padding:10px;
+    margin-bottom:12px;
+    max-height:140px;
+    overflow-y:auto;
+}
+
+.history-panel h3{
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+.history-item{
+    font-size:12px;
+    padding:7px 2px;
+    border-bottom:1px solid #444;
+    cursor:pointer;
+    overflow-wrap:anywhere;
+}
+
+.footer{
+    text-align:center;
+    color:#bbc2ca;
+    font-size:10px;
+    margin-top:17px;
+}
+
+@media(max-width:380px){
+    .calculator{padding:14px 9px 18px}
+    .keypad{gap:6px}
+    .key{height:48px;font-size:12px}
+    .key .shift-label,.key .alpha-label{font-size:7px}
+    .key.equal .shift-label{font-size:13px}
+    .key.equal .main{font-size:18px}
 }
 </style>
 </head>
@@ -244,20 +389,18 @@ body {
         <span>SCIENTIFIC CALCULATOR</span>
     </div>
 
-    <div class="model">ADVANCED SCIENTIFIC • ES STYLE</div>
+    <div class="model">fx-991ES PLUS STYLE</div>
 
     <div class="screen">
-
         <div class="screen-status">
             <span id="shiftStatus"></span>
             <span id="alphaStatus"></span>
             <span id="angleStatus">DEG</span>
+            <span id="modeStatus">COMP</span>
             <span id="memoryStatus"></span>
         </div>
-
         <div class="expression" id="expression">0</div>
         <div class="result" id="result">0</div>
-
     </div>
 
     <div class="history-panel" id="historyPanel">
@@ -265,72 +408,305 @@ body {
         <div id="historyList"></div>
     </div>
 
+    <!-- MODE MENU -->
+
+    <div class="mode-overlay" id="modeOverlay">
+        <div class="mode-box">
+
+            <div class="mode-header">
+                <h3>Select Mode</h3>
+                <button class="mode-close" id="closeMode">×</button>
+            </div>
+
+            <button class="mode-option active" data-mode="COMP">
+                <span>1. COMP</span>
+                <span>✓</span>
+            </button>
+
+            <button class="mode-option" disabled>
+                <span>2. CMPLX</span>
+                <span>Coming soon</span>
+            </button>
+
+            <button class="mode-option" disabled>
+                <span>3. STAT</span>
+                <span>Coming soon</span>
+            </button>
+
+            <button class="mode-option" disabled>
+                <span>4. BASE-N</span>
+                <span>Coming soon</span>
+            </button>
+
+            <button class="mode-option" disabled>
+                <span>5. EQN</span>
+                <span>Coming soon</span>
+            </button>
+
+            <button class="mode-option" disabled>
+                <span>6. MATRIX</span>
+                <span>Coming soon</span>
+            </button>
+
+            <button class="mode-option" disabled>
+                <span>7. TABLE</span>
+                <span>Coming soon</span>
+            </button>
+
+            <div class="mode-note">
+                COMP mode is currently available.
+            </div>
+
+        </div>
+    </div>
+
     <div class="keypad" id="keypad">
 
-        <button class="key shift" data-action="shift">SHIFT</button>
-        <button class="key alpha" data-action="alpha">ALPHA</button>
-        <button class="key mode" data-action="mode">MODE</button>
-        <button class="key function" data-insert="DEL">DEL</button>
-        <button class="key clear" data-action="ac">AC</button>
+        <button class="key shift" data-action="shift">
+            <span class="main">SHIFT</span>
+        </button>
 
-        <button class="key function" data-insert="abs(">Abs</button>
-        <button class="key function" data-insert="x^3">x³</button>
-        <button class="key function" data-insert="x^2">x²</button>
-        <button class="key function" data-insert="^">xʸ</button>
-        <button class="key function" data-insert="1/(">x⁻¹</button>
+        <button class="key alpha" data-action="alpha">
+            <span class="main">ALPHA</span>
+        </button>
 
-        <button class="key function" data-insert="sqrt(">√</button>
-        <button class="key function" data-insert="cbrt(">∛</button>
-        <button class="key function" data-insert="log(">log</button>
-        <button class="key function" data-insert="ln(">ln</button>
-        <button class="key function" data-insert="!">x!</button>
+        <button class="key mode" data-action="mode">
+            <span class="main">MODE</span>
+        </button>
 
-        <button class="key function" data-insert="sin(">sin</button>
-        <button class="key function" data-insert="cos(">cos</button>
-        <button class="key function" data-insert="tan(">tan</button>
-        <button class="key function" data-insert="(">(</button>
-        <button class="key function" data-insert=")">)</button>
+        <button class="key function" data-action="delete">
+            <span class="main">DEL</span>
+        </button>
 
-        <button class="key function" data-insert="asin(">sin⁻¹</button>
-        <button class="key function" data-insert="acos(">cos⁻¹</button>
-        <button class="key function" data-insert="atan(">tan⁻¹</button>
-        <button class="key function" data-insert="pi">π</button>
-        <button class="key function" data-insert="e">e</button>
+        <button class="key clear" data-action="ac">
+            <span class="main">AC</span>
+        </button>
 
-        <button class="key function" data-insert="sinh(">sinh</button>
-        <button class="key function" data-insert="cosh(">cosh</button>
-        <button class="key function" data-insert="tanh(">tanh</button>
-        <button class="key function" data-insert="Ans">Ans</button>
-        <button class="key function" data-action="angle">DRG</button>
+        <button class="key function"
+            data-insert="abs("
+            data-shift="random()"
+            data-alpha="A">
+            <small class="shift-label">Ran#</small>
+            <small class="alpha-label">A</small>
+            <span class="main">Abs</span>
+        </button>
 
-        <button class="key number" data-insert="7">7</button>
-        <button class="key number" data-insert="8">8</button>
-        <button class="key number" data-insert="9">9</button>
-        <button class="key operator" data-insert="/">÷</button>
-        <button class="key function" data-insert="mod(">mod</button>
+        <button class="key function"
+            data-insert="^3"
+            data-shift="cbrt("
+            data-alpha="B">
+            <small class="shift-label">∛</small>
+            <small class="alpha-label">B</small>
+            <span class="main">x³</span>
+        </button>
 
-        <button class="key number" data-insert="4">4</button>
-        <button class="key number" data-insert="5">5</button>
-        <button class="key number" data-insert="6">6</button>
-        <button class="key operator" data-insert="*">×</button>
-        <button class="key function" data-insert="10^">10ˣ</button>
+        <button class="key function"
+            data-insert="^2"
+            data-shift="sqrt("
+            data-alpha="C">
+            <small class="shift-label">√</small>
+            <small class="alpha-label">C</small>
+            <span class="main">x²</span>
+        </button>
 
-        <button class="key number" data-insert="1">1</button>
-        <button class="key number" data-insert="2">2</button>
-        <button class="key number" data-insert="3">3</button>
-        <button class="key operator" data-insert="-">−</button>
-        <button class="key function" data-insert="exp(">eˣ</button>
+        <button class="key function"
+            data-insert="^"
+            data-shift="^3"
+            data-alpha="D">
+            <small class="shift-label">x³</small>
+            <small class="alpha-label">D</small>
+            <span class="main">xʸ</span>
+        </button>
 
-        <button class="key number" data-insert="0">0</button>
-        <button class="key number" data-insert=".">.</button>
-        <button class="key function" data-insert="*10^">×10ˣ</button>
-        <button class="key operator" data-insert="+">+</button>
-        <button class="key equal" data-action="calculate">=</button>
+        <button class="key function"
+            data-insert="^(-1)"
+            data-alpha="E">
+            <small class="alpha-label">E</small>
+            <span class="main">x⁻¹</span>
+        </button>
 
-        <button class="key function wide" data-action="history">HISTORY</button>
-        <button class="key function" data-action="memory">M+</button>
-        <button class="key function" data-action="memoryRecall">MR</button>
-        <button class="key function" data-action="memoryClear">MC</button>
+        <button class="key function" data-insert="sqrt(" data-shift="cbrt(">
+            <small class="shift-label">∛</small>
+            <span class="main">√</span>
+        </button>
+
+        <button class="key function" data-insert="(" data-shift=")">
+            <small class="shift-label">)</small>
+            <span class="main">(</span>
+        </button>
+
+        <button class="key function" data-insert="log10(" data-shift="10^(">
+            <small class="shift-label">10ˣ</small>
+            <span class="main">log</span>
+        </button>
+
+        <button class="key function" data-insert="log(" data-shift="exp(">
+            <small class="shift-label">eˣ</small>
+            <span class="main">ln</span>
+        </button>
+
+        <button class="key function" data-insert="!">
+            <small class="shift-label">FACT</small>
+            <span class="main">x!</span>
+        </button>
+
+        <button class="key function" data-insert="sin(" data-shift="asin(">
+            <small class="shift-label">sin⁻¹</small>
+            <span class="main">sin</span>
+        </button>
+
+        <button class="key function" data-insert="cos(" data-shift="acos(">
+            <small class="shift-label">cos⁻¹</small>
+            <span class="main">cos</span>
+        </button>
+
+        <button class="key function" data-insert="tan(" data-shift="atan(">
+            <small class="shift-label">tan⁻¹</small>
+            <span class="main">tan</span>
+        </button>
+
+        <button class="key function" data-insert="pi" data-shift="e">
+            <small class="shift-label">e</small>
+            <span class="main">π</span>
+        </button>
+
+        <button class="key function" data-insert="^(-1)">
+            <span class="main">x⁻¹</span>
+        </button>
+
+        <button class="key function" data-insert="sinh(" data-shift="asinh(">
+            <small class="shift-label">sinh⁻¹</small>
+            <span class="main">hyp sin</span>
+        </button>
+
+        <button class="key function" data-insert="cosh(" data-shift="acosh(">
+            <small class="shift-label">cosh⁻¹</small>
+            <span class="main">hyp cos</span>
+        </button>
+
+        <button class="key function" data-insert="tanh(" data-shift="atanh(">
+            <small class="shift-label">tanh⁻¹</small>
+            <span class="main">hyp tan</span>
+        </button>
+
+        <button class="key function" data-insert="Ans" data-shift="PreAns">
+            <small class="shift-label">PreAns</small>
+            <span class="main">Ans</span>
+        </button>
+
+        <button class="key function" data-action="angle">
+            <span class="main">DRG</span>
+        </button>
+
+        <div class="keypad-divider" aria-hidden="true"></div>
+
+        <button class="key number" data-insert="7" data-shift="M+">
+            <small class="shift-label">M+</small>
+            <span class="main">7</span>
+        </button>
+
+        <button class="key number" data-insert="8" data-shift="M-">
+            <small class="shift-label">M-</small>
+            <span class="main">8</span>
+        </button>
+
+        <button class="key number" data-insert="9">
+            <span class="main">9</span>
+        </button>
+
+        <!-- DIVISION / FRACTION BUTTON -->
+
+        <button class="key operator" data-insert="/">
+            <span class="main">÷</span>
+        </button>
+
+        <!-- MOD = REMAINDER -->
+
+        <button class="key function" data-insert="%">
+            <span class="main">mod</span>
+        </button>
+
+        <button class="key number" data-insert="4" data-shift="nPr(">
+            <small class="shift-label">nPr</small>
+            <span class="main">4</span>
+        </button>
+
+        <button class="key number" data-insert="5" data-shift="nCr(">
+            <small class="shift-label">nCr</small>
+            <span class="main">5</span>
+        </button>
+
+        <button class="key number" data-insert="6">
+            <span class="main">6</span>
+        </button>
+
+        <button class="key operator" data-insert="*">
+            <span class="main">×</span>
+        </button>
+
+        <button class="key function" data-insert="10^(">
+            <span class="main">10ˣ</span>
+        </button>
+
+        <button class="key number" data-insert="1">
+            <span class="main">1</span>
+        </button>
+
+        <button class="key number" data-insert="2">
+            <span class="main">2</span>
+        </button>
+
+        <button class="key number" data-insert="3">
+            <span class="main">3</span>
+        </button>
+
+        <button class="key operator" data-insert="-">
+            <span class="main">−</span>
+        </button>
+
+        <button class="key function" data-insert="exp(">
+            <span class="main">eˣ</span>
+        </button>
+
+        <button class="key number" data-insert="0" data-shift="round(">
+            <small class="shift-label">Rnd</small>
+            <span class="main">0</span>
+        </button>
+
+        <button class="key number" data-insert="." data-shift="random()">
+            <small class="shift-label">Ran#</small>
+            <span class="main">.</span>
+        </button>
+
+        <button class="key function" data-insert="*10^" data-shift="*1000">
+            <small class="shift-label">ENG</small>
+            <span class="main">×10ˣ</span>
+        </button>
+
+        <button class="key operator" data-insert="+">
+            <span class="main">+</span>
+        </button>
+
+        <button class="key equal" data-action="calculate">
+            <small class="shift-label">=</small>
+            <span class="main">EXE</span>
+        </button>
+
+        <button class="key function wide" data-action="history">
+            <span class="main">HISTORY</span>
+        </button>
+
+        <button class="key function" data-action="memory">
+            <span class="main">M+</span>
+        </button>
+
+        <button class="key function" data-action="memoryRecall">
+            <span class="main">MR</span>
+        </button>
+
+        <button class="key function" data-action="memoryClear">
+            <span class="main">MC</span>
+        </button>
 
     </div>
 
@@ -341,373 +717,559 @@ body {
 </div>
 
 <script>
-const expressionBox = document.getElementById("expression");
-const resultBox = document.getElementById("result");
-const angleStatus = document.getElementById("angleStatus");
-const shiftStatus = document.getElementById("shiftStatus");
-const alphaStatus = document.getElementById("alphaStatus");
-const memoryStatus = document.getElementById("memoryStatus");
+"use strict";
 
-let expression = "";
-let answer = 0;
-let memory = 0;
-let angleMode = "DEG";
-let shiftOn = false;
-let alphaOn = false;
-let history = [];
+const expressionBox=document.getElementById("expression");
+const resultBox=document.getElementById("result");
+const shiftStatus=document.getElementById("shiftStatus");
+const alphaStatus=document.getElementById("alphaStatus");
+const angleStatus=document.getElementById("angleStatus");
+const modeStatus=document.getElementById("modeStatus");
+const memoryStatus=document.getElementById("memoryStatus");
+const keypad=document.getElementById("keypad");
 
-const keypad = document.getElementById("keypad");
+const modeOverlay=document.getElementById("modeOverlay");
+const closeModeButton=document.getElementById("closeMode");
 
-function updateScreen() {
-    expressionBox.textContent = expression || "0";
-    angleStatus.textContent = angleMode;
-    shiftStatus.textContent = shiftOn ? "S" : "";
-    alphaStatus.textContent = alphaOn ? "A" : "";
-    memoryStatus.textContent = memory !== 0 ? "M" : "";
+let expression="";
+let answer=0;
+let previousAnswer=0;
+let memory=0;
+let angleMode="DEG";
+let selectedMode="COMP";
+let shiftOn=false;
+let alphaOn=false;
+let history=[];
+
+const variables={A:0,B:0,C:0,D:0,E:0};
+
+function factorial(n){
+    if(!Number.isInteger(n)||n<0||n>170){
+        throw new Error("Invalid factorial");
+    }
+
+    let value=1;
+    for(let i=2;i<=n;i++) value*=i;
+    return value;
 }
 
-function showResult(value) {
-    if (typeof value === "number") {
-        if (!Number.isFinite(value)) return "Math Error";
-        return math.format(value, {
-            precision: 12
-        });
+function nPr(n,r){
+    if(!Number.isInteger(n)||!Number.isInteger(r)||n<0||r<0||r>n){
+        throw new Error("Invalid permutation");
     }
 
-    return String(value);
+    let value=1;
+    for(let i=0;i<r;i++) value*=n-i;
+    return value;
 }
 
-function insertValue(value) {
+function nCr(n,r){
+    if(!Number.isInteger(n)||!Number.isInteger(r)||n<0||r<0||r>n){
+        throw new Error("Invalid combination");
+    }
 
-    if (value === "DEL") {
-        expression = expression.slice(0, -1);
-        updateScreen();
+    r=Math.min(r,n-r);
+    let value=1;
+
+    for(let i=1;i<=r;i++){
+        value=value*(n-r+i)/i;
+    }
+
+    return value;
+}
+
+function gcd(a,b){
+    if(!Number.isInteger(a)||!Number.isInteger(b)){
+        throw new Error("GCD requires integers");
+    }
+
+    a=Math.abs(a);
+    b=Math.abs(b);
+
+    while(b!==0){
+        const temp=b;
+        b=a%b;
+        a=temp;
+    }
+
+    return a;
+}
+
+function toRadians(value){
+    if(angleMode==="DEG") return value*Math.PI/180;
+    if(angleMode==="GRA") return value*Math.PI/200;
+    return value;
+}
+
+function fromRadians(value){
+    if(angleMode==="DEG") return value*180/Math.PI;
+    if(angleMode==="GRA") return value*200/Math.PI;
+    return value;
+}
+
+function createScope(){
+    return {
+        Ans:answer,
+        PreAns:previousAnswer,
+        A:variables.A,
+        B:variables.B,
+        C:variables.C,
+        D:variables.D,
+        E:variables.E,
+
+        sin:value=>Math.sin(toRadians(value)),
+        cos:value=>Math.cos(toRadians(value)),
+        tan:value=>Math.tan(toRadians(value)),
+
+        asin:value=>fromRadians(Math.asin(value)),
+        acos:value=>fromRadians(Math.acos(value)),
+        atan:value=>fromRadians(Math.atan(value)),
+
+        sinh:value=>Math.sinh(value),
+        cosh:value=>Math.cosh(value),
+        tanh:value=>Math.tanh(value),
+
+        asinh:value=>Math.asinh(value),
+        acosh:value=>Math.acosh(value),
+        atanh:value=>Math.atanh(value),
+
+        nPr:nPr,
+        nCr:nCr,
+        gcd:gcd,
+        factorial:factorial
+    };
+}
+
+function evaluateExpression(input){
+    return math.evaluate(input,createScope());
+}
+
+function formatResult(value){
+    if(typeof value==="number"){
+        if(!Number.isFinite(value)) return "Math Error";
+        return math.format(value,{precision:12});
+    }
+
+    return math.format(value,{precision:12});
+}
+
+/* FRACTION DISPLAY */
+
+function renderExpression(){
+    expressionBox.replaceChildren();
+
+    if(!expression){
+        expressionBox.textContent="0";
         return;
     }
 
-    if (value === "Ans") {
-        value = "(" + answer + ")";
-    }
+    const slashIndex=expression.lastIndexOf("/");
 
-    if (value === "10^") {
-        value = "10^(";
-    }
-
-    if (value === "x^2") {
-        expression += "^2";
-        updateScreen();
+    if(slashIndex===-1){
+        expressionBox.textContent=expression;
         return;
     }
 
-    if (value === "x^3") {
-        expression += "^3";
-        updateScreen();
-        return;
+    const prefix=expression.slice(0,slashIndex);
+    const numerator=expression.slice(slashIndex+1);
+    const denominator="";
+
+    expressionBox.appendChild(
+        document.createTextNode(prefix)
+    );
+
+    const fraction=document.createElement("span");
+    fraction.className="fraction-display";
+
+    const top=document.createElement("span");
+    top.className="fraction-numerator";
+    top.textContent=numerator || "\u00a0";
+
+    const line=document.createElement("span");
+    line.className="fraction-line";
+
+    const bottom=document.createElement("span");
+    bottom.className="fraction-denominator";
+    bottom.textContent=denominator || "\u00a0";
+
+    fraction.appendChild(top);
+    fraction.appendChild(line);
+    fraction.appendChild(bottom);
+
+    expressionBox.appendChild(fraction);
+}
+
+function updateScreen(){
+    renderExpression();
+
+    angleStatus.textContent=angleMode;
+    modeStatus.textContent=selectedMode;
+    shiftStatus.textContent=shiftOn?"SHIFT":"";
+    alphaStatus.textContent=alphaOn?"ALPHA":"";
+    memoryStatus.textContent=memory!==0?"M":"";
+
+    document.querySelector(".key.shift").classList.toggle("selected",shiftOn);
+    document.querySelector(".key.alpha").classList.toggle("selected",alphaOn);
+}
+
+function insertValue(value){
+    if(value==="DEL"){
+        expression=expression.slice(0,-1);
+    }else{
+        expression+=value;
     }
 
-    if (value === "1/(") {
-        value = "1/(";
-    }
-
-    expression += value;
+    resultBox.textContent="0";
     updateScreen();
 }
 
-function prepareExpression(input) {
+function calculate(){
+    if(!expression.trim()) return;
 
-    let exp = input;
+    try{
+        const value=evaluateExpression(expression);
+        const formatted=formatResult(value);
 
-    exp = exp.replace(/×/g, "*");
-    exp = exp.replace(/÷/g, "/");
-    exp = exp.replace(/π/g, "pi");
+        resultBox.textContent=formatted;
 
-    if (angleMode === "DEG") {
-        exp = exp.replace(/\basin\(/g, "asin(");
-        exp = exp.replace(/\bacos\(/g, "acos(");
-        exp = exp.replace(/\batan\(/g, "atan(");
-
-        exp = exp.replace(/\bsin\(/g, "sin(");
-        exp = exp.replace(/\bcos\(/g, "cos(");
-        exp = exp.replace(/\btan\(/g, "tan(");
-
-        exp = exp.replace(
-            /\b(sin|cos|tan)\(([^()]*)\)/g,
-            function(match, fn, value) {
-                return fn + "((" + value + ")*pi/180)";
-            }
-        );
-
-        exp = exp.replace(
-            /\b(a?sin|a?cos|a?tan)\(([^()]*)\)/g,
-            function(match, fn, value) {
-                if (fn.startsWith("a")) {
-                    return "(" + fn + "(" + value + ")*180/pi)";
-                }
-                return match;
-            }
-        );
-    }
-
-    return exp;
-}
-
-function calculate() {
-
-    if (!expression.trim()) return;
-
-    try {
-
-        const prepared = prepareExpression(expression);
-
-        const value = math.evaluate(prepared);
-
-        const formatted = showResult(value);
-
-        resultBox.textContent = formatted;
-
-        if (typeof value === "number" && Number.isFinite(value)) {
-            answer = value;
+        if(typeof value==="number"&&Number.isFinite(value)){
+            previousAnswer=answer;
+            answer=value;
         }
 
         history.unshift({
-            expression: expression,
-            result: formatted
+            expression:expression,
+            result:formatted
         });
 
-        history = history.slice(0, 50);
-
+        history=history.slice(0,50);
         renderHistory();
 
-    } catch (error) {
-        resultBox.textContent = "Syntax Error";
+    }catch(error){
+        resultBox.textContent="Math Error";
     }
 }
 
-function renderHistory() {
+function renderHistory(){
+    const list=document.getElementById("historyList");
+    list.innerHTML="";
 
-    const list = document.getElementById("historyList");
+    history.forEach(item=>{
+        const div=document.createElement("div");
+        div.className="history-item";
+        div.textContent=item.expression+" = "+item.result;
 
-    list.innerHTML = "";
-
-    history.forEach(item => {
-
-        const div = document.createElement("div");
-
-        div.className = "history-item";
-
-        div.textContent =
-            item.expression + " = " + item.result;
-
-        div.addEventListener("click", () => {
-            expression = item.expression;
-            resultBox.textContent = item.result;
+        div.addEventListener("click",()=>{
+            expression=item.expression;
+            resultBox.textContent=item.result;
+            shiftOn=false;
+            alphaOn=false;
             updateScreen();
         });
 
         list.appendChild(div);
-
     });
 }
 
-function clearAll() {
-    expression = "";
-    resultBox.textContent = "0";
+function toggleHistory(){
+    const panel=document.getElementById("historyPanel");
+
+    panel.style.display=
+        panel.style.display==="block"?"none":"block";
+}
+
+function clearAll(){
+    expression="";
+    resultBox.textContent="0";
+    shiftOn=false;
+    alphaOn=false;
     updateScreen();
 }
 
-function toggleHistory() {
-
-    const panel = document.getElementById("historyPanel");
-
-    panel.style.display =
-        panel.style.display === "block" ? "none" : "block";
-
-}
-
-function changeAngle() {
-
-    angleMode =
-        angleMode === "DEG" ? "RAD" :
-        angleMode === "RAD" ? "GRA" : "DEG";
+function changeAngle(){
+    angleMode=
+        angleMode==="DEG"?"RAD":
+        angleMode==="RAD"?"GRA":"DEG";
 
     updateScreen();
 }
 
-function handleMemory() {
+function toggleShift(){
+    shiftOn=!shiftOn;
+    alphaOn=false;
+    updateScreen();
+}
 
-    try {
+function toggleAlpha(){
+    alphaOn=!alphaOn;
+    shiftOn=false;
+    updateScreen();
+}
 
-        const value = math.evaluate(
-            prepareExpression(expression || "0")
+/* MODE MENU */
+
+function openMode(){
+    modeOverlay.classList.add("show");
+    shiftOn=false;
+    alphaOn=false;
+    updateScreen();
+}
+
+function closeMode(){
+    modeOverlay.classList.remove("show");
+}
+
+function selectMode(mode){
+    if(mode!=="COMP") return;
+
+    selectedMode=mode;
+    closeMode();
+    resultBox.textContent="COMP MODE";
+    updateScreen();
+}
+
+closeModeButton.addEventListener("click",closeMode);
+
+modeOverlay.addEventListener("click",event=>{
+    if(event.target===modeOverlay){
+        closeMode();
+    }
+
+    const option=event.target.closest("[data-mode]");
+
+    if(option){
+        selectMode(option.dataset.mode);
+    }
+});
+
+/* MEMORY */
+
+function addMemory(value){
+    if(!Number.isFinite(value)){
+        resultBox.textContent="Math Error";
+        return;
+    }
+
+    memory+=value;
+    updateScreen();
+}
+
+function memoryAdd(){
+    try{
+        const value=Number(
+            evaluateExpression(expression||"0")
         );
 
-        if (typeof value === "number") {
-            memory += value;
+        addMemory(value);
+
+    }catch(error){
+        resultBox.textContent="Math Error";
+    }
+}
+
+function memoryRecall(){
+    expression+="("+memory+")";
+    resultBox.textContent="0";
+    updateScreen();
+}
+
+function memoryClear(){
+    memory=0;
+    updateScreen();
+}
+
+/* SHIFT AND ALPHA */
+
+function applySecondary(button){
+    if(shiftOn){
+        const shiftValue=button.dataset.shift;
+
+        if(shiftValue){
+            try{
+                if(shiftValue==="M+"){
+                    addMemory(
+                        Number(evaluateExpression(expression||"0"))
+                    );
+
+                }else if(shiftValue==="M-"){
+                    addMemory(
+                        -Number(evaluateExpression(expression||"0"))
+                    );
+
+                }else if(shiftValue==="percent"){
+                    insertValue("/100");
+
+                }else{
+                    insertValue(shiftValue);
+                }
+
+            }catch(error){
+                resultBox.textContent="Math Error";
+            }
+
+            shiftOn=false;
+            updateScreen();
+            return true;
         }
 
-    } catch (error) {
-        resultBox.textContent = "Math Error";
+        shiftOn=false;
+        updateScreen();
     }
 
-    updateScreen();
-}
+    if(alphaOn){
+        const alphaValue=button.dataset.alpha;
 
-function recallMemory() {
-    expression += "(" + memory + ")";
-    updateScreen();
-}
+        if(alphaValue){
+            insertValue(alphaValue);
+            alphaOn=false;
+            updateScreen();
+            return true;
+        }
 
-function clearMemory() {
-    memory = 0;
-    updateScreen();
-}
-
-function toggleShift() {
-    shiftOn = !shiftOn;
-    alphaOn = false;
-    updateScreen();
-}
-
-function toggleAlpha() {
-    alphaOn = !alphaOn;
-    shiftOn = false;
-    updateScreen();
-}
-
-function openMode() {
-
-    const mode = prompt(
-        "Select Mode:\n" +
-        "1. COMP\n" +
-        "2. CMPLX\n" +
-        "3. STAT\n" +
-        "4. BASE-N\n" +
-        "5. EQN\n" +
-        "6. MATRIX\n" +
-        "7. TABLE\n\n" +
-        "Enter mode number:"
-    );
-
-    if (mode === null) return;
-
-    const modes = {
-        "1": "COMP",
-        "2": "CMPLX",
-        "3": "STAT",
-        "4": "BASE-N",
-        "5": "EQN",
-        "6": "MATRIX",
-        "7": "TABLE"
-    };
-
-    if (modes[mode]) {
-        resultBox.textContent = modes[mode] + " MODE";
+        alphaOn=false;
+        updateScreen();
     }
 
-    if (mode && !modes[mode]) {
-        resultBox.textContent = "Invalid Mode";
-    }
+    return false;
 }
 
-keypad.addEventListener("click", function(event) {
+/* BUTTON EVENTS */
 
-    const button = event.target.closest("button");
+keypad.addEventListener("click",event=>{
+    const button=event.target.closest("button");
+    if(!button) return;
 
-    if (!button) return;
+    const action=button.dataset.action;
+    const value=button.dataset.insert;
 
-    const action = button.dataset.action;
-    const value = button.dataset.insert;
-
-    if (action === "shift") {
+    if(action==="shift"){
         toggleShift();
         return;
     }
 
-    if (action === "alpha") {
+    if(action==="alpha"){
         toggleAlpha();
         return;
     }
 
-    if (action === "mode") {
+    if(action==="ac"){
+        clearAll();
+        return;
+    }
+
+    if(action==="delete"){
+        insertValue("DEL");
+        shiftOn=false;
+        alphaOn=false;
+        updateScreen();
+        return;
+    }
+
+    if(action==="mode"){
         openMode();
         return;
     }
 
-    if (action === "ac") {
-        clearAll();
-        return;
-    }
-
-    if (action === "calculate") {
+    if(action==="calculate"){
         calculate();
+        shiftOn=false;
+        alphaOn=false;
+        updateScreen();
         return;
     }
 
-    if (action === "angle") {
+    if(action==="angle"){
         changeAngle();
+        shiftOn=false;
+        alphaOn=false;
+        updateScreen();
         return;
     }
 
-    if (action === "history") {
+    if(action==="history"){
         toggleHistory();
         return;
     }
 
-    if (action === "memory") {
-        handleMemory();
+    if(action==="memory"){
+        memoryAdd();
         return;
     }
 
-    if (action === "memoryRecall") {
-        recallMemory();
+    if(action==="memoryRecall"){
+        memoryRecall();
+        shiftOn=false;
+        alphaOn=false;
+        updateScreen();
         return;
     }
 
-    if (action === "memoryClear") {
-        clearMemory();
+    if(action==="memoryClear"){
+        memoryClear();
+        shiftOn=false;
+        alphaOn=false;
+        updateScreen();
         return;
     }
 
-    if (value !== undefined) {
+    if(applySecondary(button)) return;
+
+    if(value!==undefined){
         insertValue(value);
     }
 
-    shiftOn = false;
-    alphaOn = false;
+    shiftOn=false;
+    alphaOn=false;
     updateScreen();
-
 });
 
-document.addEventListener("keydown", function(event) {
+/* KEYBOARD SUPPORT */
 
-    const key = event.key;
-
-    if (/^[0-9.]$/.test(key)) {
-        insertValue(key);
+document.addEventListener("keydown",event=>{
+    if(modeOverlay.classList.contains("show")){
+        if(event.key==="Escape") closeMode();
         return;
     }
 
-    if (["+", "-", "*", "/", "^", "(", ")"].includes(key)) {
+    const key=event.key;
+
+    if(/^[0-9.]$/.test(key)){
         insertValue(key);
+        shiftOn=false;
+        alphaOn=false;
+        updateScreen();
         return;
     }
 
-    if (key === "Enter" || key === "=") {
+    if(["+","-","*","/","^","(",")","%",","].includes(key)){
+        insertValue(key);
+        shiftOn=false;
+        alphaOn=false;
+        updateScreen();
+        return;
+    }
+
+    if(key==="Enter"||key==="="){
         event.preventDefault();
         calculate();
+        shiftOn=false;
+        alphaOn=false;
+        updateScreen();
         return;
     }
 
-    if (key === "Backspace") {
+    if(key==="Backspace"){
+        event.preventDefault();
         insertValue("DEL");
+        shiftOn=false;
+        alphaOn=false;
+        updateScreen();
         return;
     }
 
-    if (key === "Escape") {
+    if(key==="Escape"){
         clearAll();
-        return;
     }
-
 });
 
 updateScreen();
