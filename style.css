@@ -100,8 +100,8 @@ header {
 }
 
 .header-logo {
-    width: 22px;
-    height: 22px;
+    width: 14px;
+    height: 14px;
     object-fit: contain;
     flex-shrink: 0;
 }
