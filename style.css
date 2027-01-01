@@ -90,6 +90,22 @@ header {
     width: 100%;
 }
 
+/* Header Brand */
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex-shrink: 1;
+}
+
+.header-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
 .main-header h2 {
     color: white;
     font-size: 22px;
@@ -228,7 +244,22 @@ header {
 
 .hero {
     text-align: center;
-    padding: 36px 20px;
+    padding: 28px 20px 36px;
+}
+
+/* Full EasyTools Logo */
+.hero-logo {
+    display: block;
+
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+
+    object-fit: contain;
+
+    margin: 0 auto 18px;
+
+    border-radius: 12px;
 }
 
 .hero h2 {
@@ -635,7 +666,6 @@ button:disabled {
    Settings Theme Button
    ========================= */
 
-/* Only non-header theme buttons */
 body:not(.home-page) #themeToggle:not(.header-theme-btn) {
     background: #FFFFFF;
     color: #004D40;
@@ -955,6 +985,15 @@ body:not(.home-page).dark #themeToggle:not(.header-theme-btn):hover {
         gap: 8px;
     }
 
+    .header-brand {
+        gap: 7px;
+    }
+
+    .header-logo {
+        width: 34px;
+        height: 34px;
+    }
+
     .main-header h2 {
         font-size: 20px;
     }
@@ -980,7 +1019,14 @@ body:not(.home-page).dark #themeToggle:not(.header-theme-btn):hover {
     }
 
     .hero {
-        padding: 24px 15px;
+        padding: 22px 10px 28px;
+    }
+
+    .hero-logo {
+        width: 100%;
+        max-width: 420px;
+        margin-bottom: 14px;
+        border-radius: 9px;
     }
 
     .tools {
@@ -1030,6 +1076,15 @@ body:not(.home-page).dark #themeToggle:not(.header-theme-btn):hover {
 
     h1 {
         font-size: 23px;
+    }
+
+    .header-logo {
+        width: 30px;
+        height: 30px;
+    }
+
+    .main-header h2 {
+        font-size: 18px;
     }
 
     .counter,
