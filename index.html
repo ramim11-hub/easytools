@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-    
     <meta name="google-site-verification" content="CO_UYELIdVtW8C3Dp2UK2nosFsjfxWJvwl9iPtiArwQ">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,43 +19,59 @@
 
     <!-- Main Header -->
     <header class="main-header">
+
         <h2>EasyTools</h2>
 
-        <button
-            id="menuBtn"
-            class="menu-btn"
-            type="button"
-            aria-label="Open menu"
-            aria-expanded="false">
-            ☰
-        </button>
+        <div class="header-actions">
+
+            <!-- Light / Dark Mode -->
+            <button
+                id="themeToggle"
+                class="header-theme-btn"
+                type="button"
+                aria-label="Switch to dark mode"
+                title="Switch to dark mode">
+                🌙
+            </button>
+
+            <!-- Menu Button -->
+            <button
+                id="menuBtn"
+                class="menu-btn"
+                type="button"
+                aria-label="Open menu"
+                aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+
     </header>
 
     <!-- Side Menu -->
     <nav id="sideMenu" class="side-menu">
+
         <a id="menuHome" href="index.html">Home</a>
+
         <a id="menuSettings" href="settings.html">Settings</a>
+
         <a id="menuHistory" href="history.html">History</a>
+
         <a href="#" id="shareBtn">Share</a>
+
         <a id="menuAbout" href="about.html">About EasyTools</a>
+
     </nav>
-
-    <!-- Page Header -->
-    <header class="page-header">
-        <button id="themeToggle" type="button">
-            Dark Mode
-        </button>
-
-        <h1>EasyTools</h1>
-    </header>
 
     <!-- Hero Section -->
     <section class="hero">
+
         <h2 id="heroTitle">Free Online Tools</h2>
 
         <p id="heroDescription">
             All your daily tools in one place.
         </p>
+
     </section>
 
     <!-- Tools Section -->
@@ -127,8 +141,6 @@
             📄 <span data-en="PDF Tools" data-bn="PDF টুলস">PDF Tools</span>
         </a>
 
-        <!-- Additional Tools and Games -->
-
         <a class="card" href="checkers-game.html">
             🎮 <span data-en="Checkers Game" data-bn="চেকার্স গেম">Checkers Game</span>
         </a>
@@ -172,16 +184,24 @@
         document.documentElement.lang = bangla ? "bn" : "en";
 
         const translations = {
+
             menuHome: ["Home", "হোম"],
+
             menuSettings: ["Settings", "সেটিংস"],
+
             menuHistory: ["History", "হিস্টোরি"],
+
             shareBtn: ["Share", "শেয়ার"],
+
             menuAbout: ["About EasyTools", "EasyTools সম্পর্কে"],
+
             heroTitle: ["Free Online Tools", "ফ্রি অনলাইন টুলস"],
+
             heroDescription: [
                 "All your daily tools in one place.",
                 "তোমার প্রতিদিনের প্রয়োজনীয় সব টুল এক জায়গায়।"
             ]
+
         };
 
         Object.keys(translations).forEach(function (id) {
@@ -189,7 +209,9 @@
             const element = document.getElementById(id);
 
             if (element) {
+
                 element.textContent = translations[id][bangla ? 1 : 0];
+
             }
 
         });
