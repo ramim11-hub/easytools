@@ -100,6 +100,7 @@ input[type="range"]{width:100%}
   <label class="control">Session<input id="coverSession" type="text" placeholder="2026–2027"></label>
   <label class="control">Page number<input id="pageNumber" type="number" min="1" value="1"></label>
   <label class="control">Line spacing <input id="spacing" type="range" min="20" max="42" value="28"></label>
+  <label class="control" style="flex-direction:row;align-items:center;gap:8px"><input id="snapLines" type="checkbox" checked style="width:18px;height:18px"> লেখাকে খাতার লাইনে বসাও</label>
   <div class="hint">লেখা/আঁকার জন্য পৃষ্ঠায় টাচ বা মাউস দিয়ে ড্র্যাগ করো। Text টুল বেছে পৃষ্ঠায় ট্যাপ করলে লেখা যোগ হবে।</div>
  </aside>
  <main class="workspace">
@@ -166,9 +167,19 @@ function drawStroke(s){if(!s.points||!s.points.length)return;ctx.save();ctx.stro
  else{ctx.moveTo(a.x,a.y);for(let i=1;i<s.points.length;i++)ctx.lineTo(s.points[i].x,s.points[i].y);ctx.stroke();}
  ctx.restore();}
 function pos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
+function snapWritingPoint(point){
+ if(!$('snapLines').checked || !['pen','pencil','marker'].includes(tool)) return point;
+ // The blue ruled lines begin 9% down the page; snap the writing baseline
+ // to the nearest line while retaining free horizontal movement.
+ const cssHeight=paper.clientHeight;
+ const spacing=+$('spacing').value || 28;
+ const firstLine=(cssHeight*.09+29)*(canvas.height/cssHeight);
+ const step=spacing*(canvas.height/cssHeight);
+ return {...point,y:firstLine+Math.round((point.y-firstLine)/step)*step};
+}
 canvas.addEventListener('pointerdown',e=>{
  if(current<0)return;
- const p=pos(e);
+ let p=pos(e);
  // Page-turn gesture is only recognised from the narrow outer edge, never during normal drawing.
  if(e.pointerType==='touch' && (p.x<canvas.width*.035 || p.x>canvas.width*.965)){
   edgeSwipe={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);return;
@@ -184,13 +195,13 @@ canvas.addEventListener('pointerdown',e=>{
   if(hit>=0){saveHistory();draggingText=true;start=p;}
   renderPage();return;
  }
- drawing=true;start=p;last=p;saveHistory();activeStroke={tool,color,size:tool==='eraser'?+$('eraserSize').value:size,points:[p]};
+ p=snapWritingPoint(p);drawing=true;start=p;last=p;saveHistory();activeStroke={tool,color,size:tool==='eraser'?+$('eraserSize').value:size,points:[p]};
  if(['pen','pencil','marker','eraser'].includes(tool))page().strokes.push(activeStroke);
 });
 canvas.addEventListener('pointermove',e=>{
  if(edgeSwipe)return;
  if(draggingText&&selectedTextIndex>=0){const p=pos(e),t=page().texts[selectedTextIndex];t.x+=p.x-start.x;t.y+=p.y-start.y;start=p;renderPage();return;}
- if(!drawing||!activeStroke)return;const p=pos(e);if(['pen','pencil','marker','eraser'].includes(tool))activeStroke.points.push(p);else activeStroke.points=[start,p];last=p;renderPage();
+ if(!drawing||!activeStroke)return;let p=pos(e);p=snapWritingPoint(p);if(['pen','pencil','marker','eraser'].includes(tool))activeStroke.points.push(p);else activeStroke.points=[start,p];last=p;renderPage();
 });
 function stopDraw(e){
  if(edgeSwipe){const dx=e.clientX-edgeSwipe.x,dy=e.clientY-edgeSwipe.y;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){if(dx<0)setCurrent(Math.min(pages.length-1,current+1));else setCurrent(Math.max(-1,current-1));}edgeSwipe=null;return;}
@@ -212,6 +223,7 @@ $('pageNumber').onchange=e=>{if(current>=0){page().number=Math.max(1,+e.target.v
 $('pageNoView').onchange=e=>{if(current>=0){page().number=Math.max(1,+e.target.value||1);$('pageNumber').value=page().number;}};
 $('dateInput').oninput=e=>{if(current>=0)page().date=e.target.value;};
 $('spacing').oninput=e=>{$('rules').style.background=`repeating-linear-gradient(to bottom,transparent 0,transparent ${e.target.value-1}px,#83c8f0 ${e.target.value}px,#83c8f0 ${+e.target.value+2}px)`;};
+$('snapLines').onchange=()=>{if(current>=0)renderPage();};
 $('bookTitle').oninput=e=>{$('coverTitle').innerHTML='<span>'+escapeHtml(e.target.value.split(' ')[0]||'My')+'</span> '+escapeHtml(e.target.value.split(' ').slice(1).join(' ')||'Notebook');};
 [['coverName','coverNameView'],['coverClass','coverClassView'],['coverSubject','coverSubjectView'],['coverSession','coverSessionView']].forEach(([a,b])=>{$(a).oninput=e=>$(b).value=e.target.value;$(b).oninput=e=>$(a).value=e.target.value;});
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
