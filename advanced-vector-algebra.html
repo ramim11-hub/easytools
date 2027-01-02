@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyTools - Advanced Vector Algebra Lab</title>
+<style>
+:root{--bg:#f2f5fb;--panel:#fff;--text:#172238;--muted:#64748b;--line:#dce4ee;--primary:#2563eb;--soft:#eaf1ff;--green:#07875c}
+body.dark{--bg:#101827;--panel:#1c2940;--text:#edf3ff;--muted:#aab8ce;--line:#35445c;--primary:#83aaff;--soft:#293b58;--green:#45d6a1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Arial,sans-serif}
+header{background:linear-gradient(120deg,#10234b,#2563eb);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:24px}header p{margin:4px 0;color:#dce8ff}
+main{max-width:1150px;margin:auto;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{font-size:21px;margin:0 0 10px}h3{font-size:16px;margin:15px 0 7px}
+p{margin:7px 0}.muted{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:13px}
+button{border:0;border-radius:8px;padding:10px 14px;background:var(--primary);color:white;font-weight:bold;cursor:pointer;margin:3px}
+button.secondary{background:var(--soft);color:var(--text)}
+.tabs button{white-space:nowrap}.tabs button.active{background:#10234b;color:white}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);margin:4px 0 10px;font:inherit}
+label{font-size:13px;font-weight:bold;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.formula{padding:12px;background:var(--soft);border-radius:9px;font:18px Cambria,serif;overflow-wrap:anywhere;margin:9px 0}
+.result{background:var(--soft);padding:14px;border-radius:9px;margin-top:12px;overflow-wrap:anywhere}
+.step{padding:10px 13px;border-left:4px solid var(--primary);background:var(--bg);margin:9px 0;border-radius:5px}
+.hidden{display:none!important}
+.good{color:var(--green);font-weight:bold}
+canvas{width:100%;max-width:600px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+footer{text-align:center;padding:25px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>🧭 Advanced Vector Algebra Lab</h1><p>From vector identities to vector spaces and geometry</p></div>
+ <button class="secondary" onclick="toggleTheme()">🌙 Theme</button>
+</header>
+<main>
+ <div class="tabs">
+  <button class="active" onclick="show('home',this)">Overview</button>
+  <button onclick="show('triple',this)">Triple Products</button>
+  <button onclick="show('orthogonal',this)">Orthogonality</button>
+  <button onclick="show('independent',this)">Independence</button>
+  <button onclick="show('space',this)">Vector Space</button>
+  <button onclick="show('basis',this)">Basis & Span</button>
+  <button onclick="show('geometry',this)">Lines & Planes</button>
+  <button onclick="show('quiz',this)">Practice</button>
+ </div>
+
+ <section id="home" class="section">
+  <div class="panel">
+   <h2>Advanced Vector Algebra</h2>
+   <p>Learn important concepts that connect vector algebra with linear algebra, geometry and vector calculus.</p>
+   <p><b>বাংলা:</b> এখানে vector-এর advanced operation, স্বাধীনতা, লম্বতা, basis, vector space এবং 3D geometry শিখবে।</p>
+   <div class="grid">
+    <div class="result"><b>Triple Products</b><br>Scalar and vector triple products.</div>
+    <div class="result"><b>Orthogonality</b><br>Perpendicular vectors and projections.</div>
+    <div class="result"><b>Independence</b><br>Linear dependence and independence.</div>
+    <div class="result"><b>Vector Space</b><br>Rules, subspaces and examples.</div>
+    <div class="result"><b>Basis & Span</b><br>Dimension and coordinate systems.</div>
+    <div class="result"><b>Geometry</b><br>Equations of lines and planes.</div>
+   </div>
+  </div>
+  <div class="panel">
+   <h2>Recommended Learning Order</h2>
+   <ol>
+    <li>Orthogonality and perpendicular vectors</li>
+    <li>Scalar Triple Product</li>
+    <li>Vector Triple Product</li>
+    <li>Linear Independence</li>
+    <li>Vector Spaces and Subspaces</li>
+    <li>Span, Basis and Dimension</li>
+    <li>Lines and Planes in 3D</li>
+   </ol>
+  </div>
+ </section>
+
+ <section id="triple" class="section hidden">
+  <div class="panel">
+   <h2>1. Scalar Triple Product</h2>
+   <p>The scalar triple product combines three vectors using a cross product and a dot product.</p>
+   <p><b>বাংলা:</b> প্রথমে দুটি vector-এর cross product, তারপর তৃতীয় vector-এর সঙ্গে dot product করতে হয়।</p>
+   <div class="formula">[A B C] = A · (B × C)</div>
+   <div class="formula">= det | Aₓ Aᵧ Aᵤ ; Bₓ Bᵧ Bᵤ ; Cₓ Cᵧ Cᵤ |</div>
+   <p>Its absolute value gives the volume of the parallelepiped formed by the three vectors.</p>
+   <div class="formula">Volume = |A · (B × C)|</div>
+   <h3>Calculator</h3>
+   <div class="grid" id="tripleInputs"></div>
+   <button onclick="scalarTriple()">Calculate Scalar Triple Product</button>
+   <div class="result" id="scalarResult">Enter vectors and calculate.</div>
+  </div>
+  <div class="panel">
+   <h2>2. Vector Triple Product</h2>
+   <p>The vector triple product contains two cross products.</p>
+   <div class="formula">A × (B × C) = B(A · C) − C(A · B)</div>
+   <p><b>বাংলা:</b> এই সূত্রকে BAC − CAB identity-ও বলা হয়।</p>
+   <h3>Calculator</h3>
+   <p>Calculate A × (B × C).</p>
+   <button onclick="vectorTriple()">Calculate Vector Triple Product</button>
+   <div class="result" id="vectorTripleResult">Use the vectors from the Scalar Triple Product calculator.</div>
+  </div>
+ </section>
+
+ <section id="orthogonal" class="section hidden">
+  <div class="panel">
+   <h2>3. Orthogonality</h2>
+   <p>Two non-zero vectors are orthogonal if the angle between them is 90°.</p>
+   <div class="formula">A · B = 0</div>
+   <p><b>বাংলা:</b> দুটি non-zero vector-এর dot product শূন্য হলে তারা পরস্পর লম্ব।</p>
+   <h3>Calculator</h3>
+   <div class="grid">
+    <div><label>Aₓ</label><input id="oa1" type="number" value="1"><label>Aᵧ</label><input id="oa2" type="number" value="0"><label>Aᵤ</label><input id="oa3" type="number" value="0"></div>
+    <div><label>Bₓ</label><input id="ob1" type="number" value="0"><label>Bᵧ</label><input id="ob2" type="number" value="1"><label>Bᵤ</label><input id="ob3" type="number" value="0"></div>
+   </div>
+   <button onclick="checkOrthogonal()">Check Orthogonality</button>
+   <div class="result" id="orthResult"></div>
+  </div>
+  <div class="panel">
+   <h2>Important Concept: Orthonormal Vectors</h2>
+   <p>A set of vectors is orthonormal if every vector has magnitude 1 and different vectors are mutually orthogonal.</p>
+   <div class="formula">|A| = 1 and Aᵢ · Aⱼ = 0 for i ≠ j</div>
+   <p>Example: i = (1,0,0), j = (0,1,0), k = (0,0,1).</p>
+  </div>
+ </section>
+
+ <section id="independent" class="section hidden">
+  <div class="panel">
+   <h2>4. Linear Independence</h2>
+   <p>Vectors are linearly independent if the equation below has only the trivial solution.</p>
+   <div class="formula">c₁v₁ + c₂v₂ + ... + cₙvₙ = 0</div>
+   <p>That means all coefficients must be zero.</p>
+   <p><b>বাংলা:</b> কোনো vector-কে অন্য vector-গুলোর combination দিয়ে তৈরি করা না গেলে সেটি independent হতে পারে।</p>
+   <h3>Three vectors in 3D</h3>
+   <p>Enter three vectors. The determinant tells whether they are independent.</p>
+   <div class="grid" id="indInputs"></div>
+   <button onclick="checkIndependent()">Check Independence</button>
+   <div class="result" id="indResult"></div>
+   <p class="muted">For exactly three vectors in R³: a non-zero determinant means independent; zero means dependent.</p>
+  </div>
+  <div class="panel">
+   <h2>Examples</h2>
+   <div class="step"><b>Independent:</b> (1,0), (0,1). Neither is a multiple of the other.</div>
+   <div class="step"><b>Dependent:</b> (1,2), (2,4). The second vector is twice the first.</div>
+  </div>
+ </section>
+
+ <section id="space" class="section hidden">
+  <div class="panel">
+   <h2>5. Vector Space</h2>
+   <p>A vector space is a set of objects called vectors where vector addition and scalar multiplication satisfy specific rules.</p>
+   <p><b>বাংলা:</b> এমন একটি set যেখানে vector যোগ এবং scalar দিয়ে গুণ করলে নির্দিষ্ট নিয়ম বজায় থাকে, তাকে vector space বলে।</p>
+   <h3>Examples</h3>
+   <ul>
+    <li>R²: all ordered pairs of real numbers.</li>
+    <li>R³: all ordered triples of real numbers.</li>
+    <li>P₂: all polynomials of degree at most 2.</li>
+    <li>M₂×₂: all 2×2 real matrices.</li>
+   </ul>
+   <h3>Vector Space Axioms</h3>
+   <ol>
+    <li>Closure under addition.</li>
+    <li>Commutativity of addition.</li>
+    <li>Associativity of addition.</li>
+    <li>Existence of zero vector.</li>
+    <li>Existence of additive inverse.</li>
+    <li>Closure under scalar multiplication.</li>
+    <li>Distributive laws.</li>
+    <li>Scalar identity property.</li>
+    <li>Associativity of scalar multiplication.</li>
+   </ol>
+  </div>
+  <div class="panel">
+   <h2>6. Subspace</h2>
+   <p>A subspace is a subset of a vector space that is itself a vector space under the same operations.</p>
+   <div class="formula">A non-empty subset W is a subspace if:</div>
+   <ul><li>u + v belongs to W whenever u,v belong to W.</li><li>c·u belongs to W for every scalar c and u in W.</li></ul>
+   <div class="step">Example: A line through the origin in R² is a subspace.</div>
+   <div class="step">Not a subspace: A line that does not pass through the origin.</div>
+  </div>
+ </section>
+
+ <section id="basis" class="section hidden">
+  <div class="panel">
+   <h2>7. Span</h2>
+   <p>The span of a set of vectors is the collection of all possible linear combinations of those vectors.</p>
+   <div class="formula">Span(v₁,v₂) = {a v₁ + b v₂ : a,b ∈ R}</div>
+   <p>In R², two independent vectors span the whole plane.</p>
+  </div>
+  <div class="panel">
+   <h2>8. Basis and Dimension</h2>
+   <p>A basis is a linearly independent set of vectors that spans the entire vector space.</p>
+   <div class="formula">Dimension = Number of vectors in a basis</div>
+   <p><b>Example:</b> The standard basis of R³ is:</p>
+   <div class="formula">i=(1,0,0), j=(0,1,0), k=(0,0,1)</div>
+   <p>These three vectors are independent and span R³. Therefore, dim(R³)=3.</p>
+   <h3>Check a 2D basis</h3>
+   <div class="grid">
+    <div><label>Vector 1 x</label><input id="ba1" type="number" value="1"><label>Vector 1 y</label><input id="ba2" type="number" value="0"></div>
+    <div><label>Vector 2 x</label><input id="bb1" type="number" value="0"><label>Vector 2 y</label><input id="bb2" type="number" value="1"></div>
+   </div>
+   <button onclick="checkBasis()">Check 2D Basis</button>
+   <div class="result" id="basisResult"></div>
+  </div>
+ </section>
+
+ <section id="geometry" class="section hidden">
+  <div class="panel">
+   <h2>9. Equation of a Line in 3D</h2>
+   <p>A line can be represented using a point and a direction vector.</p>
+   <div class="formula">r = r₀ + t d</div>
+   <div class="formula">x=x₀+at, y=y₀+bt, z=z₀+ct</div>
+   <h3>Line Calculator</h3>
+   <div class="grid">
+    <div><b>Point P</b><label>x₀</label><input id="lx" type="number" value="1"><label>y₀</label><input id="ly" type="number" value="2"><label>z₀</label><input id="lz" type="number" value="3"></div>
+    <div><b>Direction d</b><label>a</label><input id="ldx" type="number" value="2"><label>b</label><input id="ldy" type="number" value="1"><label>c</label><input id="ldz" type="number" value="3"></div>
+   </div>
+   <button onclick="lineEquation()">Generate Line Equation</button>
+   <div class="result" id="lineResult"></div>
+  </div>
+  <div class="panel">
+   <h2>10. Equation of a Plane</h2>
+   <p>A plane can be defined by a point and a normal vector.</p>
+   <div class="formula">a(x−x₀)+b(y−y₀)+c(z−z₀)=0</div>
+   <div class="formula">ax + by + cz + d = 0</div>
+   <h3>Plane Calculator</h3>
+   <div class="grid">
+    <div><b>Point P</b><label>x₀</label><input id="px" type="number" value="1"><label>y₀</label><input id="py" type="number" value="2"><label>z₀</label><input id="pz" type="number" value="3"></div>
+    <div><b>Normal vector n</b><label>a</label><input id="pnx" type="number" value="2"><label>b</label><input id="pny" type="number" value="1"><label>c</label><input id="pnz" type="number" value="4"></div>
+   </div>
+   <button onclick="planeEquation()">Generate Plane Equation</button>
+   <div class="result" id="planeResult"></div>
+  </div>
+ </section>
+
+ <section id="quiz" class="section hidden">
+  <div class="panel">
+   <h2>Advanced Vector Algebra Quiz</h2>
+   <div id="quizQuestion"></div>
+   <div id="quizOptions"></div>
+   <button onclick="submitQuiz()">Check Answer</button>
+   <button class="secondary" onclick="nextQuiz()">Next Question</button>
+   <div class="result" id="quizFeedback"></div>
+   <p id="quizScore"></p>
+  </div>
+ </section>
+</main>
+<footer>EasyTools • Advanced Vector Algebra Lab</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>Number($(id).value)||0;
+const fmt=x=>Number(x.toFixed(5));
+const add=(a,b)=>a.map((x,i)=>x+b[i]);
+const sub=(a,b)=>a.map((x,i)=>x-b[i]);
+const mul=(a,k)=>a.map(x=>x*k);
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const mag=a=>Math.hypot(...a);
+function determinant(a,b,c){return dot(a,cross(b,c))}
+function vec(prefix){return [num(prefix+"x"),num(prefix+"y"),num(prefix+"z")]}
+function show(id,btn){
+ document.querySelectorAll(".section").forEach(x=>x.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});
+}
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("advanced_vector_theme",document.body.classList.contains("dark")?"dark":"light");
+}
+if(localStorage.getItem("advanced_vector_theme")==="dark")document.body.classList.add("dark");
+
+function createVectorInputs(container,prefixes){
+ $(container).innerHTML=prefixes.map((p,i)=>`
+ <div><h3>Vector ${p.toUpperCase()}</h3>
+ <label>${p.toUpperCase()}x</label><input id="${p}x" type="number" value="${i+1}">
+ <label>${p.toUpperCase()}y</label><input id="${p}y" type="number" value="${i+2}">
+ <label>${p.toUpperCase()}z</label><input id="${p}z" type="number" value="${i+3}">
+ </div>`).join("");
+}
+createVectorInputs("tripleInputs",["ta","tb","tc"]);
+createVectorInputs("indInputs",["ia","ib","ic"]);
+
+function scalarTriple(){
+ const a=vec("ta"),b=vec("tb"),c=vec("tc");
+ const bc=cross(b,c),ans=dot(a,bc),volume=Math.abs(ans);
+ $("scalarResult").innerHTML=`
+ <b>Step 1:</b> Calculate B × C.
+ <div class="formula">B × C = (${bc.map(fmt).join(", ")})</div>
+ <b>Step 2:</b> Calculate A · (B × C).
+ <div class="formula">(${a.join(", ")}) · (${bc.map(fmt).join(", ")}) = ${fmt(ans)}</div>
+ <b>Scalar Triple Product:</b> ${fmt(ans)}
+ <br><b>Parallelepiped Volume:</b> ${fmt(volume)}`;
+}
+function vectorTriple(){
+ const a=vec("ta"),b=vec("tb"),c=vec("tc");
+ const bc=cross(b,c),ans=cross(a,bc);
+ const formula=sub(mul(b,dot(a,c)),mul(c,dot(a,b)));
+ $("vectorTripleResult").innerHTML=`
+ <b>Step 1:</b> B × C = (${bc.map(fmt).join(", ")})
+ <div class="step">Step 2: A × (B × C) = (${ans.map(fmt).join(", ")})</div>
+ <div class="step">Identity check: B(A·C) − C(A·B) = (${formula.map(fmt).join(", ")})</div>
+ <div class="formula">Final answer: (${ans.map(fmt).join(", ")})</div>`;
+}
+function checkOrthogonal(){
+ const a=[num("oa1"),num("oa2"),num("oa3")],b=[num("ob1"),num("ob2"),num("ob3")];
+ const d=dot(a,b);
+ if(!mag(a)||!mag(b)){$("orthResult").textContent="A zero vector is not considered orthogonal under the non-zero vector definition.";return}
+ $("orthResult").innerHTML=`A · B = ${fmt(d)}<br>${Math.abs(d)<1e-9?'<span class="good">The vectors are orthogonal (perpendicular).</span>':'The vectors are not orthogonal.'}`;
+}
+function checkIndependent(){
+ const a=vec("ia"),b=vec("ib"),c=vec("ic");
+ const d=determinant(a,b,c);
+ $("indResult").innerHTML=`Determinant = ${fmt(d)}<br>${Math.abs(d)>1e-9?'<span class="good">Linearly independent. These vectors form a basis of R³.</span>':'Linearly dependent. These vectors do not form a basis of R³.'}`;
+}
+function checkBasis(){
+ const a=[num("ba1"),num("ba2")],b=[num("bb1"),num("bb2")];
+ const d=a[0]*b[1]-a[1]*b[0];
+ $("basisResult").innerHTML=`2D determinant = ${fmt(d)}<br>${Math.abs(d)>1e-9?'<span class="good">These vectors form a basis of R².</span>':'These vectors do not form a basis of R².'}`;
+}
+function lineEquation(){
+ const p=[num("lx"),num("ly"),num("lz")],d=[num("ldx"),num("ldy"),num("ldz")];
+ if(!mag(d)){$("lineResult").textContent="Direction vector cannot be zero.";return}
+ $("lineResult").innerHTML=`
+ <div class="formula">r = (${p.join(", ")}) + t(${d.join(", ")})</div>
+ <div class="formula">x = ${p[0]} + ${d[0]}t</div>
+ <div class="formula">y = ${p[1]} + ${d[1]}t</div>
+ <div class="formula">z = ${p[2]} + ${d[2]}t</div>`;
+}
+function planeEquation(){
+ const p=[num("px"),num("py"),num("pz")],n=[num("pnx"),num("pny"),num("pnz")];
+ if(!mag(n)){$("planeResult").textContent="Normal vector cannot be zero.";return}
+ const d=-dot(n,p);
+ $("planeResult").innerHTML=`
+ <div class="formula">${n[0]}(x − ${p[0]}) + ${n[1]}(y − ${p[1]}) + ${n[2]}(z − ${p[2]}) = 0</div>
+ <div class="formula">${n[0]}x + ${n[1]}y + ${n[2]}z ${d<0?"−":"+"} ${Math.abs(d)} = 0</div>`;
+}
+
+const quiz=[
+ {q:"What does the scalar triple product produce?",o:["A scalar","A vector","A matrix","A point"],a:0,e:"A · (B × C) is a scalar."},
+ {q:"What is the absolute scalar triple product equal to geometrically?",o:["Area","Volume","Length","Angle"],a:1,e:"It gives the parallelepiped volume."},
+ {q:"If A · B = 0 for non-zero vectors, they are:",o:["Parallel","Equal","Orthogonal","Opposite"],a:2,e:"A zero dot product means the vectors are perpendicular."},
+ {q:"A set of vectors is linearly independent when:",o:["Only trivial coefficients give zero","All vectors are equal","All vectors are zero","Every pair is parallel"],a:0,e:"Only the all-zero coefficient solution is allowed."},
+ {q:"The dimension of R³ is:",o:["1","2","3","4"],a:2,e:"The standard basis has three vectors."},
+ {q:"A basis must be:",o:["Only orthogonal","Independent and spanning","Only non-zero","Dependent"],a:1,e:"A basis is both linearly independent and spanning."},
+ {q:"A line is a subspace of R² if it:",o:["Does not cross origin","Passes through origin","Is horizontal only","Is vertical only"],a:1,e:"A subspace must contain the zero vector."},
+ {q:"A plane equation uses which vector?",o:["A tangent vector only","A normal vector","A zero vector","A unit point"],a:1,e:"The normal vector is perpendicular to the plane."},
+ {q:"The standard basis of R³ is:",o:["i,j,k","1,2,3","x,y,z","A,B,C"],a:0,e:"i, j and k are the standard unit vectors."},
+ {q:"If determinant of three vectors in R³ is zero, they are:",o:["Independent","Dependent","Always orthogonal","A basis"],a:1,e:"A zero determinant means linear dependence."}
+];
+let qi=0,score=0,quizAnswered=false;
+function renderQuiz(){
+ const q=quiz[qi];quizAnswered=false;
+ $("quizQuestion").innerHTML=`<h3>Question ${qi+1} / ${quiz.length}</h3><p>${q.q}</p>`;
+ $("quizOptions").innerHTML=q.o.map((v,i)=>`<label style="padding:7px;background:var(--bg);border-radius:7px;margin:6px 0"><input type="radio" name="qopt" value="${i}" style="width:auto;margin-right:8px">${v}</label>`).join("");
+ $("quizFeedback").textContent="";
+ $("quizScore").textContent=`Score: ${score}/${quiz.length}`;
+}
+function submitQuiz(){
+ if(quizAnswered)return;
+ const selected=document.querySelector('input[name="qopt"]:checked');
+ if(!selected){$("quizFeedback").textContent="Choose an answer first.";return}
+ const q=quiz[qi],correct=Number(selected.value)===q.a;
+ if(correct)score++;
+ $("quizFeedback").innerHTML=`${correct?'<span class="good">Correct! ✓</span>':'<b>Incorrect.</b>'}<br>${q.e}`;
+ $("quizScore").textContent=`Score: ${score}/${quiz.length}`;
+ quizAnswered=true;
+}
+function nextQuiz(){
+ if(!quizAnswered){$("quizFeedback").textContent="Check your answer before moving on.";return}
+ if(qi===quiz.length-1){
+  $("quizQuestion").innerHTML=`<h3>Quiz Completed!</h3><p>Your final score: ${score}/${quiz.length} (${Math.round(score/quiz.length*100)}%)</p>`;
+  $("quizOptions").innerHTML="";$("quizFeedback").textContent="Well done!";
+  return;
+ }
+ qi++;renderQuiz();
+}
+renderQuiz();
+</script>
+</body>
+</html>
