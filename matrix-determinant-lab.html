@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyTools - Matrix & Determinant Lab</title>
+<style>
+:root{--bg:#f3f6fc;--panel:#fff;--text:#172238;--muted:#65748b;--line:#dce4ef;--primary:#2563eb;--soft:#eaf1ff;--green:#07875c}
+body.dark{--bg:#101827;--panel:#1b2940;--text:#edf3ff;--muted:#aab8ce;--line:#35455e;--primary:#83aaff;--soft:#293b58;--green:#45d6a1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Arial,sans-serif}
+header{padding:22px 5%;background:linear-gradient(120deg,#10234b,#2563eb);color:white;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{margin:0;font-size:24px}header p{margin:4px 0;color:#dce8ff}
+main{max-width:1200px;margin:auto;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{font-size:21px;margin:0 0 10px}h3{font-size:16px;margin:14px 0 7px}
+p{margin:7px 0}.muted{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:14px}
+button{padding:10px 14px;border:0;border-radius:8px;background:var(--primary);color:white;font-weight:bold;cursor:pointer;margin:3px}
+button.secondary{background:var(--soft);color:var(--text)}
+.tabs button{white-space:nowrap}.tabs button.active{background:#10234b;color:white}
+input,select{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+input[type=number]{width:75px;text-align:center}
+label{display:block;font-size:13px;font-weight:bold;margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.hidden{display:none!important}
+.formula{background:var(--soft);padding:12px;border-radius:9px;font:18px Cambria,serif;overflow-wrap:anywhere;margin:9px 0}
+.result{background:var(--soft);padding:14px;border-radius:9px;margin-top:12px;overflow-wrap:anywhere}
+.step{padding:10px 13px;border-left:4px solid var(--primary);background:var(--bg);margin:9px 0;border-radius:5px}
+.matrix-wrap{overflow-x:auto;padding:8px 0}
+.matrix{display:inline-grid;gap:5px;padding:5px 12px;border-left:3px solid var(--primary);border-right:3px solid var(--primary);border-radius:5px}
+.matrix input{width:65px;text-align:center}
+.matrix-output{display:inline-grid;gap:6px;padding:7px 14px;border-left:3px solid var(--primary);border-right:3px solid var(--primary);border-radius:5px}
+.matrix-output span{min-width:45px;text-align:center;padding:3px}
+.good{color:var(--green);font-weight:bold}
+footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:550px){header h1{font-size:20px}.panel{padding:13px}input[type=number]{width:62px}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>🔢 Matrix & Determinant Lab</h1><p>Learn, calculate and understand matrices step by step</p></div>
+ <button class="secondary" onclick="toggleTheme()">🌙 Theme</button>
+</header>
+<main>
+<div class="tabs">
+ <button class="active" onclick="showPage('home',this)">Overview</button>
+ <button onclick="showPage('calculator',this)">Matrix Calculator</button>
+ <button onclick="showPage('determinant',this)">Determinant</button>
+ <button onclick="showPage('inverse',this)">Inverse</button>
+ <button onclick="showPage('rank',this)">Rank</button>
+ <button onclick="showPage('cramer',this)">Cramer's Rule</button>
+ <button onclick="showPage('lessons',this)">Lessons</button>
+ <button onclick="showPage('quiz',this)">Quiz</button>
+</div>
+
+<section id="home" class="section">
+ <div class="panel">
+  <h2>Welcome to Matrix & Determinant Lab</h2>
+  <p>A matrix is a rectangular arrangement of numbers in rows and columns.</p>
+  <p><b>বাংলা:</b> সারি (Row) এবং কলাম (Column) আকারে সাজানো সংখ্যার আয়তাকার বিন্যাসকে Matrix বলে।</p>
+  <div class="formula">A = [ aᵢⱼ ]ₘₓₙ</div>
+  <p>Here, m = number of rows and n = number of columns.</p>
+ </div>
+ <div class="panel">
+  <h2>Learning Topics</h2>
+  <div class="grid">
+   <div class="result"><b>Matrix Basics</b><br>Order, elements, rows, columns and types.</div>
+   <div class="result"><b>Matrix Operations</b><br>Addition, subtraction and multiplication.</div>
+   <div class="result"><b>Transpose</b><br>Rows become columns.</div>
+   <div class="result"><b>Determinant</b><br>2×2 and 3×3 determinant.</div>
+   <div class="result"><b>Inverse</b><br>Adjoint and inverse matrix.</div>
+   <div class="result"><b>Rank</b><br>Independent rows and columns.</div>
+   <div class="result"><b>Cramer's Rule</b><br>Solving simultaneous equations.</div>
+   <div class="result"><b>Practice</b><br>Test your matrix knowledge.</div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Recommended Learning Order</h2>
+  <ol>
+   <li>Matrix definition and order</li>
+   <li>Types of matrices</li>
+   <li>Addition and subtraction</li>
+   <li>Scalar and matrix multiplication</li>
+   <li>Transpose</li>
+   <li>Determinants</li>
+   <li>Inverse and adjoint</li>
+   <li>Rank and Cramer's Rule</li>
+  </ol>
+ </div>
+</section>
+
+<section id="calculator" class="section hidden">
+ <div class="panel">
+  <h2>Matrix Calculator</h2>
+  <p class="muted">Select matrix size and enter values. The calculator supports matrices up to 4×4 for basic operations.</p>
+  <div class="grid">
+   <div>
+    <label>Rows of A</label><select id="ar" onchange="buildMatrices()"><option>2</option><option selected>3</option><option>4</option></select>
+    <label>Columns of A</label><select id="ac" onchange="buildMatrices()"><option>2</option><option selected>3</option><option>4</option></select>
+    <h3>Matrix A</h3><div id="matrixA" class="matrix-wrap"></div>
+   </div>
+   <div>
+    <label>Rows of B</label><select id="br" onchange="buildMatrices()"><option>2</option><option selected>3</option><option>4</option></select>
+    <label>Columns of B</label><select id="bc" onchange="buildMatrices()"><option>2</option><option selected>3</option><option>4</option></select>
+    <h3>Matrix B</h3><div id="matrixB" class="matrix-wrap"></div>
+   </div>
+  </div>
+  <label>Operation</label>
+  <select id="matrixOperation">
+   <option value="add">A + B (Addition)</option>
+   <option value="sub">A − B (Subtraction)</option>
+   <option value="multiply">A × B (Multiplication)</option>
+   <option value="scalar">k × A (Scalar Multiplication)</option>
+   <option value="transposeA">Transpose of A</option>
+   <option value="transposeB">Transpose of B</option>
+  </select>
+  <div id="scalarArea" class="hidden"><label>Scalar k</label><input type="number" id="scalar" value="2" step="any"></div>
+  <button onclick="runMatrixOperation()">Calculate</button>
+  <button class="secondary" onclick="resetMatrices()">Reset Values</button>
+  <div id="matrixResult" class="result">Your result will appear here.</div>
+ </div>
+</section>
+
+<section id="determinant" class="section hidden">
+ <div class="panel">
+  <h2>Determinant Calculator</h2>
+  <p>A determinant is a scalar value associated with a square matrix.</p>
+  <div class="formula">For a 2×2 matrix: det(A) = ad − bc</div>
+  <div class="formula">For a 3×3 matrix: expand along a row or column using cofactors.</div>
+  <label>Matrix size</label>
+  <select id="detSize" onchange="buildDetMatrix()"><option value="2">2 × 2</option><option value="3" selected>3 × 3</option><option value="4">4 × 4</option></select>
+  <div id="detMatrix" class="matrix-wrap"></div>
+  <button onclick="calculateDeterminant()">Calculate Determinant</button>
+  <div id="detResult" class="result">Enter values and calculate.</div>
+ </div>
+ <div class="panel">
+  <h2>Properties of Determinants</h2>
+  <ul>
+   <li>det(A) = det(Aᵀ).</li>
+   <li>Swapping two rows changes the sign.</li>
+   <li>If two rows are equal, determinant is zero.</li>
+   <li>If a row is all zeros, determinant is zero.</li>
+   <li>det(AB) = det(A)det(B) for square matrices.</li>
+   <li>A square matrix is invertible if its determinant is non-zero.</li>
+  </ul>
+ </div>
+</section>
+
+<section id="inverse" class="section hidden">
+ <div class="panel">
+  <h2>Inverse Matrix Calculator</h2>
+  <p>A square matrix A has an inverse if there exists A⁻¹ such that:</p>
+  <div class="formula">AA⁻¹ = A⁻¹A = I</div>
+  <p>বাংলা: Matrix এবং তার inverse গুণ করলে Identity Matrix পাওয়া যায়।</p>
+  <label>Matrix size</label>
+  <select id="invSize" onchange="buildInvMatrix()"><option value="2">2 × 2</option><option value="3" selected>3 × 3</option><option value="4">4 × 4</option></select>
+  <div id="invMatrix" class="matrix-wrap"></div>
+  <button onclick="calculateInverse()">Calculate Inverse</button>
+  <div id="invResult" class="result">Enter values and calculate.</div>
+ </div>
+ <div class="panel">
+  <h2>2×2 Inverse Formula</h2>
+  <div class="formula">A = [a b; c d]</div>
+  <div class="formula">A⁻¹ = 1/(ad−bc) [d −b; −c a]</div>
+  <p>Inverse exists only if ad − bc ≠ 0.</p>
+ </div>
+</section>
+
+<section id="rank" class="section hidden">
+ <div class="panel">
+  <h2>Matrix Rank Calculator</h2>
+  <p>Rank is the maximum number of linearly independent rows or columns of a matrix.</p>
+  <p><b>বাংলা:</b> Matrix-এর linearly independent row বা column-এর সর্বোচ্চ সংখ্যা হলো Rank।</p>
+  <div class="grid">
+   <div><label>Rows</label><select id="rr" onchange="buildRankMatrix()"><option>2</option><option selected>3</option><option>4</option></select></div>
+   <div><label>Columns</label><select id="rc" onchange="buildRankMatrix()"><option>2</option><option selected>3</option><option>4</option></select></div>
+  </div>
+  <div id="rankMatrix" class="matrix-wrap"></div>
+  <button onclick="calculateRank()">Calculate Rank</button>
+  <div id="rankResult" class="result"></div>
+ </div>
+</section>
+
+<section id="cramer" class="section hidden">
+ <div class="panel">
+  <h2>Cramer's Rule Calculator</h2>
+  <p>Cramer's Rule solves a system of linear equations when the coefficient determinant is non-zero.</p>
+  <div class="formula">AX = B</div>
+  <div class="formula">xᵢ = det(Aᵢ)/det(A)</div>
+  <p>Here Aᵢ is formed by replacing the i-th column of A with B.</p>
+  <label>Number of variables</label>
+  <select id="cramerSize" onchange="buildCramer()"><option value="2">2 variables</option><option value="3" selected>3 variables</option></select>
+  <div id="cramerInputs" class="matrix-wrap"></div>
+  <button onclick="solveCramer()">Solve System</button>
+  <div id="cramerResult" class="result">Enter coefficients and constants.</div>
+ </div>
+ <div class="panel">
+  <h2>Example</h2>
+  <div class="formula">2x + y = 5<br>x − y = 1</div>
+  <div class="step">Coefficient determinant: D = (2×−1) − (1×1) = −3.</div>
+  <div class="step">Dx = (5×−1) − (1×1) = −6. Therefore x = Dx/D = 2.</div>
+  <div class="step">Dy = (2×1) − (5×1) = −3. Therefore y = Dy/D = 1.</div>
+  <div class="result"><b>Answer: x = 2, y = 1.</b></div>
+ </div>
+</section>
+
+<section id="lessons" class="section hidden">
+ <div class="panel">
+  <h2>Matrix Lessons</h2>
+  <label>Choose a topic</label>
+  <select id="lessonSelect" onchange="renderLesson()">
+   <option value="definition">1. Matrix Definition</option>
+   <option value="order">2. Order of a Matrix</option>
+   <option value="types">3. Types of Matrices</option>
+   <option value="addition">4. Matrix Addition</option>
+   <option value="multiplication">5. Matrix Multiplication</option>
+   <option value="scalar">6. Scalar Multiplication</option>
+   <option value="transpose">7. Transpose</option>
+   <option value="det">8. Determinant</option>
+   <option value="minor">9. Minor and Cofactor</option>
+   <option value="adjoint">10. Adjoint</option>
+   <option value="inverse">11. Inverse Matrix</option>
+   <option value="rank">12. Rank</option>
+   <option value="identity">13. Identity Matrix</option>
+   <option value="symmetric">14. Symmetric Matrix</option>
+   <option value="singular">15. Singular and Non-singular</option>
+   <option value="cramer">16. Cramer's Rule</option>
+   <option value="eigen">17. Eigenvalues Introduction</option>
+  </select>
+  <div id="lessonContent" class="result"></div>
+ </div>
+</section>
+
+<section id="quiz" class="section hidden">
+ <div class="panel">
+  <h2>Matrix & Determinant Quiz</h2>
+  <div id="quizQuestion"></div>
+  <div id="quizOptions"></div>
+  <button onclick="checkQuiz()">Check Answer</button>
+  <button class="secondary" onclick="nextQuiz()">Next Question</button>
+  <div id="quizFeedback" class="result"></div>
+  <p id="quizScore"></p>
+ </div>
+</section>
+</main>
+<footer>EasyTools • Matrix & Determinant Lab</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>Number($(id).value)||0;
+const fmt=x=>Math.abs(x)<1e-10?0:Number(x.toFixed(6));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function showPage(id,btn){
+ document.querySelectorAll(".section").forEach(s=>s.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});
+}
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("matrix_lab_theme",document.body.classList.contains("dark")?"dark":"light");
+}
+if(localStorage.getItem("matrix_lab_theme")==="dark")document.body.classList.add("dark");
+
+function makeMatrix(rows,cols,prefix,defaults=true){
+ let html='<div class="matrix" style="grid-template-columns:repeat('+cols+',65px)">';
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+  let value=defaults?(r===c?1:0):0;
+  html+=`<input type="number" step="any" id="${prefix}_${r}_${c}" value="${value}" aria-label="row ${r+1} column ${c+1}">`;
+ }
+ return html+'</div>';
+}
+function readMatrix(rows,cols,prefix){
+ return Array.from({length:rows},(_,r)=>Array.from({length:cols},(_,c)=>Number($(prefix+"_"+r+"_"+c).value)||0));
+}
+function renderMatrix(m){
+ return `<div class="matrix-output" style="grid-template-columns:repeat(${m[0].length},auto)">${m.flat().map(x=>`<span>${fmt(x)}</span>`).join("")}</div>`;
+}
+function buildMatrices(){
+ let ar=+$("ar").value,ac=+$("ac").value,br=+$("br").value,bc=+$("bc").value;
+ $("matrixA").innerHTML=makeMatrix(ar,ac,"A");
+ $("matrixB").innerHTML=makeMatrix(br,bc,"B");
+ $("scalarArea").classList.toggle("hidden",$("matrixOperation").value!=="scalar");
+}
+$("matrixOperation").addEventListener("change",()=>{$("scalarArea").classList.toggle("hidden",$("matrixOperation").value!=="scalar")});
+function resetMatrices(){buildMatrices();$("matrixResult").textContent="Values reset."}
+function addMatrices(a,b,sign=1){return a.map((row,r)=>row.map((v,c)=>v+sign*b[r][c]))}
+function multiplyMatrices(a,b){
+ return a.map(row=>b[0].map((_,c)=>row.reduce((s,v,k)=>s+v*b[k][c],0)));
+}
+function transpose(a){return a[0].map((_,c)=>a.map(row=>row[c]))}
+function runMatrixOperation(){
+ let ar=+$("ar").value,ac=+$("ac").value,br=+$("br").value,bc=+$("bc").value;
+ let a=readMatrix(ar,ac,"A"),b=readMatrix(br,bc,"B"),op=$("matrixOperation").value,result,steps="";
+ if(op==="add"||op==="sub"){
+  if(ar!==br||ac!==bc){$("matrixResult").textContent="Addition and subtraction require matrices of the same order.";return}
+  result=addMatrices(a,b,op==="add"?1:-1);
+  steps=op==="add"?"Add corresponding elements.":"Subtract corresponding elements.";
+ }else if(op==="multiply"){
+  if(ac!==br){$("matrixResult").textContent="Multiplication is not possible: columns of A must equal rows of B.";return}
+  result=multiplyMatrices(a,b);steps="Multiply each row of A by each column of B, then add the products.";
+ }else if(op==="scalar"){
+  let k=Number($("scalar").value);
+  if(!Number.isFinite(k)){$("matrixResult").textContent="Enter a valid scalar.";return}
+  result=a.map(row=>row.map(x=>x*k));steps=`Multiply every element of A by k = ${k}.`;
+ }else if(op==="transposeA"){result=transpose(a);steps="Rows of A become columns."}
+ else{result=transpose(b);steps="Rows of B become columns."}
+ $("matrixResult").innerHTML=`<b>Result</b><div class="matrix-wrap">${renderMatrix(result)}</div><div class="step">${steps}</div><b>Result order:</b> ${result.length} × ${result[0].length}`;
+}
+
+function det(m){
+ let n=m.length;
+ if(n===1)return m[0][0];
+ if(n===2)return m[0][0]*m[1][1]-m[0][1]*m[1][0];
+ let total=0;
+ for(let c=0;c<n;c++){
+  let minor=m.slice(1).map(row=>row.filter((_,j)=>j!==c));
+  total+=(c%2?-1:1)*m[0][c]*det(minor);
+ }
+ return total;
+}
+function minorMatrix(m,row,col){return m.filter((_,r)=>r!==row).map(line=>line.filter((_,c)=>c!==col))}
+function buildDetMatrix(){
+ let n=+$("detSize").value;$("detMatrix").innerHTML=makeMatrix(n,n,"D");
+}
+function calculateDeterminant(){
+ let n=+$("detSize").value,m=readMatrix(n,n,"D"),d=det(m);
+ let steps="";
+ if(n===2)steps=`(${m[0][0]} × ${m[1][1]}) − (${m[0][1]} × ${m[1][0]}) = ${fmt(d)}`;
+ else if(n===3){
+  let t1=m[0][0]*det(minorMatrix(m,0,0)),t2=-m[0][1]*det(minorMatrix(m,0,1)),t3=m[0][2]*det(minorMatrix(m,0,2));
+  steps=`Expansion along first row:<br>${m[0][0]} × (${det(minorMatrix(m,0,0))}) − ${m[0][1]} × (${det(minorMatrix(m,0,1))}) + ${m[0][2]} × (${det(minorMatrix(m,0,2))})<br>= ${fmt(t1)} + (${fmt(t2)}) + ${fmt(t3)} = ${fmt(d)}`;
+ }else steps="The determinant was calculated using recursive cofactor expansion along the first row.";
+ $("detResult").innerHTML=`<b>Determinant = ${fmt(d)}</b><div class="step">${steps}</div>${d===0?"This matrix is singular.":"This matrix is non-singular and has an inverse."}`;
+}
+
+function inverse(m){
+ let n=m.length;
+ let a=m.map((row,r)=>[...row,...Array.from({length:n},(_,c)=>r===c?1:0)]);
+ for(let c=0;c<n;c++){
+  let pivot=c;
+  for(let r=c+1;r<n;r++)if(Math.abs(a[r][c])>Math.abs(a[pivot][c]))pivot=r;
+  if(Math.abs(a[pivot][c])<1e-10)return null;
+  [a[c],a[pivot]]=[a[pivot],a[c]];
+  let div=a[c][c];a[c]=a[c].map(x=>x/div);
+  for(let r=0;r<n;r++)if(r!==c){
+   let factor=a[r][c];
+   a[r]=a[r].map((x,j)=>x-factor*a[c][j]);
+  }
+ }
+ return a.map(row=>row.slice(n));
+}
+function buildInvMatrix(){let n=+$("invSize").value;$("invMatrix").innerHTML=makeMatrix(n,n,"I")}
+function calculateInverse(){
+ let n=+$("invSize").value,m=readMatrix(n,n,"I"),d=det(m),inv=inverse(m);
+ if(!inv){$("invResult").innerHTML=`Determinant = ${fmt(d)}<br><b>This matrix has no inverse.</b>`;return}
+ $("invResult").innerHTML=`<b>Determinant:</b> ${fmt(d)}<h3>Inverse Matrix A⁻¹</h3><div class="matrix-wrap">${renderMatrix(inv)}</div><div class="step">Method: Gauss-Jordan elimination on [A | I] to obtain [I | A⁻¹].</div>`;
+}
+
+function matrixRank(m){
+ let a=m.map(row=>row.slice()),rows=a.length,cols=a[0].length,rank=0;
+ for(let c=0;c<cols&&rank<rows;c++){
+  let pivot=rank;
+  for(let r=rank+1;r<rows;r++)if(Math.abs(a[r][c])>Math.abs(a[pivot][c]))pivot=r;
+  if(Math.abs(a[pivot][c])<1e-10)continue;
+  [a[rank],a[pivot]]=[a[pivot],a[rank]];
+  let div=a[rank][c];
+  for(let j=c;j<cols;j++)a[rank][j]/=div;
+  for(let r=0;r<rows;r++)if(r!==rank){
+   let factor=a[r][c];
+   for(let j=c;j<cols;j++)a[r][j]-=factor*a[rank][j];
+  }
+  rank++;
+ }
+ return rank;
+}
+function buildRankMatrix(){
+ let r=+$("rr").value,c=+$("rc").value;
+ $("rankMatrix").innerHTML=makeMatrix(r,c,"R");
+}
+function calculateRank(){
+ let r=+$("rr").value,c=+$("rc").value,m=readMatrix(r,c,"R"),rank=matrixRank(m);
+ $("rankResult").innerHTML=`<b>Rank = ${rank}</b><div class="step">The matrix has ${rank} linearly independent row(s) and column(s) in the rank sense.</div><p>Maximum possible rank = min(${r}, ${c}) = ${Math.min(r,c)}.</p>`;
+}
+
+function buildCramer(){
+ let n=+$("cramerSize").value,html='<div class="matrix" style="grid-template-columns:repeat('+(n+1)+',65px)">';
+ for(let r=0;r<n;r++){
+  for(let c=0;c<n;c++)html+=`<input type="number" step="any" id="C_${r}_${c}" value="${r===c?1:0}" aria-label="coefficient row ${r+1} column ${c+1}">`;
+  html+=`<span style="text-align:center;padding:7px">|</span><input type="number" step="any" id="C_${r}_${n}" value="${r+1}" aria-label="constant ${r+1}">`;
+ }
+ html+='</div><p class="muted">Enter coefficients from left to right. The final column contains constants.</p>';
+ $("cramerInputs").innerHTML=html;
+}
+function solveLinear(a,b){
+ let n=a.length,m=a.map((row,i)=>[...row,b[i]]);
+ for(let c=0;c<n;c++){
+  let p=c;for(let r=c+1;r<n;r++)if(Math.abs(m[r][c])>Math.abs(m[p][c]))p=r;
+  if(Math.abs(m[p][c])<1e-10)return null;
+  [m[c],m[p]]=[m[p],m[c]];
+  let v=m[c][c];for(let j=c;j<=n;j++)m[c][j]/=v;
+  for(let r=0;r<n;r++)if(r!==c){let f=m[r][c];for(let j=c;j<=n;j++)m[r][j]-=f*m[c][j]}
+ }
+ return m.map(row=>row[n]);
+}
+function solveCramer(){
+ let n=+$("cramerSize").value;
+ let a=Array.from({length:n},(_,r)=>Array.from({length:n},(_,c)=>num(`C_${r}_${c}`)));
+ let b=Array.from({length:n},(_,r)=>num(`C_${r}_${n}`));
+ let d=det(a);
+ if(Math.abs(d)<1e-10){
+  let solution=solveLinear(a,b);
+  $("cramerResult").innerHTML=solution?"The coefficient determinant is zero. The system has infinitely many solutions or is otherwise singular; this calculator does not classify all such cases.":"The coefficient determinant is zero and the system has no unique solution. It may be inconsistent or have infinitely many solutions.";
+  return;
+ }
+ let x=solveLinear(a,b);
+ let detail=x.map((v,i)=>{
+  let replaced=a.map((row,r)=>row.map((value,c)=>c===i?b[r]:value));
+  return `D${i+1} = ${fmt(det(replaced))}; x${i+1} = D${i+1}/D = ${fmt(v)}`;
+ }).join("<br>");
+ $("cramerResult").innerHTML=`<b>Coefficient determinant D = ${fmt(d)}</b><div class="step">${detail}</div><div class="formula">Solution: ${x.map((v,i)=>"x"+(i+1)+" = "+fmt(v)).join(", ")}</div>`;
+}
+
+const lessons={
+definition:["Matrix Definition","A matrix is a rectangular array of numbers arranged in rows and columns.","Matrix হলো row ও column-এ সাজানো সংখ্যার একটি rectangular arrangement.","A = [1 2; 3 4] is a matrix with two rows and two columns."],
+order:["Order of a Matrix","The order of a matrix is the number of rows multiplied by the number of columns.","Matrix-এর order = Row সংখ্যা × Column সংখ্যা।","A 2-row, 3-column matrix has order 2×3."],
+types:["Types of Matrices","Common types include row, column, rectangular, square, zero, diagonal, scalar and identity matrices.","Matrix-এর বিভিন্ন ধরন আছে। Square matrix-এ row ও column সমান।","I₂ = [1 0; 0 1] is a 2×2 identity matrix."],
+addition:["Matrix Addition","Matrices of the same order can be added by adding corresponding entries.","একই order-এর matrix-এর একই অবস্থানের element যোগ করতে হয়।","[1 2;3 4]+[2 1;1 2]=[3 3;4 6]."],
+multiplication:["Matrix Multiplication","A(m×n) can multiply B(n×p), producing a matrix of order m×p.","প্রথম matrix-এর column সংখ্যা দ্বিতীয় matrix-এর row সংখ্যার সমান হতে হবে।","A 2×3 matrix multiplied by a 3×4 matrix gives a 2×4 matrix."],
+scalar:["Scalar Multiplication","Multiply every matrix element by the scalar.","একটি সংখ্যা দিয়ে matrix-এর প্রতিটি element গুণ করতে হয়।","2[1 2;3 4]=[2 4;6 8]."],
+transpose:["Transpose","The transpose swaps rows and columns.","Row-কে column এবং column-কে row বানালে transpose পাওয়া যায়।","If A=[1 2;3 4], then Aᵀ=[1 3;2 4]."],
+det:["Determinant","A determinant is a scalar value calculated from a square matrix.","শুধু square matrix-এর determinant নির্ণয় করা যায়।","For [a b;c d], determinant = ad−bc."],
+minor:["Minor and Cofactor","A minor is the determinant left after deleting a row and column. A cofactor adds a sign.","কোনো element-এর row ও column বাদ দিয়ে যে determinant পাওয়া যায়, সেটি minor।","Cᵢⱼ = (−1)ⁱ⁺ʲ Mᵢⱼ using 1-based indices."],
+adjoint:["Adjoint","The adjugate is the transpose of the cofactor matrix.","Cofactor matrix-এর transpose-কে adjugate বা adjoint matrix বলা হয়।","A⁻¹ = adj(A)/det(A), when det(A) ≠ 0."],
+inverse:["Inverse Matrix","An inverse matrix satisfies AA⁻¹=I.","Matrix এবং তার inverse গুণ করলে identity matrix পাওয়া যায়।","A⁻¹ = adj(A)/det(A), if determinant is non-zero."],
+rank:["Rank","Rank is the number of pivots in row-echelon form.","Row echelon form-এ non-zero pivot-এর সংখ্যা হলো rank।","The rank cannot exceed the number of rows or columns."],
+identity:["Identity Matrix","A square matrix with ones on its main diagonal and zeros elsewhere.","Main diagonal-এ 1 এবং অন্য জায়গায় 0 থাকে।","I₃=[1 0 0;0 1 0;0 0 1]."],
+symmetric:["Symmetric Matrix","A square matrix is symmetric if Aᵀ=A.","Transpose এবং মূল matrix একই হলে সেটি symmetric matrix।","[1 2;2 3] is symmetric."],
+singular:["Singular and Non-singular","A square matrix is singular when its determinant is zero.","Determinant শূন্য হলে singular, আর শূন্য না হলে non-singular।","det(A)=0 means no inverse exists."],
+cramer:["Cramer's Rule","Cramer's Rule solves a square linear system when det(A) is non-zero.","Coefficient matrix-এর determinant শূন্য না হলে Cramer's Rule দিয়ে solution বের করা যায়।","xᵢ = det(Aᵢ)/det(A)."],
+eigen:["Eigenvalues Introduction","An eigenvalue λ satisfies Av=λv for a non-zero eigenvector v.","কোনো non-zero vector-এর উপর matrix প্রয়োগ করলে যদি শুধু scalar গুণের মতো ফল হয়, সেই scalar হলো eigenvalue।","Eigenvalues are found from det(A−λI)=0."]
+};
+function renderLesson(){
+ let l=lessons[$("lessonSelect").value];
+ $("lessonContent").innerHTML=`<h3>${l[0]}</h3><p><b>English:</b> ${l[1]}</p><p><b>বাংলা:</b> ${l[2]}</p><div class="formula">${l[3]}</div>`;
+}
+const questions=[
+ {q:"What is the order of a matrix with 3 rows and 2 columns?",o:["2×3","3×2","3+2","6×6"],a:1,e:"Order is rows × columns."},
+ {q:"Can a 2×3 matrix have a determinant?",o:["Yes","No","Always 1","Always 0"],a:1,e:"Only square matrices have determinants."},
+ {q:"The determinant of [1 2; 3 4] is:",o:["−2","2","10","−10"],a:0,e:"1×4 − 2×3 = −2."},
+ {q:"A square matrix is invertible when:",o:["Its determinant is zero","Its determinant is non-zero","All entries are one","It is rectangular"],a:1,e:"A square matrix is invertible exactly when its determinant is non-zero."},
+ {q:"What is the transpose of a matrix?",o:["Rows and columns swapped","All signs changed","All entries squared","Inverse"],a:0,e:"Transpose interchanges rows and columns."},
+ {q:"A matrix multiplied by its inverse gives:",o:["Zero matrix","Identity matrix","Transpose","Determinant"],a:1,e:"AA⁻¹ = I."},
+ {q:"For A(m×n) and B(n×p), the product AB has order:",o:["m×p","n×n","p×m","m×n"],a:0,e:"The result has the outer dimensions m×p."},
+ {q:"What is the rank of a zero matrix?",o:["1","2","0","Depends on size"],a:2,e:"A zero matrix has no non-zero pivots."},
+ {q:"Cramer's Rule requires:",o:["det(A) ≠ 0","det(A) = 0","A to be rectangular","All coefficients zero"],a:0,e:"A unique solution requires a non-zero coefficient determinant."},
+ {q:"A symmetric matrix satisfies:",o:["Aᵀ = A","Aᵀ = −A","A² = 0","det(A) = 1"],a:0,e:"That is the defining property of a symmetric matrix."}
+];
+let qi=0,score=0,answered=false;
+function renderQuiz(){
+ let q=questions[qi];answered=false;
+ $("quizQuestion").innerHTML=`<h3>Question ${qi+1} / ${questions.length}</h3><p>${q.q}</p>`;
+ $("quizOptions").innerHTML=q.o.map((v,i)=>`<label style="display:block;padding:8px;background:var(--bg);border-radius:7px;margin:6px 0"><input type="radio" name="mq" value="${i}" style="width:auto"> ${esc(v)}</label>`).join("");
+ $("quizFeedback").textContent="";$("quizScore").textContent=`Score: ${score}/${questions.length}`;
+}
+function checkQuiz(){
+ if(answered)return;
+ let s=document.querySelector('input[name="mq"]:checked');
+ if(!s){$("quizFeedback").textContent="Choose an answer first.";return}
+ let q=questions[qi],ok=Number(s.value)===q.a;
+ if(ok)score++;
+ $("quizFeedback").innerHTML=`${ok?'<span class="good">Correct! ✓</span>':"<b>Incorrect.</b>"}<br>${q.e}`;
+ $("quizScore").textContent=`Score: ${score}/${questions.length}`;answered=true;
+}
+function nextQuiz(){
+ if(!answered){$("quizFeedback").textContent="Check your answer before moving on.";return}
+ if(qi===questions.length-1){
+  $("quizQuestion").innerHTML=`<h3>Quiz Completed!</h3><p>Final score: ${score}/${questions.length} (${Math.round(score/questions.length*100)}%)</p>`;
+  $("quizOptions").innerHTML="";$("quizFeedback").textContent="Well done!";return;
+ }
+ qi++;renderQuiz();
+}
+
+buildMatrices();buildDetMatrix();buildInvMatrix();buildRankMatrix();buildCramer();renderLesson();renderQuiz();
+</script>
+</body>
+</html>
