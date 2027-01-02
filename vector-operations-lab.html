@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyTools - Vector Operations Lab</title>
+<style>
+:root{--bg:#f3f6fc;--panel:#fff;--text:#172033;--muted:#65748b;--line:#dce4ef;--primary:#2563eb;--soft:#eaf1ff;--green:#07875c;--red:#dc3545}
+body.dark{--bg:#101827;--panel:#1b2940;--text:#eef4ff;--muted:#adbad0;--line:#35455e;--primary:#83aaff;--soft:#293b58;--green:#45d6a1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
+header{padding:22px 5%;background:linear-gradient(120deg,#10234b,#2563eb);color:white;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0;color:#dce8ff}
+.container{max-width:1200px;margin:auto;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px;margin-bottom:16px}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:16px;margin:15px 0 7px}
+p{margin:7px 0}
+label{display:block;font-size:13px;font-weight:bold}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);margin:4px 0 10px;font:inherit}
+button{padding:10px 14px;border:0;border-radius:8px;background:var(--primary);color:white;font-weight:bold;cursor:pointer;margin:3px}
+button.secondary{background:var(--soft);color:var(--text)}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.formula{background:var(--soft);padding:12px;border-radius:8px;font-family:Cambria,serif;font-size:18px;overflow-wrap:anywhere;margin:8px 0}
+.result{background:var(--soft);padding:14px;border-radius:10px;margin-top:12px;overflow-wrap:anywhere}
+.step{border-left:4px solid var(--primary);padding:9px 13px;margin:10px 0;background:var(--bg);border-radius:5px}
+.muted{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:14px}
+.tabs button{white-space:nowrap}
+.tabs button.active{background:#10234b;color:white}
+.hidden{display:none!important}
+canvas{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.correct{color:var(--green);font-weight:bold}
+.incorrect{color:var(--red);font-weight:bold}
+footer{text-align:center;padding:25px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>📐 Vector Operations Lab</h1><p>Understand every operation step by step</p></div>
+ <button class="secondary" onclick="theme()">🌙 Theme</button>
+</header>
+<main class="container">
+ <div class="tabs">
+  <button class="active" onclick="page('calculator',this)">Calculator</button>
+  <button onclick="page('addition',this)">Addition</button>
+  <button onclick="page('subtraction',this)">Subtraction</button>
+  <button onclick="page('dot',this)">Dot Product</button>
+  <button onclick="page('cross',this)">Cross Product</button>
+  <button onclick="page('examples',this)">Solved Examples</button>
+  <button onclick="page('practice',this)">Practice</button>
+ </div>
+
+ <section id="calculator" class="section">
+  <div class="panel">
+   <h2>Complete Vector Calculator</h2>
+   <p class="muted">Enter two vectors. For 2D calculations, set both Z components to zero.</p>
+   <div class="grid">
+    <div><h3>Vector A</h3><label>Aₓ</label><input id="ax" type="number" value="2" step="any"><label>Aᵧ</label><input id="ay" type="number" value="3" step="any"><label>Aᵤ</label><input id="az" type="number" value="1" step="any"></div>
+    <div><h3>Vector B</h3><label>Bₓ</label><input id="bx" type="number" value="4" step="any"><label>Bᵧ</label><input id="by" type="number" value="1" step="any"><label>Bᵤ</label><input id="bz" type="number" value="2" step="any"></div>
+   </div>
+   <label>Operation</label>
+   <select id="operation">
+    <option value="add">Vector Addition (A + B)</option>
+    <option value="sub">Vector Subtraction (A − B)</option>
+    <option value="dot">Dot Product (A · B)</option>
+    <option value="cross">Cross Product (A × B)</option>
+    <option value="magA">Magnitude of A</option>
+    <option value="magB">Magnitude of B</option>
+    <option value="unitA">Unit Vector of A</option>
+    <option value="unitB">Unit Vector of B</option>
+    <option value="angle">Angle Between A and B</option>
+    <option value="projection">Projection of A on B</option>
+    <option value="scalarProjection">Scalar Projection of A on B</option>
+   </select>
+   <div class="row"><button onclick="calculate()">Calculate</button><button class="secondary" onclick="resetInputs()">Reset</button></div>
+   <div class="result" id="answer">Your answer will appear here.</div>
+  </div>
+  <div class="panel">
+   <h2>Understanding the Result</h2>
+   <p>Every calculation includes the formula, substitution and result. Use the individual topic tabs to study each method in more detail.</p>
+  </div>
+ </section>
+
+ <section id="addition" class="section hidden">
+  <div class="panel">
+   <h2>1. Vector Addition</h2>
+   <p>Vector addition means combining two or more vectors by adding their corresponding components.</p>
+   <p><b>বাংলা:</b> দুটি vector যোগ করতে একই অক্ষের component-গুলো যোগ করতে হয়।</p>
+   <div class="formula">A + B = (Aₓ+Bₓ)i + (Aᵧ+Bᵧ)j + (Aᵤ+Bᵤ)k</div>
+   <h3>Example</h3>
+   <p>Let A = (2, 3, 1) and B = (4, 1, 2).</p>
+   <div class="step">Step 1: X component = 2 + 4 = 6</div>
+   <div class="step">Step 2: Y component = 3 + 1 = 4</div>
+   <div class="step">Step 3: Z component = 1 + 2 = 3</div>
+   <div class="result"><b>Final Answer:</b> A + B = (6, 4, 3)</div>
+   <h3>Try your own vectors</h3>
+   <button onclick="loadOperation('add')">Open Addition Calculator</button>
+  </div>
+ </section>
+
+ <section id="subtraction" class="section hidden">
+  <div class="panel">
+   <h2>2. Vector Subtraction</h2>
+   <p>Subtract the corresponding components of vector B from vector A.</p>
+   <p><b>বাংলা:</b> একই অক্ষের component-গুলো বিয়োগ করতে হবে।</p>
+   <div class="formula">A − B = (Aₓ−Bₓ)i + (Aᵧ−Bᵧ)j + (Aᵤ−Bᵤ)k</div>
+   <h3>Example</h3>
+   <p>A = (5, 4, 7), B = (2, 1, 3)</p>
+   <div class="step">Step 1: X = 5 − 2 = 3</div>
+   <div class="step">Step 2: Y = 4 − 1 = 3</div>
+   <div class="step">Step 3: Z = 7 − 3 = 4</div>
+   <div class="result"><b>Final Answer:</b> A − B = (3, 3, 4)</div>
+   <button onclick="loadOperation('sub')">Open Subtraction Calculator</button>
+  </div>
+ </section>
+
+ <section id="dot" class="section hidden">
+  <div class="panel">
+   <h2>3. Dot Product (Scalar Product)</h2>
+   <p>The dot product of two vectors is a scalar quantity.</p>
+   <p><b>বাংলা:</b> Dot product-এর ফলাফল একটি সংখ্যা, vector নয়।</p>
+   <div class="formula">A · B = AₓBₓ + AᵧBᵧ + AᵤBᵤ</div>
+   <div class="formula">A · B = |A||B| cos θ</div>
+   <h3>Example</h3>
+   <p>A = (1, 2, 3), B = (4, 5, 6)</p>
+   <div class="step">Step 1: Multiply X components: 1 × 4 = 4</div>
+   <div class="step">Step 2: Multiply Y components: 2 × 5 = 10</div>
+   <div class="step">Step 3: Multiply Z components: 3 × 6 = 18</div>
+   <div class="step">Step 4: Add: 4 + 10 + 18 = 32</div>
+   <div class="result"><b>Final Answer:</b> A · B = 32</div>
+   <h3>Important properties</h3>
+   <ul>
+    <li>A · B = B · A (Commutative)</li>
+    <li>A · A = |A|²</li>
+    <li>If A · B = 0, non-zero vectors are perpendicular.</li>
+   </ul>
+   <button onclick="loadOperation('dot')">Open Dot Product Calculator</button>
+  </div>
+ </section>
+
+ <section id="cross" class="section hidden">
+  <div class="panel">
+   <h2>4. Cross Product (Vector Product)</h2>
+   <p>The cross product produces a vector perpendicular to both input vectors.</p>
+   <p><b>বাংলা:</b> Cross product-এর ফলাফল একটি নতুন vector, যা দুটি input vector-এর উভয়ের লম্ব।</p>
+   <div class="formula">A × B = (AᵧBᵤ − AᵤBᵧ)i − (AₓBᵤ − AᵤBₓ)j + (AₓBᵧ − AᵧBₓ)k</div>
+   <h3>Example</h3>
+   <p>A = (1, 2, 3), B = (4, 5, 6)</p>
+   <div class="step">X = (2 × 6) − (3 × 5) = 12 − 15 = −3</div>
+   <div class="step">Y = (3 × 4) − (1 × 6) = 12 − 6 = 6</div>
+   <div class="step">Z = (1 × 5) − (2 × 4) = 5 − 8 = −3</div>
+   <div class="result"><b>Final Answer:</b> A × B = (−3, 6, −3)</div>
+   <h3>Important properties</h3>
+   <ul>
+    <li>A × B = −(B × A)</li>
+    <li>A × A = 0</li>
+    <li>|A × B| = |A||B|sinθ</li>
+   </ul>
+   <button onclick="loadOperation('cross')">Open Cross Product Calculator</button>
+  </div>
+ </section>
+
+ <section id="examples" class="section hidden">
+  <div class="panel">
+   <h2>Solved Examples</h2>
+   <div class="step"><b>Example 1: Addition</b><br>A=(1,2), B=(3,4).<br>A+B=(1+3,2+4)=(4,6).</div>
+   <div class="step"><b>Example 2: Subtraction</b><br>A=(8,5), B=(3,2).<br>A−B=(8−3,5−2)=(5,3).</div>
+   <div class="step"><b>Example 3: Dot Product</b><br>A=(2,3), B=(4,5).<br>A·B=2×4+3×5=8+15=23.</div>
+   <div class="step"><b>Example 4: Cross Product</b><br>A=(1,0,0), B=(0,1,0).<br>A×B=(0,0,1)=k.</div>
+   <div class="step"><b>Example 5: Magnitude</b><br>A=(3,4,0).<br>|A|=√(9+16)=5.</div>
+   <div class="step"><b>Example 6: Unit Vector</b><br>A=(3,4,0).<br>Â=(3/5,4/5,0).</div>
+   <div class="step"><b>Example 7: Angle</b><br>A=(1,0), B=(0,1).<br>A·B=0, so θ=cos⁻¹(0)=90°.</div>
+  </div>
+ </section>
+
+ <section id="practice" class="section hidden">
+  <div class="panel">
+   <h2>Practice Questions</h2>
+   <p class="muted">Enter your answer and check it. Answers are compared after removing spaces.</p>
+   <div id="question"></div>
+   <label>Your answer</label><input id="userAnswer" placeholder="Type your answer...">
+   <div class="row"><button onclick="checkAnswer()">Check Answer</button><button class="secondary" onclick="nextQuestion()">Next Question</button></div>
+   <div class="result" id="feedback"></div>
+   <p id="score"></p>
+  </div>
+ </section>
+</main>
+<footer>EasyTools • Vector Operations Lab</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>Number($(id).value)||0;
+const f=x=>Number(x.toFixed(6));
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function vectors(){return {a:[n("ax"),n("ay"),n("az")],b:[n("bx"),n("by"),n("bz")]}}
+function magnitude(a){return Math.hypot(...a)}
+function theme(){document.body.classList.toggle("dark");localStorage.setItem("vector_ops_theme",document.body.classList.contains("dark")?"dark":"light")}
+if(localStorage.getItem("vector_ops_theme")==="dark")document.body.classList.add("dark");
+function page(id,btn){
+ document.querySelectorAll(".section").forEach(s=>s.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function calculate(){
+ const {a,b}=vectors(),op=$("operation").value,ma=magnitude(a),mb=magnitude(b);
+ let result="",steps="";
+ if(op==="add"){
+  let r=a.map((v,i)=>v+b[i]);
+  result=`A + B = (${r.map(f).join(", ")})`;
+  steps=`X: ${a[0]} + ${b[0]} = ${r[0]}\nY: ${a[1]} + ${b[1]} = ${r[1]}\nZ: ${a[2]} + ${b[2]} = ${r[2]}`;
+ }else if(op==="sub"){
+  let r=a.map((v,i)=>v-b[i]);
+  result=`A − B = (${r.map(f).join(", ")})`;
+  steps=`X: ${a[0]} − ${b[0]} = ${r[0]}\nY: ${a[1]} − ${b[1]} = ${r[1]}\nZ: ${a[2]} − ${b[2]} = ${r[2]}`;
+ }else if(op==="dot"){
+  let terms=a.map((v,i)=>`${v} × ${b[i]} = ${v*b[i]}`);
+  result=`A · B = ${f(dot(a,b))}`;
+  steps=terms.join("\n")+"\nAdd all products.";
+ }else if(op==="cross"){
+  let r=cross(a,b);
+  result=`A × B = (${r.map(f).join(", ")})`;
+  steps=`X = (${a[1]}×${b[2]}) − (${a[2]}×${b[1]}) = ${r[0]}\nY = (${a[2]}×${b[0]}) − (${a[0]}×${b[2]}) = ${r[1]}\nZ = (${a[0]}×${b[1]}) − (${a[1]}×${b[0]}) = ${r[2]}`;
+ }else if(op==="magA"||op==="magB"){
+  let v=op==="magA"?a:b,m=op==="magA"?ma:mb;
+  result=`Magnitude = ${f(m)}`;
+  steps=`√(${v.map(x=>`${x}²`).join(" + ")}) = ${f(m)}`;
+ }else if(op==="unitA"||op==="unitB"){
+  let v=op==="unitA"?a:b,m=op==="unitA"?ma:mb;
+  if(!m){result="Zero vector has no unit vector."}
+  else{result=`Unit vector = (${v.map(x=>f(x/m)).join(", ")})`;steps=`Step 1: Magnitude = ${f(m)}\nStep 2: Divide every component by ${f(m)}.`}
+ }else if(op==="angle"){
+  if(!ma||!mb)result="Angle is undefined for a zero vector.";
+  else{let cos=Math.max(-1,Math.min(1,dot(a,b)/(ma*mb))),angle=Math.acos(cos)*180/Math.PI;result=`Angle θ = ${f(angle)}°`;steps=`A·B = ${f(dot(a,b))}\n|A| = ${f(ma)}\n|B| = ${f(mb)}\ncos θ = ${f(cos)}\nθ = cos⁻¹(${f(cos)}) = ${f(angle)}°`}
+ }else if(op==="projection"||op==="scalarProjection"){
+  if(!mb)result="Projection is undefined because B is a zero vector.";
+  else if(op==="projection"){
+   let scale=dot(a,b)/(mb*mb),r=b.map(x=>x*scale);
+   result=`Vector projection = (${r.map(f).join(", ")})`;
+   steps=`A·B = ${f(dot(a,b))}\n|B|² = ${f(mb*mb)}\nMultiply B by ${f(scale)}.`;
+  }else{
+   result=`Scalar projection = ${f(dot(a,b)/mb)}`;
+   steps=`Scalar projection = (A·B)/|B|\n= ${f(dot(a,b))}/${f(mb)}\n= ${f(dot(a,b)/mb)}`;
+  }
+ }
+ $("answer").innerHTML=`<b>Result</b><div class="formula">${result}</div><b>Step-by-step solution</b><pre style="white-space:pre-wrap;font:inherit">${steps||"No further steps available."}</pre>`;
+}
+function resetInputs(){
+ ["ax","ay","az","bx","by","bz"].forEach(id=>$(id).value=0);
+ $("answer").textContent="Inputs reset. Choose an operation and calculate.";
+}
+function loadOperation(op){
+ $("operation").value=op;
+ let btn=document.querySelector('.tabs button[onclick*="calculator"]');
+ page("calculator",btn);
+ calculate();
+}
+const questions=[
+ {q:"A=(2,3), B=(4,1). Find A+B.",a:["6,4","(6,4)","6 4"]},
+ {q:"A=(5,4), B=(2,1). Find A−B.",a:["3,3","(3,3)","3 3"]},
+ {q:"A=(1,2), B=(3,4). Find A·B.",a:["11"]},
+ {q:"i × j equals?",a:["k"]},
+ {q:"Find magnitude of A=(3,4).",a:["5"]},
+ {q:"What is the angle between perpendicular non-zero vectors?",a:["90","90°","90 degrees"]},
+ {q:"A=(1,0,0), B=(0,1,0). Find A×B.",a:["0,0,1","(0,0,1)","k"]},
+ {q:"What type of result does dot product produce?",a:["scalar"]},
+ {q:"What type of result does cross product produce?",a:["vector"]}
+];
+let qi=0,score=0,answered=false;
+function renderQuestion(){
+ $("question").innerHTML=`<h3>Question ${qi+1} of ${questions.length}</h3><p>${questions[qi].q}</p>`;
+ $("userAnswer").value="";$("feedback").textContent="";$("score").textContent=`Score: ${score}/${questions.length}`;answered=false;
+}
+function normalize(s){return s.toLowerCase().replace(/[()\s°]/g,"").replace(/−/g,"-")}
+function checkAnswer(){
+ if(answered)return;
+ let answer=normalize($("userAnswer").value);
+ if(!answer){$("feedback").textContent="Enter your answer first.";return}
+ let ok=questions[qi].a.some(a=>normalize(a)===answer);
+ if(ok){score++;$("feedback").innerHTML='<span class="correct">Correct answer! ✓</span>'}
+ else{$("feedback").innerHTML=`<span class="incorrect">Not quite. Accepted answer: ${questions[qi].a[0]}</span>`}
+ answered=true;$("score").textContent=`Score: ${score}/${questions.length}`;
+}
+function nextQuestion(){
+ if(!answered){$("feedback").textContent="Check your answer before moving on.";return}
+ if(qi===questions.length-1){
+  $("question").innerHTML=`<h3>Quiz completed!</h3><p>Your score: ${score}/${questions.length}</p><p>${Math.round(score/questions.length*100)}% correct</p>`;
+  $("userAnswer").disabled=true;return;
+ }
+ qi++;renderQuestion();
+}
+renderQuestion();
+</script>
+</body>
+</html>
