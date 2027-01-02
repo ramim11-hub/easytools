@@ -3,29 +3,66 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EasyTools - Vector Calculus Lab</title>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+if(window.pdfjsLib){
+ pdfjsLib.GlobalWorkerOptions.workerSrc=
+ 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+</script>
+
 <style>
-:root{--bg:#f3f5fb;--card:#fff;--text:#19243b;--muted:#68758b;--primary:#6259d9;--soft:#eeedff;--border:#e0e5ef;--green:#16865b;--red:#d94d57}
-body.dark{--bg:#101727;--card:#1b263a;--text:#edf1fa;--muted:#a7b3c8;--primary:#958dff;--soft:#302e55;--border:#354158;--green:#50d5a1;--red:#ff777e}
+:root{
+ --bg:#f3f5fb;--card:#fff;--text:#19243b;--muted:#68758b;
+ --primary:#6259d9;--soft:#eeedff;--border:#e0e5ef;
+ --green:#16865b;--red:#d94d57;
+}
+body.dark{
+ --bg:#101727;--card:#1b263a;--text:#edf1fa;
+ --muted:#a7b3c8;--primary:#958dff;--soft:#302e55;
+ --border:#354158;--green:#50d5a1;--red:#ff777e;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:13px 5%;display:flex;justify-content:space-between;align-items:center}
+header{
+ position:sticky;top:0;z-index:20;background:var(--card);
+ border-bottom:1px solid var(--border);padding:13px 5%;
+ display:flex;justify-content:space-between;align-items:center;
+}
 .logo{font-size:21px;font-weight:bold;color:var(--primary)}
 .logo small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
-.container{max-width:1300px;margin:auto;padding:20px 15px}
-.hero{padding:27px;border-radius:17px;color:white;background:linear-gradient(120deg,#4543a9,#8178eb);margin-bottom:18px}
+.container{max-width:1400px;margin:auto;padding:20px 15px}
+.hero{
+ padding:27px;border-radius:17px;color:white;
+ background:linear-gradient(120deg,#4543a9,#8178eb);
+ margin-bottom:18px;
+}
 .hero h1{margin:8px 0;font-size:28px}
 .hero p{line-height:1.6;margin:6px 0}
-.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:16px}
-.sidebar,.card{background:var(--card);border:1px solid var(--border);border-radius:13px}
-.sidebar{padding:10px;height:max-content;position:sticky;top:75px}
-.nav{width:100%;padding:11px 9px;border:0;background:transparent;color:var(--text);text-align:left;border-radius:8px;margin:2px 0;font-weight:600}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}
+.sidebar,.card{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:13px;
+}
+.sidebar{
+ padding:10px;height:max-content;position:sticky;top:75px;
+ max-height:calc(100vh - 90px);overflow:auto;
+}
+.nav{
+ width:100%;padding:11px 9px;border:0;background:transparent;
+ color:var(--text);text-align:left;border-radius:8px;
+ margin:2px 0;font-weight:600;
+}
 .nav:hover,.nav.active{background:var(--soft);color:var(--primary)}
 .card{padding:18px;margin-bottom:15px}
 .card h2{font-size:20px;margin:0 0 12px}
@@ -33,58 +70,95 @@ h3{font-size:16px}
 .muted,.small{color:var(--muted);line-height:1.6}
 .small{font-size:12px}
 label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);outline:none}
+input,select,textarea{
+ width:100%;padding:11px;border:1px solid var(--border);
+ border-radius:8px;background:var(--bg);color:var(--text);outline:none;
+}
 textarea{min-height:100px;resize:vertical}
-.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--primary);color:white;font-weight:bold}
+.btn{
+ border:0;border-radius:8px;padding:10px 14px;
+ background:var(--primary);color:white;font-weight:bold;
+}
 .btn.secondary{background:var(--soft);color:var(--primary)}
 .btn.green{background:var(--green);color:white}
 .btn.red{background:var(--red);color:white}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stat{background:var(--bg);border:1px solid var(--border);padding:13px;border-radius:10px}
+.stat{
+ background:var(--bg);border:1px solid var(--border);
+ padding:13px;border-radius:10px;
+}
 .stat strong{display:block;color:var(--primary);font-size:23px;margin-bottom:4px}
 .progress{height:9px;background:var(--border);border-radius:20px;overflow:hidden}
 .progress div{height:100%;background:var(--primary);width:0}
-.result{padding:14px;border-radius:9px;background:var(--soft);margin-top:12px;line-height:1.8;overflow-wrap:anywhere}
-.formula{font-family:monospace;background:var(--bg);border:1px dashed var(--border);padding:12px;border-radius:8px;line-height:1.8;overflow-wrap:anywhere}
-.lesson-card{padding:14px;border:1px solid var(--border);border-radius:10px;margin:10px 0}
+.result{
+ padding:14px;border-radius:9px;background:var(--soft);
+ margin-top:12px;line-height:1.8;overflow-wrap:anywhere;
+}
+.formula{
+ font-family:monospace;background:var(--bg);
+ border:1px dashed var(--border);padding:12px;
+ border-radius:8px;line-height:1.8;overflow-wrap:anywhere;
+}
+.lesson-card{
+ padding:14px;border:1px solid var(--border);
+ border-radius:10px;margin:10px 0;
+}
 .lesson-card h3{margin:5px 0}
-.lesson-section{padding:13px 0;border-bottom:1px solid var(--border)}
-.lesson-section:last-child{border:0}
-.tag{font-size:11px;background:var(--soft);color:var(--primary);padding:4px 8px;border-radius:20px}
-.answer{display:none;margin-top:9px;padding:12px;background:var(--bg);border-radius:8px;line-height:1.7}
-.option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px}
+.tag{
+ font-size:11px;background:var(--soft);color:var(--primary);
+ padding:4px 8px;border-radius:20px;display:inline-block;
+}
+.answer{
+ display:none;margin-top:9px;padding:12px;
+ background:var(--bg);border-radius:8px;line-height:1.7;
+}
+.option{
+ display:block;width:100%;text-align:left;padding:12px;
+ margin:8px 0;border:1px solid var(--border);
+ background:var(--card);color:var(--text);border-radius:8px;
+}
 .option:hover{background:var(--soft)}
-.uploadbox{border:2px dashed var(--border);padding:22px;text-align:center;border-radius:10px}
-canvas{width:100%;display:block;border:1px solid var(--border);border-radius:9px;background:var(--bg);touch-action:pan-y}
+.uploadbox{
+ border:2px dashed var(--border);padding:22px;
+ text-align:center;border-radius:10px;
+}
+canvas{
+ width:100%;display:block;border:1px solid var(--border);
+ border-radius:9px;background:var(--bg);touch-action:none;
+}
 .hidden{display:none!important}
-.vector-input{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;font-size:12px;color:var(--muted)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-@media(max-width:760px){
+.lesson-detail{line-height:1.8}
+.lesson-detail h3{color:var(--primary)}
+.lesson-detail .formula{margin:10px 0}
+@media(max-width:850px){
  .layout{grid-template-columns:1fr}
- .sidebar{position:static;display:grid;grid-template-columns:repeat(2,1fr)}
+ .sidebar{position:static;max-height:none;display:grid;grid-template-columns:repeat(2,1fr)}
  .nav{text-align:center;font-size:12px;padding:10px 4px}
- .grid3{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+ .grid2,.grid3{grid-template-columns:1fr}
  .hero h1{font-size:23px}
 }
-@media(max-width:420px){.grid2{grid-template-columns:1fr}}
 </style>
 </head>
+
 <body>
 <header>
- <div class="logo">EasyTools <small>VECTOR CALCULUS LAB</small></div>
+ <div class="logo">EasyTools <small>VECTOR CALCULUS LAB · FREE CSE LEARNING</small></div>
  <button class="btn secondary" onclick="toggleTheme()">◐ Theme</button>
 </header>
 
 <div class="container">
 <section class="hero">
- <span class="tag" style="background:#ffffff25;color:white">FREE CSE LEARNING PLATFORM</span>
+ <span class="tag" style="background:#ffffff25;color:white">FREE LEARNING PLATFORM</span>
  <h1>Vector Calculus Lab</h1>
  <p>Learn from Zero to Advanced · English Priority · Easy Bangla Support</p>
- <p>Learn • Calculate • Visualize • Practice</p>
+ <p>Learn • Calculate • Visualize • Practice • Master</p>
 </section>
 
 <div class="layout">
@@ -92,8 +166,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
  <button class="nav active" onclick="page('home',this)">⌂ Dashboard</button>
  <button class="nav" onclick="page('lessons',this)">📚 Complete Lessons</button>
  <button class="nav" onclick="page('visual',this)">🧭 2D / 3D Visualizer</button>
+ <button class="nav" onclick="page('field',this)">🌐 Vector Field</button>
  <button class="nav" onclick="page('vector',this)">➤ Vector Calculator</button>
  <button class="nav" onclick="page('calculus',this)">∇ Vector Calculus</button>
+ <button class="nav" onclick="page('integral',this)">∫ Integration Calculator</button>
  <button class="nav" onclick="page('graph',this)">📈 Graph Visualizer</button>
  <button class="nav" onclick="page('tutor',this)">🎓 Smart Tutor</button>
  <button class="nav" onclick="page('quiz',this)">✍ Practice & Quiz</button>
@@ -108,7 +184,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
   <h2>Welcome to Vector Calculus Lab</h2>
   <p class="muted">Start with Mathematics Foundation. No previous knowledge is required.</p>
   <div class="grid3">
-   <div class="stat"><strong id="statTotal">20</strong>Lessons</div>
+   <div class="stat"><strong id="statTotal">0</strong>Lessons</div>
    <div class="stat"><strong id="statDone">0</strong>Completed</div>
    <div class="stat"><strong id="statPercent">0%</strong>Progress</div>
   </div>
@@ -123,17 +199,27 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
  <div class="card"><h2>Complete Learning Roadmap</h2><div id="roadmap"></div></div>
  <div class="card">
   <h2>What is Vector Calculus?</h2>
-  <p><b>English:</b> Vector Calculus is a branch of mathematics that studies scalar fields, vector fields, and their derivatives and integrals.</p>
+  <p><b>English:</b> Vector Calculus is the study of scalar fields, vector fields, derivatives, integrals and their applications.</p>
   <p><b>বাংলা:</b> Vector Calculus-এ Scalar Field, Vector Field এবং তাদের পরিবর্তন ও Integration নিয়ে পড়াশোনা করা হয়।</p>
+ </div>
+ <div class="card">
+  <h2>How to use this Lab</h2>
+  <ol>
+   <li>Start from Mathematics Foundation.</li>
+   <li>Read the lesson and understand its formula.</li>
+   <li>Try the examples and practice questions.</li>
+   <li>Use calculators and visualizers to explore concepts.</li>
+   <li>Take quizzes and track your progress.</li>
+  </ol>
  </div>
 </section>
 
 <section id="lessons" class="view hidden">
  <div class="card">
   <h2>📚 Complete Learning Course</h2>
-  <p class="muted">Follow the lessons in order. Each lesson includes definitions, easy explanations, formulas, examples and practice.</p>
-  <label>Search Lesson</label><input id="searchLesson" placeholder="Search any topic..." oninput="renderLessons()">
-  <label>Filter by Course</label>
+  <p class="muted">A structured roadmap from foundations to advanced Vector Calculus.</p>
+  <input id="searchLesson" placeholder="Search any lesson..." oninput="renderLessons()">
+  <label>Course</label>
   <select id="courseFilter" onchange="renderLessons()">
    <option>All Courses</option>
    <option>Mathematics Foundation</option>
@@ -141,9 +227,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
    <option>Vector Algebra</option>
    <option>Differential Calculus</option>
    <option>Integral Calculus</option>
+   <option>Vector Functions</option>
    <option>Vector Calculus</option>
+   <option>Multiple Integration</option>
+   <option>Vector Integration</option>
+   <option>Advanced Topics</option>
+   <option>Applications</option>
   </select>
-  <label>Filter by Level</label>
+  <label>Level</label>
   <select id="levelFilter" onchange="renderLessons()">
    <option>All Levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option>
   </select>
@@ -152,11 +243,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
  <div id="lessonDetail" class="card hidden"></div>
 </section>
 
-<!-- INTERACTIVE VECTOR VISUALIZER -->
 <section id="visual" class="view hidden">
  <div class="card">
-  <h2>🧭 Interactive Vector Visualizer</h2>
-  <p class="muted">Change vector components and observe how vectors behave in 2D and 3D.</p>
+  <h2>🧭 Interactive 2D / 3D Vector Visualizer</h2>
+  <p class="muted">Change vector components and observe how vectors behave.</p>
   <label>Visualization Mode</label>
   <select id="visualMode" onchange="updateVisual()">
    <option value="2d">2D Vector View</option>
@@ -167,28 +257,30 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
    <option value="both">Show A and B</option>
    <option value="add">Vector Addition (A + B)</option>
    <option value="sub">Vector Subtraction (A − B)</option>
-   <option value="dot">Dot Product</option>
    <option value="cross">Cross Product (3D)</option>
-   <option value="projection">Projection of A onto B</option>
   </select>
   <div class="grid2">
    <div>
     <h3>Vector A</h3>
-    <label>Ax</label><input id="vaX" type="number" value="3" step="0.5" oninput="updateVisual()">
-    <label>Ay</label><input id="vaY" type="number" value="2" step="0.5" oninput="updateVisual()">
-    <label>Az</label><input id="vaZ" type="number" value="1" step="0.5" oninput="updateVisual()">
+    <div class="grid3">
+     <input id="vaX" type="number" value="3" step="0.5" oninput="updateVisual()">
+     <input id="vaY" type="number" value="2" step="0.5" oninput="updateVisual()">
+     <input id="vaZ" type="number" value="1" step="0.5" oninput="updateVisual()">
+    </div>
    </div>
    <div>
     <h3>Vector B</h3>
-    <label>Bx</label><input id="vbX" type="number" value="1" step="0.5" oninput="updateVisual()">
-    <label>By</label><input id="vbY" type="number" value="3" step="0.5" oninput="updateVisual()">
-    <label>Bz</label><input id="vbZ" type="number" value="2" step="0.5" oninput="updateVisual()">
+    <div class="grid3">
+     <input id="vbX" type="number" value="1" step="0.5" oninput="updateVisual()">
+     <input id="vbY" type="number" value="3" step="0.5" oninput="updateVisual()">
+     <input id="vbZ" type="number" value="2" step="0.5" oninput="updateVisual()">
+    </div>
    </div>
   </div>
   <div class="btnrow">
    <button class="btn secondary" onclick="setVectorPreset('unit')">Unit Vectors</button>
-   <button class="btn secondary" onclick="setVectorPreset('perpendicular')">Perpendicular Example</button>
-   <button class="btn secondary" onclick="setVectorPreset('parallel')">Parallel Example</button>
+   <button class="btn secondary" onclick="setVectorPreset('perpendicular')">Perpendicular</button>
+   <button class="btn secondary" onclick="setVectorPreset('parallel')">Parallel</button>
    <button class="btn secondary" onclick="resetVisual()">Reset</button>
   </div>
   <div class="legend">
@@ -196,44 +288,72 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
    <span><i class="dot" style="background:#2686e8"></i>Vector B</span>
    <span><i class="dot" style="background:#18a66b"></i>Result</span>
   </div>
-  <div id="twoDBox"><canvas id="vector2D" width="900" height="520"></canvas></div>
-  <div id="threeDBox" class="hidden">
-   <p class="small">Drag inside the 3D canvas to rotate the view. Use the slider to zoom.</p>
-   <canvas id="vector3D" width="900" height="520"></canvas>
-   <label>Zoom</label><input id="zoom3D" type="range" min="50" max="180" value="100" oninput="updateVisual()">
-   <div class="btnrow">
-    <button class="btn secondary" onclick="rotate3D(-0.2,0)">Rotate Left</button>
-    <button class="btn secondary" onclick="rotate3D(0.2,0)">Rotate Right</button>
-    <button class="btn secondary" onclick="rotate3D(0,-0.2)">Rotate Up</button>
-    <button class="btn secondary" onclick="rotate3D(0,0.2)">Rotate Down</button>
-    <button class="btn secondary" onclick="resetRotation()">Reset View</button>
-   </div>
+  <canvas id="vectorCanvas" width="900" height="520"></canvas>
+  <label>3D Zoom</label><input id="zoom3D" type="range" min="50" max="180" value="100" oninput="updateVisual()">
+  <div class="btnrow">
+   <button class="btn secondary" onclick="rotate3D(-0.2,0)">Rotate Left</button>
+   <button class="btn secondary" onclick="rotate3D(0.2,0)">Rotate Right</button>
+   <button class="btn secondary" onclick="rotate3D(0,-0.2)">Rotate Up</button>
+   <button class="btn secondary" onclick="rotate3D(0,0.2)">Rotate Down</button>
+   <button class="btn secondary" onclick="resetRotation()">Reset View</button>
   </div>
   <div id="visualResult" class="result"></div>
  </div>
+</section>
+
+<section id="field" class="view hidden">
  <div class="card">
-  <h2>Understand the Visualization</h2>
-  <div id="visualExplain">
-   <p><b>English:</b> A vector is represented by an arrow. Its length represents magnitude and its direction represents orientation.</p>
-   <p><b>বাংলা:</b> Vector-কে Arrow দিয়ে দেখানো হয়। Arrow-এর দৈর্ঘ্য Magnitude এবং Arrow-এর দিক Vector-এর Direction বোঝায়।</p>
+  <h2>🌐 Vector Field Visualizer</h2>
+  <p class="muted">Visualize a 2D vector field F(x,y) = (P,Q).</p>
+  <div class="grid2">
+   <div><label>P(x,y)</label><input id="fieldP" value="-y"></div>
+   <div><label>Q(x,y)</label><input id="fieldQ" value="x"></div>
   </div>
+  <div class="grid2">
+   <div><label>Grid range</label><input id="fieldRange" type="number" value="5" min="1" max="10"></div>
+   <div><label>Density</label><select id="fieldDensity"><option value="10">Low</option><option value="15" selected>Medium</option><option value="22">High</option></select></div>
+  </div>
+  <button class="btn" onclick="drawField()">Draw Vector Field</button>
+  <canvas id="fieldCanvas" width="900" height="520"></canvas>
+  <p class="small">Example: P=-y, Q=x creates a rotational vector field.</p>
  </div>
 </section>
 
 <section id="vector" class="view hidden">
  <div class="card">
   <h2>Vector Calculator</h2>
-  <p class="muted">Perform common 2D and 3D vector operations.</p>
   <label>Operation</label>
   <select id="vOp" onchange="vectorFields()">
-   <option value="add">Addition</option><option value="sub">Subtraction</option>
-   <option value="dot">Dot Product</option><option value="cross">Cross Product</option>
-   <option value="mag">Magnitude</option><option value="unit">Unit Vector</option>
-   <option value="angle">Angle Between Vectors</option><option value="projection">Vector Projection (A onto B)</option>
+   <option value="add">Addition</option>
+   <option value="sub">Subtraction</option>
+   <option value="dot">Dot Product</option>
+   <option value="cross">Cross Product</option>
+   <option value="mag">Magnitude</option>
+   <option value="unit">Unit Vector</option>
+   <option value="angle">Angle Between Vectors</option>
+   <option value="projection">Vector Projection</option>
+   <option value="triple">Scalar Triple Product</option>
   </select>
-  <label>Vector A (x, y, z)</label><div class="grid3"><input id="ax" type="number" value="2"><input id="ay" type="number" value="3"><input id="az" type="number" value="4"></div>
-  <div id="vectorB"><label>Vector B (x, y, z)</label><div class="grid3"><input id="bx" type="number" value="1"><input id="by" type="number" value="2"><input id="bz" type="number" value="3"></div></div>
-  <div class="btnrow"><button class="btn" onclick="calculateVector()">Calculate</button><button class="btn secondary" onclick="resetVector()">Reset</button></div>
+  <label>Vector A (x, y, z)</label>
+  <div class="grid3">
+   <input id="ax" type="number" value="2"><input id="ay" type="number" value="3"><input id="az" type="number" value="4">
+  </div>
+  <div id="vectorB">
+   <label>Vector B (x, y, z)</label>
+   <div class="grid3">
+    <input id="bx" type="number" value="1"><input id="by" type="number" value="2"><input id="bz" type="number" value="3">
+   </div>
+  </div>
+  <div id="vectorC">
+   <label>Vector C (x, y, z) – Triple Product only</label>
+   <div class="grid3">
+    <input id="tx" type="number" value="1"><input id="ty" type="number" value="0"><input id="tz" type="number" value="2">
+   </div>
+  </div>
+  <div class="btnrow">
+   <button class="btn" onclick="calculateVector()">Calculate</button>
+   <button class="btn secondary" onclick="resetVector()">Reset</button>
+  </div>
   <div id="vectorResult" class="result hidden"></div>
  </div>
 </section>
@@ -241,19 +361,57 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <section id="calculus" class="view hidden">
  <div class="card">
   <h2>Vector Calculus Calculator</h2>
-  <p class="muted">Numerical approximation using finite differences.</p>
+  <p class="muted">Numerical approximation using finite differences. Results depend on step size and numerical stability.</p>
   <label>Operation</label>
   <select id="cType" onchange="calcFields()">
-   <option value="gradient">Gradient</option><option value="divergence">Divergence</option>
-   <option value="curl">Curl</option><option value="laplacian">Laplacian</option>
+   <option value="gradient">Gradient</option>
+   <option value="divergence">Divergence</option>
+   <option value="curl">Curl</option>
+   <option value="laplacian">Laplacian</option>
    <option value="directional">Directional Derivative</option>
   </select>
-  <div id="scalarFields"><label>Scalar Function f(x,y,z)</label><input id="scalarF" value="x^2+y^2+z^2"></div>
-  <div id="fieldFields" class="hidden"><label>Vector Field F=(P,Q,R)</label><div class="grid3"><input id="P" value="x^2"><input id="Q" value="y^2"><input id="R" value="z^2"></div></div>
-  <div class="grid3"><div><label>x</label><input id="cx" type="number" value="1"></div><div><label>y</label><input id="cy" type="number" value="1"></div><div><label>z</label><input id="cz" type="number" value="1"></div></div>
-  <div id="directionFields" class="hidden"><label>Direction vector</label><div class="grid3"><input id="dx" type="number" value="1"><input id="dy" type="number" value="0"><input id="dz" type="number" value="0"></div></div>
-  <div class="btnrow"><button class="btn" onclick="calculateCalc()">Calculate</button><button class="btn secondary" onclick="resetCalc()">Reset</button></div>
+  <div id="scalarFields">
+   <label>Scalar Function f(x,y,z)</label>
+   <input id="scalarF" value="x^2+y^2+z^2">
+  </div>
+  <div id="fieldFields" class="hidden">
+   <label>Vector Field F=(P,Q,R)</label>
+   <div class="grid3">
+    <input id="P" value="x^2"><input id="Q" value="y^2"><input id="R" value="z^2">
+   </div>
+  </div>
+  <div class="grid3">
+   <div><label>x</label><input id="cx" type="number" value="1"></div>
+   <div><label>y</label><input id="cy" type="number" value="1"></div>
+   <div><label>z</label><input id="cz" type="number" value="1"></div>
+  </div>
+  <div id="directionFields" class="hidden">
+   <label>Direction vector</label>
+   <div class="grid3">
+    <input id="dx" type="number" value="1"><input id="dy" type="number" value="0"><input id="dz" type="number" value="0">
+   </div>
+  </div>
+  <div class="btnrow">
+   <button class="btn" onclick="calculateCalc()">Calculate</button>
+   <button class="btn secondary" onclick="resetCalc()">Reset</button>
+  </div>
   <div id="calcResult" class="result hidden"></div>
+ </div>
+</section>
+
+<section id="integral" class="view hidden">
+ <div class="card">
+  <h2>∫ Definite Integration Calculator</h2>
+  <p class="muted">Numerical Simpson's Rule approximation for a one-variable function.</p>
+  <label>Function f(x)</label><input id="intFunction" value="x^2">
+  <div class="grid2">
+   <div><label>Lower limit a</label><input id="intA" type="number" value="0"></div>
+   <div><label>Upper limit b</label><input id="intB" type="number" value="2"></div>
+  </div>
+  <label>Number of intervals (even)</label><input id="intN" type="number" value="100" min="2" max="10000">
+  <button class="btn" onclick="calculateIntegral()">Calculate Integral</button>
+  <div id="intResult" class="result hidden"></div>
+  <p class="small">This is a numerical approximation, not a symbolic antiderivative.</p>
  </div>
 </section>
 
@@ -261,10 +419,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
  <div class="card">
   <h2>2D Function Graph</h2>
   <label>Function y=f(x)</label><input id="gFunction" value="x^2">
-  <div class="grid2"><div><label>Minimum X</label><input id="gMin" type="number" value="-10"></div><div><label>Maximum X</label><input id="gMax" type="number" value="10"></div></div>
+  <div class="grid2">
+   <div><label>Minimum X</label><input id="gMin" type="number" value="-10"></div>
+   <div><label>Maximum X</label><input id="gMax" type="number" value="10"></div>
+  </div>
   <button class="btn" style="margin-top:12px" onclick="drawGraph()">Plot Graph</button>
   <canvas id="graphCanvas" width="900" height="440"></canvas>
-  <p class="small">Examples: x^2, sin(x), cos(x), x^3, sqrt(x+10)</p>
+  <p class="small">Examples: x^2, sin(x), cos(x), x^3, sqrt(x+10), exp(-x^2)</p>
  </div>
 </section>
 
@@ -274,15 +435,26 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
   <p class="muted">Free built-in explanations. This is a prepared, rule-based tutor, not generative AI.</p>
   <label>Choose a Topic</label>
   <select id="tTopic" onchange="renderTutor()">
-   <option value="number">Number System</option><option value="algebra">Algebra</option>
-   <option value="function">Function</option><option value="coordinate">Coordinate System</option>
-   <option value="vector">Vector</option><option value="magnitude">Magnitude</option>
-   <option value="dot">Dot Product</option><option value="cross">Cross Product</option>
-   <option value="derivative">Derivative</option><option value="integral">Integration</option>
-   <option value="gradient">Gradient</option><option value="divergence">Divergence</option><option value="curl">Curl</option>
+   <option value="number">Number System</option>
+   <option value="algebra">Algebra</option>
+   <option value="function">Function</option>
+   <option value="coordinate">Coordinate System</option>
+   <option value="vector">Vector</option>
+   <option value="magnitude">Magnitude</option>
+   <option value="dot">Dot Product</option>
+   <option value="cross">Cross Product</option>
+   <option value="derivative">Derivative</option>
+   <option value="integral">Integration</option>
+   <option value="gradient">Gradient</option>
+   <option value="divergence">Divergence</option>
+   <option value="curl">Curl</option>
   </select>
   <div id="tutorText" class="result"></div>
-  <div class="btnrow"><button class="btn secondary" onclick="tutorSimple()">Explain More Simply</button><button class="btn secondary" onclick="tutorExample()">Another Example</button><button class="btn secondary" onclick="tutorBangla()">Bangla Only</button></div>
+  <div class="btnrow">
+   <button class="btn secondary" onclick="tutorSimple()">Explain More Simply</button>
+   <button class="btn secondary" onclick="tutorExample()">Another Example</button>
+   <button class="btn secondary" onclick="tutorBangla()">Bangla Only</button>
+  </div>
   <label>Ask about a topic</label><input id="tQuestion" placeholder="Example: I don't understand gradient">
   <button class="btn" style="margin-top:10px" onclick="askTutor()">Find Explanation</button>
   <div id="tAnswer" class="result hidden"></div>
@@ -292,10 +464,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <section id="quiz" class="view hidden">
  <div class="card">
   <h2>Practice & Quiz</h2>
-  <div class="stat"><strong id="qScore">0</strong>Correct Answers</div>
-  <h3 id="qQuestion"></h3><div id="qOptions"></div>
+  <div class="grid3">
+   <div class="stat"><strong id="qScore">0</strong>Correct</div>
+   <div class="stat"><strong id="qTotal">0</strong>Answered</div>
+   <div class="stat"><strong id="qPercent">0%</strong>Accuracy</div>
+  </div>
+  <h3 id="qQuestion"></h3>
+  <div id="qOptions"></div>
   <div id="qFeedback" class="result hidden"></div>
-  <div class="btnrow"><button class="btn" id="qNext" onclick="nextQuestion()">Next Question →</button><button class="btn secondary" onclick="restartQuiz()">Restart</button></div>
+  <div class="btnrow">
+   <button class="btn" id="qNext" onclick="nextQuestion()">Next Question →</button>
+   <button class="btn secondary" onclick="restartQuiz()">Restart</button>
+  </div>
  </div>
 </section>
 
@@ -303,18 +483,34 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
  <div class="card">
   <h2>PDF / Image Learning Assistant</h2>
   <p class="muted">Upload your notes, textbook pages or a math problem. Processing happens in your browser.</p>
-  <div class="uploadbox"><h3>Choose a PDF or Image</h3><p class="small">PDF, JPG, PNG, WebP</p><input id="studyFile" type="file" accept=".pdf,image/*"></div>
+  <div class="uploadbox">
+   <h3>Choose a PDF or Image</h3>
+   <p class="small">PDF, JPG, PNG, WebP</p>
+   <input id="studyFile" type="file" accept=".pdf,image/*">
+  </div>
   <div id="preview" class="hidden"></div>
-  <div class="btnrow"><button class="btn" onclick="extractPDF()">Extract PDF Text</button><button class="btn secondary" onclick="runOCR()">Read Image with OCR</button></div>
-  <label>Extracted Text</label><textarea id="extracted" placeholder="Extracted text will appear here..."></textarea>
-  <div class="btnrow"><button class="btn secondary" onclick="explainUpload()">Explain Recognized Topics</button><button class="btn secondary" onclick="copyText()">Copy</button><button class="btn red" onclick="clearFile()">Clear</button></div>
+  <div class="btnrow">
+   <button class="btn" onclick="extractPDF()">Extract PDF Text</button>
+   <button class="btn secondary" onclick="runOCR()">Read Image with OCR</button>
+  </div>
+  <label>Extracted Text</label>
+  <textarea id="extracted" placeholder="Extracted text will appear here..."></textarea>
+  <div class="btnrow">
+   <button class="btn secondary" onclick="explainUpload()">Explain Recognized Topics</button>
+   <button class="btn secondary" onclick="copyText()">Copy</button>
+   <button class="btn red" onclick="clearFile()">Clear</button>
+  </div>
   <div id="uploadAnswer" class="result hidden"></div>
-  <p class="small">Scanned PDFs are not automatically OCR-processed. Handwriting and complex equations may be misread.</p>
+  <p class="small">Scanned PDF pages need OCR separately. Handwriting and complex equations may be misread. This tool does not provide AI-level interpretation.</p>
  </div>
 </section>
 
 <section id="formula" class="view hidden">
- <div class="card"><h2>Formula Sheet</h2><div id="formulaList"></div></div>
+ <div class="card">
+  <h2>Formula Sheet</h2>
+  <input id="formulaSearch" placeholder="Search formula..." oninput="renderFormulas()">
+  <div id="formulaList"></div>
+ </div>
 </section>
 
 </main>
@@ -325,22 +521,34 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>Number(Number(n).toFixed(5)).toString();
+const fmt=n=>Number(Number(n).toFixed(6)).toString();
+const safeNum=n=>Number.isFinite(n)?n:0;
+
 function page(id,btn){
  document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));
  $(id).classList.remove('hidden');
  document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));
  if(btn)btn.classList.add('active');
- else{let b=[...document.querySelectorAll('.nav')].find(x=>x.getAttribute('onclick').includes("'"+id+"'"));if(b)b.classList.add('active')}
+ else{
+  let b=[...document.querySelectorAll('.nav')].find(x=>x.getAttribute('onclick')?.includes("'"+id+"'"));
+  if(b)b.classList.add('active');
+ }
  window.scrollTo({top:0,behavior:'smooth'});
  if(id==='graph')drawGraph();
  if(id==='visual')updateVisual();
+ if(id==='field')drawField();
 }
-function toggleTheme(){document.body.classList.toggle('dark');localStorage.setItem('vclTheme',document.body.classList.contains('dark')?'dark':'light')}
+function toggleTheme(){
+ document.body.classList.toggle('dark');
+ localStorage.setItem('vclTheme',document.body.classList.contains('dark')?'dark':'light');
+}
 if(localStorage.getItem('vclTheme')==='dark')document.body.classList.add('dark');
 function showResult(id,html){$(id).innerHTML=html;$(id).classList.remove('hidden')}
-function num(id){let n=Number($(id).value);if(!Number.isFinite(n))throw Error('Enter valid numbers.');return n}
-function V(prefix){return ['x','y','z'].map(s=>num(prefix+s))}
+function num(id){
+ let n=Number($(id).value);
+ if(!Number.isFinite(n))throw Error('Enter valid numbers.');
+ return n;
+}
 function add(a,b){return a.map((v,i)=>v+b[i])}
 function sub(a,b){return a.map((v,i)=>v-b[i])}
 function dot(a,b){return a.reduce((s,v,i)=>s+v*b[i],0)}
@@ -348,250 +556,524 @@ function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[
 function mag(a){return Math.sqrt(dot(a,a))}
 function scale(a,k){return a.map(v=>v*k)}
 function vecText(a){return '('+a.map(fmt).join(', ')+')'}
+function V(prefix){return ['x','y','z'].map(s=>num(prefix+s))}
 
-/* LESSON DATABASE */
-const lessons=[
-[1,'Mathematics Foundation','Beginner','Introduction to Mathematics','Mathematics studies numbers, quantities, patterns, structures and relationships.','গণিত হলো সংখ্যা, পরিমাণ, প্যাটার্ন ও সম্পর্কের অধ্যয়ন।','It helps us solve problems logically.','2 + 3 = 5','If you have 2 books and receive 3 more, you have 5 books.','Identify quantities; choose an operation; calculate; check your answer.','Mathematics develops logical thinking.','What is 7 + 5?','12'],
-[2,'Mathematics Foundation','Beginner','Number System','A number system represents numbers using symbols and rules.','Number System হলো সংখ্যা প্রকাশের নিয়ম ও পদ্ধতি।','Numbers belong to different groups.','Natural ⊂ Whole ⊂ Integers ⊂ Rational ⊂ Real','5 is natural; -3 is an integer; 1/2 is rational; √2 is irrational.','Natural: 1,2,3; Whole: 0,1,2; Integers include negatives; Rational numbers are p/q.','Real numbers include rational and irrational numbers.','Is -4 an integer?','Yes'],
-[3,'Mathematics Foundation','Beginner','Basic Arithmetic','Arithmetic covers addition, subtraction, multiplication and division.','Arithmetic-এ যোগ, বিয়োগ, গুণ ও ভাগ শেখা হয়।','These four operations are the basis of calculation.','+  −  ×  ÷','12+4=16; 12−4=8; 12×4=48; 12÷4=3.','Addition combines; subtraction finds difference; multiplication repeats addition; division shares equally.','Division by zero is undefined.','What is 24 ÷ 6?','4'],
-[4,'Mathematics Foundation','Beginner','Fractions, Decimals & Percentages','Fractions represent parts of a whole; decimals use a decimal point; percentages are per hundred.','Fraction অংশ বোঝায়, Decimal দশমিক দিয়ে লেখা হয়, Percentage প্রতি ১০০-তে পরিমাণ বোঝায়।','Half is 1/2, 0.5 or 50%.','Percentage = (Part / Whole) × 100%','25 out of 100 = 25%.','Divide part by whole; multiply by 100.','1/4 = 0.25 = 25%.','Convert 0.75 to percentage.','75%'],
-[5,'Mathematics Foundation','Beginner','Basic Algebra','Algebra uses letters to represent unknown or changing quantities.','Algebra-তে অজানা সংখ্যা বোঝাতে অক্ষর ব্যবহার করা হয়।','x can represent an unknown number.','x + 3 = 7 ⇒ x = 4','Solve 2x=10. Divide both sides by 2, so x=5.','Identify variable; use inverse operations; isolate variable; check.','A variable represents a value.','Solve x + 4 = 9.','x = 5'],
-[6,'Mathematics Foundation','Beginner','Powers, Roots & Exponents','An exponent tells how many times a base is multiplied by itself.','Exponent বলে Base-কে কতবার নিজের সঙ্গে গুণ করা হয়েছে।','2³ means 2×2×2.','aᵐ × aⁿ = aᵐ⁺ⁿ','3²=9 and √16=4.','Identify base; read exponent; multiply; for roots find the matching power.','a⁰=1 for a≠0.','What is 2⁴?','16'],
-[7,'Mathematics Foundation','Beginner','Functions','A function assigns exactly one output to each allowed input.','Function প্রতিটি Input-এর জন্য একটি নির্দিষ্ট Output দেয়।','Think of a function as a machine.','y = f(x)','If f(x)=2x+1, then f(3)=7.','Identify input; apply rule; substitute; simplify.','Domain means allowed inputs; range means outputs.','If f(x)=x+2, find f(5).','7'],
-[8,'Mathematics Foundation','Intermediate','Trigonometry Basics','Trigonometry studies relationships between angles and sides of triangles.','Trigonometry-তে ত্রিভুজের কোণ ও বাহুর সম্পর্ক শেখা হয়।','Sine, cosine and tangent are side ratios.','sin θ = Opposite/Hypotenuse; cos θ = Adjacent/Hypotenuse','In a 3-4-5 triangle, sin θ=3/5 when opposite=3.','Identify angle; identify sides; choose ratio; substitute values.','sin²θ + cos²θ = 1.','What is sin 30°?','1/2'],
-[9,'Mathematics Foundation','Intermediate','Equations & Inequalities','Equations state equality; inequalities compare values.','Equation সমান বোঝায়; Inequality ছোট-বড় সম্পর্ক বোঝায়।','x=5 is equality; x>5 is inequality.','3x + 2 = 11 ⇒ x = 3','Subtract 2, then divide by 3.','Simplify; isolate variable; check solution.','Multiplying an inequality by a negative reverses its sign.','Solve 2x=14.','x = 7'],
-[10,'Coordinate Geometry','Beginner','Cartesian Coordinate System','Coordinates identify a point using ordered numbers.','Coordinate দিয়ে বিন্দুর অবস্থান প্রকাশ করা হয়।','A coordinate is like an address on a map.','2D: (x,y); 3D: (x,y,z)','(3,2) means 3 units right and 2 units up.','Start at origin; move along x; move along y; in 3D move along z.','2D origin=(0,0); 3D origin=(0,0,0).','How many coordinates identify a 3D point?','Three'],
-[11,'Coordinate Geometry','Intermediate','Distance, Midpoint & Slope','Distance measures length; midpoint is halfway; slope measures steepness.','Distance হলো দূরত্ব, Midpoint মাঝের বিন্দু, Slope রেখার ঢাল।','Distance tells how far apart points are.','d=√[(x₂−x₁)²+(y₂−y₁)²]; m=(y₂−y₁)/(x₂−x₁)','A=(1,2), B=(4,6): distance=5.','Write coordinates; subtract; apply the formula.','Horizontal line has zero slope.','Slope from (1,2) to (3,6)?','2'],
-[12,'Coordinate Geometry','Intermediate','Lines & Circles','Coordinate geometry describes shapes using algebraic equations.','জ্যামিতিক আকারকে Algebraic Equation দিয়ে প্রকাশ করা হয়।','An equation can describe a line or circle.','y=mx+c; (x−h)²+(y−k)²=r²','x²+y²=25 is a circle of radius 5.','Identify shape; identify parameters; use its equation.','m is slope; c is y-intercept.','Radius of x²+y²=16?','4'],
-[13,'Vector Algebra','Beginner','Introduction to Vectors','A vector has both magnitude and direction.','Vector-এর মান ও দিক দুটোই থাকে।','An arrow can represent a vector.','A = ai + bj + ck','5 metres east has magnitude 5 and direction east.','Identify components; direction; calculate magnitude.','A scalar has magnitude only.','Two properties of a vector?','Magnitude and direction'],
-[14,'Vector Algebra','Beginner','Vector Components & Magnitude','Components describe a vector along axes; magnitude is its length.','Components হলো অক্ষ বরাবর অংশ; Magnitude হলো Vector-এর দৈর্ঘ্য।','Components tell how far the vector goes on each axis.','|A|=√(Ax²+Ay²+Az²)','A=(3,4,0), magnitude=5.','Square components; add; take square root.','Magnitude is never negative.','Magnitude of (3,4)?','5'],
-[15,'Vector Algebra','Intermediate','Unit Vector & Vector Operations','A unit vector has magnitude one; addition combines components.','Unit Vector-এর Magnitude ১; Addition-এ সংশ্লিষ্ট Component যোগ হয়।','A unit vector keeps direction but has length one.','â=A/|A|; A+B=(Ax+Bx,Ay+By,Az+Bz)','A=(3,4), unit vector=(3/5,4/5).','Find magnitude; divide each component by magnitude.','Do not divide by zero magnitude.','Magnitude of a unit vector?','1'],
-[16,'Vector Algebra','Intermediate','Dot Product & Cross Product','Dot product produces a scalar; cross product produces a perpendicular vector in 3D.','Dot Product থেকে Scalar; Cross Product থেকে লম্ব Vector পাওয়া যায়।','Dot gives a number; cross gives a vector.','A·B=AxBx+AyBy+AzBz','(1,2,3)·(2,1,1)=7.','Dot: multiply matching components and add; cross: use component formula.','A·B=|A||B|cosθ.','Does dot product produce a scalar or vector?','Scalar'],
-[17,'Differential Calculus','Beginner','Limits & Continuity','A limit describes the value a function approaches.','Limit বোঝায় Input কোনো মানের কাছে গেলে Function কোন মানের কাছে যায়।','Observe the function as x approaches a point.','lim(x→a) f(x)=L','lim(x→2)(x+3)=5.','Identify point; substitute when valid; simplify; compare side limits.','Continuity requires limit to equal function value.','lim(x→2)(x+3)?','5'],
-[18,'Differential Calculus','Intermediate','Differentiation & Partial Derivatives','Differentiation measures instantaneous rate of change.','Differentiation তাৎক্ষণিক পরিবর্তনের হার নির্ণয় করে।','A derivative tells how quickly something changes.','d(xⁿ)/dx=nxⁿ⁻¹','Derivative of x³ is 3x².','Identify variable; apply rule; treat other variables as constants for partial derivatives.','Derivative of a constant is zero.','Differentiate x².','2x'],
-[19,'Integral Calculus','Intermediate','Integration','Integration accumulates quantities and reverses differentiation.','Integration পরিমাণ জমা করে এবং Differentiation-এর বিপরীত প্রক্রিয়া।','Think of adding many tiny pieces.','∫xⁿ dx=xⁿ⁺¹/(n+1)+C','∫x² dx=x³/3+C.','Identify integrand; apply rule; increase power; divide; add C.','Indefinite integrals include +C.','∫2x dx?','x² + C'],
-[20,'Vector Calculus','Advanced','Introduction to Vector Calculus','Vector calculus studies scalar fields, vector fields, gradient, divergence, curl and integrals.','Vector Calculus-এ Scalar Field, Vector Field, Gradient, Divergence, Curl ও Integral শেখা হয়।','It describes how quantities change and flow through space.','∇=i(∂/∂x)+j(∂/∂y)+k(∂/∂z)','For f=x²+y²+z², ∇f=(2x,2y,2z).','Learn fields; partial derivatives; gradient; divergence; curl; integrals.','Gradient acts on scalar fields; divergence and curl on vector fields.','Name one vector calculus operation.','Gradient, divergence or curl']
+/* FULL COURSE DATABASE */
+const rawLessons=[
+['Mathematics Foundation','Beginner','Introduction to Mathematics','Mathematics studies numbers, quantities, patterns and relationships.','গণিত সংখ্যা, পরিমাণ, প্যাটার্ন ও সম্পর্ক নিয়ে কাজ করে।','Mathematics helps us describe and solve problems logically.','2 + 3 = 5','If you have 2 books and receive 3 more, you have 5 books.'],
+['Mathematics Foundation','Beginner','Number System','A number system classifies numbers into different sets.','Number System-এ সংখ্যাকে বিভিন্ন দলে ভাগ করা হয়।','Natural, whole, integer, rational, irrational and real numbers are important sets.','N ⊂ W ⊂ Z ⊂ Q ⊂ R','-3 is an integer, 1/2 is rational and √2 is irrational.'],
+['Mathematics Foundation','Beginner','Basic Arithmetic','Arithmetic includes addition, subtraction, multiplication and division.','Arithmetic-এ যোগ, বিয়োগ, গুণ ও ভাগ শেখা হয়।','These are the basic operations used in calculations.','+  −  ×  ÷','12 + 4 = 16 and 12 ÷ 4 = 3.'],
+['Mathematics Foundation','Beginner','Fractions, Decimals and Percentages','Fractions represent parts of a whole; decimals use place value; percentages mean per hundred.','Fraction অংশ বোঝায়, Decimal দশমিক এবং Percentage প্রতি ১০০-তে পরিমাণ বোঝায়।','1/2 = 0.5 = 50%.','Percentage = (Part / Whole) × 100','25 out of 100 is 25%.'],
+['Mathematics Foundation','Beginner','Powers and Exponents','An exponent tells how many times a base is multiplied by itself.','Exponent বলে Base-কে কতবার নিজের সঙ্গে গুণ করা হয়েছে।','2³ means 2 × 2 × 2.','aᵐ × aⁿ = aᵐ⁺ⁿ','2⁴ = 16.'],
+['Mathematics Foundation','Beginner','Roots and Radicals','A root reverses a power operation.','Root হলো Power-এর বিপরীত ধারণা।','The square root of 25 is 5 because 5² = 25.','√a = b means b² = a','√49 = 7.'],
+['Mathematics Foundation','Beginner','Algebraic Expressions','Algebra uses variables to represent unknown or changing quantities.','Algebra-তে অজানা বা পরিবর্তনশীল মান বোঝাতে অক্ষর ব্যবহার হয়।','In 3x + 2, x is a variable.','3x + 2','If x=4, then 3x+2=14.'],
+['Mathematics Foundation','Beginner','Linear Equations','A linear equation has variables of degree one.','Linear Equation-এ চলকের সর্বোচ্চ ঘাত ১।','Solve by keeping both sides balanced.','ax + b = 0','2x+4=10 gives x=3.'],
+['Mathematics Foundation','Intermediate','Quadratic Equations','A quadratic equation has degree two.','Quadratic Equation-এ চলকের সর্বোচ্চ ঘাত ২।','It may have two, one or no real roots.','ax² + bx + c = 0','x²-5x+6=0 gives roots 2 and 3.'],
+['Mathematics Foundation','Intermediate','Inequalities','Inequalities compare values using less-than or greater-than relations.','Inequality দিয়ে মানের তুলনা করা হয়।','Multiplying by a negative number reverses the inequality sign.','x > 2','x+3>5 gives x>2.'],
+['Mathematics Foundation','Intermediate','Functions and Domain','A function assigns one output to each allowed input.','Function প্রতিটি গ্রহণযোগ্য Input-এর জন্য একটি Output দেয়।','The domain is the set of allowed inputs.','f(x)=2x+1','f(3)=7.'],
+['Mathematics Foundation','Intermediate','Sequences and Series','A sequence is an ordered list; a series is a sum of terms.','Sequence হলো ধারাবাহিক সংখ্যা; Series হলো সেই পদগুলোর যোগফল।','Arithmetic sequences have a constant difference.','aₙ = a₁ + (n−1)d','2, 5, 8, 11 has common difference 3.'],
+['Mathematics Foundation','Advanced','Binomial Theorem','The binomial theorem expands powers of a sum.','Binomial Theorem দিয়ে দুই পদের যোগের ঘাত বিস্তার করা হয়।','It uses binomial coefficients.','(x+y)ⁿ = Σ C(n,r)xⁿ⁻ʳyʳ','(x+y)²=x²+2xy+y².'],
+['Mathematics Foundation','Intermediate','Complex Numbers','Complex numbers contain real and imaginary parts.','Complex Number-এ Real ও Imaginary অংশ থাকে।','i² = -1.','z = a + bi','3+2i has real part 3 and imaginary part 2.'],
+['Mathematics Foundation','Intermediate','Matrices','A matrix is a rectangular arrangement of numbers.','Matrix হলো সারি ও কলামে সাজানো সংখ্যা।','Matrices are used in linear systems and transformations.','A = [aᵢⱼ]','A 2×2 matrix has two rows and two columns.'],
+['Mathematics Foundation','Intermediate','Determinants','A determinant is a scalar associated with a square matrix.','Determinant হলো Square Matrix-এর সঙ্গে যুক্ত একটি Scalar।','For a 2×2 matrix, ad−bc.','|a b; c d| = ad−bc','For [[1,2],[3,4]], determinant = -2.'],
+['Mathematics Foundation','Intermediate','Trigonometry Basics','Trigonometry studies relationships between angles and sides.','Trigonometry-তে কোণ ও বাহুর সম্পর্ক শেখা হয়।','Sine, cosine and tangent are basic trigonometric functions.','sin²θ + cos²θ = 1','sin 30° = 1/2.'],
+['Mathematics Foundation','Advanced','Taylor and Maclaurin Series','Taylor series represents a function as an infinite power series near a point.','Taylor Series কোনো Function-কে একটি বিন্দুর আশেপাশে Power Series দিয়ে প্রকাশ করে।','Maclaurin series is centered at zero.','f(x)=Σ f⁽ⁿ⁾(a)(x−a)ⁿ/n!','eˣ = 1+x+x²/2!+...'],
+['Coordinate Geometry','Beginner','Cartesian Coordinate System','Coordinates describe the location of a point using axes.','Coordinate দিয়ে অক্ষের সাহায্যে বিন্দুর অবস্থান বোঝানো হয়।','In 2D, a point is written as (x,y).','Distance = √[(x₂−x₁)²+(y₂−y₁)²]','Distance from (0,0) to (3,4) is 5.'],
+['Coordinate Geometry','Beginner','3D Coordinate System','Three perpendicular axes locate points in space.','তিনটি পরস্পর লম্ব অক্ষ দিয়ে 3D অবস্থান নির্ধারণ করা হয়।','A point is represented by (x,y,z).','d=√(Δx²+Δy²+Δz²)','Distance from origin to (1,2,2) is 3.'],
+['Coordinate Geometry','Intermediate','Polar Coordinates','A point is described by radius and angle.','Polar Coordinate-এ Radius ও Angle দিয়ে বিন্দু প্রকাশ করা হয়।','x=r cosθ and y=r sinθ.','r=√(x²+y²)','(x,y)=(1,1) has r=√2 and θ=45°.'],
+['Coordinate Geometry','Intermediate','Lines in 2D','A line can be represented using slope and intercept.','Slope ও Intercept দিয়ে রেখা প্রকাশ করা যায়।','Slope measures vertical change per horizontal change.','y=mx+c','y=2x+1 has slope 2.'],
+['Coordinate Geometry','Intermediate','Planes in 3D','A plane is a flat surface extending in two dimensions.','Plane হলো ত্রিমাত্রিক স্থানের সমতল পৃষ্ঠ।','A normal vector is perpendicular to the plane.','ax+by+cz+d=0','The normal is (a,b,c).'],
+['Coordinate Geometry','Advanced','Cylindrical Coordinates','Cylindrical coordinates use radius, angle and height.','Cylindrical Coordinate-এ Radius, Angle ও Height থাকে।','x=r cosθ, y=r sinθ, z=z.','dV = r dr dθ dz','Useful for cylinders and circular symmetry.'],
+['Coordinate Geometry','Advanced','Spherical Coordinates','Spherical coordinates use radial distance and two angles.','Spherical Coordinate-এ দূরত্ব ও দুটি কোণ ব্যবহার হয়।','It is useful for spheres and radial symmetry.','dV = ρ² sinφ dρ dφ dθ','A sphere is naturally described by ρ.'],
+['Vector Algebra','Beginner','Scalars and Vectors','A scalar has magnitude only; a vector has magnitude and direction.','Scalar-এর শুধু মান থাকে; Vector-এর মান ও দিক থাকে।','Temperature is scalar; displacement is vector.','A = a₁i + a₂j + a₃k','A displacement of 5 m east is a vector.'],
+['Vector Algebra','Beginner','Vector Components','A vector can be decomposed into components along coordinate axes.','Vector-কে বিভিন্ন অক্ষ বরাবর Component-এ ভাগ করা যায়।','Components describe the vector in coordinate form.','A=(Aₓ,Aᵧ,Aᵤ)','(3,4) has x-component 3 and y-component 4.'],
+['Vector Algebra','Beginner','Magnitude of a Vector','Magnitude is the length of a vector.','Magnitude হলো Vector-এর দৈর্ঘ্য বা মান।','Use the Pythagorean theorem in Cartesian coordinates.','|A|=√(Aₓ²+Aᵧ²+Aᵤ²)','|(3,4)|=5.'],
+['Vector Algebra','Beginner','Unit Vectors','A unit vector has magnitude one.','Unit Vector-এর Magnitude সবসময় ১।','Divide a nonzero vector by its magnitude.','û=A/|A|','(3,4)/5=(3/5,4/5).'],
+['Vector Algebra','Intermediate','Vector Addition and Subtraction','Vectors are added or subtracted component by component.','Vector যোগ বা বিয়োগ করতে একই Component যোগ বা বিয়োগ করা হয়।','The parallelogram rule gives a geometric interpretation.','A±B=(a₁±b₁,a₂±b₂,a₃±b₃)','(1,2)+(3,4)=(4,6).'],
+['Vector Algebra','Intermediate','Dot Product','The dot product produces a scalar from two vectors.','Dot Product দুটি Vector থেকে একটি Scalar দেয়।','It measures alignment between vectors.','A·B=|A||B|cosθ','(1,2)·(3,4)=11.'],
+['Vector Algebra','Intermediate','Cross Product','The cross product produces a vector perpendicular to two vectors.','Cross Product দুটি Vector-এর উভয়ের লম্ব একটি Vector দেয়।','Its magnitude is |A||B|sinθ.','A×B','i×j=k.'],
+['Vector Algebra','Advanced','Scalar Triple Product','The scalar triple product measures signed parallelepiped volume.','Scalar Triple Product দিয়ে Signed Volume নির্ণয় করা যায়।','It is zero when the three vectors are coplanar.','A·(B×C)','A·(B×C)=0 indicates coplanarity.'],
+['Vector Algebra','Advanced','Vector Triple Product','A vector triple product involves a cross product of a cross product.','Vector Triple Product-এ Cross Product-এর উপর আবার Cross Product হয়।','Use the BAC-CAB identity.','A×(B×C)=B(A·C)-C(A·B)','Apply the identity to simplify expressions.'],
+['Vector Algebra','Intermediate','Vector Projection','Projection gives the component of one vector along another.','Projection দিয়ে একটি Vector-এর অন্য Vector বরাবর অংশ পাওয়া যায়।','Scalar projection and vector projection are different.','projᵦA=[(A·B)/|B|²]B','Projection of (2,1) onto (1,0) is (2,0).'],
+['Vector Algebra','Advanced','Direction Cosines','Direction cosines are cosines of angles with coordinate axes.','Direction Cosines হলো অক্ষগুলোর সঙ্গে কোণের Cosine।','Their squared sum is one for a direction unit vector.','l²+m²+n²=1','For a unit direction vector, components are l,m,n.'],
+['Vector Functions','Intermediate','Vector-Valued Functions','A vector function assigns a vector to each parameter value.','Vector Function প্রতিটি Parameter-এর জন্য একটি Vector দেয়।','It can describe a curve in space.','r(t)=x(t)i+y(t)j+z(t)k','r(t)=(cos t,sin t,t) is a helix.'],
+['Vector Functions','Intermediate','Limits of Vector Functions','A vector limit is evaluated component by component.','Vector Limit প্রতিটি Component আলাদাভাবে নির্ণয় করা হয়।','All component limits must exist.','lim r(t)=(lim x,lim y,lim z)','Evaluate each component as t approaches a.'],
+['Vector Functions','Intermediate','Differentiation of Vector Functions','Differentiate each component with respect to the parameter.','প্রতিটি Component-কে Parameter অনুযায়ী Differentiate করতে হয়।','The derivative is tangent to the curve when regular.','r′(t)=(x′,y′,z′)','r(t)=(t²,t,0), r′=(2t,1,0).'],
+['Vector Functions','Intermediate','Integration of Vector Functions','Integrate each component separately.','প্রতিটি Component আলাদাভাবে Integrate করতে হয়।','The result is a vector function plus a constant vector.','∫r(t)dt=(∫xdt,∫ydt,∫zdt)','Integrate (2t,1,0) to get (t²,t,C).'],
+['Vector Functions','Advanced','Arc Length','Arc length measures the length of a curve.','Arc Length দিয়ে Curve-এর দৈর্ঘ্য মাপা হয়।','Integrate the speed of the parameterized curve.','L=∫ₐᵇ |r′(t)|dt','For a unit-speed curve, length equals parameter interval.'],
+['Vector Functions','Advanced','Tangent, Normal and Binormal','These vectors form a moving frame along a space curve.','Curve বরাবর Tangent, Normal ও Binormal Vector একটি Moving Frame তৈরি করে।','T is tangent, N is principal normal and B=T×N.','T=r′/|r′|; B=T×N','They describe the local geometry of a curve.'],
+['Vector Functions','Advanced','Curvature','Curvature measures how quickly a curve changes direction.','Curvature Curve কত দ্রুত বাঁক নিচ্ছে তা মাপে।','For a regular curve, κ=|r′×r″|/|r′|³.','κ=|r′×r″|/|r′|³','A straight line has zero curvature.'],
+['Vector Functions','Advanced','Torsion','Torsion measures how a space curve twists out of its osculating plane.','Torsion Curve কতটা 3D-তে পাক খায় তা বোঝায়।','It is related to r′, r″ and r‴.','τ=((r′×r″)·r‴)/|r′×r″|²','Planar curves have zero torsion where defined.'],
+['Differential Calculus','Beginner','Limits and Continuity','A limit describes the value a function approaches.','Limit বলে Input কোনো মানের কাছে গেলে Function কোন মানের কাছে যায়।','Continuity requires the limit and function value to agree.','limₓ→ₐ f(x)=L','limₓ→₂ x²=4.'],
+['Differential Calculus','Beginner','Derivative Basics','A derivative measures instantaneous rate of change.','Derivative তাৎক্ষণিক পরিবর্তনের হার বোঝায়।','It is the slope of the tangent line.','f′(x)=limₕ→₀[f(x+h)-f(x)]/h','Derivative of x² is 2x.'],
+['Differential Calculus','Intermediate','Product and Quotient Rules','These rules differentiate products and quotients.','Product ও Quotient Rule দিয়ে গুণফল ও ভাগফলের Derivative করা হয়।','Use the correct rule before simplifying.','(uv)′=u′v+uv′','For x sin x, derivative is sin x+x cos x.'],
+['Differential Calculus','Intermediate','Chain Rule','The chain rule differentiates composite functions.','এক Function-এর ভিতরে আরেক Function থাকলে Chain Rule লাগে।','Differentiate the outer function and multiply by inner derivative.','d/dx f(g(x))=f′(g(x))g′(x)','d/dx sin(x²)=2x cos(x²).'],
+['Differential Calculus','Intermediate','Implicit Differentiation','Implicit differentiation handles equations where y is not isolated.','y আলাদা করে না লিখেও Equation Differentiate করা যায়।','Treat y as a function of x.','d(y²)/dx=2y(dy/dx)','x²+y²=1 gives dy/dx=-x/y.'],
+['Differential Calculus','Advanced','Higher-Order Derivatives','Higher derivatives differentiate a function repeatedly.','একাধিকবার Derivative করলে Higher-Order Derivative পাওয়া যায়।','The second derivative often describes curvature or acceleration.','f″(x)=d²f/dx²','For x³, f″=6x.'],
+['Differential Calculus','Advanced','Mean Value Theorem','The theorem guarantees a point where tangent slope equals average slope under its conditions.','নির্দিষ্ট শর্তে এমন একটি বিন্দু থাকে যেখানে Tangent Slope ও Average Slope সমান।','Continuity on [a,b] and differentiability on (a,b) are required.','f′(c)=[f(b)-f(a)]/(b-a)','Check the hypotheses before applying it.'],
+['Differential Calculus','Advanced','L’Hôpital Rule','L’Hôpital rule can evaluate certain indeterminate limits.','নির্দিষ্ট Indeterminate Form-এর Limit বের করতে L’Hôpital Rule ব্যবহার হয়।','It applies to 0/0 or infinity/infinity forms when conditions hold.','lim f/g = lim f′/g′','Verify the form and theorem conditions first.'],
+['Differential Calculus','Intermediate','Partial Derivatives','A partial derivative differentiates with respect to one variable while holding others fixed.','একটি Variable অনুযায়ী Derivative করার সময় অন্যগুলো Constant ধরা হয়।','It measures change along one coordinate direction.','∂f/∂x','For f=x²y, ∂f/∂x=2xy.'],
+['Differential Calculus','Advanced','Total Differentials','The total differential approximates a function change from small input changes.','ছোট Input পরিবর্তনে Function কতটা বদলাতে পারে তা Total Differential বোঝায়।','It combines partial derivatives and differentials.','df=fₓdx+fᵧdy','For f=x²+y², df=2x dx+2y dy.'],
+['Differential Calculus','Advanced','Taylor Approximation','Taylor polynomials approximate a function near a point.','একটি বিন্দুর কাছে Function-এর Approximation করতে Taylor Polynomial ব্যবহার হয়।','More terms can improve local approximation.','f(x)≈f(a)+f′(a)(x-a)+...','Use the expansion around a suitable center.'],
+['Integral Calculus','Beginner','Indefinite Integrals','An indefinite integral represents a family of antiderivatives.','Indefinite Integral হলো Antiderivative-এর একটি পরিবার।','Always include the constant of integration.','∫f(x)dx=F(x)+C','∫2x dx=x²+C.'],
+['Integral Calculus','Beginner','Definite Integrals','A definite integral accumulates signed area over an interval.','Definite Integral একটি Interval-এ Signed Area বা Accumulation বোঝায়।','Use the Fundamental Theorem of Calculus.','∫ₐᵇ f(x)dx=F(b)-F(a)','∫₀² 2x dx=4.'],
+['Integral Calculus','Intermediate','Substitution Method','Substitution simplifies an integral by changing variables.','Substitution দিয়ে Variable পরিবর্তন করে Integral সহজ করা হয়।','Choose u as an inner expression.','u=g(x), du=g′(x)dx','∫2x cos(x²)dx = sin(x²)+C.'],
+['Integral Calculus','Intermediate','Integration by Parts','Integration by parts is based on the product rule.','Integration by Parts Product Rule-এর বিপরীত ধারণা।','Choose u and dv carefully.','∫u dv=uv−∫v du','∫x eˣ dx=xeˣ−eˣ+C.'],
+['Integral Calculus','Advanced','Partial Fractions','Partial fractions decompose rational functions into simpler terms.','Rational Function-কে সহজ ভগ্নাংশে ভাঙা হয়।','Factor the denominator first.','1/[(x-1)(x+1)] = ½[1/(x-1)-1/(x+1)]','Then integrate each term.'],
+['Integral Calculus','Advanced','Improper Integrals','Improper integrals have infinite limits or unbounded integrands.','Infinite Limit বা অসীম Integrand থাকলে Improper Integral হয়।','Evaluate them using limits.','∫₁∞ 1/x² dx','The integral converges to 1.'],
+['Integral Calculus','Advanced','Area and Volume Applications','Integrals can calculate areas and volumes.','Integration দিয়ে ক্ষেত্রফল ও আয়তন নির্ণয় করা যায়।','Choose the correct variable and bounds.','V=∫A(x)dx','Cross-sectional area can be integrated along an axis.'],
+['Multiple Integration','Intermediate','Double Integrals','A double integral accumulates a function over a two-dimensional region.','দুই মাত্রার Region-এর উপর Function-এর Accumulation হলো Double Integral।','It can represent volume under a surface.','∬R f(x,y)dA','For f=1, it gives the area of R.'],
+['Multiple Integration','Intermediate','Fubini Theorem','Fubini theorem allows suitable double integrals to be evaluated as iterated integrals.','শর্ত পূরণ হলে Double Integral-কে Iterated Integral হিসেবে করা যায়।','The integration order can sometimes be changed.','∬R f dA=∫∫ f dy dx','Use bounds that describe the same region.'],
+['Multiple Integration','Advanced','Triple Integrals','Triple integrals accumulate over a three-dimensional region.','3D Region-এর উপর Accumulation হলো Triple Integral।','They can compute volume, mass and other quantities.','∭E f(x,y,z)dV','For f=1, the result is volume.'],
+['Multiple Integration','Advanced','Jacobian Transformation','The Jacobian accounts for area or volume scaling under coordinate changes.','Coordinate পরিবর্তনের সময় Area বা Volume Scale কীভাবে বদলায় তা Jacobian বোঝায়।','It is the determinant of the derivative matrix.','J=∂(x,y)/∂(u,v)','Polar coordinates have Jacobian r.'],
+['Multiple Integration','Advanced','Polar Double Integrals','Polar coordinates simplify integrals over circular regions.','Circular Region-এর Integral সহজ করতে Polar Coordinate ব্যবহার হয়।','Remember the area element r dr dθ.','dA=r dr dθ','A disk of radius R has area πR².'],
+['Multiple Integration','Advanced','Cylindrical Triple Integrals','Cylindrical coordinates are useful for rotational symmetry around an axis.','একটি Axis ঘিরে Symmetry থাকলে Cylindrical Coordinate কার্যকর।','The volume element contains r.','dV=r dr dθ dz','Use for cylinders and circular pipes.'],
+['Multiple Integration','Advanced','Spherical Triple Integrals','Spherical coordinates simplify spherical regions.','গোলাকার Region-এর জন্য Spherical Coordinate কার্যকর।','The volume element contains ρ² sinφ.','dV=ρ²sinφ dρ dφ dθ','Use correct angle conventions.'],
+['Vector Calculus','Beginner','Scalar and Vector Fields','A scalar field assigns a scalar to each point; a vector field assigns a vector.','Scalar Field প্রতিটি বিন্দুতে Scalar এবং Vector Field প্রতিটি বিন্দুতে Vector দেয়।','Temperature is a scalar field; wind velocity is a vector field.','f(x,y,z), F(x,y,z)','A temperature map is a scalar field.'],
+['Vector Calculus','Intermediate','Del Operator','The del operator is a vector differential operator.','Del Operator হলো Vector Differential Operator।','It is used to define gradient, divergence and curl.','∇=i∂/∂x+j∂/∂y+k∂/∂z','Apply it according to the operation.'],
+['Vector Calculus','Intermediate','Gradient','Gradient points in the direction of steepest increase of a scalar field.','Gradient Scalar Field-এর দ্রুততম বৃদ্ধির দিক নির্দেশ করে।','Its components are partial derivatives.','∇f=(∂f/∂x,∂f/∂y,∂f/∂z)','For x²+y²+z², gradient=(2x,2y,2z).'],
+['Vector Calculus','Intermediate','Directional Derivative','A directional derivative measures change along a chosen unit direction.','নির্দিষ্ট Unit Direction বরাবর Function-এর পরিবর্তনের হার হলো Directional Derivative।','Take the dot product of gradient with a unit direction.','Dᵤf=∇f·û','Normalize the direction vector first.'],
+['Vector Calculus','Intermediate','Divergence','Divergence measures local net outward flow of a vector field.','Vector Field থেকে স্থানীয়ভাবে কতটা বাইরে প্রবাহিত হচ্ছে তা Divergence বোঝায়।','It is the dot product of del with the field.','∇·F=∂P/∂x+∂Q/∂y+∂R/∂z','For F=(x,y,z), divergence=3.'],
+['Vector Calculus','Intermediate','Curl','Curl measures local rotational tendency of a vector field.','Vector Field-এর স্থানীয় ঘূর্ণনের প্রবণতা Curl বোঝায়।','Curl is a vector in three dimensions.','∇×F','For F=(-y,x,0), curl=(0,0,2).'],
+['Vector Calculus','Advanced','Laplacian','The Laplacian is the divergence of the gradient.','Laplacian হলো Gradient-এর Divergence।','It appears in heat, wave and potential equations.','∇²f=fₓₓ+fᵧᵧ+fzz','For x²+y²+z², Laplacian=6.'],
+['Vector Calculus','Advanced','Vector Identities','Vector identities are algebraic and differential relations among vector operations.','Vector Identity হলো Vector Operation-এর মধ্যে গাণিতিক সম্পর্ক।','They help simplify proofs and calculations.','∇×(∇f)=0','The curl of a gradient is zero when smoothness conditions hold.'],
+['Vector Calculus','Advanced','Conservative Fields','A conservative field is the gradient of a potential function on its domain.','Conservative Field একটি Potential Function-এর Gradient হিসেবে লেখা যায়।','Line integrals are path independent under suitable conditions.','F=∇φ','A potential function can simplify work integrals.'],
+['Vector Calculus','Advanced','Potential Functions','A potential function generates a conservative vector field.','Potential Function থেকে Conservative Vector Field পাওয়া যায়।','Find a scalar function whose gradient equals the field.','F=∇φ','For F=(2x,2y), φ=x²+y²+C.'],
+['Vector Calculus','Advanced','Solenoidal Fields','A solenoidal field has zero divergence.','যে Vector Field-এর Divergence শূন্য তাকে Solenoidal Field বলে।','It has no local source density in the divergence sense.','∇·F=0','Check all partial derivatives in the divergence.'],
+['Vector Calculus','Advanced','Irrotational Fields','An irrotational field has zero curl.','যে Vector Field-এর Curl শূন্য তাকে Irrotational Field বলে।','In suitable domains it may be conservative.','∇×F=0','Domain topology matters for the converse.'],
+['Vector Integration','Intermediate','Scalar Line Integrals','A scalar line integral accumulates a scalar function along a curve.','Curve বরাবর Scalar Function-এর Accumulation হলো Scalar Line Integral।','It often uses arc length ds.','∫C f ds','Mass of a wire with variable density.'],
+['Vector Integration','Intermediate','Vector Line Integrals','A vector line integral measures the work of a field along a path.','Path বরাবর Vector Field-এর Line Integral Work বোঝাতে পারে।','Parameterize the curve and use dr.','∫C F·dr','Force dotted with displacement gives work.'],
+['Vector Integration','Advanced','Path Independence','An integral is path independent if it depends only on endpoints.','Integral শুধু শুরু ও শেষ বিন্দুর উপর নির্ভর করলে Path Independent হয়।','Conservative fields have this property on connected domains.','∫C F·dr=φ(B)-φ(A)','Different paths give the same result.'],
+['Vector Integration','Advanced','Green Theorem','Green theorem relates a line integral around a plane curve to a double integral over its region.','Plane-এর Closed Curve-এর Line Integral-কে Double Integral-এর সঙ্গে সম্পর্কিত করে।','The curve orientation and region conditions matter.','∮C(P dx+Q dy)=∬R(Qₓ−Pᵧ)dA','Use positive counterclockwise orientation.'],
+['Vector Integration','Advanced','Surface Integrals','A surface integral accumulates a scalar or vector quantity over a surface.','Surface-এর উপর Scalar বা Vector Quantity-এর Accumulation হলো Surface Integral।','Parameterization defines the surface element.','∬S f dS','Surface area is the integral of 1.'],
+['Vector Integration','Advanced','Flux Integrals','Flux measures how much of a vector field passes through a surface.','একটি Surface দিয়ে Vector Field কতটা অতিক্রম করে তা Flux বোঝায়।','Use the oriented normal vector.','∬S F·n dS','Flow through a surface.'],
+['Vector Integration','Advanced','Stokes Theorem','Stokes theorem relates circulation around a boundary curve to curl across a surface.','Surface-এর Curl Integral-কে Boundary Curve-এর Line Integral-এর সঙ্গে যুক্ত করে।','Orientation of the boundary and normal must be consistent.','∮C F·dr=∬S(∇×F)·n dS','Choose a convenient surface with the same boundary.'],
+['Vector Integration','Advanced','Gauss Divergence Theorem','The divergence theorem relates outward flux through a closed surface to divergence inside its volume.','Closed Surface-এর Outward Flux-কে ভিতরের Volume-এর Divergence Integral-এর সঙ্গে যুক্ত করে।','The surface must be closed and oriented outward.','∬S F·n dS=∭V ∇·F dV','Use it to replace a difficult surface integral.'],
+['Advanced Topics','Advanced','Orthogonal Curvilinear Coordinates','These coordinates have mutually perpendicular coordinate directions.','এখানে Coordinate Direction-গুলো পরস্পর লম্ব হয়।','Scale factors are needed for differential operators.','h₁,h₂,h₃','Cylindrical and spherical systems are examples.'],
+['Advanced Topics','Advanced','Helmholtz Decomposition','Under suitable conditions a vector field can be decomposed into gradient and curl parts.','শর্ত পূরণ হলে Vector Field-কে Gradient ও Curl অংশে ভাঙা যায়।','Boundary conditions and domain assumptions matter.','F=−∇φ+∇×A','It is used in electromagnetism and fluid mechanics.'],
+['Advanced Topics','Advanced','Simply and Multiply Connected Domains','Domain topology affects global properties of vector fields.','Domain-এর গঠন Vector Field-এর Global Property-তে প্রভাব ফেলে।','Zero curl does not always imply a global potential on a multiply connected domain.','Domain topology matters','A punctured plane is a common example.'],
+['Applications','Advanced','Fluid Flow','Vector fields model fluid velocity and flow.','Fluid-এর Velocity ও Flow বোঝাতে Vector Field ব্যবহার হয়।','Divergence and curl describe expansion and rotation.','F(x,y,z)=velocity field','Use flux to measure flow through a surface.'],
+['Applications','Advanced','Electromagnetic Fields','Electric and magnetic fields are vector fields governed by field equations.','Electric ও Magnetic Field Vector Field দিয়ে প্রকাশ করা হয়।','Vector calculus is central to Maxwell equations.','∇·E=ρ/ε₀','Learn the physical meaning with proper units.'],
+['Applications','Advanced','Heat Flow','Temperature is a scalar field and heat flux is related to its gradient.','Temperature Scalar Field এবং Heat Flow Gradient-এর সঙ্গে সম্পর্কিত।','The heat equation uses the Laplacian.','∂T/∂t=α∇²T','A hot region tends to transfer heat outward.'],
+['Applications','Advanced','Computer Graphics Applications','Vectors and coordinate transformations are used in 2D and 3D graphics.','2D ও 3D Graphics-এ Vector এবং Coordinate Transformation ব্যবহার হয়।','Normals, lighting, projections and transformations are vector concepts.','Normal = normalized cross product','Surface normals help calculate lighting.']
 ];
 
+const lessons=rawLessons.map((r,i)=>({
+ id:i+1,course:r[0],level:r[1],title:r[2],definition:r[3],
+ bangla:r[4],easy:r[5],formula:r[6],example:r[7],
+ steps:'1. Identify the given information. 2. Select the relevant definition or formula. 3. Substitute the values carefully. 4. Simplify the result. 5. Check units, signs and conditions.',
+ note:'Always check the assumptions and domain conditions before applying a theorem or formula.',
+ question:'Which statement best describes '+r[2]+'?',
+ answer:r[3]
+}));
+
 let completed=JSON.parse(localStorage.getItem('vclCompleted')||'[]');
-function saveProgress(){localStorage.setItem('vclCompleted',JSON.stringify(completed));updateProgress()}
+let currentLesson=null;
+
+function saveProgress(){
+ localStorage.setItem('vclCompleted',JSON.stringify(completed));
+ updateProgress();
+}
 function updateProgress(){
- const p=Math.round(completed.length/lessons.length*100);
- $('statTotal').textContent=lessons.length;$('statDone').textContent=completed.length;$('statPercent').textContent=p+'%';$('progressBar').style.width=p+'%';
- $('progressLabel').textContent=completed.length===lessons.length?'All current lessons completed!':completed.length+' of '+lessons.length+' lessons completed.';
- $('roadmap').innerHTML=[...new Set(lessons.map(l=>l[1]))].map(c=>{
-  const list=lessons.filter(l=>l[1]===c),done=list.filter(l=>completed.includes(l[0])).length;
-  return `<div class="lesson-card"><b>${esc(c)}</b><span style="float:right;color:var(--primary)">${done}/${list.length}</span><div class="progress" style="margin-top:9px"><div style="width:${done/list.length*100}%"></div></div></div>`;
+ const total=lessons.length,done=completed.length,pct=Math.round(done/total*100);
+ $('statTotal').textContent=total;
+ $('statDone').textContent=done;
+ $('statPercent').textContent=pct+'%';
+ $('progressBar').style.width=pct+'%';
+ $('progressLabel').textContent=done?done+' of '+total+' lessons completed.':'Start your first lesson!';
+}
+function renderRoadmap(){
+ const courses=[...new Set(lessons.map(x=>x.course))];
+ $('roadmap').innerHTML=courses.map(c=>{
+  const items=lessons.filter(x=>x.course===c);
+  const done=items.filter(x=>completed.includes(x.id)).length;
+  return `<div class="lesson-card"><b>${esc(c)}</b><p class="small">${done}/${items.length} completed</p><div class="progress"><div style="width:${done/items.length*100}%"></div></div></div>`;
  }).join('');
 }
 function renderLessons(){
- const s=$('searchLesson').value.toLowerCase(),c=$('courseFilter').value,l=$('levelFilter').value;
- const arr=lessons.filter(x=>(c==='All Courses'||x[1]===c)&&(l==='All Levels'||x[2]===l)&&(x[3].toLowerCase().includes(s)||x[1].toLowerCase().includes(s)||x[4].toLowerCase().includes(s)||x[5].includes(s)));
- $('lessonList').innerHTML=arr.map(x=>`<div class="lesson-card"><span class="tag">${esc(x[1])}</span> <span class="small">${x[2]} · Lesson ${x[0]}</span><h3>${esc(x[3])}</h3><p class="muted">${esc(x[4])}</p><button class="btn" onclick="openLesson(${x[0]})">Study Lesson →</button> ${completed.includes(x[0])?'<span style="color:var(--green)">✓ Completed</span>':''}</div>`).join('')||'<div class="card">No lessons found.</div>';
+ const q=$('searchLesson').value.toLowerCase();
+ const c=$('courseFilter').value,l=$('levelFilter').value;
+ const found=lessons.filter(x=>
+  (c==='All Courses'||x.course===c)&&
+  (l==='All Levels'||x.level===l)&&
+  (x.title+' '+x.course+' '+x.definition).toLowerCase().includes(q)
+ );
+ $('lessonList').innerHTML=found.map(x=>`
+  <div class="lesson-card">
+   <span class="tag">${esc(x.course)}</span>
+   <span class="tag">${esc(x.level)}</span>
+   <h3>${x.id}. ${esc(x.title)}</h3>
+   <p class="small">${esc(x.definition)}</p>
+   <div class="btnrow">
+    <button class="btn" onclick="openLesson(${x.id})">Study Lesson</button>
+    ${completed.includes(x.id)?'<span class="tag">✓ Completed</span>':''}
+   </div>
+  </div>`).join('')||'<div class="card">No matching lesson found.</div>';
 }
 function openLesson(id){
- const l=lessons.find(x=>x[0]===id);if(!l)return;
- const prev=lessons.find(x=>x[0]===id-1),next=lessons.find(x=>x[0]===id+1);
+ currentLesson=lessons.find(x=>x.id===id);
+ const x=currentLesson;
  $('lessonDetail').classList.remove('hidden');
  $('lessonDetail').innerHTML=`
- <span class="tag">${esc(l[1])}</span> <span class="small">${l[2]} · Lesson ${l[0]} of ${lessons.length}</span>
- <h2 style="margin-top:12px">${esc(l[3])}</h2>
- <div class="lesson-section"><h3>1. English Definition</h3><p>${esc(l[4])}</p></div>
- <div class="lesson-section"><h3>2. বাংলা ব্যাখ্যা</h3><p>${esc(l[5])}</p></div>
- <div class="lesson-section"><h3>3. Easy Explanation</h3><p>${esc(l[6])}</p></div>
- <div class="lesson-section"><h3>4. Important Formula</h3><div class="formula">${esc(l[7])}</div></div>
- <div class="lesson-section"><h3>5. Worked Example</h3><p>${esc(l[8])}</p></div>
- <div class="lesson-section"><h3>6. Step-by-Step Method</h3><p>${esc(l[9])}</p></div>
- <div class="lesson-section"><h3>7. Short Notes</h3><p>${esc(l[10])}</p></div>
- <div class="lesson-section"><h3>8. Practice Question</h3><p><b>${esc(l[11])}</b></p><button class="btn secondary" onclick="toggleAnswer()">Show Answer</button><div class="answer" id="practiceAnswer">${esc(l[12])}</div></div>
- <div class="btnrow"><button class="btn green" onclick="markComplete(${id})">${completed.includes(id)?'✓ Completed':'Mark as Completed ✓'}</button>
- ${prev?`<button class="btn secondary" onclick="openLesson(${prev[0]})">← Previous</button>`:''}
- ${next?`<button class="btn" onclick="openLesson(${next[0]})">Next Lesson →</button>`:''}</div>`;
- $('lessonDetail').scrollIntoView({behavior:'smooth'});
+  <div class="lesson-detail">
+   <span class="tag">${esc(x.course)}</span> <span class="tag">${esc(x.level)}</span>
+   <h2>${x.id}. ${esc(x.title)}</h2>
+   <h3>1. Definition</h3><p>${esc(x.definition)}</p>
+   <h3>2. Easy Bangla Explanation</h3><p>${esc(x.bangla)}</p>
+   <h3>3. Easy Explanation</h3><p>${esc(x.easy)}</p>
+   <h3>4. Formula</h3><div class="formula">${esc(x.formula)}</div>
+   <h3>5. Example</h3><p>${esc(x.example)}</p>
+   <h3>6. Step-by-Step Method</h3><p>${esc(x.steps)}</p>
+   <h3>7. Important Note</h3><p>${esc(x.note)}</p>
+   <div class="btnrow">
+    <button class="btn green" onclick="markLesson(${x.id})">${completed.includes(x.id)?'Completed ✓':'Mark as Completed'}</button>
+    <button class="btn secondary" onclick="nextLesson(${x.id})">Next Lesson →</button>
+   </div>
+  </div>`;
+ $('lessonDetail').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function toggleAnswer(){let a=$('practiceAnswer');a.style.display=a.style.display==='block'?'none':'block'}
-function markComplete(id){if(!completed.includes(id))completed.push(id);saveProgress();renderLessons();openLesson(id)}
+function markLesson(id){
+ if(!completed.includes(id))completed.push(id);
+ saveProgress();renderLessons();renderRoadmap();openLesson(id);
+}
+function nextLesson(id){
+ const next=lessons.find(x=>x.id===id+1);
+ if(next)openLesson(next.id);
+ else alert('You have reached the final lesson in this course.');
+}
+function initLessons(){
+ updateProgress();renderRoadmap();renderLessons();
+}
 
-/* INTERACTIVE 2D / 3D VISUALIZATION */
-let rotX=-0.48,rotY=0.65,dragging=false,lastX=0,lastY=0;
-function visualVectors(){
+/* VECTOR MATH */
+let rotX=-.48,rotY=.65,dragging=false,lastX=0,lastY=0;
+function getVisualVectors(){
  return {
-  a:[Number($('vaX').value)||0,Number($('vaY').value)||0,Number($('vaZ').value)||0],
-  b:[Number($('vbX').value)||0,Number($('vbY').value)||0,Number($('vbZ').value)||0]
+  a:[num('vaX'),num('vaY'),num('vaZ')],
+  b:[num('vbX'),num('vbY'),num('vbZ')]
  };
 }
-function resultVector(a,b,op){
- if(op==='add')return add(a,b);
- if(op==='sub')return sub(a,b);
- if(op==='cross')return cross(a,b);
- if(op==='projection'){let d=dot(b,b);return d?scale(b,dot(a,b)/d):[0,0,0]}
- return null;
-}
 function updateVisual(){
- if(!$('visual'))return;
- let mode=$('visualMode').value;
- $('twoDBox').classList.toggle('hidden',mode!=='2d');
- $('threeDBox').classList.toggle('hidden',mode!=='3d');
- let {a,b}=visualVectors(),op=$('visualOp').value;
- if(mode==='2d')drawVector2D(a,b,op);else drawVector3D(a,b,op);
- let d=mag(a)*mag(b),angle=d?Math.acos(Math.max(-1,Math.min(1,dot(a,b)/d)))*180/Math.PI:0;
- let html=`<b>Vector A:</b> ${vecText(a)}<br><b>Magnitude A:</b> ${fmt(mag(a))}<br><b>Vector B:</b> ${vecText(b)}<br><b>Magnitude B:</b> ${fmt(mag(b))}<br><b>Angle between A and B:</b> ${fmt(angle)}°`;
- if(op==='dot')html+=`<br><b>Dot Product:</b> ${fmt(dot(a,b))}`;
- if(op==='cross')html+=`<br><b>Cross Product:</b> ${vecText(cross(a,b))}`;
- let r=resultVector(a,b,op);if(r)html+=`<br><b>Result Vector:</b> ${vecText(r)}<br><b>Result Magnitude:</b> ${fmt(mag(r))}`;
- if(op==='dot')html+=`<br><b>Meaning:</b> Dot product produces a scalar value.`;
- if(op==='cross')html+=`<br><b>Meaning:</b> Cross product produces a vector perpendicular to A and B.`;
- if(op==='projection')html+=`<br><b>Meaning:</b> Projection shows the component of A in the direction of B.`;
- $('visualResult').innerHTML=html;
- let explain='';
- if(op==='both')explain='<b>English:</b> The arrows show the direction and magnitude of A and B.<br><b>বাংলা:</b> Arrow দুটি A ও B-এর দিক এবং মান দেখায়।';
- if(op==='add')explain='<b>English:</b> A + B is the diagonal of the parallelogram formed by the two vectors.<br><b>বাংলা:</b> A ও B যোগ করলে Parallelogram-এর কর্ণ বরাবর Resultant Vector পাওয়া যায়।';
- if(op==='sub')explain='<b>English:</b> A − B is the vector from the tip of B to the tip of A when both start at the same origin.<br><b>বাংলা:</b> একই Origin থেকে শুরু করলে A−B হলো B-এর মাথা থেকে A-এর মাথার দিকে Vector।';
- if(op==='dot')explain='<b>English:</b> Dot product measures how strongly two vectors point in the same direction. It produces a scalar.<br><b>বাংলা:</b> দুটি Vector একই দিকে কতটা নির্দেশ করছে তা Dot Product বোঝায়। ফলাফল Scalar।';
- if(op==='cross')explain='<b>English:</b> Cross product gives a vector perpendicular to both input vectors. Its direction follows the right-hand rule.<br><b>বাংলা:</b> Cross Product দুটি Vector-এর উভয়ের লম্ব একটি Vector দেয়।';
- if(op==='projection')explain='<b>English:</b> Projection finds the part of A that points along B.<br><b>বাংলা:</b> A-এর কতটুকু অংশ B-এর দিকে নির্দেশ করছে তা Projection দেখায়।';
- $('visualExplain').innerHTML=explain;
+ try{
+  const {a,b}=getVisualVectors();
+  const op=$('visualOp').value;
+  const mode=$('visualMode').value;
+  let result=null;
+  if(op==='add')result=add(a,b);
+  if(op==='sub')result=sub(a,b);
+  if(op==='cross')result=cross(a,b);
+  drawVectorCanvas(mode,a,b,result);
+  $('visualResult').innerHTML=
+   `<b>Vector A:</b> ${vecText(a)}<br><b>Vector B:</b> ${vecText(b)}`
+   +(result?`<br><b>Result:</b> ${vecText(result)}`:'')
+   +`<br><b>|A|:</b> ${fmt(mag(a))} &nbsp; <b>|B|:</b> ${fmt(mag(b))}`
+   +`<br><b>A · B:</b> ${fmt(dot(a,b))}`;
+ }catch(e){$('visualResult').textContent=e.message}
 }
-function drawVector2D(a,b,op){
- let c=$('vector2D'),ctx=c.getContext('2d'),w=c.width,h=c.height;
+function drawVectorCanvas(mode,a,b,result){
+ const c=$('vectorCanvas'),ctx=c.getContext('2d');
+ const w=c.width,h=c.height;
  ctx.clearRect(0,0,w,h);
- let scalePx=36,ox=w/2,oy=h/2;
- ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--border');ctx.lineWidth=1;
- for(let x=ox%scalePx;x<w;x+=scalePx){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
- for(let y=oy%scalePx;y<h;y+=scalePx){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
- ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--muted');ctx.lineWidth=2;
- ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(w,oy);ctx.stroke();
- ctx.beginPath();ctx.moveTo(ox,0);ctx.lineTo(ox,h);ctx.stroke();
- const point=v=>[ox+v[0]*scalePx,oy-v[1]*scalePx];
- function arrow(v,color,label,dashed=false){
-  let p=point(v);ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=4;
-  if(dashed)ctx.setLineDash([8,6]);
-  ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(p[0],p[1]);ctx.stroke();ctx.setLineDash([]);
-  let angle=Math.atan2(p[1]-oy,p[0]-ox),len=13;
-  ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0]-len*Math.cos(angle-.5),p[1]-len*Math.sin(angle-.5));ctx.lineTo(p[0]-len*Math.cos(angle+.5),p[1]-len*Math.sin(angle+.5));ctx.closePath();ctx.fill();
-  ctx.font='bold 18px Arial';ctx.fillText(label,p[0]+8,p[1]-8);ctx.restore();
+ const grid=getComputedStyle(document.body).getPropertyValue('--border');
+ ctx.strokeStyle=grid;ctx.lineWidth=1;
+ for(let x=0;x<=w;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+ for(let y=0;y<=h;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ const ox=w/2,oy=h/2;
+ const scale2=36;
+ if(mode==='2d'){
+  ctx.strokeStyle='#888';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(25,oy);ctx.lineTo(w-25,oy);ctx.moveTo(ox,20);ctx.lineTo(ox,h-20);ctx.stroke();
+  const draw=(v,color,label,offset=0)=>{
+   const x=ox+v[0]*scale2,y=oy-v[1]*scale2;
+   ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=4;
+   ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(x,y);ctx.stroke();
+   const ang=Math.atan2(y-oy,x-ox);
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-12*Math.cos(ang-.4),y-12*Math.sin(ang-.4));ctx.lineTo(x-12*Math.cos(ang+.4),y-12*Math.sin(ang+.4));ctx.closePath();ctx.fill();
+   ctx.font='bold 17px Arial';ctx.fillText(label,x+7,y-8+offset);
+  };
+  draw(a,'#e34f5f','A');
+  if($('visualOp').value==='both'||$('visualOp').value==='add'||$('visualOp').value==='sub')draw(b,'#2686e8','B');
+  if(result)draw(result,'#18a66b','R');
+  ctx.fillStyle='var(--text)';ctx.font='14px Arial';ctx.fillText('X',w-35,oy-10);ctx.fillText('Y',ox+10,25);
+ }else{
+  const zoom=Number($('zoom3D').value)/100*36;
+  const project=v=>{
+   let x=v[0],y=v[1],z=v[2];
+   let yy=y*Math.cos(rotX)-z*Math.sin(rotX);
+   let zz=y*Math.sin(rotX)+z*Math.cos(rotX);
+   let xx=x*Math.cos(rotY)+zz*Math.sin(rotY);
+   let z2=-x*Math.sin(rotY)+zz*Math.cos(rotY);
+   return [ox+xx*zoom,oy-yy*zoom-z2*zoom*.25];
+  };
+  const origin=project([0,0,0]);
+  const axes=[[[5,0,0],'#e34f5f','X'],[[0,5,0],'#18a66b','Y'],[[0,0,5],'#2686e8','Z']];
+  axes.forEach(([v,col,label])=>{
+   const p=project(v);ctx.strokeStyle=col;ctx.lineWidth=2;
+   ctx.beginPath();ctx.moveTo(...origin);ctx.lineTo(...p);ctx.stroke();
+   ctx.fillStyle=col;ctx.fillText(label,p[0]+5,p[1]-5);
+  });
+  const draw=(v,col,label)=>{
+   const p=project(v);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=4;
+   ctx.beginPath();ctx.moveTo(...origin);ctx.lineTo(...p);ctx.stroke();
+   const angle=Math.atan2(p[1]-origin[1],p[0]-origin[0]);
+   ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(p[0]-12*Math.cos(angle-.4),p[1]-12*Math.sin(angle-.4));ctx.lineTo(p[0]-12*Math.cos(angle+.4),p[1]-12*Math.sin(angle+.4));ctx.closePath();ctx.fill();
+   ctx.font='bold 17px Arial';ctx.fillText(label,p[0]+7,p[1]-8);
+  };
+  draw(a,'#e34f5f','A');
+  if($('visualOp').value!=='cross')draw(b,'#2686e8','B');
+  if(result)draw(result,'#18a66b','R');
  }
- arrow(a,'#e34f5f','A');arrow(b,'#2686e8','B');
- let r=resultVector(a,b,op);
- if(r&&op!=='cross'&&op!=='projection')arrow(r,'#18a66b','Result',true);
- if(op==='projection'&&r)arrow(r,'#18a66b','Projection',true);
- if(op==='cross'){let z=cross(a,b);ctx.fillStyle='#18a66b';ctx.font='bold 17px Arial';ctx.fillText('A × B = '+fmt(z[2])+' k (out of plane)',20,30)}
- if(op==='add'){
-  let p=point(a),q=point(b),r2=point(add(a,b));ctx.strokeStyle='#18a66b';ctx.setLineDash([7,5]);ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(r2[0],r2[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.setLineDash([]);
- }
- ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--muted');ctx.font='13px Arial';ctx.fillText('X',w-22,oy-10);ctx.fillText('Y',ox+10,18);
 }
-function project3D(v){
- let [x,y,z]=v,cy=Math.cos(rotY),sy=Math.sin(rotY),cx=Math.cos(rotX),sx=Math.sin(rotX);
- let xx=x*cy-z*sy,zz=x*sy+z*cy;
- let yy=y*cx-zz*sx,depth=y*sx+zz*cx;
- let zoom=Number($('zoom3D').value||100)/100;
- let s=42*zoom;
- return [450+xx*s,265-yy*s,depth];
-}
-function drawVector3D(a,b,op){
- let c=$('vector3D'),ctx=c.getContext('2d'),w=c.width,h=c.height;
- ctx.clearRect(0,0,w,h);
- function line3(v,color,width=2,dash=[]){
-  let p=project3D(v);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(450,265);ctx.lineTo(p[0],p[1]);ctx.stroke();ctx.setLineDash([]);
-  let ang=Math.atan2(p[1]-265,p[0]-450),L=12;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0]-L*Math.cos(ang-.5),p[1]-L*Math.sin(ang-.5));ctx.lineTo(p[0]-L*Math.cos(ang+.5),p[1]-L*Math.sin(ang+.5));ctx.closePath();ctx.fill();ctx.font='bold 18px Arial';ctx.fillText('',p[0]+8,p[1]-8);ctx.restore();return p;
- }
- let axes=[[7,0,0,'#d94d57','X'],[0,7,0,'#16865b','Y'],[0,0,7,'#2686e8','Z']];
- axes.forEach(v=>{let p=project3D(v);ctx.strokeStyle=v[3];ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(450,265);ctx.lineTo(p[0],p[1]);ctx.stroke();ctx.fillStyle=v[3];ctx.font='bold 16px Arial';ctx.fillText(v[4],p[0]+5,p[1]-5)});
- ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--border');ctx.lineWidth=1;
- for(let i=-5;i<=5;i++){
-  let p1=project3D([i,0,-5]),p2=project3D([i,0,5]);ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.stroke();
-  let q1=project3D([-5,0,i]),q2=project3D([5,0,i]);ctx.beginPath();ctx.moveTo(q1[0],q1[1]);ctx.lineTo(q2[0],q2[1]);ctx.stroke();
- }
- line3(a,'#e34f5f',4);let pa=project3D(a);ctx.fillStyle='#e34f5f';ctx.font='bold 18px Arial';ctx.fillText('A',pa[0]+8,pa[1]-8);
- line3(b,'#2686e8',4);let pb=project3D(b);ctx.fillStyle='#2686e8';ctx.fillText('B',pb[0]+8,pb[1]-8);
- let r=resultVector(a,b,op);
- if(r){line3(r,'#18a66b',4,[8,5]);let pr=project3D(r);ctx.fillStyle='#18a66b';ctx.fillText('Result',pr[0]+8,pr[1]-8)}
- if(op==='dot'){ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--text');ctx.font='16px Arial';ctx.fillText('A · B = '+fmt(dot(a,b)),20,30)}
- if(op==='cross'){let z=cross(a,b);ctx.fillStyle='#18a66b';ctx.font='16px Arial';ctx.fillText('A × B = '+vecText(z),20,30)}
-}
+$('vectorCanvas').addEventListener('pointerdown',e=>{
+ if($('visualMode').value!=='3d')return;
+ dragging=true;lastX=e.clientX;lastY=e.clientY;
+ $('vectorCanvas').setPointerCapture(e.pointerId);
+});
+$('vectorCanvas').addEventListener('pointermove',e=>{
+ if(!dragging)return;
+ rotY+=(e.clientX-lastX)*.008;
+ rotX+=(e.clientY-lastY)*.008;
+ lastX=e.clientX;lastY=e.clientY;updateVisual();
+});
+$('vectorCanvas').addEventListener('pointerup',()=>dragging=false);
+$('vectorCanvas').addEventListener('pointercancel',()=>dragging=false);
 function rotate3D(x,y){rotY+=x;rotX+=y;updateVisual()}
 function resetRotation(){rotX=-.48;rotY=.65;updateVisual()}
-function resetVisual(){
- $('vaX').value=3;$('vaY').value=2;$('vaZ').value=1;
- $('vbX').value=1;$('vbY').value=3;$('vbZ').value=2;
- $('visualOp').value='both';$('visualMode').value='2d';$('zoom3D').value=100;resetRotation();updateVisual();
-}
 function setVectorPreset(p){
- if(p==='unit'){$('vaX').value=1;$('vaY').value=0;$('vaZ').value=0;$('vbX').value=0;$('vbY').value=1;$('vbZ').value=0}
- if(p==='perpendicular'){$('vaX').value=1;$('vaY').value=0;$('vaZ').value=0;$('vbX').value=0;$('vbY').value=1;$('vbZ').value=0}
- if(p==='parallel'){$('vaX').value=1;$('vaY').value=2;$('vaZ').value=1;$('vbX').value=2;$('vbY').value=4;$('vbZ').value=2}
+ if(p==='unit'){
+  ['vaX','vaY','vaZ','vbX','vbY','vbZ'].forEach((id,i)=>$(id).value=[1,0,0,0,1,0][i]);
+ }
+ if(p==='perpendicular'){
+  ['vaX','vaY','vaZ','vbX','vbY','vbZ'].forEach((id,i)=>$(id).value=[1,0,0,0,1,0][i]);
+ }
+ if(p==='parallel'){
+  ['vaX','vaY','vaZ','vbX','vbY','vbZ'].forEach((id,i)=>$(id).value=[1,2,1,2,4,2][i]);
+ }
  updateVisual();
 }
-let cv=$('vector3D');
-cv.addEventListener('pointerdown',e=>{if($('visualMode').value!=='3d')return;dragging=true;lastX=e.clientX;lastY=e.clientY;cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(!dragging)return;let dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;rotY+=dx*.008;rotX+=dy*.008;updateVisual()});
-cv.addEventListener('pointerup',()=>dragging=false);
-cv.addEventListener('pointercancel',()=>dragging=false);
+function resetVisual(){
+ ['vaX','vaY','vaZ','vbX','vbY','vbZ'].forEach((id,i)=>$(id).value=[3,2,1,1,3,2][i]);
+ $('visualOp').value='both';$('visualMode').value='2d';$('zoom3D').value=100;
+ resetRotation();updateVisual();
+}
+
+/* VECTOR FIELD VISUALIZER */
+function drawArrow(ctx,x,y,dx,dy,color){
+ const len=Math.sqrt(dx*dx+dy*dy);
+ if(!Number.isFinite(len)||len<.001)return;
+ const ux=dx/len,uy=dy/len;
+ ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx,y+dy);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x+dx,y+dy);
+ ctx.lineTo(x+dx-5*ux+3*uy,y+dy-5*uy-3*ux);
+ ctx.lineTo(x+dx-5*ux-3*uy,y+dy-5*uy+3*ux);
+ ctx.closePath();ctx.fill();
+}
+function drawField(){
+ try{
+  const P=$('fieldP').value,Q=$('fieldQ').value;
+  const range=Math.max(1,Math.min(10,num('fieldRange')));
+  const density=Number($('fieldDensity').value);
+  const c=$('fieldCanvas'),ctx=c.getContext('2d'),w=c.width,h=c.height;
+  ctx.clearRect(0,0,w,h);
+  const ox=w/2,oy=h/2,unit=Math.min(w,h)/(range*2.3);
+  ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--border');
+  for(let i=-range;i<=range;i++){
+   let px=ox+i*unit,py=oy-i*unit;
+   ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,h);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(0,py);ctx.lineTo(w,py);ctx.stroke();
+  }
+  ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--muted');
+  ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(w,oy);ctx.moveTo(ox,0);ctx.lineTo(ox,h);ctx.stroke();
+  for(let i=0;i<density;i++){
+   for(let j=0;j<density;j++){
+    const x=-range+2*range*i/(density-1);
+    const y=-range+2*range*j/(density-1);
+    let u=math.evaluate(P,{x,y}),v=math.evaluate(Q,{x,y});
+    if(!Number.isFinite(u)||!Number.isFinite(v))continue;
+    let m=Math.sqrt(u*u+v*v);
+    if(m===0)continue;
+    const factor=18/Math.max(1,m);
+    drawArrow(ctx,ox+x*unit,oy-y*unit,u*factor,-v*factor,'#6259d9');
+   }
+  }
+ }catch(e){alert('Could not draw field: '+e.message)}
+}
 
 /* VECTOR CALCULATOR */
-function vectorFields(){$('vectorB').classList.toggle('hidden',['mag','unit'].includes($('vOp').value))}
+function vectorFields(){
+ const op=$('vOp').value;
+ $('vectorB').classList.toggle('hidden',['mag','unit'].includes(op));
+ $('vectorC').classList.toggle('hidden',op!=='triple');
+}
 function calculateVector(){
  try{
-  let a=V('a'),b=[0,0,0],op=$('vOp').value,r,steps;
-  if(!['mag','unit'].includes(op))b=V('b');
-  if(op==='add'){r=vecText(add(a,b));steps='Add matching components.'}
-  if(op==='sub'){r=vecText(sub(a,b));steps='Subtract matching components.'}
-  if(op==='dot'){r=fmt(dot(a,b));steps='Multiply matching components and add.'}
-  if(op==='cross'){r=vecText(cross(a,b));steps='Use the cross product component formula.'}
-  if(op==='mag'){r=fmt(mag(a));steps='√(Ax² + Ay² + Az²)'}
-  if(op==='unit'){if(!mag(a))throw Error('Zero vector has no unit vector.');r=vecText(scale(a,1/mag(a)));steps='Divide each component by |A|.'}
-  if(op==='angle'){let d=mag(a)*mag(b);if(!d)throw Error('Angle undefined for zero vector.');r=fmt(Math.acos(Math.max(-1,Math.min(1,dot(a,b)/d)))*180/Math.PI)+'°';steps='cos θ = (A · B) / (|A||B|)'}
-  if(op==='projection'){let d=dot(b,b);if(!d)throw Error('Cannot project onto a zero vector.');r=vecText(scale(b,dot(a,b)/d));steps='Projection = [(A · B)/|B|²]B'}
-  showResult('vectorResult','<b>Result:</b><br>'+esc(String(r))+'<hr><b>Method:</b><br>'+esc(steps));
+  const a=V('a'),b=['mag','unit'].includes($('vOp').value)?[0,0,0]:V('b');
+  const op=$('vOp').value;let result='',method='';
+  if(op==='add'){result=vecText(add(a,b));method='Add matching components.'}
+  if(op==='sub'){result=vecText(sub(a,b));method='Subtract matching components.'}
+  if(op==='dot'){result=fmt(dot(a,b));method='Multiply matching components and add.'}
+  if(op==='cross'){result=vecText(cross(a,b));method='Use the cross product determinant formula.'}
+  if(op==='mag'){result=fmt(mag(a));method='√(Ax² + Ay² + Az²).'}
+  if(op==='unit'){
+   if(mag(a)===0)throw Error('Zero vector has no unit vector.');
+   result=vecText(scale(a,1/mag(a)));method='Divide each component by the magnitude.';
+  }
+  if(op==='angle'){
+   const den=mag(a)*mag(b);
+   if(!den)throw Error('Angle undefined for a zero vector.');
+   result=fmt(Math.acos(Math.max(-1,Math.min(1,dot(a,b)/den)))*180/Math.PI)+'°';
+   method='cos θ = (A · B) / (|A||B|).';
+  }
+  if(op==='projection'){
+   if(!dot(b,b))throw Error('Cannot project onto a zero vector.');
+   result=vecText(scale(b,dot(a,b)/dot(b,b)));
+   method='Projection = [(A · B)/|B|²]B.';
+  }
+  if(op==='triple'){
+   const c=V('t');
+   result=fmt(dot(a,cross(b,c)));
+   method='Scalar triple product = A · (B × C).';
+  }
+  showResult('vectorResult','<b>Result:</b><br>'+esc(result)+'<hr><b>Method:</b><br>'+esc(method));
  }catch(e){showResult('vectorResult','<span style="color:var(--red)">'+esc(e.message)+'</span>')}
 }
-function resetVector(){['ax','ay','az','bx','by','bz'].forEach((id,i)=>$(id).value=[2,3,4,1,2,3][i]);$('vectorResult').classList.add('hidden')}
+function resetVector(){
+ ['ax','ay','az','bx','by','bz','tx','ty','tz'].forEach((id,i)=>$(id).value=[2,3,4,1,2,3,1,0,2][i]);
+ $('vOp').value='add';vectorFields();$('vectorResult').classList.add('hidden');
+}
 
-/* NUMERICAL VECTOR CALCULUS */
-function calcFields(){let t=$('cType').value,scalar=['gradient','laplacian','directional'].includes(t);$('scalarFields').classList.toggle('hidden',!scalar);$('fieldFields').classList.toggle('hidden',scalar);$('directionFields').classList.toggle('hidden',t!=='directional')}
-function ev(expr,x,y,z){return math.evaluate(expr,{x,y,z})}
-function part(expr,v,x,y,z,h=.0001){let p={x,y,z},m={x,y,z};p[v]+=h;m[v]-=h;return (ev(expr,p.x,p.y,p.z)-ev(expr,m.x,m.y,m.z))/(2*h)}
+/* VECTOR CALCULUS NUMERICAL CALCULATOR */
+function calcFields(){
+ const t=$('cType').value;
+ const scalar=['gradient','laplacian','directional'].includes(t);
+ $('scalarFields').classList.toggle('hidden',!scalar);
+ $('fieldFields').classList.toggle('hidden',scalar);
+ $('directionFields').classList.toggle('hidden',t!=='directional');
+}
+function ev(expr,x,y,z){return Number(math.evaluate(expr,{x,y,z}))}
+function part(expr,v,x,y,z,h=.0001){
+ const p={x,y,z},m={x,y,z};
+ p[v]+=h;m[v]-=h;
+ return (ev(expr,p.x,p.y,p.z)-ev(expr,m.x,m.y,m.z))/(2*h);
+}
 function calculateCalc(){
  try{
-  const t=$('cType').value,x=num('cx'),y=num('cy'),z=num('cz'),vars=['x','y','z'];let answer='',steps='';
+  if(!window.math)throw Error('Math.js did not load. Check internet connection.');
+  const t=$('cType').value,x=num('cx'),y=num('cy'),z=num('cz');
+  const vars=['x','y','z'];let answer='',steps='';
   if(['gradient','laplacian','directional'].includes(t)){
-   let f=$('scalarF').value.trim();if(!f)throw Error('Enter a scalar function.');
-   let value=ev(f,x,y,z),g=vars.map(v=>part(f,v,x,y,z));
-   if(t==='gradient'){answer='∇f ≈ '+vecText(g);steps='Partial derivatives: '+g.map(fmt).join(', ')}
-   if(t==='directional'){let d=[num('dx'),num('dy'),num('dz')],m=mag(d);if(!m)throw Error('Direction vector cannot be zero.');let u=scale(d,1/m);answer='Dᵤf ≈ '+fmt(dot(g,u));steps='Directional derivative = ∇f · û'}
-   if(t==='laplacian'){let h=.001,lap=0;vars.forEach(v=>{let p={x,y,z},m={x,y,z};p[v]+=h;m[v]-=h;lap+=(ev(f,p.x,p.y,p.z)-2*value+ev(f,m.x,m.y,m.z))/(h*h)});answer='∇²f ≈ '+fmt(lap);steps='Sum of the three second partial derivatives.'}
+   const f=$('scalarF').value.trim();if(!f)throw Error('Enter a scalar function.');
+   const value=ev(f,x,y,z);
+   const g=vars.map(v=>part(f,v,x,y,z));
+   if(t==='gradient'){
+    answer='∇f ≈ '+vecText(g);
+    steps='Gradient = (∂f/∂x, ∂f/∂y, ∂f/∂z).';
+   }
+   if(t==='directional'){
+    const d=[num('dx'),num('dy'),num('dz')],m=mag(d);
+    if(!m)throw Error('Direction vector cannot be zero.');
+    const u=scale(d,1/m);
+    answer='Dᵤf ≈ '+fmt(dot(g,u));
+    steps='First normalize the direction vector. Then calculate ∇f · û.';
+   }
+   if(t==='laplacian'){
+    const h=.001;let lap=0;
+    vars.forEach(v=>{
+     const p={x,y,z},m={x,y,z};
+     p[v]+=h;m[v]-=h;
+     lap+=(ev(f,p.x,p.y,p.z)-2*value+ev(f,m.x,m.y,m.z))/(h*h);
+    });
+    answer='∇²f ≈ '+fmt(lap);
+    steps='Laplacian = ∂²f/∂x² + ∂²f/∂y² + ∂²f/∂z².';
+   }
   }else{
-   let P=$('P').value,Q=$('Q').value,R=$('R').value;
+   const P=$('P').value,Q=$('Q').value,R=$('R').value;
    if(!P||!Q||!R)throw Error('Enter P, Q and R.');
-   if(t==='divergence'){let a=part(P,'x',x,y,z),b=part(Q,'y',x,y,z),c=part(R,'z',x,y,z);answer='∇ · F ≈ '+fmt(a+b+c);steps='∂P/∂x + ∂Q/∂y + ∂R/∂z'}
-   if(t==='curl'){let a=part(R,'y',x,y,z)-part(Q,'z',x,y,z),b=part(P,'z',x,y,z)-part(R,'x',x,y,z),c=part(Q,'x',x,y,z)-part(P,'y',x,y,z);answer='∇ × F ≈ '+vecText([a,b,c]);steps='(∂R/∂y−∂Q/∂z, ∂P/∂z−∂R/∂x, ∂Q/∂x−∂P/∂y)'}
+   if(t==='divergence'){
+    const d=part(P,'x',x,y,z)+part(Q,'y',x,y,z)+part(R,'z',x,y,z);
+    answer='∇ · F ≈ '+fmt(d);
+    steps='∂P/∂x + ∂Q/∂y + ∂R/∂z.';
+   }
+   if(t==='curl'){
+    const a=part(R,'y',x,y,z)-part(Q,'z',x,y,z);
+    const b=part(P,'z',x,y,z)-part(R,'x',x,y,z);
+    const c=part(Q,'x',x,y,z)-part(P,'y',x,y,z);
+    answer='∇ × F ≈ '+vecText([a,b,c]);
+    steps='(∂R/∂y−∂Q/∂z, ∂P/∂z−∂R/∂x, ∂Q/∂x−∂P/∂y).';
+   }
   }
-  showResult('calcResult','<b>Result:</b><br>'+esc(answer)+'<hr><b>Method:</b><br>'+esc(steps)+'<hr><span class="small">Numerical approximation; rounding errors may occur.</span>');
+  showResult('calcResult','<b>Result:</b><br>'+esc(answer)+'<hr><b>Method:</b><br>'+esc(steps)+'<hr><span class="small">Numerical finite-difference approximation. Results may contain rounding errors.</span>');
  }catch(e){showResult('calcResult','<span style="color:var(--red)">'+esc(e.message)+'</span>')}
 }
-function resetCalc(){$('scalarF').value='x^2+y^2+z^2';$('P').value='x^2';$('Q').value='y^2';$('R').value='z^2';['cx','cy','cz'].forEach(id=>$(id).value=1);$('calcResult').classList.add('hidden')}
+function resetCalc(){
+ $('scalarF').value='x^2+y^2+z^2';
+ $('P').value='x^2';$('Q').value='y^2';$('R').value='z^2';
+ ['cx','cy','cz'].forEach(id=>$(id).value=1);
+ $('calcResult').classList.add('hidden');
+}
+
+/* NUMERICAL INTEGRATION */
+function calculateIntegral(){
+ try{
+  const f=$('intFunction').value.trim();
+  const a=num('intA'),b=num('intB');
+  let n=Math.floor(num('intN'));
+  if(!f)throw Error('Enter a function.');
+  if(n<2||n>10000)throw Error('Intervals must be between 2 and 10000.');
+  if(n%2)n++;
+  const h=(b-a)/n;
+  let sum=math.evaluate(f,{x:a})+math.evaluate(f,{x:b});
+  for(let i=1;i<n;i++){
+   const x=a+i*h,y=math.evaluate(f,{x});
+   if(!Number.isFinite(y))throw Error('Function is not finite in the selected interval.');
+   sum+=(i%2===0?2:4)*y;
+  }
+  const result=sum*h/3;
+  showResult('intResult',`<b>Approximate value:</b> ${fmt(result)}<br><b>Method:</b> Composite Simpson's Rule<br><b>Intervals:</b> ${n}<br><b>Step size:</b> ${fmt(h)}`);
+ }catch(e){showResult('intResult','<span style="color:var(--red)">'+esc(e.message)+'</span>')}
+}
 
 /* GRAPH */
 function drawGraph(){
  if(!window.math)return;
- let c=$('graphCanvas'),ctx=c.getContext('2d'),w=c.width,h=c.height,min=Number($('gMin').value),max=Number($('gMax').value);
- ctx.clearRect(0,0,w,h);if(!Number.isFinite(min)||!Number.isFinite(max)||min>=max)return;
- let vals=[];try{for(let i=0;i<=700;i++){let x=min+(max-min)*i/700,y=math.evaluate($('gFunction').value,{x});if(Number.isFinite(y))vals.push([x,y])}}catch(e){return}
- if(!vals.length)return;
- let ymin=Math.min(...vals.map(v=>v[1])),ymax=Math.max(...vals.map(v=>v[1]));if(ymin===ymax){ymin--;ymax++}
- let pad=(ymax-ymin)*.12;ymin-=pad;ymax+=pad;
- let X=x=>(x-min)/(max-min)*w,Y=y=>(ymax-y)/(ymax-ymin)*h;
+ const c=$('graphCanvas'),ctx=c.getContext('2d'),w=c.width,h=c.height;
+ const min=Number($('gMin').value),max=Number($('gMax').value);
+ ctx.clearRect(0,0,w,h);
+ if(!Number.isFinite(min)||!Number.isFinite(max)||min>=max)return;
+ const vals=[];
+ try{
+  for(let i=0;i<=700;i++){
+   const x=min+(max-min)*i/700;
+   const y=math.evaluate($('gFunction').value,{x});
+   if(Number.isFinite(y))vals.push([x,y]);
+   else vals.push([x,null]);
+  }
+ }catch(e){return}
+ const valid=vals.filter(v=>v[1]!==null);
+ if(!valid.length)return;
+ let ymin=Math.min(...valid.map(v=>v[1])),ymax=Math.max(...valid.map(v=>v[1]));
+ if(ymin===ymax){ymin--;ymax++}
+ const pad=(ymax-ymin)*.12;ymin-=pad;ymax+=pad;
+ const X=x=>(x-min)/(max-min)*w,Y=y=>(ymax-y)/(ymax-ymin)*h;
  ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--border');
- for(let i=0;i<=10;i++){ctx.beginPath();ctx.moveTo(i*w/10,0);ctx.lineTo(i*w/10,h);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*h/10);ctx.lineTo(w,i*h/10);ctx.stroke()}
- ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--muted');ctx.lineWidth=2;
+ for(let i=0;i<=10;i++){
+  ctx.beginPath();ctx.moveTo(i*w/10,0);ctx.lineTo(i*w/10,h);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,i*h/10);ctx.lineTo(w,i*h/10);ctx.stroke();
+ }
+ ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--muted');
+ ctx.lineWidth=2;
  if(min<=0&&max>=0){ctx.beginPath();ctx.moveTo(X(0),0);ctx.lineTo(X(0),h);ctx.stroke()}
  if(ymin<=0&&ymax>=0){ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(w,Y(0));ctx.stroke()}
- ctx.strokeStyle='#7569ed';ctx.lineWidth=3;ctx.beginPath();let start=false;
- vals.forEach(([x,y])=>{if(y<ymin||y>ymax){start=false;return}if(!start){ctx.moveTo(X(x),Y(y));start=true}else ctx.lineTo(X(x),Y(y))});ctx.stroke();
+ ctx.strokeStyle='#7569ed';ctx.lineWidth=3;ctx.beginPath();
+ let start=false;
+ vals.forEach(([x,y])=>{
+  if(y===null||y<ymin||y>ymax){start=false;return}
+  if(!start){ctx.moveTo(X(x),Y(y));start=true}
+  else ctx.lineTo(X(x),Y(y));
+ });
+ ctx.stroke();
 }
-$('gFunction').addEventListener('change',drawGraph);
 
 /* TUTOR */
 const tutor={
@@ -609,105 +1091,174 @@ const tutor={
  divergence:['Divergence measures net outward flow from a point.','একটি বিন্দু থেকে Field কতটা বাইরে ছড়ায় তা Divergence মাপে।','Imagine water spreading outward from a source.','For F=(x,y,z), divergence=3.'],
  curl:['Curl measures local rotation tendency of a vector field.','Vector Field-এর স্থানীয় ঘূর্ণনের প্রবণতা Curl মাপে।','Imagine a tiny paddle wheel in flowing water.','For F=(-y,x,0), curl=(0,0,2).']
 };
-function renderTutor(){let t=tutor[$('tTopic').value];$('tutorText').innerHTML='<b>English</b><p>'+esc(t[0])+'</p><b>বাংলা</b><p>'+esc(t[1])+'</p><b>Easy Explanation</b><p>'+esc(t[2])+'</p><b>Example</b><p>'+esc(t[3])+'</p>'}
+function renderTutor(){
+ const t=tutor[$('tTopic').value];
+ $('tutorText').innerHTML='<b>English</b><p>'+esc(t[0])+'</p><b>বাংলা</b><p>'+esc(t[1])+'</p><b>Easy Explanation</b><p>'+esc(t[2])+'</p><b>Example</b><p>'+esc(t[3])+'</p>';
+}
 function tutorSimple(){showResult('tAnswer','<b>Very Easy Explanation</b><p>'+esc(tutor[$('tTopic').value][2])+'</p>')}
 function tutorExample(){showResult('tAnswer','<b>Example</b><p>'+esc(tutor[$('tTopic').value][3])+'</p>')}
 function tutorBangla(){showResult('tAnswer','<b>বাংলা ব্যাখ্যা</b><p>'+esc(tutor[$('tTopic').value][1])+'</p>')}
 function askTutor(){
- let q=$('tQuestion').value.toLowerCase().trim();if(!q){alert('Enter a topic first.');return}
+ const q=$('tQuestion').value.toLowerCase().trim();
+ if(!q){alert('Enter a topic first.');return}
  let k=Object.keys(tutor).find(x=>q.includes(x));
- if(!k){if(q.includes('length'))k='magnitude';else if(q.includes('rate'))k='derivative';else if(q.includes('area'))k='integral';else if(q.includes('rotation'))k='curl'}
- if(k){$('tTopic').value=k;renderTutor();showResult('tAnswer','<b>'+esc(k.toUpperCase())+'</b><p>'+esc(tutor[k][0])+'</p><p>'+esc(tutor[k][1])+'</p><p>'+esc(tutor[k][2])+'</p>')}
- else showResult('tAnswer','Topic not found. Try vector, magnitude, dot, cross, derivative, integral, gradient, divergence or curl. This Tutor uses prepared explanations, not AI.');
+ if(!k){
+  if(q.includes('length'))k='magnitude';
+  else if(q.includes('rate'))k='derivative';
+  else if(q.includes('area'))k='integral';
+  else if(q.includes('rotation'))k='curl';
+ }
+ if(!k){
+  showResult('tAnswer','This built-in tutor does not have a prepared explanation for that exact question. Try a topic from the list or search the lesson library.');
+  return;
+ }
+ showResult('tAnswer','<b>'+esc(k.toUpperCase())+'</b><p>'+esc(tutor[k][0])+'</p><p>'+esc(tutor[k][1])+'</p><p><b>Example:</b> '+esc(tutor[k][3])+'</p>');
 }
 
 /* QUIZ */
-const questions=[
-['Which number is an integer?',['1/2','-4','√2','0.5'],1,'-4 is an integer.'],
-['If x+4=9, x equals?',['3','4','5','6'],2,'Subtract 4 from both sides.'],
-['What is f(3) if f(x)=2x+1?',['5','6','7','8'],2,'2×3+1=7.'],
-['How many coordinates are used in 3D?',['1','2','3','4'],2,'A 3D point uses x, y and z.'],
-['Magnitude of (3,4)?',['3','4','5','7'],2,'√(9+16)=5.'],
-['A unit vector has magnitude...',['0','1','2','Depends'],1,'Its magnitude is exactly one.'],
-['Dot product gives a...',['Scalar','Vector','Matrix','Point'],0,'Dot product produces a scalar.'],
-['i × j equals...',['i','j','k','0'],2,'In the standard basis, i×j=k.'],
-['Derivative of x²?',['x','2x','x³','2'],1,'Power rule gives 2x.'],
-['∫2x dx?',['2x²+C','x²+C','2+C','x+C'],1,'The integral is x²+C.'],
-['Gradient applies to a...',['Scalar field','Vector field only','Matrix','Number'],0,'Gradient acts on a scalar field.'],
-['Divergence measures...',['Outward flow','Distance','Mass','Temperature'],0,'Divergence measures net outward flow.'],
-['Curl is related to...',['Rotation','Mass','Length','Time'],0,'Curl measures local rotation tendency.']
+const quizData=[
+ ['What is the magnitude of (3,4)?',['4','5','6','7'],1,'√(3²+4²)=5.'],
+ ['What does a dot product produce?',['Vector','Scalar','Matrix','Function'],1,'The dot product produces a scalar.'],
+ ['What is i × j?',['i','j','k','0'],2,'The standard right-handed basis gives i × j = k.'],
+ ['What is the gradient of x²+y²?',['(x,y)','(2x,2y)','(2,2)','(x²,y²)'],1,'Differentiate with respect to x and y.'],
+ ['What does divergence measure?',['Local net outward flow','Curve length','Angle','Area'],0,'Divergence measures local net outward flow.'],
+ ['What does curl measure?',['Magnitude','Rotation tendency','Mass','Distance'],1,'Curl describes local rotational tendency.'],
+ ['What is the Laplacian of x²+y²+z² in 3D?',['2','3','6','0'],2,'The three second derivatives are 2, 2 and 2.'],
+ ['Which theorem relates curl over a surface to circulation around its boundary?',['Green','Stokes','Gauss','Fubini'],1,'Stokes theorem relates the two.'],
+ ['Which coordinate system is useful for spherical symmetry?',['Cartesian','Polar','Spherical','Linear'],2,'Spherical coordinates are natural for spheres.'],
+ ['What is the Jacobian in polar coordinates?',['1','r','r²','sin r'],1,'The area element is r dr dθ.'],
+ ['What is a solenoidal field?',['Zero curl','Zero divergence','Constant field','Zero magnitude'],1,'Solenoidal means divergence is zero.'],
+ ['What is an irrotational field?',['Zero curl','Zero divergence','Infinite curl','Constant'],0,'Irrotational means curl is zero.']
 ];
-let qi=0,score=0,answered=false;
+let qi=0,qScore=0,qAnswered=0,qLocked=false;
 function renderQuestion(){
- let q=questions[qi];answered=false;$('qQuestion').textContent=(qi+1)+'. '+q[0];
- $('qOptions').innerHTML=q[1].map((v,i)=>`<button class="option" onclick="answerQuestion(${i})">${String.fromCharCode(65+i)}. ${esc(v)}</button>`).join('');
- $('qFeedback').classList.add('hidden');$('qNext').textContent=qi===questions.length-1?'Finish Quiz':'Next Question →';
+ const q=quizData[qi%quizData.length];
+ $('qQuestion').textContent=(qi+1)+'. '+q[0];
+ $('qOptions').innerHTML=q[1].map((x,i)=>`<button class="option" onclick="answerQuestion(${i})">${String.fromCharCode(65+i)}. ${esc(x)}</button>`).join('');
+ $('qFeedback').classList.add('hidden');qLocked=false;
+ $('qNext').textContent='Next Question →';
+ updateQuizStats();
 }
 function answerQuestion(i){
- if(answered)return;answered=true;let q=questions[qi],ok=i===q[2];if(ok)score++;$('qScore').textContent=score;
- showResult('qFeedback',`<b style="color:${ok?'var(--green)':'var(--red)'}">${ok?'Correct!':'Incorrect.'}</b><p>${esc(q[3])}</p>`);
- [...$('qOptions').children].forEach((b,j)=>{if(j===q[2])b.style.borderColor='var(--green)';if(j===i&&!ok)b.style.borderColor='var(--red)'});
+ if(qLocked)return;qLocked=true;qAnswered++;
+ const q=quizData[qi%quizData.length],correct=i===q[2];
+ if(correct)qScore++;
+ document.querySelectorAll('#qOptions button').forEach((b,j)=>{
+  b.disabled=true;
+  if(j===q[2])b.style.borderColor='var(--green)';
+  else if(j===i)b.style.borderColor='var(--red)';
+ });
+ showResult('qFeedback',(correct?'✓ Correct! ':'✗ Not quite. ')+'<br>'+esc(q[3]));
+ updateQuizStats();
 }
-function nextQuestion(){
- if(!answered){alert('Choose an answer first.');return}
- if(qi===questions.length-1){$('qQuestion').textContent='Quiz completed!';$('qOptions').innerHTML='';$('qNext').disabled=true;showResult('qFeedback',`Your score: <b>${score}/${questions.length}</b> (${Math.round(score/questions.length*100)}%)`);return}
- qi++;renderQuestion();
+function updateQuizStats(){
+ $('qScore').textContent=qScore;
+ $('qTotal').textContent=qAnswered;
+ $('qPercent').textContent=qAnswered?Math.round(qScore/qAnswered*100)+'%':'0%';
 }
-function restartQuiz(){qi=0;score=0;$('qScore').textContent='0';$('qNext').disabled=false;renderQuestion()}
+function nextQuestion(){qi++;renderQuestion()}
+function restartQuiz(){qi=0;qScore=0;qAnswered=0;renderQuestion()}
 
-/* FILE UPLOAD */
-let file=null,fileURL=null;
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+/* PDF AND IMAGE */
 $('studyFile').addEventListener('change',()=>{
- file=$('studyFile').files[0];if(!file)return;
- if(fileURL)URL.revokeObjectURL(fileURL);fileURL=URL.createObjectURL(file);
+ const f=$('studyFile').files[0];
+ if(!f)return;
  $('preview').classList.remove('hidden');
- if(file.type.startsWith('image/'))$('preview').innerHTML='<img src="'+fileURL+'" style="max-width:100%;max-height:350px;border-radius:8px">';
- else $('preview').innerHTML='<p class="result">Selected PDF: '+esc(file.name)+'</p>';
+ if(f.type.startsWith('image/')){
+  const url=URL.createObjectURL(f);
+  $('preview').innerHTML='<p class="small">Image preview</p><img src="'+url+'" style="max-width:100%;max-height:350px;border-radius:8px">';
+ }else{
+  $('preview').innerHTML='<p class="small">Selected PDF: '+esc(f.name)+'</p>';
+ }
 });
 async function extractPDF(){
- if(!file||!file.name.toLowerCase().endsWith('.pdf')){alert('Select a PDF first.');return}
- if(!window.pdfjsLib){alert('PDF library unavailable. Check internet.');return}
- try{$('extracted').value='Reading PDF...';let pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,out='';
- for(let i=1;i<=pdf.numPages;i++){let p=await pdf.getPage(i),c=await p.getTextContent();out+='\n--- PAGE '+i+' ---\n'+c.items.map(v=>v.str).join(' ')+'\n'}
- $('extracted').value=out.trim()||'No selectable text found. This may be a scanned PDF.';
- }catch(e){$('extracted').value='PDF error: '+e.message}
+ try{
+  const file=$('studyFile').files[0];
+  if(!file||file.type!=='application/pdf')throw Error('Choose a PDF file first.');
+  if(!window.pdfjsLib)throw Error('PDF.js did not load. Check internet connection.');
+  $('extracted').value='Reading PDF...';
+  const data=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data}).promise;
+  let text='';
+  for(let i=1;i<=pdf.numPages;i++){
+   const p=await pdf.getPage(i);
+   const content=await p.getTextContent();
+   text+='\n--- Page '+i+' ---\n'+content.items.map(x=>x.str).join(' ')+'\n';
+  }
+  $('extracted').value=text.trim()||'No selectable text found. This may be a scanned PDF. Try converting a page to an image and using OCR.';
+ }catch(e){$('extracted').value='Error: '+e.message}
 }
 async function runOCR(){
- if(!file||!file.type.startsWith('image/')){alert('Select an image first.');return}
- if(!window.Tesseract){alert('OCR library unavailable.');return}
- try{$('extracted').value='Reading image...';let w=await Tesseract.createWorker('eng');let r=await w.recognize(file);$('extracted').value=r.data.text||'No readable text found.';await w.terminate()}
- catch(e){$('extracted').value='OCR error: '+e.message}
+ try{
+  const file=$('studyFile').files[0];
+  if(!file||!file.type.startsWith('image/'))throw Error('Choose an image file first.');
+  if(!window.Tesseract)throw Error('OCR library did not load. Check internet connection.');
+  $('extracted').value='Reading image with OCR...';
+  const result=await Tesseract.recognize(file,'eng');
+  $('extracted').value=result.data.text||'No text recognized.';
+ }catch(e){$('extracted').value='OCR Error: '+e.message}
 }
 function explainUpload(){
- let t=$('extracted').value.toLowerCase();if(!t.trim()){alert('Extract text first.');return}
- let tips=[];['vector','gradient','divergence','curl','derivative','integral','magnitude','dot product','cross product','coordinate'].forEach(k=>{if(t.includes(k))tips.push(k+': Open the matching topic in Smart Tutor or Lessons.')});
- showResult('uploadAnswer',tips.length?tips.map(esc).join('<br>'):'No known topic was recognized. This feature uses keyword matching, not AI.');
+ const text=$('extracted').value.toLowerCase();
+ if(!text.trim()){alert('Extract or enter some text first.');return}
+ const keys=Object.keys(tutor).filter(k=>text.includes(k));
+ const matches=keys.length?keys.map(k=>`<h3>${esc(k)}</h3><p>${esc(tutor[k][0])}</p><p>${esc(tutor[k][1])}</p>`).join(''):'<p>No known topic keywords were detected. Search the lesson library for a matching topic.</p>';
+ showResult('uploadAnswer','<b>Recognized topic hints</b>'+matches+'<p class="small">This is keyword-based topic matching, not AI analysis of the full question.</p>');
 }
-function copyText(){let t=$('extracted').value;if(!t){alert('No text to copy.');return}if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Copied!')).catch(()=>alert('Clipboard unavailable.'));else alert('Clipboard unavailable.')}
-function clearFile(){file=null;if(fileURL)URL.revokeObjectURL(fileURL);fileURL=null;$('studyFile').value='';$('preview').innerHTML='';$('preview').classList.add('hidden');$('extracted').value='';$('uploadAnswer').classList.add('hidden')}
+async function copyText(){
+ try{
+  await navigator.clipboard.writeText($('extracted').value);
+  alert('Copied.');
+ }catch(e){alert('Clipboard access is unavailable in this browser. Select and copy the text manually.')}
+}
+function clearFile(){
+ $('studyFile').value='';$('extracted').value='';
+ $('preview').innerHTML='';$('preview').classList.add('hidden');
+ $('uploadAnswer').classList.add('hidden');
+}
 
-/* FORMULAS */
+/* FORMULA SHEET */
 const formulas=[
-['Vector Magnitude','|A| = √(Ax² + Ay² + Az²)'],
-['Unit Vector','â = A / |A|'],
-['Vector Addition','A + B = (Ax+Bx, Ay+By, Az+Bz)'],
-['Dot Product','A · B = AxBx + AyBy + AzBz'],
-['Angle Between Vectors','cos θ = (A · B) / (|A||B|)'],
-['Cross Product','A × B = (AyBz−AzBy, AzBx−AxBz, AxBy−AyBx)'],
-['Distance','d = √[(x₂−x₁)²+(y₂−y₁)²]'],
-['Slope','m = (y₂−y₁)/(x₂−x₁)'],
-['Derivative Power Rule','d(xⁿ)/dx = nxⁿ⁻¹'],
-['Integration Power Rule','∫xⁿ dx = xⁿ⁺¹/(n+1) + C'],
-['Gradient','∇f = (∂f/∂x, ∂f/∂y, ∂f/∂z)'],
-['Divergence','∇·F = ∂P/∂x + ∂Q/∂y + ∂R/∂z'],
-['Curl','∇×F = (Ry−Qz, Pz−Rx, Qx−Py)'],
-['Laplacian','∇²f = ∂²f/∂x² + ∂²f/∂y² + ∂²f/∂z²']
+ ['Vector magnitude','|A| = √(Aₓ² + Aᵧ² + A𝓏²)'],
+ ['Unit vector','û = A / |A|'],
+ ['Dot product','A · B = |A||B| cos θ'],
+ ['Cross product','A × B = (AᵧB𝓏−A𝓏Bᵧ, A𝓏Bₓ−AₓB𝓏, AₓBᵧ−AᵧBₓ)'],
+ ['Scalar triple product','A · (B × C)'],
+ ['Vector projection','projᵦ A = [(A · B)/|B|²]B'],
+ ['Gradient','∇f = (∂f/∂x, ∂f/∂y, ∂f/∂z)'],
+ ['Divergence','∇ · F = ∂P/∂x + ∂Q/∂y + ∂R/∂z'],
+ ['Curl','∇ × F = (Rᵧ−Q𝓏, P𝓏−Rₓ, Qₓ−Pᵧ)'],
+ ['Laplacian','∇²f = fₓₓ + fᵧᵧ + f𝓏𝓏'],
+ ['Directional derivative','Dᵤf = ∇f · û'],
+ ['Arc length','L = ∫ₐᵇ |r′(t)| dt'],
+ ['Curvature','κ = |r′ × r″| / |r′|³'],
+ ['Line integral','∫C F · dr'],
+ ['Green theorem','∮C(P dx + Q dy) = ∬R(Qₓ−Pᵧ)dA'],
+ ['Stokes theorem','∮C F · dr = ∬S(∇×F) · n dS'],
+ ['Divergence theorem','∬S F · n dS = ∭V ∇·F dV'],
+ ['Polar area element','dA = r dr dθ'],
+ ['Cylindrical volume element','dV = r dr dθ dz'],
+ ['Spherical volume element','dV = ρ² sinφ dρ dφ dθ'],
+ ['Jacobian','J = det(∂(x,y)/∂(u,v))'],
+ ['Taylor series','f(x)=Σ f⁽ⁿ⁾(a)(x−a)ⁿ/n!'],
+ ['Simpson rule','∫ₐᵇ f(x)dx ≈ h/3 [f₀+fₙ+4Σfodd+2Σfeven]']
 ];
-$('formulaList').innerHTML=formulas.map(x=>`<div class="lesson-card"><b>${esc(x[0])}</b><div class="formula" style="margin-top:8px">${esc(x[1])}</div></div>`).join('');
+function renderFormulas(){
+ const q=($('formulaSearch').value||'').toLowerCase();
+ $('formulaList').innerHTML=formulas.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(q)).map(x=>
+  `<div class="lesson-card"><b>${esc(x[0])}</b><div class="formula">${esc(x[1])}</div></div>`
+ ).join('')||'<p>No formula found.</p>';
+}
 
-/* INITIALIZE */
-renderLessons();renderTutor();renderQuestion();updateProgress();vectorFields();calcFields();updateVisual();
+/* INITIALIZATION */
+initLessons();
+vectorFields();
+calcFields();
+renderTutor();
+renderQuestion();
+renderFormulas();
+updateVisual();
+drawGraph();
 </script>
 </body>
 </html>
