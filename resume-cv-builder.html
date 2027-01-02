@@ -3,396 +3,495 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EasyTools - Resume & CV Builder</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyTools - Professional CV Designer</title>
 <style>
 :root{
- --bg:#f3f5fa;--panel:#fff;--text:#202536;--muted:#737c91;
- --primary:#6557e8;--border:#e1e5ef;--soft:#efedff;
+--bg:#f3f5fa;--panel:#fff;--text:#202536;--muted:#737c91;
+--primary:#6557e8;--border:#e1e5ef;--soft:#efedff;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 body.dark{--bg:#111522;--panel:#1b2232;--text:#f1f3fa;--muted:#aab2c5;--border:#30394d;--soft:#302c55}
-header{background:var(--panel);border-bottom:1px solid var(--border);padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:800;color:var(--primary)}
+header{background:var(--panel);border-bottom:1px solid var(--border);padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:800;color:var(--primary)}
 .logo span{color:var(--text)}
 button{border:0;border-radius:8px;padding:10px 14px;background:var(--primary);color:white;font-weight:600;cursor:pointer;font-size:13px}
 button:hover{filter:brightness(.94)}
 button.secondary{background:var(--soft);color:var(--primary)}
 button.danger{background:#e34e60}
-button:disabled{opacity:.45;cursor:not-allowed}
 input,textarea,select{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:10px;font:inherit}
-textarea{min-height:85px;resize:vertical}
-input[type=file]{display:none}
+textarea{min-height:80px;resize:vertical}
 input[type=color]{height:40px;padding:3px}
-.container{max-width:1450px;margin:auto;padding:20px}
-.layout{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:16px;margin-bottom:15px}
-.panel h3{font-size:16px;margin:0 0 14px}
+input[type=file]{display:none}
+.container{max-width:1500px;margin:auto;padding:18px}
+.layout{display:grid;grid-template-columns:minmax(330px,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:14px}
+.panel h3{font-size:15px;margin:0 0 13px}
 .section-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.field{display:flex;flex-direction:column;gap:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .field label{font-size:12px;font-weight:600;color:var(--muted)}
 .full{grid-column:1/-1}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.repeat-item{border:1px solid var(--border);border-radius:9px;padding:12px;margin-top:10px}
-.repeat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;font-weight:bold}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.repeat-item{border:1px solid var(--border);border-radius:9px;padding:11px;margin-top:10px}
+.repeat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-size:13px;font-weight:bold}
 .preview-wrap{background:#dfe3eb;padding:15px;border-radius:10px;overflow:auto}
 body.dark .preview-wrap{background:#252d40}
 .resume{
- width:100%;max-width:800px;min-height:1000px;margin:auto;background:white;
- color:#242b38;box-shadow:0 3px 18px #0002;overflow:hidden;
- font-family:Arial,sans-serif
+--cv-accent:#315c9b;--cv-bg:#fff;--cv-text:#263044;
+width:100%;max-width:800px;min-height:1000px;margin:auto;
+background:var(--cv-bg);color:var(--cv-text);
+box-shadow:0 3px 18px #0002;overflow:hidden;
+font-family:Arial,sans-serif;font-size:12px;
 }
 .resume-inner{padding:42px 48px}
 .resume-header{display:flex;gap:22px;align-items:center;border-bottom:3px solid var(--cv-accent);padding-bottom:20px}
 .resume-photo{width:105px;height:120px;object-fit:cover;border-radius:5px;border:1px solid #ddd;display:none}
 .resume-name{font-size:29px;font-weight:800;color:var(--cv-accent);margin:0 0 5px;overflow-wrap:anywhere}
 .resume-role{font-size:14px;color:#596477;font-weight:bold}
-.resume-contact{font-size:11px;line-height:1.7;color:#586174;margin-top:10px;overflow-wrap:anywhere}
-.cv-section{margin-top:21px}
+.resume-contact{font-size:11px;line-height:1.8;color:#586174;margin-top:10px;overflow-wrap:anywhere}
+.cv-section{margin-top:21px;min-width:0}
 .cv-section h3{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--cv-accent);border-bottom:1px solid #dce1e8;padding-bottom:7px;margin:0 0 10px}
-.cv-text{font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.cv-text{font-size:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
 .cv-entry{margin-bottom:12px;break-inside:avoid}
-.cv-entry-title{font-size:12px;font-weight:bold;color:#263044}
-.cv-entry-meta{font-size:10px;color:#697386;margin:3px 0 5px}
-.cv-entry-desc{font-size:11px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.cv-entry-title{font-size:1em;font-weight:bold}
+.cv-entry-meta{font-size:.85em;color:#697386;margin:3px 0 5px}
+.cv-entry-desc{font-size:.92em;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .cv-skills{display:flex;flex-wrap:wrap;gap:7px}
-.cv-skill{font-size:10px;background:#edf0f5;color:#30394b;border-radius:4px;padding:5px 8px}
-.template-modern{--cv-accent:#315c9b}
-.template-classic{--cv-accent:#343b46}
-.template-elegant{--cv-accent:#7b526d}
+.cv-skill{font-size:.85em;background:#edf0f5;color:#30394b;border-radius:4px;padding:5px 8px}
 .template-modern .resume-header{background:#f2f5fa;margin:-42px -48px 0;padding:42px 48px 20px}
-.template-elegant .resume-name{font-family:Georgia,serif}
-.template-classic .resume-name{font-family:Georgia,serif}
-.resume-side{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.resume-side .main-col,.resume-side .side-col{min-width:0}
-.empty-section{display:none}
-.note{background:var(--soft);padding:11px;border-radius:8px;color:var(--muted);font-size:12px;line-height:1.6;margin-top:12px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.resume{max-width:100%}}
-@media(max-width:500px){.container{padding:10px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.resume-inner{padding:25px 20px}.template-modern .resume-header{margin:-25px -20px 0;padding:25px 20px 18px}.resume-name{font-size:23px}.resume-header{gap:12px}.resume-photo{width:75px;height:90px}.resume-side{grid-template-columns:1fr}}
+.template-classic .resume-name,.template-elegant .resume-name{font-family:Georgia,serif}
+.template-minimal .resume-header{border-bottom:1px solid #ddd}
+.template-dark{--cv-bg:#202b3b!important;--cv-text:#f4f5f8!important}
+.template-dark .resume-header{background:#26364b!important}
+.template-dark .resume-role,.template-dark .resume-contact,.template-dark .cv-entry-meta{color:#c5cede}
+.template-dark .cv-skill{background:#35465e;color:white}
+.template-green{--cv-accent:#287b59}
+.template-rose{--cv-accent:#a14d70}
+.template-orange{--cv-accent:#b7652d}
+.template-purple{--cv-accent:#7652a5}
+.template-teal{--cv-accent:#16818a}
+.template-gold{--cv-accent:#a47b25}
+.template-elegant .resume-header{border-bottom:2px solid var(--cv-accent)}
+.resume.layout-two .resume-content{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
+.resume.layout-two .resume-content .cv-section{margin-top:17px}
+.resume.photo-right .resume-header{flex-direction:row-reverse}
+.resume.photo-top .resume-header{flex-direction:column;text-align:center}
+.resume.photo-top .resume-photo{border-radius:50%;width:110px;height:110px}
+.resume.photo-right .resume-header>div,.resume.photo-top .resume-header>div{min-width:0}
+.resume.photo-none .resume-photo{display:none!important}
+.section-hidden{display:none!important}
+.sort-list{display:flex;flex-direction:column;gap:7px}
+.sort-item{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--border);border-radius:7px;font-size:12px}
+.sort-item label{flex:1}
+.sort-item button{padding:6px 9px}
+.note{background:var(--soft);padding:10px;border-radius:8px;color:var(--muted);font-size:12px;line-height:1.6;margin-top:10px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}}
+@media(max-width:520px){
+.container{padding:9px}.grid{grid-template-columns:1fr}.full{grid-column:auto}
+.resume-inner{padding:24px 20px}
+.template-modern .resume-header{margin:-24px -20px 0;padding:24px 20px 18px}
+.resume-name{font-size:23px}.resume-header{gap:12px}
+.resume-photo{width:75px;height:90px}
+.resume.layout-two .resume-content{grid-template-columns:1fr}
+}
 @media print{
- @page{size:A4;margin:0}
- body{background:white!important}
- header,.editor-column,.preview-heading{display:none!important}
- .container{padding:0;margin:0;max-width:none}
- .layout{display:block}
- .preview-column{display:block}
- .preview-wrap{padding:0;background:white;border:0;border-radius:0;overflow:visible}
- .resume{max-width:none;width:210mm;min-height:297mm;margin:0;box-shadow:none;overflow:visible}
- .resume-inner{padding:14mm 15mm}
- .template-modern .resume-header{margin:-14mm -15mm 0;padding:14mm 15mm 7mm}
+@page{size:A4;margin:0}
+body{background:white!important}
+header,.editor-column,.preview-heading{display:none!important}
+.container{padding:0;margin:0;max-width:none}
+.layout{display:block}
+.preview-wrap{padding:0;background:white;border:0;border-radius:0;overflow:visible}
+.resume{max-width:none;width:210mm;min-height:297mm;margin:0;box-shadow:none;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.resume-inner{padding:14mm 15mm}
+.template-modern .resume-header{margin:-14mm -15mm 0;padding:14mm 15mm 7mm}
 }
 </style>
 </head>
 <body>
 <header>
- <div class="logo">EasyTools <span>Resume / CV Builder</span></div>
- <button class="secondary" id="themeBtn">🌙 Dark Mode</button>
+<div class="logo">EasyTools <span>Professional CV Designer</span></div>
+<button class="secondary" id="themeBtn">🌙 Dark Mode</button>
 </header>
 
 <main class="container">
 <div class="layout">
-
 <div class="editor-column">
- <section class="panel">
-  <h3>Personal Information</h3>
-  <div class="grid">
-   <div class="field full"><label>Full Name</label><input id="name" placeholder="Your full name"></div>
-   <div class="field full"><label>Professional Title</label><input id="role" placeholder="e.g. Web Developer"></div>
-   <div class="field"><label>Email</label><input id="email" type="email" placeholder="name@example.com"></div>
-   <div class="field"><label>Phone</label><input id="phone" placeholder="+880..."></div>
-   <div class="field full"><label>Address</label><input id="address" placeholder="City, Country"></div>
-   <div class="field"><label>Website / Portfolio</label><input id="website" placeholder="example.com"></div>
-   <div class="field"><label>LinkedIn</label><input id="linkedin" placeholder="LinkedIn URL"></div>
-   <div class="field full"><label>Profile Photo</label>
-    <label class="file-label" for="photo" style="display:inline-block;cursor:pointer;background:var(--soft);color:var(--primary);padding:10px;border-radius:7px;font-size:13px">📷 Upload Photo</label>
-    <input type="file" id="photo" accept="image/*">
-    <button type="button" class="secondary" id="removePhoto" style="align-self:flex-start">Remove Photo</button>
-   </div>
-  </div>
- </section>
 
- <section class="panel">
-  <h3>Professional Summary / Career Objective</h3>
-  <div class="field">
-   <textarea id="summary" placeholder="Write a short professional summary or career objective..."></textarea>
-  </div>
- </section>
+<section class="panel">
+<h3>Personal Information</h3>
+<div class="grid">
+<div class="field full"><label>Full Name</label><input id="name" placeholder="Your full name"></div>
+<div class="field full"><label>Professional Title</label><input id="role" placeholder="e.g. Web Developer"></div>
+<div class="field"><label>Email</label><input id="email" type="email"></div>
+<div class="field"><label>Phone</label><input id="phone"></div>
+<div class="field full"><label>Address</label><input id="address"></div>
+<div class="field"><label>Website / Portfolio</label><input id="website"></div>
+<div class="field"><label>LinkedIn</label><input id="linkedin"></div>
+<div class="field full">
+<label>Profile Photo</label>
+<label for="photo" style="cursor:pointer;background:var(--soft);color:var(--primary);padding:10px;border-radius:7px;font-size:13px">📷 Upload Photo</label>
+<input type="file" id="photo" accept="image/*">
+<button class="secondary" id="removePhoto" type="button">Remove Photo</button>
+</div>
+</div>
+</section>
 
- <section class="panel">
-  <div class="section-title">
-   <h3>Education</h3>
-   <button id="addEducation">＋ Add</button>
-  </div>
-  <div id="educationList"></div>
- </section>
+<section class="panel">
+<h3>Professional Summary / Career Objective</h3>
+<textarea id="summary" placeholder="Write your summary..."></textarea>
+</section>
 
- <section class="panel">
-  <div class="section-title">
-   <h3>Work Experience</h3>
-   <button id="addExperience">＋ Add</button>
-  </div>
-  <div id="experienceList"></div>
- </section>
+<section class="panel">
+<div class="section-title"><h3>Education</h3><button id="addEducation">＋ Add</button></div>
+<div id="educationList"></div>
+</section>
 
- <section class="panel">
-  <h3>Skills</h3>
-  <div class="field">
-   <label>Write skills separated by commas</label>
-   <textarea id="skills" placeholder="HTML, CSS, JavaScript, Communication"></textarea>
-  </div>
- </section>
+<section class="panel">
+<div class="section-title"><h3>Work Experience</h3><button id="addExperience">＋ Add</button></div>
+<div id="experienceList"></div>
+</section>
 
- <section class="panel">
-  <h3>Languages</h3>
-  <div class="field">
-   <label>Languages separated by commas</label>
-   <input id="languages" placeholder="Bengali, English">
-  </div>
- </section>
+<section class="panel">
+<h3>Skills</h3>
+<textarea id="skills" placeholder="HTML, CSS, JavaScript, Communication"></textarea>
+</section>
 
- <section class="panel">
-  <h3>Additional Information</h3>
-  <div class="grid">
-   <div class="field full"><label>Certifications</label><textarea id="certifications" placeholder="Courses, certificates..."></textarea></div>
-   <div class="field full"><label>Projects</label><textarea id="projects" placeholder="Personal or professional projects..."></textarea></div>
-   <div class="field full"><label>Achievements</label><textarea id="achievements" placeholder="Awards and achievements..."></textarea></div>
-  </div>
- </section>
+<section class="panel">
+<h3>Languages</h3>
+<input id="languages" placeholder="Bengali, English">
+</section>
 
- <section class="panel">
-  <h3>CV Design Settings</h3>
-  <div class="grid">
-   <div class="field">
-    <label>Template</label>
-    <select id="template">
-     <option value="modern">Modern</option>
-     <option value="classic">Classic</option>
-     <option value="elegant">Elegant</option>
-    </select>
-   </div>
-   <div class="field">
-    <label>Accent Color</label>
-    <input type="color" id="accent" value="#315c9b">
-   </div>
-  </div>
-  <div class="actions">
-   <button class="secondary" id="resetBtn">Reset All</button>
-   <button id="printBtn">🖨 Print / Save PDF</button>
-  </div>
-  <div class="note">Use your browser's Print dialog and select "Save as PDF" to save your CV. Check the preview before printing.</div>
- </section>
+<section class="panel">
+<h3>Additional Information</h3>
+<div class="grid">
+<div class="field full"><label>Projects</label><textarea id="projects"></textarea></div>
+<div class="field full"><label>Certifications</label><textarea id="certifications"></textarea></div>
+<div class="field full"><label>Achievements</label><textarea id="achievements"></textarea></div>
+</div>
+</section>
+
+<section class="panel">
+<h3>🎨 CV Design Studio</h3>
+<div class="grid">
+<div class="field full">
+<label>Choose Template</label>
+<select id="template">
+<option value="modern">01 - Modern Professional</option>
+<option value="classic">02 - Classic</option>
+<option value="elegant">03 - Elegant</option>
+<option value="minimal">04 - Minimal</option>
+<option value="green">05 - Green Professional</option>
+<option value="rose">06 - Rose Elegant</option>
+<option value="orange">07 - Creative Orange</option>
+<option value="purple">08 - Purple Modern</option>
+<option value="teal">09 - Teal Clean</option>
+<option value="gold">10 - Gold Premium</option>
+<option value="dark">11 - Dark Professional</option>
+</select>
+</div>
+<div class="field"><label>Accent Color</label><input type="color" id="accent" value="#315c9b"></div>
+<div class="field"><label>Background Color</label><input type="color" id="background" value="#ffffff"></div>
+<div class="field"><label>Font Style</label>
+<select id="font">
+<option value="Arial,sans-serif">Arial</option>
+<option value="Georgia,serif">Georgia</option>
+<option value="'Times New Roman',serif">Times New Roman</option>
+<option value="Verdana,sans-serif">Verdana</option>
+<option value="'Trebuchet MS',sans-serif">Trebuchet MS</option>
+<option value="Tahoma,sans-serif">Tahoma</option>
+</select>
+</div>
+<div class="field"><label>Font Size</label>
+<select id="fontSize">
+<option value="11">Small</option>
+<option value="12" selected>Normal</option>
+<option value="13">Medium</option>
+<option value="14">Large</option>
+</select>
+</div>
+<div class="field"><label>Layout</label>
+<select id="layoutMode">
+<option value="one">One Column</option>
+<option value="two">Two Columns</option>
+</select>
+</div>
+<div class="field"><label>Photo Position</label>
+<select id="photoPosition">
+<option value="left">Left</option>
+<option value="right">Right</option>
+<option value="top">Top / Center</option>
+<option value="none">Hide Photo</option>
+</select>
+</div>
+<div class="field"><label>Page Margin</label>
+<select id="margin">
+<option value="small">Small</option>
+<option value="normal" selected>Normal</option>
+<option value="large">Large</option>
+</select>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h3>📑 Manage CV Sections</h3>
+<p style="font-size:12px;color:var(--muted)">Use ↑ and ↓ to change section order. Uncheck a section to hide it.</p>
+<div class="sort-list" id="sectionManager"></div>
+</section>
+
+<section class="panel">
+<h3>Export Your CV</h3>
+<div class="actions">
+<button id="printBtn">🖨 Print / Save PDF</button>
+<button class="secondary" id="exportData">Export JSON</button>
+<button class="secondary" id="resetBtn">Reset All</button>
+</div>
+<div class="note">To save as PDF, select "Save as PDF" in the browser's print dialog. Check the preview before printing. Use accurate personal and professional information.</div>
+</section>
 </div>
 
 <div class="preview-column">
- <div class="panel">
-  <div class="section-title preview-heading">
-   <h3>Live CV Preview</h3>
-   <button class="secondary" id="downloadData">Export Data JSON</button>
-  </div>
-  <div class="preview-wrap">
-   <article class="resume template-modern" id="resume">
-    <div class="resume-inner">
-     <div class="resume-header">
-      <img class="resume-photo" id="cvPhoto" alt="Profile photo">
-      <div style="min-width:0">
-       <h1 class="resume-name" id="cvName">Your Name</h1>
-       <div class="resume-role" id="cvRole">Professional Title</div>
-       <div class="resume-contact" id="cvContact"></div>
-      </div>
-     </div>
-     <div class="cv-section" id="summarySection">
-      <h3>Profile</h3><div class="cv-text" id="cvSummary"></div>
-     </div>
-     <div class="cv-section" id="educationSection">
-      <h3>Education</h3><div id="cvEducation"></div>
-     </div>
-     <div class="cv-section" id="experienceSection">
-      <h3>Work Experience</h3><div id="cvExperience"></div>
-     </div>
-     <div class="cv-section" id="skillsSection">
-      <h3>Skills</h3><div class="cv-skills" id="cvSkills"></div>
-     </div>
-     <div class="resume-side">
-      <div class="main-col">
-       <div class="cv-section" id="projectsSection"><h3>Projects</h3><div class="cv-text" id="cvProjects"></div></div>
-       <div class="cv-section" id="achievementsSection"><h3>Achievements</h3><div class="cv-text" id="cvAchievements"></div></div>
-      </div>
-      <div class="side-col">
-       <div class="cv-section" id="languagesSection"><h3>Languages</h3><div class="cv-text" id="cvLanguages"></div></div>
-       <div class="cv-section" id="certificationsSection"><h3>Certifications</h3><div class="cv-text" id="cvCertifications"></div></div>
-      </div>
-     </div>
-    </div>
-   </article>
-  </div>
- </div>
+<div class="panel">
+<div class="section-title preview-heading">
+<h3>Live CV Preview</h3><span style="font-size:11px;color:var(--muted)">Updates automatically</span>
 </div>
-
+<div class="preview-wrap">
+<article class="resume template-modern photo-left" id="resume">
+<div class="resume-inner">
+<div class="resume-header">
+<img class="resume-photo" id="cvPhoto" alt="Profile photo">
+<div style="min-width:0">
+<h1 class="resume-name" id="cvName">Your Name</h1>
+<div class="resume-role" id="cvRole">Professional Title</div>
+<div class="resume-contact" id="cvContact"></div>
+</div>
+</div>
+<div class="resume-content" id="resumeContent">
+<div class="main-column" id="mainColumn">
+<section class="cv-section" data-section="summary" id="summarySection"><h3>Profile</h3><div class="cv-text" id="cvSummary"></div></section>
+<section class="cv-section" data-section="experience" id="experienceSection"><h3>Work Experience</h3><div id="cvExperience"></div></section>
+<section class="cv-section" data-section="education" id="educationSection"><h3>Education</h3><div id="cvEducation"></div></section>
+<section class="cv-section" data-section="projects" id="projectsSection"><h3>Projects</h3><div class="cv-text" id="cvProjects"></div></section>
+</div>
+<div class="side-column" id="sideColumn">
+<section class="cv-section" data-section="skills" id="skillsSection"><h3>Skills</h3><div class="cv-skills" id="cvSkills"></div></section>
+<section class="cv-section" data-section="languages" id="languagesSection"><h3>Languages</h3><div class="cv-text" id="cvLanguages"></div></section>
+<section class="cv-section" data-section="certifications" id="certificationsSection"><h3>Certifications</h3><div class="cv-text" id="cvCertifications"></div></section>
+<section class="cv-section" data-section="achievements" id="achievementsSection"><h3>Achievements</h3><div class="cv-text" id="cvAchievements"></div></section>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
 </div>
 </main>
 
 <script>
 const $=id=>document.getElementById(id);
 let photoURL='';
-let educationCount=0;
-let experienceCount=0;
+let eduCount=0,expCount=0;
 
-function escapeHTML(value){
- return String(value??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
+const sectionNames={
+summary:'Professional Summary',
+experience:'Work Experience',
+education:'Education',
+projects:'Projects',
+skills:'Skills',
+languages:'Languages',
+certifications:'Certifications',
+achievements:'Achievements'
+};
+let sectionOrder=Object.keys(sectionNames);
+let sectionVisibility=Object.fromEntries(sectionOrder.map(k=>[k,true]));
+
+function esc(v){
+return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 function val(id){return $(id).value.trim()}
-function setSection(sectionId,contentId,content,mode='text'){
- const section=$(sectionId),target=$(contentId);
- const has=Array.isArray(content)?content.length>0:String(content||'').trim().length>0;
- section.style.display=has?'block':'none';
- target.innerHTML='';
- if(!has)return;
- if(mode==='html')target.innerHTML=content;
- else target.textContent=content;
+function showSection(id,content){
+$(id).style.display=content?'block':'none';
 }
 function addEntry(type,data={}){
- const isEdu=type==='education';
- const list=$(isEdu?'educationList':'experienceList');
- const count=isEdu?++educationCount:++experienceCount;
- const box=document.createElement('div');
- box.className='repeat-item';
- box.dataset.type=type;
- const title=isEdu?'Education':'Experience';
- box.innerHTML=`
-  <div class="repeat-head"><span>${title} #${count}</span>
-   <button type="button" class="danger removeEntry">Remove</button>
-  </div>
-  <div class="grid">
-   <div class="field full"><label>${isEdu?'Degree / Qualification':'Job Title'}</label>
-    <input class="entry-title" placeholder="${isEdu?'e.g. Bachelor of Science':'e.g. Web Developer'}">
-   </div>
-   <div class="field full"><label>${isEdu?'Institution':'Company'}</label>
-    <input class="entry-place" placeholder="${isEdu?'School / College / University':'Company name'}">
-   </div>
-   <div class="field"><label>Start Date</label><input class="entry-start" placeholder="2022"></div>
-   <div class="field"><label>End Date</label><input class="entry-end" placeholder="2025 / Present"></div>
-   <div class="field full"><label>${isEdu?'Result / Details':'Responsibilities / Achievements'}</label>
-    <textarea class="entry-desc" placeholder="Add details..."></textarea>
-   </div>
-  </div>`;
- list.appendChild(box);
- box.querySelector('.removeEntry').onclick=()=>{box.remove();updatePreview()};
- box.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',updatePreview));
- box.querySelector('.entry-title').value=data.title||'';
- box.querySelector('.entry-place').value=data.place||'';
- box.querySelector('.entry-start').value=data.start||'';
- box.querySelector('.entry-end').value=data.end||'';
- box.querySelector('.entry-desc').value=data.desc||'';
- updatePreview();
+const isEdu=type==='education';
+const list=$(isEdu?'educationList':'experienceList');
+const n=isEdu?++eduCount:++expCount;
+const box=document.createElement('div');
+box.className='repeat-item';
+box.innerHTML=`
+<div class="repeat-head"><span>${isEdu?'Education':'Experience'} #${n}</span><button type="button" class="danger removeEntry">Remove</button></div>
+<div class="grid">
+<div class="field full"><label>${isEdu?'Degree / Qualification':'Job Title'}</label><input class="entry-title" placeholder="${isEdu?'Degree or qualification':'Job title'}"></div>
+<div class="field full"><label>${isEdu?'Institution':'Company'}</label><input class="entry-place" placeholder="${isEdu?'School / College / University':'Company name'}"></div>
+<div class="field"><label>Start Date</label><input class="entry-start" placeholder="2022"></div>
+<div class="field"><label>End Date</label><input class="entry-end" placeholder="2025 / Present"></div>
+<div class="field full"><label>Details</label><textarea class="entry-desc" placeholder="Description..."></textarea></div>
+</div>`;
+list.appendChild(box);
+box.querySelector('.entry-title').value=data.title||'';
+box.querySelector('.entry-place').value=data.place||'';
+box.querySelector('.entry-start').value=data.start||'';
+box.querySelector('.entry-end').value=data.end||'';
+box.querySelector('.entry-desc').value=data.desc||'';
+box.querySelector('.removeEntry').onclick=()=>{box.remove();updatePreview()};
+box.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',updatePreview));
+updatePreview();
 }
-function getEntries(type){
- const list=$(type+'List');
- return [...list.querySelectorAll('.repeat-item')].map(box=>({
-  title:box.querySelector('.entry-title').value.trim(),
-  place:box.querySelector('.entry-place').value.trim(),
-  start:box.querySelector('.entry-start').value.trim(),
-  end:box.querySelector('.entry-end').value.trim(),
-  desc:box.querySelector('.entry-desc').value.trim()
- })).filter(e=>e.title||e.place||e.desc);
+function entries(type){
+return [...$(type+'List').querySelectorAll('.repeat-item')].map(b=>({
+title:b.querySelector('.entry-title').value.trim(),
+place:b.querySelector('.entry-place').value.trim(),
+start:b.querySelector('.entry-start').value.trim(),
+end:b.querySelector('.entry-end').value.trim(),
+desc:b.querySelector('.entry-desc').value.trim()
+})).filter(e=>e.title||e.place||e.desc);
 }
-function entryHTML(entries){
- return entries.map(e=>{
-  const title=escapeHTML(e.title);
-  const place=escapeHTML(e.place);
-  const date=escapeHTML([e.start,e.end].filter(Boolean).join(' – '));
-  const desc=escapeHTML(e.desc);
-  return `<div class="cv-entry">
-   <div class="cv-entry-title">${title}</div>
-   <div class="cv-entry-meta">${place}${place&&date?' • ':''}${date}</div>
-   ${desc?`<div class="cv-entry-desc">${desc}</div>`:''}
-  </div>`;
- }).join('');
+function entryMarkup(items){
+return items.map(e=>`<div class="cv-entry">
+<div class="cv-entry-title">${esc(e.title)}</div>
+<div class="cv-entry-meta">${esc(e.place)}${e.place&&(e.start||e.end)?' • ':''}${esc([e.start,e.end].filter(Boolean).join(' – '))}</div>
+${e.desc?`<div class="cv-entry-desc">${esc(e.desc)}</div>`:''}
+</div>`).join('');
+}
+function moveSection(key,dir){
+const i=sectionOrder.indexOf(key),j=i+dir;
+if(j<0||j>=sectionOrder.length)return;
+[sectionOrder[i],sectionOrder[j]]=[sectionOrder[j],sectionOrder[i]];
+renderSectionManager();arrangeSections();updatePreview();
+}
+function renderSectionManager(){
+const box=$('sectionManager');
+box.innerHTML='';
+sectionOrder.forEach((key,i)=>{
+const row=document.createElement('div');
+row.className='sort-item';
+const check=document.createElement('input');
+check.type='checkbox';check.checked=sectionVisibility[key];check.style.width='auto';
+check.addEventListener('change',()=>{sectionVisibility[key]=check.checked;updatePreview()});
+const label=document.createElement('label');label.textContent=sectionNames[key];
+const up=document.createElement('button');up.className='secondary';up.textContent='↑';up.disabled=i===0;up.onclick=()=>moveSection(key,-1);
+const down=document.createElement('button');down.className='secondary';down.textContent='↓';down.disabled=i===sectionOrder.length-1;down.onclick=()=>moveSection(key,1);
+row.append(check,label,up,down);box.appendChild(row);
+});
+}
+function arrangeSections(){
+const main=$('mainColumn'),side=$('sideColumn');
+const mainKeys=['summary','experience','education','projects'];
+const sideKeys=['skills','languages','certifications','achievements'];
+const mainSet=sectionOrder.filter(k=>mainKeys.includes(k));
+const sideSet=sectionOrder.filter(k=>sideKeys.includes(k));
+mainSet.forEach(k=>main.appendChild($(k+'Section')));
+sideSet.forEach(k=>side.appendChild($(k+'Section')));
 }
 function updatePreview(){
- $('cvName').textContent=val('name')||'Your Name';
- $('cvRole').textContent=val('role')||'Professional Title';
+$('cvName').textContent=val('name')||'Your Name';
+$('cvRole').textContent=val('role')||'Professional Title';
+$('cvContact').innerHTML=[val('email'),val('phone'),val('address'),val('website'),val('linkedin')].filter(Boolean).map(esc).join(' &nbsp; | &nbsp; ');
 
- const contacts=[val('email'),val('phone'),val('address'),val('website'),val('linkedin')].filter(Boolean);
- $('cvContact').innerHTML=contacts.map(escapeHTML).join(' &nbsp; | &nbsp; ');
+$('cvSummary').textContent=val('summary');
+$('cvEducation').innerHTML=entryMarkup(entries('education'));
+$('cvExperience').innerHTML=entryMarkup(entries('experience'));
+$('cvProjects').textContent=val('projects');
+$('cvCertifications').textContent=val('certifications');
+$('cvAchievements').textContent=val('achievements');
+$('cvLanguages').textContent=val('languages');
 
- setSection('summarySection','cvSummary',val('summary'));
- const edu=getEntries('education'),exp=getEntries('experience');
- setSection('educationSection','cvEducation',entryHTML(edu),'html');
- setSection('experienceSection','cvExperience',entryHTML(exp),'html');
+const skills=val('skills').split(',').map(x=>x.trim()).filter(Boolean);
+$('cvSkills').innerHTML=skills.map(s=>`<span class="cv-skill">${esc(s)}</span>`).join('');
 
- const skills=val('skills').split(',').map(s=>s.trim()).filter(Boolean);
- setSection('skillsSection','cvSkills',skills.map(s=>`<span class="cv-skill">${escapeHTML(s)}</span>`).join(''),'html');
-
- setSection('languagesSection','cvLanguages',val('languages'));
- setSection('projectsSection','cvProjects',val('projects'));
- setSection('achievementsSection','cvAchievements',val('achievements'));
- setSection('certificationsSection','cvCertifications',val('certifications'));
-
- const template=$('template').value;
- $('resume').className='resume template-'+template;
- $('resume').style.setProperty('--cv-accent',$('accent').value);
- const pic=$('cvPhoto');
- if(photoURL){pic.src=photoURL;pic.style.display='block'}
- else{pic.removeAttribute('src');pic.style.display='none'}
+const contentMap={
+summary:val('summary'),
+experience:entries('experience').length,
+education:entries('education').length,
+projects:val('projects'),
+skills:skills.length,
+languages:val('languages'),
+certifications:val('certifications'),
+achievements:val('achievements')
+};
+sectionOrder.forEach(key=>{
+const el=$(key+'Section');
+el.classList.toggle('section-hidden',!sectionVisibility[key]||!contentMap[key]);
+});
+const r=$('resume');
+r.className='resume template-'+$('template').value+' photo-'+$('photoPosition').value;
+r.classList.toggle('layout-two',$('layoutMode').value==='two');
+r.style.setProperty('--cv-accent',$('accent').value);
+r.style.setProperty('--cv-bg',$('background').value);
+r.style.fontFamily=$('font').value;
+r.style.fontSize=$('fontSize').value+'px';
+const margins={small:'25px 30px',normal:'42px 48px',large:'60px 65px'};
+$('resume').querySelector('.resume-inner').style.padding=margins[$('margin').value];
+if($('template').value==='modern'){
+const p=margins[$('margin').value].split(' ');
+$('resume').querySelector('.resume-header').style.margin='-'+p[0]+' -'+p[1]+' 0';
+$('resume').querySelector('.resume-header').style.padding=p[0]+' '+p[1]+' 20px';
+}else{
+$('resume').querySelector('.resume-header').style.margin='';
+$('resume').querySelector('.resume-header').style.padding='';
+}
+const pic=$('cvPhoto');
+if(photoURL){pic.src=photoURL;pic.style.display=$('photoPosition').value==='none'?'none':'block'}
+else{pic.removeAttribute('src');pic.style.display='none'}
 }
 document.querySelectorAll('.editor-column input:not([type=file]),.editor-column textarea,.editor-column select').forEach(el=>{
- el.addEventListener('input',updatePreview);
- el.addEventListener('change',updatePreview);
+el.addEventListener('input',updatePreview);
+el.addEventListener('change',updatePreview);
 });
 $('addEducation').onclick=()=>addEntry('education');
 $('addExperience').onclick=()=>addEntry('experience');
 $('photo').onchange=e=>{
- const file=e.target.files[0];if(!file)return;
- if(!file.type.startsWith('image/'))return alert('Please choose an image.');
- if(photoURL)URL.revokeObjectURL(photoURL);
- photoURL=URL.createObjectURL(file);updatePreview();
+const f=e.target.files[0];if(!f)return;
+if(!f.type.startsWith('image/'))return alert('Please select an image file.');
+if(photoURL)URL.revokeObjectURL(photoURL);
+photoURL=URL.createObjectURL(f);updatePreview();
 };
 $('removePhoto').onclick=()=>{
- if(photoURL)URL.revokeObjectURL(photoURL);
- photoURL='';$('photo').value='';updatePreview();
+if(photoURL)URL.revokeObjectURL(photoURL);
+photoURL='';$('photo').value='';updatePreview();
 };
 $('printBtn').onclick=()=>window.print();
-$('resetBtn').onclick=()=>{
- if(!confirm('Clear all CV information?'))return;
- document.querySelectorAll('.editor-column input:not([type=file]),.editor-column textarea').forEach(el=>{
-  if(el.type==='color')el.value='#315c9b';else el.value='';
- });
- $('template').value='modern';
- $('educationList').innerHTML='';$('experienceList').innerHTML='';
- educationCount=0;experienceCount=0;
- if(photoURL)URL.revokeObjectURL(photoURL);
- photoURL='';$('photo').value='';
- $('customUnused');updatePreview();
-};
 $('themeBtn').onclick=()=>{
- document.body.classList.toggle('dark');
- $('themeBtn').textContent=document.body.classList.contains('dark')?'☀ Light Mode':'🌙 Dark Mode';
+document.body.classList.toggle('dark');
+$('themeBtn').textContent=document.body.classList.contains('dark')?'☀ Light Mode':'🌙 Dark Mode';
 };
-$('downloadData').onclick=()=>{
- const data={
-  personal:{
-   name:val('name'),role:val('role'),email:val('email'),phone:val('phone'),
-   address:val('address'),website:val('website'),linkedin:val('linkedin')
-  },
-  summary:val('summary'),
-  education:getEntries('education'),
-  experience:getEntries('experience'),
-  skills:val('skills'),languages:val('languages'),
-  certifications:val('certifications'),projects:val('projects'),
-  achievements:val('achievements'),template:val('template'),accent:val('accent')
- };
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download='my-resume-data.json';
- a.click();URL.revokeObjectURL(url);
+$('resetBtn').onclick=()=>{
+if(!confirm('Clear all CV information and design settings?'))return;
+document.querySelectorAll('.editor-column input:not([type=file]),.editor-column textarea').forEach(el=>{
+if(el.type==='color')el.value=el.id==='accent'?'#315c9b':'#ffffff';
+else el.value='';
+});
+$('template').value='modern';$('font').value='Arial,sans-serif';
+$('fontSize').value='12';$('layoutMode').value='one';
+$('photoPosition').value='left';$('margin').value='normal';
+$('educationList').innerHTML='';$('experienceList').innerHTML='';
+eduCount=0;expCount=0;
+if(photoURL)URL.revokeObjectURL(photoURL);
+photoURL='';$('photo').value='';
+sectionOrder=Object.keys(sectionNames);
+sectionVisibility=Object.fromEntries(sectionOrder.map(k=>[k,true]));
+renderSectionManager();arrangeSections();updatePreview();
 };
-addEntry('education');
-addEntry('experience');
-updatePreview();
+$('exportData').onclick=()=>{
+const data={
+personal:{name:val('name'),role:val('role'),email:val('email'),phone:val('phone'),address:val('address'),website:val('website'),linkedin:val('linkedin')},
+summary:val('summary'),education:entries('education'),experience:entries('experience'),
+skills:val('skills'),languages:val('languages'),projects:val('projects'),
+certifications:val('certifications'),achievements:val('achievements'),
+design:{template:val('template'),accent:val('accent'),background:val('background'),font:val('font'),fontSize:val('fontSize'),layout:val('layoutMode'),photoPosition:val('photoPosition'),margin:val('margin')},
+sectionOrder,sectionVisibility
+};
+const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');a.href=url;a.download='easytools-cv-data.json';a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+renderSectionManager();
+addEntry('education');addEntry('experience');
+arrangeSections();updatePreview();
 </script>
 </body>
 </html>
