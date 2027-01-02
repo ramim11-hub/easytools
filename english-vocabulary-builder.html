@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyTools - English Vocabulary Builder</title>
+<style>
+:root{
+ --bg:#f3f5fb;--panel:#fff;--text:#20283a;--muted:#778198;
+ --primary:#6557e8;--soft:#efedff;--border:#e2e6ef;
+ --green:#159b70;--red:#dc5364;--shadow:0 5px 20px #26345a0d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body.dark{--bg:#111522;--panel:#1b2232;--text:#f1f3fa;--muted:#aab2c5;--soft:#302c55;--border:#30394d;--shadow:0 5px 20px #0002}
+header{background:var(--panel);border-bottom:1px solid var(--border);padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:800;color:var(--primary)}
+.logo span{color:var(--text)}
+button{border:0;border-radius:8px;padding:10px 14px;background:var(--primary);color:white;font-weight:600;cursor:pointer;font-size:13px}
+button:hover{filter:brightness(.94)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.secondary{background:var(--soft);color:var(--primary)}
+button.success{background:var(--green)}
+button.danger{background:var(--red)}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font:inherit}
+textarea{resize:vertical;min-height:70px}
+.container{max-width:1250px;margin:auto;padding:20px}
+.hero{background:linear-gradient(120deg,#5144d9,#8874f4);color:white;padding:25px;border-radius:14px;margin-bottom:17px}
+.hero h1{margin:0 0 8px;font-size:27px}
+.hero p{margin:0;color:#eeeaff;font-size:13px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:17px}
+.stat{background:var(--panel);padding:15px;border:1px solid var(--border);border-radius:11px;box-shadow:var(--shadow)}
+.stat strong{font-size:24px;display:block;color:var(--primary);margin-bottom:4px}
+.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:var(--panel);color:var(--muted);border:1px solid var(--border)}
+.tab.active{background:var(--primary);color:white;border-color:var(--primary)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:17px;margin-bottom:15px;box-shadow:var(--shadow)}
+.panel h2{font-size:17px;margin:0 0 14px}
+.toolbar{display:grid;grid-template-columns:1fr 180px 180px;gap:10px;margin-bottom:14px}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.level-btn{background:var(--soft);color:var(--primary)}
+.level-btn.active{background:var(--primary);color:white}
+.word-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.word-card{border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--panel);min-width:0}
+.word-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.word{font-size:21px;font-weight:800;color:var(--primary);overflow-wrap:anywhere}
+.pron{font-size:12px;color:var(--muted);margin-top:5px}
+.meaning{font-size:15px;font-weight:bold;margin-top:12px}
+.example{font-size:12px;line-height:1.6;color:var(--muted);margin-top:9px}
+.category{display:inline-block;background:var(--soft);color:var(--primary);font-size:10px;padding:5px 8px;border-radius:20px;margin-top:10px}
+.card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.card-actions button{padding:7px 9px;font-size:11px}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.progress-track{height:9px;background:var(--soft);border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:var(--green);width:0;transition:width .2s}
+.study-card{max-width:650px;margin:auto;text-align:center}
+.flashcard{min-height:260px;border:2px solid var(--border);border-radius:15px;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:var(--panel)}
+.flashcard .big-word{font-size:36px;font-weight:800;color:var(--primary);overflow-wrap:anywhere}
+.flashcard .answer{font-size:23px;font-weight:bold;margin-top:15px}
+.flashcard .small{font-size:13px;color:var(--muted);margin-top:10px}
+.study-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+.quiz-box{max-width:650px;margin:auto}
+.quiz-question{font-size:22px;font-weight:800;margin:15px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{background:var(--soft);color:var(--text);text-align:left;border:1px solid var(--border)}
+.option.correct{background:#d8f6e9;color:#08764e;border-color:#159b70}
+.option.wrong{background:#ffe1e5;color:#a92d42;border-color:#dc5364}
+.feedback{margin-top:12px;font-weight:bold;min-height:20px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;color:var(--muted);font-weight:bold}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.history-item{padding:10px;border-bottom:1px solid var(--border);font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.hidden{display:none!important}
+.note{background:var(--soft);padding:11px;border-radius:8px;font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
+@media(max-width:850px){.word-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+.container{padding:10px}.stats{grid-template-columns:1fr 1fr}
+.toolbar{grid-template-columns:1fr}.word-grid{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}.full{grid-column:auto}
+.hero h1{font-size:22px}.options{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">EasyTools <span>English Vocabulary Builder</span></div>
+<button class="secondary" id="themeBtn">🌙 Dark Mode</button>
+</header>
+
+<main class="container">
+<section class="hero">
+<h1>📚 Build Your English Vocabulary</h1>
+<p>Learn new words, understand their meanings, listen to pronunciation and improve your English step by step.</p>
+</section>
+
+<section class="stats">
+<div class="stat"><strong id="totalStat">0</strong><span>Total Words</span></div>
+<div class="stat"><strong id="knownStat">0</strong><span>Words Learned</span></div>
+<div class="stat"><strong id="remainingStat">0</strong><span>Remaining Words</span></div>
+<div class="stat"><strong id="scoreStat">0%</strong><span>Learning Progress</span></div>
+</section>
+
+<section class="panel">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+<h2>🎯 Your Learning Progress</h2>
+<strong id="progressText">0 / 0</strong>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div style="font-size:12px;color:var(--muted)">Daily goal: <span id="goalText">10</span> words</div>
+<div class="actions">
+<button class="secondary" id="goalBtn">Set Daily Goal</button>
+</div>
+</section>
+
+<nav class="tabs">
+<button class="tab active" data-tab="library">📖 Vocabulary</button>
+<button class="tab" data-tab="study">🃏 Flashcards</button>
+<button class="tab" data-tab="quiz">📝 Quiz</button>
+<button class="tab" data-tab="writing">✍️ Writing Practice</button>
+<button class="tab" data-tab="manage">➕ Add Words</button>
+<button class="tab" data-tab="history">📊 Progress</button>
+</nav>
+
+<section id="library" class="tab-content">
+<div class="panel">
+<h2>Vocabulary Library</h2>
+<div class="levels">
+<button class="level-btn active" data-level="All">All Levels</button>
+<button class="level-btn" data-level="Beginner">Beginner</button>
+<button class="level-btn" data-level="Intermediate">Intermediate</button>
+<button class="level-btn" data-level="Advanced">Advanced</button>
+</div>
+<div class="toolbar">
+<input id="search" placeholder="🔍 Search word or meaning...">
+<select id="categoryFilter"><option value="All">All Categories</option></select>
+<select id="statusFilter">
+<option value="All">All Words</option>
+<option value="Known">Learned</option>
+<option value="Unknown">Not Learned</option>
+</select>
+</div>
+<div id="wordGrid" class="word-grid"></div>
+<div id="libraryEmpty" class="empty hidden">No words found.</div>
+</div>
+</section>
+
+<section id="study" class="tab-content hidden">
+<div class="panel study-card">
+<h2>🃏 Flashcard Learning</h2>
+<div style="font-size:12px;color:var(--muted);margin-bottom:12px" id="studyCount">Word 1</div>
+<div class="flashcard" id="flashcard" title="Click to reveal answer">
+<div class="big-word" id="flashWord">Apple</div>
+<div class="pron" id="flashPron">/ˈæp.əl/</div>
+<div class="answer hidden" id="flashAnswer">আপেল</div>
+<div class="small" id="flashExample">Click card to reveal meaning</div>
+</div>
+<div class="study-actions">
+<button class="secondary" id="prevWord">← Previous</button>
+<button class="secondary" id="speakWord">🔊 Pronunciation</button>
+<button class="secondary" id="nextWord">Next →</button>
+</div>
+<div class="study-actions">
+<button class="success" id="markKnown">✓ I Know This</button>
+<button class="danger" id="markUnknown">× Need Practice</button>
+<button class="secondary" id="shuffleStudy">🔀 Shuffle</button>
+</div>
+</div>
+</section>
+
+<section id="quiz" class="tab-content hidden">
+<div class="panel quiz-box">
+<h2>📝 Vocabulary Quiz</h2>
+<div class="toolbar" style="grid-template-columns:1fr 1fr">
+<select id="quizLevel">
+<option value="All">All Levels</option>
+<option value="Beginner">Beginner</option>
+<option value="Intermediate">Intermediate</option>
+<option value="Advanced">Advanced</option>
+</select>
+<select id="quizType">
+<option value="meaning">English → বাংলা অর্থ</option>
+<option value="english">বাংলা অর্থ → English</option>
+</select>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:15px">
+<span id="quizNumber">Question 0 / 10</span>
+<span id="quizScore">Score: 0</span>
+</div>
+<div class="quiz-question" id="quizQuestion">Press Start Quiz</div>
+<div class="options" id="quizOptions"></div>
+<div class="feedback" id="quizFeedback"></div>
+<div class="actions">
+<button id="startQuiz">Start Quiz</button>
+<button class="secondary" id="nextQuestion" disabled>Next Question</button>
+</div>
+</div>
+</section>
+
+<section id="writing" class="tab-content hidden">
+<div class="panel" style="max-width:650px;margin:auto">
+<h2>✍️ Writing Practice</h2>
+<p style="font-size:13px;color:var(--muted)">Type the correct English word for the Bengali meaning.</p>
+<div class="quiz-question" id="writingMeaning">Press Start</div>
+<input id="writingInput" placeholder="Type English word..." autocomplete="off">
+<div class="actions">
+<button id="checkWriting">Check Answer</button>
+<button class="secondary" id="nextWriting">Next Word</button>
+<button class="secondary" id="startWriting">Start Practice</button>
+</div>
+<div class="feedback" id="writingFeedback"></div>
+</div>
+</section>
+
+<section id="manage" class="tab-content hidden">
+<div class="panel">
+<h2>➕ Add Your Own Vocabulary</h2>
+<div class="form-grid">
+<div class="field"><label>English Word *</label><input id="newWord" placeholder="Beautiful"></div>
+<div class="field"><label>বাংলা অর্থ *</label><input id="newMeaning" placeholder="সুন্দর"></div>
+<div class="field"><label>Pronunciation</label><input id="newPron" placeholder="/ˈbjuː.tɪ.fəl/"></div>
+<div class="field"><label>Level</label>
+<select id="newLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+</div>
+<div class="field"><label>Category</label><input id="newCategory" placeholder="Daily Life"></div>
+<div class="field full"><label>Example Sentence</label><textarea id="newExample" placeholder="She is a beautiful girl."></textarea></div>
+</div>
+<div class="actions"><button id="saveWord">Save Word</button></div>
+<div class="note">Your custom words are saved in this browser. You can edit or delete them from the Vocabulary Library.</div>
+</div>
+<div class="panel">
+<h2>📦 Backup & Restore</h2>
+<div class="actions">
+<button class="secondary" id="exportJSON">Export Vocabulary JSON</button>
+<button class="secondary" id="importBtn">Import Vocabulary JSON</button>
+<input type="file" id="importFile" accept=".json,application/json">
+</div>
+</div>
+</section>
+
+<section id="history" class="tab-content hidden">
+<div class="panel">
+<h2>📊 Learning Statistics</h2>
+<div class="stats">
+<div class="stat"><strong id="historyKnown">0</strong><span>Learned Words</span></div>
+<div class="stat"><strong id="quizPlayed">0</strong><span>Quizzes Completed</span></div>
+<div class="stat"><strong id="bestScore">0</strong><span>Best Quiz Score</span></div>
+<div class="stat"><strong id="practiceCount">0</strong><span>Practice Attempts</span></div>
+</div>
+<h2>Recent Quiz Results</h2>
+<div id="historyList"></div>
+<div class="actions"><button class="danger" id="clearHistory">Clear Quiz History</button></div>
+</div>
+</section>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const STORAGE='easytools_vocabulary_builder_v1';
+
+const starter=[
+['Apple','আপেল','/ˈæp.əl/','Beginner','Food','I eat an apple every day.'],
+['Book','বই','/bʊk/','Beginner','Education','This is my English book.'],
+['Water','পানি','/ˈwɔː.tər/','Beginner','Daily Life','Please give me some water.'],
+['Beautiful','সুন্দর','/ˈbjuː.tɪ.fəl/','Beginner','Appearance','She has a beautiful dress.'],
+['Happy','খুশি','/ˈhæp.i/','Beginner','Emotion','I am happy today.'],
+['Friend','বন্ধু','/frend/','Beginner','People','He is my best friend.'],
+['School','বিদ্যালয়','/skuːl/','Beginner','Education','I go to school every day.'],
+['Family','পরিবার','/ˈfæm.əl.i/','Beginner','People','I love my family.'],
+['Morning','সকাল','/ˈmɔːr.nɪŋ/','Beginner','Time','I wake up in the morning.'],
+['Quick','দ্রুত','/kwɪk/','Beginner','General','He is a quick learner.'],
+['Clever','চতুর','/ˈklev.ər/','Beginner','Personality','The clever boy solved it.'],
+['Brave','সাহসী','/breɪv/','Beginner','Personality','The brave girl helped others.'],
+['Honest','সৎ','/ˈɒn.ɪst/','Beginner','Personality','Always be honest.'],
+['Journey','ভ্রমণ','/ˈdʒɜː.ni/','Intermediate','Travel','Our journey was exciting.'],
+['Improve','উন্নতি করা','/ɪmˈpruːv/','Intermediate','Learning','I want to improve my English.'],
+['Discover','আবিষ্কার করা','/dɪˈskʌv.ər/','Intermediate','General','Scientists discover new things.'],
+['Confident','আত্মবিশ্বাসী','/ˈkɒn.fɪ.dənt/','Intermediate','Personality','She is confident about her work.'],
+['Curious','কৌতূহলী','/ˈkjʊə.ri.əs/','Intermediate','Personality','The child is curious about nature.'],
+['Opportunity','সুযোগ','/ˌɒp.əˈtjuː.nə.ti/','Intermediate','General','This is a great opportunity.'],
+['Environment','পরিবেশ','/ɪnˈvaɪ.rən.mənt/','Intermediate','Nature','We should protect the environment.'],
+['Achieve','অর্জন করা','/əˈtʃiːv/','Intermediate','General','Work hard to achieve your goals.'],
+['Reliable','নির্ভরযোগ্য','/rɪˈlaɪ.ə.bəl/','Intermediate','Personality','He is a reliable person.'],
+['Ancient','প্রাচীন','/ˈeɪn.ʃənt/','Intermediate','History','We visited an ancient building.'],
+['Generous','উদার','/ˈdʒen.ər.əs/','Intermediate','Personality','She is generous to everyone.'],
+['Resilient','ঘুরে দাঁড়াতে সক্ষম','/rɪˈzɪl.i.ənt/','Advanced','Personality','Resilient people learn from challenges.'],
+['Meticulous','অত্যন্ত সতর্ক','/məˈtɪk.jə.ləs/','Advanced','Personality','He is meticulous about details.'],
+['Inevitable','অনিবার্য','/ɪnˈev.ɪ.tə.bəl/','Advanced','General','Change is inevitable.'],
+['Abundant','প্রচুর','/əˈbʌn.dənt/','Advanced','General','The region has abundant resources.'],
+['Profound','গভীর','/prəˈfaʊnd/','Advanced','General','The book had a profound impact.'],
+['Ambiguous','দ্ব্যর্থক','/æmˈbɪɡ.ju.əs/','Advanced','General','The instruction was ambiguous.'],
+['Diligent','পরিশ্রমী','/ˈdɪl.ɪ.dʒənt/','Advanced','Personality','A diligent student studies regularly.'],
+['Versatile','বহুমুখী','/ˈvɜː.sə.taɪl/','Advanced','General','She is a versatile artist.'],
+['Significant','তাৎপর্যপূর্ণ','/sɪɡˈnɪf.ɪ.kənt/','Advanced','General','Education has a significant role.'],
+['Contemplate','গভীরভাবে চিন্তা করা','/ˈkɒn.təm.pleɪt/','Advanced','Thinking','Take time to contemplate your choices.']
+].map((w,i)=>({id:'base-'+i,word:w[0],meaning:w[1],pron:w[2],level:w[3],category:w[4],example:w[5],known:false,custom:false}));
+
+let words=[...starter],level='All',studyList=[],studyIndex=0,showAnswer=false;
+let quizQuestions=[],quizIndex=0,quizScore=0,quizAnswered=false;
+let writingWord=null,quizHistory=[],goal=10,practiceAttempts=0;
+
+function load(){
+try{
+const saved=JSON.parse(localStorage.getItem(STORAGE));
+if(saved){
+if(Array.isArray(saved.words))words=saved.words;
+quizHistory=Array.isArray(saved.quizHistory)?saved.quizHistory:[];
+goal=Number(saved.goal)||10;
+practiceAttempts=Number(saved.practiceAttempts)||0;
+}
+}catch(e){console.warn('Saved vocabulary could not be loaded',e)}
+}
+function save(){
+try{
+localStorage.setItem(STORAGE,JSON.stringify({words,quizHistory,goal,practiceAttempts}));
+}catch(e){alert('Browser storage is full. Export your vocabulary backup.')}
+}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function speak(word){
+if(!('speechSynthesis'in window)){alert('Speech is not supported in this browser.');return}
+speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(word);
+u.lang='en-US';u.rate=.85;speechSynthesis.speak(u);
+}
+function updateStats(){
+const total=words.length,known=words.filter(w=>w.known).length;
+$('totalStat').textContent=total;
+$('knownStat').textContent=known;
+$('remainingStat').textContent=total-known;
+$('scoreStat').textContent=(total?Math.round(known/total*100):0)+'%';
+$('progressText').textContent=known+' / '+total;
+$('progressFill').style.width=(total?known/total*100:0)+'%';
+$('goalText').textContent=goal;
+$('historyKnown').textContent=known;
+$('quizPlayed').textContent=quizHistory.length;
+$('bestScore').textContent=quizHistory.length?Math.max(...quizHistory.map(x=>x.percent))+'%':'0';
+$('practiceCount').textContent=practiceAttempts;
+}
+function updateCategories(){
+const select=$('categoryFilter'),old=select.value;
+const categories=[...new Set(words.map(w=>w.category).filter(Boolean))].sort();
+select.innerHTML='<option value="All">All Categories</option>'+categories.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+if(categories.includes(old))select.value=old;
+}
+function escapeHTML(s){
+return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function renderLibrary(){
+updateCategories();
+const q=$('search').value.trim().toLowerCase();
+const cat=$('categoryFilter').value,status=$('statusFilter').value;
+const list=words.filter(w=>(level==='All'||w.level===level)&&
+(cat==='All'||w.category===cat)&&
+(status==='All'||(status==='Known'&&w.known)||(status==='Unknown'&&!w.known))&&
+(w.word.toLowerCase().includes(q)||w.meaning.toLowerCase().includes(q)));
+$('wordGrid').innerHTML=list.map(w=>`
+<div class="word-card">
+<div class="word-top"><div class="word">${escapeHTML(w.word)}</div><button class="secondary speak" data-id="${escapeHTML(w.id)}" title="Listen">🔊</button></div>
+<div class="pron">${escapeHTML(w.pron||'Pronunciation not added')}</div>
+<div class="meaning">${escapeHTML(w.meaning)}</div>
+<div class="example">${escapeHTML(w.example||'No example sentence')}</div>
+<div class="category">${escapeHTML(w.level)} · ${escapeHTML(w.category||'General')}</div>
+<div class="card-actions">
+<button class="${w.known?'success':'secondary'} known-btn" data-id="${escapeHTML(w.id)}">${w.known?'✓ Learned':'Mark Learned'}</button>
+${w.custom?`<button class="secondary edit-btn" data-id="${escapeHTML(w.id)}">Edit</button><button class="danger delete-btn" data-id="${escapeHTML(w.id)}">Delete</button>`:''}
+</div>
+</div>`).join('');
+$('libraryEmpty').classList.toggle('hidden',list.length>0);
+$('wordGrid').querySelectorAll('.speak').forEach(b=>b.onclick=()=>{const w=words.find(x=>x.id===b.dataset.id);if(w)speak(w.word)});
+$('wordGrid').querySelectorAll('.known-btn').forEach(b=>b.onclick=()=>toggleKnown(b.dataset.id));
+$('wordGrid').querySelectorAll('.delete-btn').forEach(b=>b.onclick=()=>deleteWord(b.dataset.id));
+$('wordGrid').querySelectorAll('.edit-btn').forEach(b=>b.onclick=()=>editWord(b.dataset.id));
+}
+function toggleKnown(id){
+const w=words.find(x=>x.id===id);if(!w)return;
+w.known=!w.known;save();renderAll();
+}
+function deleteWord(id){
+const w=words.find(x=>x.id===id);
+if(!w||!w.custom)return;
+if(!confirm('Delete '+w.word+'?'))return;
+words=words.filter(x=>x.id!==id);save();renderAll();
+}
+function editWord(id){
+const w=words.find(x=>x.id===id);if(!w)return;
+const word=prompt('English word:',w.word);if(word===null)return;
+const meaning=prompt('বাংলা অর্থ:',w.meaning);if(meaning===null)return;
+const pron=prompt('Pronunciation:',w.pron||'');if(pron===null)return;
+const example=prompt('Example sentence:',w.example||'');if(example===null)return;
+w.word=word.trim()||w.word;w.meaning=meaning.trim()||w.meaning;
+w.pron=pron.trim();w.example=example.trim();
+save();renderAll();
+}
+function renderAll(){updateStats();renderLibrary();renderHistory()}
+function setTab(tab){
+document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+document.querySelectorAll('.tab-content').forEach(s=>s.classList.toggle('hidden',s.id!==tab));
+if(tab==='study')prepareStudy();
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+document.querySelectorAll('.level-btn').forEach(b=>b.onclick=()=>{
+level=b.dataset.level;
+document.querySelectorAll('.level-btn').forEach(x=>x.classList.toggle('active',x===b));
+renderLibrary();
+});
+$('search').oninput=renderLibrary;
+$('categoryFilter').onchange=renderLibrary;
+$('statusFilter').onchange=renderLibrary;
+
+function prepareStudy(){
+studyList=shuffle(words);studyIndex=0;showAnswer=false;renderFlashcard();
+}
+function renderFlashcard(){
+if(!studyList.length){$('flashWord').textContent='No words';$('flashPron').textContent='';$('flashAnswer').classList.add('hidden');$('studyCount').textContent='';return}
+const w=studyList[studyIndex];
+$('studyCount').textContent=`Word ${studyIndex+1} / ${studyList.length}`;
+$('flashWord').textContent=w.word;$('flashPron').textContent=w.pron||'';
+$('flashAnswer').textContent=w.meaning;$('flashAnswer').classList.toggle('hidden',!showAnswer);
+$('flashExample').textContent=showAnswer?(w.example||'No example sentence'):'Click card to reveal meaning';
+$('prevWord').disabled=studyIndex===0;$('nextWord').disabled=studyIndex===studyList.length-1;
+}
+$('flashcard').onclick=()=>{showAnswer=!showAnswer;renderFlashcard()};
+$('prevWord').onclick=()=>{if(studyIndex>0){studyIndex--;showAnswer=false;renderFlashcard()}};
+$('nextWord').onclick=()=>{if(studyIndex<studyList.length-1){studyIndex++;showAnswer=false;renderFlashcard()}};
+$('speakWord').onclick=()=>{if(studyList[studyIndex])speak(studyList[studyIndex].word)};
+$('shuffleStudy').onclick=prepareStudy;
+$('markKnown').onclick=()=>{const w=studyList[studyIndex];if(!w)return;if(!w.known){w.known=true;save();updateStats();renderLibrary()}if(studyIndex<studyList.length-1){studyIndex++;showAnswer=false;renderFlashcard()}else alert('You reached the end of this deck!')};
+$('markUnknown').onclick=()=>{if(studyIndex<studyList.length-1){studyIndex++;showAnswer=false;renderFlashcard()}else alert('You reached the end of this deck!')};
+
+function startQuiz(){
+const selected=words.filter(w=>w.level===$('quizLevel').value||$('quizLevel').value==='All');
+if(selected.length<4){alert('At least 4 words are needed for the quiz.');return}
+quizQuestions=shuffle(selected).slice(0,Math.min(10,selected.length));
+quizIndex=0;quizScore=0;quizAnswered=false;
+$('quizOptions').innerHTML='';$('quizFeedback').textContent='';
+renderQuestion();
+}
+function renderQuestion(){
+if(quizIndex>=quizQuestions.length){finishQuiz();return}
+const w=quizQuestions[quizIndex],type=$('quizType').value;
+$('quizNumber').textContent=`Question ${quizIndex+1} / ${quizQuestions.length}`;
+$('quizScore').textContent='Score: '+quizScore;
+$('quizQuestion').textContent=type==='meaning'?w.word:w.meaning;
+$('quizFeedback').textContent='';$('nextQuestion').disabled=true;quizAnswered=false;
+const correct=type==='meaning'?w.meaning:w.word;
+const pool=shuffle(words.filter(x=>x.id!==w.id));
+const options=shuffle([correct,...pool.slice(0,3).map(x=>type==='meaning'?x.meaning:x.word)]);
+$('quizOptions').innerHTML=options.map((o,i)=>`<button class="option" data-value="${i}">${escapeHTML(o)}</button>`).join('');
+$('quizOptions').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+if(quizAnswered)return;quizAnswered=true;
+const chosen=options[Number(b.dataset.value)];
+$('quizOptions').querySelectorAll('button').forEach(btn=>{
+const value=options[Number(btn.dataset.value)];
+if(value===correct)btn.classList.add('correct');
+else if(btn===b)btn.classList.add('wrong');
+btn.disabled=true;
+});
+if(chosen===correct){quizScore++;$('quizFeedback').textContent='✓ Correct!';$('quizFeedback').style.color='var(--green)'}
+else{$('quizFeedback').textContent='✗ Correct answer: '+correct;$('quizFeedback').style.color='var(--red)'}
+$('quizScore').textContent='Score: '+quizScore;
+$('nextQuestion').disabled=false;
+});
+}
+function finishQuiz(){
+const percent=Math.round(quizScore/quizQuestions.length*100);
+quizHistory.unshift({date:new Date().toLocaleString(),score:quizScore,total:quizQuestions.length,percent});
+quizHistory=quizHistory.slice(0,30);save();renderAll();
+$('quizNumber').textContent='Quiz completed';
+$('quizQuestion').textContent=`Your Score: ${quizScore} / ${quizQuestions.length} (${percent}%)`;
+$('quizOptions').innerHTML='';
+$('quizFeedback').textContent='Great work! Keep learning.';
+$('nextQuestion').disabled=true;
+$('startQuiz').textContent='Try Again';
+}
+$('startQuiz').onclick=startQuiz;
+$('nextQuestion').onclick=()=>{if(quizAnswered){quizIndex++;renderQuestion()}};
+
+function nextWriting(){
+const pool=words.filter(w=>w.level!=='Advanced'||words.length<10);
+writingWord=pool[Math.floor(Math.random()*pool.length)];
+$('writingMeaning').textContent=writingWord.meaning;
+$('writingInput').value='';$('writingFeedback').textContent='';
+$('writingInput').focus();
+}
+$('startWriting').onclick=nextWriting;
+$('nextWriting').onclick=nextWriting;
+$('checkWriting').onclick=()=>{
+if(!writingWord){nextWriting();return}
+practiceAttempts++;
+const answer=$('writingInput').value.trim().toLowerCase();
+if(answer===writingWord.word.toLowerCase()){
+$('writingFeedback').textContent='✓ Correct! '+writingWord.word;
+$('writingFeedback').style.color='var(--green)';
+if(!writingWord.known)writingWord.known=true;
+}else{
+$('writingFeedback').textContent='✗ Correct answer: '+writingWord.word;
+$('writingFeedback').style.color='var(--red)';
+}
+save();updateStats();
+};
+$('writingInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('checkWriting').click()});
+
+$('saveWord').onclick=()=>{
+const word=val('newWord'),meaning=val('newMeaning');
+if(!word||!meaning){alert('English word and বাংলা অর্থ are required.');return}
+if(words.some(w=>w.word.toLowerCase()===word.toLowerCase())){alert('This word already exists.');return}
+words.push({
+id:'custom-'+Date.now()+'-'+Math.random().toString(36).slice(2),
+word,meaning,pron:val('newPron'),level:val('newLevel'),
+category:val('newCategory')||'Custom',example:val('newExample'),
+known:false,custom:true
+});
+['newWord','newMeaning','newPron','newCategory','newExample'].forEach(id=>$(id).value='');
+save();renderAll();alert('Word added successfully!');
+};
+$('goalBtn').onclick=()=>{
+const n=prompt('Set your daily vocabulary goal:',goal);
+if(n===null)return;
+const number=Number(n);
+if(!Number.isInteger(number)||number<1||number>500){alert('Enter a number from 1 to 500.');return}
+goal=number;save();updateStats();
+};
+function renderHistory(){
+$('historyList').innerHTML=quizHistory.length?quizHistory.map(h=>`
+<div class="history-item"><span>${escapeHTML(h.date)}</span><strong>${h.score}/${h.total} (${h.percent}%)</strong></div>`).join(''):'<div class="empty">No quiz results yet.</div>';
+}
+$('clearHistory').onclick=()=>{
+if(!confirm('Clear all quiz history?'))return;
+quizHistory=[];save();renderAll();
+};
+$('exportJSON').onclick=()=>{
+const blob=new Blob([JSON.stringify({words,quizHistory,goal,practiceAttempts},null,2)],{type:'application/json'});
+downloadBlob(blob,'easytools-vocabulary-backup.json');
+};
+function downloadBlob(blob,name){
+const url=URL.createObjectURL(blob),a=document.createElement('a');
+a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{
+const file=e.target.files[0];if(!file)return;
+try{
+const data=JSON.parse(await file.text());
+if(!data||!Array.isArray(data.words))throw new Error('Invalid backup');
+if(!confirm('Import vocabulary? Existing words with matching IDs will be replaced; other existing words will be kept.'))return;
+const incoming=data.words.filter(w=>w&&typeof w.word==='string'&&typeof w.meaning==='string').map(w=>({...w,id:String(w.id||'import-'+Math.random()),custom:true}));
+const map=new Map(words.map(w=>[w.id,w]));
+incoming.forEach(w=>map.set(w.id,w));
+words=[...map.values()];
+if(Array.isArray(data.quizHistory))quizHistory=data.quizHistory;
+if(Number.isInteger(data.goal)&&data.goal>0)goal=data.goal;
+if(Number.isInteger(data.practiceAttempts))practiceAttempts=data.practiceAttempts;
+save();renderAll();alert('Vocabulary imported.');
+}catch(err){alert('Could not import this JSON file. Please select a valid EasyTools backup.')}
+finally{$('importFile').value=''}
+};
+$('themeBtn').onclick=()=>{
+document.body.classList.toggle('dark');
+$('themeBtn').textContent=document.body.classList.contains('dark')?'☀ Light Mode':'🌙 Dark Mode';
+};
+load();renderAll();prepareStudy();nextWriting();
+</script>
+</body>
+</html>
