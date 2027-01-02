@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyTools - Video to GIF Converter</title>
+
+<style>
+:root{
+ --bg:#f3f5fa;--panel:#fff;--text:#202536;--muted:#737c91;
+ --primary:#6557e8;--border:#e1e5ef;--soft:#efedff;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;transition:.2s
+}
+body.dark{
+ --bg:#111522;--panel:#1b2232;--text:#f1f3fa;
+ --muted:#aab2c5;--border:#30394d;--soft:#302c55
+}
+header{
+ background:var(--panel);border-bottom:1px solid var(--border);
+ padding:15px 22px;display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap
+}
+.logo{font-size:22px;font-weight:800;color:var(--primary)}
+.logo span{color:var(--text)}
+button,.file-label{
+ border:0;border-radius:8px;padding:11px 15px;
+ background:var(--primary);color:#fff;font-weight:600;
+ cursor:pointer;font-size:13px
+}
+button:hover,.file-label:hover{filter:brightness(.94)}
+button.secondary,.file-label.secondary{
+ background:var(--soft);color:var(--primary)
+}
+button.danger{background:#e34e60}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select{
+ width:100%;background:var(--panel);color:var(--text);
+ border:1px solid var(--border);border-radius:7px;
+ padding:10px;font:inherit
+}
+input[type=range]{padding:0;accent-color:var(--primary)}
+input[type=checkbox]{width:auto;accent-color:var(--primary)}
+input[type=file]{display:none}
+.container{max-width:1150px;margin:auto;padding:22px}
+.panel{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:13px;padding:18px;margin-bottom:17px
+}
+.panel h3{margin:0 0 15px;font-size:17px}
+.upload-area{
+ border:2px dashed var(--border);border-radius:12px;
+ padding:35px 15px;text-align:center;cursor:pointer;
+ transition:.2s
+}
+.upload-area:hover{border-color:var(--primary);background:var(--soft)}
+.upload-icon{font-size:45px;margin-bottom:10px}
+.upload-area p{color:var(--muted);font-size:13px}
+.video-layout{
+ display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);
+ gap:17px
+}
+.preview{
+ background:#080a10;border-radius:10px;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ min-height:220px;position:relative
+}
+video{display:block;width:100%;max-height:430px}
+.preview-placeholder{color:#b9bfd0;text-align:center;padding:25px}
+.video-controls{display:flex;gap:9px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.video-controls button{padding:9px 13px}
+.time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.range-wrap{display:flex;align-items:center;gap:10px;margin-top:13px}
+.range-wrap input{flex:1}
+.settings-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:14px
+}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13px;color:var(--muted);font-weight:600}
+.field small{font-size:11px;color:var(--muted)}
+.full{grid-column:1/-1}
+.checkbox-row{display:flex;align-items:center;gap:9px;font-size:13px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.progress-area{margin-top:17px;display:none}
+.progress-track{
+ height:10px;background:var(--border);border-radius:20px;overflow:hidden
+}
+.progress-fill{
+ height:100%;width:0;background:var(--primary);transition:width .15s
+}
+.progress-text{font-size:12px;color:var(--muted);margin-top:7px}
+.result{display:none}
+.result img{
+ display:block;max-width:100%;max-height:450px;
+ margin:12px auto;border-radius:8px;background:#eee
+}
+.status{font-size:13px;color:var(--muted);margin-top:12px;min-height:18px}
+.note{
+ background:var(--soft);border-radius:8px;padding:12px;
+ font-size:12px;line-height:1.6;color:var(--text);margin-top:14px
+}
+@media(max-width:760px){
+ .container{padding:12px}
+ .video-layout{grid-template-columns:1fr}
+ header{padding:12px}
+}
+@media(max-width:480px){
+ .settings-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .panel{padding:13px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">EasyTools <span>Video to GIF</span></div>
+ <button class="secondary" id="themeBtn">🌙 Dark Mode</button>
+</header>
+
+<main class="container">
+
+ <section class="panel">
+  <h3>Upload Video</h3>
+  <label class="upload-area" for="videoFile" id="uploadArea">
+   <div class="upload-icon">🎞️</div>
+   <strong>Click to Upload Video</strong>
+   <p>MP4, WebM, MOV and other browser-supported video formats</p>
+   <span style="font-size:12px;color:var(--primary)">Choose Video</span>
+  </label>
+  <input type="file" id="videoFile" accept="video/*">
+  <div class="status" id="fileInfo">No video selected.</div>
+ </section>
+
+ <section class="panel">
+  <h3>Video Preview</h3>
+  <div class="video-layout">
+   <div>
+    <div class="preview">
+     <div class="preview-placeholder" id="placeholder">
+      <div style="font-size:42px">▶️</div>
+      Upload a video to preview
+     </div>
+     <video id="video" controls playsinline style="display:none"></video>
+    </div>
+    <div class="video-controls">
+     <button class="secondary" id="playBtn">▶ Play</button>
+     <button class="secondary" id="restartBtn">↺ Restart</button>
+     <span class="time" id="currentTime">00:00.0</span>
+     <span class="time">/</span>
+     <span class="time" id="duration">00:00.0</span>
+    </div>
+    <div class="range-wrap">
+     <span class="time">Seek</span>
+     <input type="range" id="seek" min="0" max="1000" value="0">
+    </div>
+   </div>
+
+   <div>
+    <h3 style="margin-top:0">GIF Settings</h3>
+    <div class="settings-grid">
+     <div class="field full">
+      <label>Start Time (seconds)</label>
+      <input type="number" id="startTime" min="0" step="0.1" value="0">
+     </div>
+     <div class="field full">
+      <label>End Time (seconds)</label>
+      <input type="number" id="endTime" min="0" step="0.1" value="3">
+     </div>
+     <div class="field">
+      <label>Width (px)</label>
+      <select id="width">
+       <option value="320">320 px</option>
+       <option value="480" selected>480 px</option>
+       <option value="640">640 px</option>
+       <option value="800">800 px</option>
+       <option value="original">Original</option>
+      </select>
+     </div>
+     <div class="field">
+      <label>FPS</label>
+      <select id="fps">
+       <option value="5">5 FPS</option>
+       <option value="10" selected>10 FPS</option>
+       <option value="15">15 FPS</option>
+       <option value="20">20 FPS</option>
+       <option value="24">24 FPS</option>
+      </select>
+     </div>
+     <div class="field">
+      <label>Speed</label>
+      <select id="speed">
+       <option value="0.5">0.5x Slow</option>
+       <option value="0.75">0.75x</option>
+       <option value="1" selected>1x Normal</option>
+       <option value="1.25">1.25x</option>
+       <option value="1.5">1.5x</option>
+       <option value="2">2x Fast</option>
+      </select>
+     </div>
+     <div class="field">
+      <label>Quality</label>
+      <select id="quality">
+       <option value="5">High</option>
+       <option value="10" selected>Medium</option>
+       <option value="20">Low</option>
+      </select>
+     </div>
+     <div class="field full">
+      <label class="checkbox-row">
+       <input type="checkbox" id="loop" checked>
+       Loop GIF continuously
+      </label>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="actions">
+   <button id="startBtn">✨ Convert to GIF</button>
+   <button class="secondary" id="setStartBtn">Set Start from Current Time</button>
+   <button class="secondary" id="setEndBtn">Set End from Current Time</button>
+  </div>
+
+  <div class="progress-area" id="progressArea">
+   <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+   </div>
+   <div class="progress-text" id="progressText">Preparing...</div>
+  </div>
+  <div class="status" id="status"></div>
+
+  <div class="note">
+   <b>Note:</b> GIF তৈরি করতে আপনার ব্রাউজারেই ভিডিও প্রসেস হবে।
+   বড় ভিডিও বা উচ্চ FPS নির্বাচন করলে বেশি সময় ও মেমোরি লাগতে পারে।
+   PDF বা ভিডিওর কপিরাইট-সুরক্ষিত কনটেন্ট ব্যবহারের ক্ষেত্রে প্রয়োজনীয় অনুমতি নিশ্চিত করুন।
+  </div>
+ </section>
+
+ <section class="panel result" id="result">
+  <h3>GIF Preview</h3>
+  <img id="gifPreview" alt="Generated GIF preview">
+  <div class="status" id="gifInfo"></div>
+  <div class="actions">
+   <button id="downloadBtn">⬇ Download GIF</button>
+   <button class="secondary" id="newBtn">Create Another GIF</button>
+  </div>
+ </section>
+
+</main>
+
+<!-- GIF.js library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+
+<script>
+const $=id=>document.getElementById(id);
+const video=$('video');
+
+let videoURL=null;
+let gifURL=null;
+let converting=false;
+
+function formatTime(seconds){
+ seconds=Math.max(0,Number(seconds)||0);
+ const m=Math.floor(seconds/60);
+ const s=(seconds%60).toFixed(1).padStart(4,'0');
+ return String(m).padStart(2,'0')+':'+s;
+}
+function status(text){$('status').textContent=text}
+function progress(value,text){
+ $('progressArea').style.display='block';
+ $('progressFill').style.width=Math.max(0,Math.min(100,value))+'%';
+ $('progressText').textContent=text;
+}
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+function seekVideo(time){
+ return new Promise((resolve,reject)=>{
+  if(Math.abs(video.currentTime-time)<0.015&&video.readyState>=2){
+   resolve();return;
+  }
+  let done=false;
+  const cleanup=()=>{
+   video.removeEventListener('seeked',onSeeked);
+   video.removeEventListener('error',onError);
+   clearTimeout(timer);
+  };
+  const finish=(fn,value)=>{
+   if(done)return;done=true;cleanup();fn(value);
+  };
+  const onSeeked=()=>finish(resolve);
+  const onError=()=>finish(reject,new Error('Video seek failed.'));
+  const timer=setTimeout(()=>finish(reject,new Error('Video seek timed out.')),12000);
+  video.addEventListener('seeked',onSeeked);
+  video.addEventListener('error',onError);
+  video.currentTime=time;
+ });
+}
+
+$('videoFile').onchange=e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('video/')){
+  alert('Please choose a valid video file.');return;
+ }
+ if(videoURL)URL.revokeObjectURL(videoURL);
+ if(gifURL){URL.revokeObjectURL(gifURL);gifURL=null}
+ videoURL=URL.createObjectURL(file);
+ video.src=videoURL;
+ video.load();
+ video.style.display='block';
+ $('placeholder').style.display='none';
+ $('result').style.display='none';
+ $('fileInfo').textContent=file.name+' • '+(file.size/1024/1024).toFixed(2)+' MB';
+ status('Loading video...');
+};
+
+video.onloadedmetadata=()=>{
+ const d=video.duration;
+ $('duration').textContent=formatTime(d);
+ $('startTime').value=0;
+ $('endTime').value=Math.min(3,d).toFixed(1);
+ $('startTime').max=d;
+ $('endTime').max=d;
+ status('Video ready.');
+};
+video.ontimeupdate=()=>{
+ $('currentTime').textContent=formatTime(video.currentTime);
+ if(video.duration){
+  $('seek').value=video.currentTime/video.duration*1000;
+ }
+};
+video.onended=()=>{$('playBtn').textContent='▶ Play'};
+video.onplay=()=>{$('playBtn').textContent='❚❚ Pause'};
+video.onpause=()=>{$('playBtn').textContent='▶ Play'};
+
+$('playBtn').onclick=()=>{
+ if(!video.src){alert('Upload a video first.');return}
+ if(video.paused)video.play();else video.pause();
+};
+$('restartBtn').onclick=()=>{
+ if(!video.src)return;
+ video.currentTime=0;video.play();
+};
+$('seek').oninput=()=>{
+ if(video.duration)video.currentTime=Number($('seek').value)/1000*video.duration;
+};
+$('setStartBtn').onclick=()=>{
+ if(!video.src)return alert('Upload a video first.');
+ $('startTime').value=video.currentTime.toFixed(2);
+};
+$('setEndBtn').onclick=()=>{
+ if(!video.src)return alert('Upload a video first.');
+ $('endTime').value=video.currentTime.toFixed(2);
+};
+
+$('themeBtn').onclick=()=>{
+ document.body.classList.toggle('dark');
+ $('themeBtn').textContent=document.body.classList.contains('dark')
+  ?'☀ Light Mode':'🌙 Dark Mode';
+};
+
+function validateSettings(){
+ if(!video.src){alert('Please upload a video first.');return null}
+ const start=Number($('startTime').value);
+ const end=Number($('endTime').value);
+ const fps=Number($('fps').value);
+ const speed=Number($('speed').value);
+ const widthChoice=$('width').value;
+
+ if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start){
+  alert('Please enter valid start and end times.');return null;
+ }
+ if(end>video.duration){
+  alert('End time cannot exceed the video duration.');return null;
+ }
+ if(end-start>30){
+  alert('For better performance, please select a clip of 30 seconds or less.');return null;
+ }
+ if(!video.videoWidth||!video.videoHeight){
+  alert('Video is not ready yet.');return null;
+ }
+ let width=widthChoice==='original'?video.videoWidth:Number(widthChoice);
+ width=Math.min(width,video.videoWidth);
+ const height=Math.max(1,Math.round(width*video.videoHeight/video.videoWidth));
+ const frameCount=Math.ceil((end-start)*fps/speed);
+ if(frameCount>600){
+  alert('Too many frames. Reduce clip duration or FPS.');return null;
+ }
+ return {start,end,fps,speed,width,height,frameCount};
+}
+
+$('startBtn').onclick=async()=>{
+ if(converting)return;
+ if(typeof GIF==='undefined'){
+  alert('GIF library could not load. Please check your internet connection and reload the page.');
+  return;
+ }
+ const settings=validateSettings();
+ if(!settings)return;
+
+ converting=true;
+ $('startBtn').disabled=true;
+ $('result').style.display='none';
+ status('Preparing frames...');
+ video.pause();
+
+ const {start,end,fps,speed,width,height,frameCount}=settings;
+ const quality=Number($('quality').value);
+ const frameDelay=1000/fps*speed;
+
+ const canvas=document.createElement('canvas');
+ canvas.width=width;canvas.height=height;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+
+ let gif;
+ try{
+  gif=new GIF({
+   workers:2,
+   quality:quality,
+   width:width,
+   height:height,
+   workerScript:'https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js',
+   repeat:$('loop').checked?0:-1,
+   background:'#000000'
+  });
+
+  for(let i=0;i<frameCount;i++){
+   const time=Math.min(end,start+i/fps*speed);
+   await seekVideo(time);
+   ctx.clearRect(0,0,width,height);
+   ctx.drawImage(video,0,0,width,height);
+   gif.addFrame(ctx,{copy:true,delay:frameDelay});
+   const percent=Math.round((i+1)/frameCount*55);
+   progress(percent,`Capturing frames: ${i+1} / ${frameCount}`);
+   await wait(0);
+  }
+
+  status('Encoding GIF...');
+  progress(58,'Encoding GIF...');
+
+  const blob=await new Promise((resolve,reject)=>{
+   gif.on('progress',p=>{
+    progress(58+Math.round(p*40),'Encoding GIF: '+Math.round(p*100)+'%');
+   });
+   gif.on('finished',resolve);
+   gif.on('abort',()=>reject(new Error('GIF encoding was cancelled.')));
+   gif.render();
+  });
+
+  if(gifURL)URL.revokeObjectURL(gifURL);
+  gifURL=URL.createObjectURL(blob);
+  $('gifPreview').src=gifURL;
+  $('gifInfo').textContent=
+   `GIF Size: ${(blob.size/1024/1024).toFixed(2)} MB • ${width} × ${height} px • ${frameCount} frames`;
+  $('result').style.display='block';
+  progress(100,'Conversion completed!');
+  status('GIF created successfully.');
+  $('result').scrollIntoView({behavior:'smooth',block:'start'});
+
+ }catch(err){
+  console.error(err);
+  status('Conversion failed: '+err.message);
+  alert('GIF conversion failed. Try a shorter clip, lower FPS or smaller width.');
+ }finally{
+  converting=false;
+  $('startBtn').disabled=false;
+  if(video.src){
+   try{await seekVideo(start)}catch(e){}
+  }
+ }
+};
+
+$('downloadBtn').onclick=()=>{
+ if(!gifURL)return;
+ const a=document.createElement('a');
+ a.href=gifURL;
+ a.download='easytools-animation.gif';
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+};
+$('newBtn').onclick=()=>{
+ $('result').style.display='none';
+ $('progressArea').style.display='none';
+ status('Ready to create another GIF.');
+ window.scrollTo({top:0,behavior:'smooth'});
+};
+window.addEventListener('beforeunload',()=>{
+ if(videoURL)URL.revokeObjectURL(videoURL);
+ if(gifURL)URL.revokeObjectURL(gifURL);
+});
+</script>
+</body>
+</html>
