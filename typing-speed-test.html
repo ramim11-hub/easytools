@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyTools - Typing Speed Test</title>
+
+<style>
+:root {
+    --bg: #f3f6fc;
+    --card: #ffffff;
+    --text: #182235;
+    --muted: #718096;
+    --border: #e1e7f0;
+    --primary: #4169e1;
+    --primary2: #3155c5;
+    --green: #16a36a;
+    --red: #e34b4b;
+    --shadow: 0 8px 28px rgba(25,45,90,.08);
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, "Noto Sans Bengali", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: .2s;
+}
+body.dark {
+    --bg: #111827;
+    --card: #1f2937;
+    --text: #f3f4f6;
+    --muted: #a5b1c2;
+    --border: #374151;
+    --shadow: 0 8px 28px rgba(0,0,0,.2);
+}
+.container { max-width: 950px; margin: auto; }
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+.logo { font-size: 25px; font-weight: 800; }
+.logo span { color: var(--primary); }
+button, select {
+    font: inherit;
+}
+button {
+    border: 0;
+    cursor: pointer;
+    border-radius: 9px;
+    padding: 11px 16px;
+    font-weight: 600;
+    transition: .2s;
+}
+button:active { transform: scale(.97); }
+.theme-btn {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+h1 { text-align: center; margin: 12px 0 8px; }
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin: 0 0 25px;
+}
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+}
+.settings {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+.setting label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+    color: var(--muted);
+}
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+}
+.stat {
+    text-align: center;
+    padding: 17px 8px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+}
+.stat strong {
+    display: block;
+    font-size: 27px;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+.stat span { font-size: 12px; color: var(--muted); }
+.timer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+.timer { color: var(--primary); font-size: 21px; }
+.progress {
+    height: 7px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+.progress-bar {
+    width: 100%;
+    height: 100%;
+    background: var(--primary);
+    transition: width .3s;
+}
+.text-box {
+    min-height: 150px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 19px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+    user-select: none;
+}
+.text-box span.correct { color: var(--green); }
+.text-box span.wrong {
+    color: var(--red);
+    background: rgba(227,75,75,.13);
+    border-radius: 3px;
+}
+.text-box span.current {
+    border-left: 2px solid var(--primary);
+    animation: blink 1s infinite;
+}
+@keyframes blink { 50% { border-color: transparent; } }
+.typing-input {
+    width: 100%;
+    margin-top: 15px;
+    min-height: 105px;
+    resize: vertical;
+    padding: 15px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.7;
+    outline: none;
+}
+.typing-input:focus { border-color: var(--primary); }
+.typing-input:disabled { opacity: .7; cursor: not-allowed; }
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+.primary { background: var(--primary); color: white; }
+.primary:hover { background: var(--primary2); }
+.secondary {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+.result {
+    display: none;
+    text-align: center;
+}
+.result h2 { margin-top: 0; }
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin: 18px 0;
+}
+.result-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 5px;
+}
+.result-item strong {
+    display: block;
+    font-size: 25px;
+    color: var(--primary);
+}
+.result-item span { color: var(--muted); font-size: 12px; }
+.history-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.history-list { margin-top: 12px; }
+.history-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+.empty { color: var(--muted); text-align: center; padding: 15px; }
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 25px 0 10px;
+}
+@media(max-width:650px) {
+    body { padding: 12px; }
+    .settings { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .card { padding: 16px; }
+    .text-box { font-size: 17px; }
+    .result-grid { grid-template-columns: repeat(2,1fr); }
+    .logo { font-size: 21px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div class="logo">Easy<span>Tools</span></div>
+    <button class="theme-btn" id="themeBtn">🌙 Dark Mode</button>
+</header>
+
+<h1>⌨️ Typing Speed Test</h1>
+<p class="subtitle">Test your typing speed and improve your accuracy.</p>
+
+<div class="card">
+    <div class="settings">
+        <div class="setting">
+            <label for="language">Language</label>
+            <select id="language">
+                <option value="en">English</option>
+                <option value="bn">বাংলা</option>
+            </select>
+        </div>
+        <div class="setting">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </div>
+        <div class="setting">
+            <label for="duration">Test Duration</label>
+            <select id="duration">
+                <option value="30">30 Seconds</option>
+                <option value="60" selected>60 Seconds</option>
+                <option value="120">120 Seconds</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="stats">
+        <div class="stat">
+            <strong id="wpm">0</strong>
+            <span>WPM</span>
+        </div>
+        <div class="stat">
+            <strong id="accuracy">100%</strong>
+            <span>Accuracy</span>
+        </div>
+        <div class="stat">
+            <strong id="correct">0</strong>
+            <span>Correct</span>
+        </div>
+        <div class="stat">
+            <strong id="wrong">0</strong>
+            <span>Wrong</span>
+        </div>
+    </div>
+
+    <div class="timer-row">
+        <span>Time Remaining</span>
+        <span class="timer" id="timer">60s</span>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="text-box" id="textBox"></div>
+
+    <textarea
+        id="typingInput"
+        class="typing-input"
+        placeholder="Click here and start typing..."
+        spellcheck="false"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+    ></textarea>
+
+    <div class="actions">
+        <button class="primary" id="restartBtn">↻ Restart Test</button>
+        <button class="secondary" id="newTextBtn">New Text</button>
+    </div>
+</div>
+
+<div class="card result" id="result">
+    <h2>🎉 Test Completed!</h2>
+    <p>Your typing performance</p>
+    <div class="result-grid">
+        <div class="result-item">
+            <strong id="finalWpm">0</strong>
+            <span>WPM</span>
+        </div>
+        <div class="result-item">
+            <strong id="finalAccuracy">0%</strong>
+            <span>Accuracy</span>
+        </div>
+        <div class="result-item">
+            <strong id="finalCorrect">0</strong>
+            <span>Correct Characters</span>
+        </div>
+        <div class="result-item">
+            <strong id="finalWrong">0</strong>
+            <span>Wrong Characters</span>
+        </div>
+        <div class="result-item">
+            <strong id="finalTime">0s</strong>
+            <span>Time Used</span>
+        </div>
+        <div class="result-item">
+            <strong id="finalBest">0</strong>
+            <span>Personal Best</span>
+        </div>
+    </div>
+    <button class="primary" id="tryAgainBtn">Try Again</button>
+</div>
+
+<div class="card">
+    <div class="history-title">
+        <h3>🏆 Personal Best & History</h3>
+        <button class="secondary" id="clearHistoryBtn">Clear History</button>
+    </div>
+    <p>Personal Best: <strong id="bestScore">0 WPM</strong></p>
+    <div class="history-list" id="historyList"></div>
+</div>
+
+<footer>EasyTools — Practice regularly and improve your typing skills.</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const texts = {
+    en: {
+        easy: [
+            "Practice makes a person better. Type every day and learn new things. Good habits help us improve our skills.",
+            "The sun is bright today. Birds are singing in the trees. I enjoy reading books and learning about the world.",
+            "Learning is a journey. Take your time and enjoy every step. Small efforts can create great results."
+        ],
+        medium: [
+            "Technology has changed the way people communicate, study, and work. Developing useful skills requires patience and regular practice.",
+            "A successful person understands the importance of discipline, creativity, and determination. Every challenge is an opportunity to learn.",
+            "The internet provides access to information, education, and entertainment. We should use technology wisely and responsibly."
+        ],
+        hard: [
+            "Effective communication requires clarity, consistency, and a thoughtful understanding of different perspectives. Accuracy matters as much as speed.",
+            "Artificial intelligence, automation, and digital innovation are transforming industries while creating new opportunities and responsibilities.",
+            "Although productivity is important, maintaining balance, curiosity, and critical thinking leads to sustainable personal development."
+        ]
+    },
+    bn: {
+        easy: [
+            "আমি প্রতিদিন নতুন কিছু শিখতে চাই। নিয়মিত অনুশীলন করলে আমাদের দক্ষতা বৃদ্ধি পায়। সময়ের সঠিক ব্যবহার করা উচিত।",
+            "বাংলাদেশ একটি সুন্দর দেশ। এখানে অনেক নদী, গাছপালা এবং সবুজ মাঠ রয়েছে। আমরা আমাদের দেশকে ভালোবাসি।",
+            "বই পড়া একটি ভালো অভ্যাস। বই থেকে আমরা অনেক কিছু জানতে পারি। প্রতিদিন কিছু সময় বই পড়া উচিত।"
+        ],
+        medium: [
+            "প্রযুক্তির উন্নতির ফলে মানুষের জীবনযাত্রায় অনেক পরিবর্তন এসেছে। এখন আমরা সহজেই তথ্য সংগ্রহ করতে এবং যোগাযোগ করতে পারি।",
+            "জীবনে সফল হতে হলে ধৈর্য, পরিশ্রম এবং নিয়মিত অনুশীলনের প্রয়োজন। প্রতিটি ভুল থেকে শিক্ষা নিয়ে সামনে এগিয়ে যেতে হবে।",
+            "শিক্ষা মানুষের জ্ঞান ও চিন্তাশক্তি বৃদ্ধি করে। একজন শিক্ষিত মানুষ নিজের পাশাপাশি সমাজের উন্নয়নেও গুরুত্বপূর্ণ ভূমিকা রাখে।"
+        ],
+        hard: [
+            "বর্তমান বিশ্বে তথ্যপ্রযুক্তির দ্রুত অগ্রগতি শিক্ষা, চিকিৎসা, যোগাযোগ এবং অর্থনীতির বিভিন্ন ক্ষেত্রে নতুন সম্ভাবনার সৃষ্টি করছে।",
+            "সৃজনশীল চিন্তাভাবনা, সমস্যা সমাধানের দক্ষতা এবং দায়িত্বশীল সিদ্ধান্ত গ্রহণ ব্যক্তিগত ও পেশাগত জীবনে গুরুত্বপূর্ণ ভূমিকা পালন করে।",
+            "নিয়মিত অধ্যবসায়, আত্মবিশ্বাস এবং সময় ব্যবস্থাপনার মাধ্যমে একজন মানুষ নিজের লক্ষ্য অর্জনের পথে অনেক দূর এগিয়ে যেতে পারে।"
+        ]
+    }
+};
+
+let targetText = "";
+let started = false;
+let finished = false;
+let timeLeft = 60;
+let totalTime = 60;
+let interval = null;
+let startedAt = 0;
+let currentCorrect = 0;
+let currentWrong = 0;
+
+const HISTORY_KEY = "easytools_typing_history_v1";
+const BEST_KEY = "easytools_typing_best_v1";
+
+function getHistory() {
+    try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+    } catch {
+        return [];
+    }
+}
+
+function getBest() {
+    return Number(localStorage.getItem(BEST_KEY)) || 0;
+}
+
+function generateText() {
+    const lang = $("language").value;
+    const level = $("difficulty").value;
+    const list = texts[lang][level];
+    const previous = targetText;
+    let next = list[Math.floor(Math.random() * list.length)];
+
+    if (list.length > 1) {
+        while (next === previous) {
+            next = list[Math.floor(Math.random() * list.length)];
+        }
+    }
+
+    return next;
+}
+
+function renderText() {
+    const input = $("typingInput").value;
+    const box = $("textBox");
+    box.innerHTML = "";
+
+    [...targetText].forEach((char, index) => {
+        const span = document.createElement("span");
+        span.textContent = char;
+
+        if (index < input.length) {
+            span.className = input[index] === char ? "correct" : "wrong";
+        } else if (index === input.length && !finished) {
+            span.className = "current";
+        }
+
+        box.appendChild(span);
+    });
+}
+
+function calculateStats() {
+    const input = $("typingInput").value;
+    let correct = 0;
+    let wrong = 0;
+
+    [...input].forEach((char, index) => {
+        if (index < targetText.length && char === targetText[index]) {
+            correct++;
+        } else {
+            wrong++;
+        }
+    });
+
+    currentCorrect = correct;
+    currentWrong = wrong;
+
+    const elapsed = started
+        ? Math.max(1, (Date.now() - startedAt) / 1000)
+        : 0;
+
+    const minutes = elapsed / 60;
+    const wpm = minutes > 0 ? Math.round((correct / 5) / minutes) : 0;
+    const total = correct + wrong;
+    const accuracy = total ? Math.round(correct / total * 100) : 100;
+
+    $("wpm").textContent = wpm;
+    $("accuracy").textContent = accuracy + "%";
+    $("correct").textContent = correct;
+    $("wrong").textContent = wrong;
+
+    return { wpm, accuracy, correct, wrong, elapsed };
+}
+
+function updateTimer() {
+    $("timer").textContent = timeLeft + "s";
+    $("progressBar").style.width =
+        Math.max(0, timeLeft / totalTime * 100) + "%";
+}
+
+function startTest() {
+    if (started || finished) return;
+
+    started = true;
+    startedAt = Date.now();
+
+    interval = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+        calculateStats();
+
+        if (timeLeft <= 0) {
+            finishTest();
+        }
+    }, 1000);
+}
+
+function saveResult(stats) {
+    const history = getHistory();
+    const result = {
+        wpm: stats.wpm,
+        accuracy: stats.accuracy,
+        correct: stats.correct,
+        wrong: stats.wrong,
+        date: new Date().toLocaleString(),
+        language: $("language").value,
+        difficulty: $("difficulty").value,
+        duration: totalTime
+    };
+
+    history.unshift(result);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 20)));
+
+    const best = Math.max(getBest(), stats.wpm);
+    localStorage.setItem(BEST_KEY, best);
+    return best;
+}
+
+function finishTest() {
+    if (finished) return;
+
+    finished = true;
+    clearInterval(interval);
+    $("typingInput").disabled = true;
+
+    const stats = calculateStats();
+    const best = saveResult(stats);
+
+    $("finalWpm").textContent = stats.wpm;
+    $("finalAccuracy").textContent = stats.accuracy + "%";
+    $("finalCorrect").textContent = stats.correct;
+    $("finalWrong").textContent = stats.wrong;
+    $("finalTime").textContent = Math.round(stats.elapsed) + "s";
+    $("finalBest").textContent = best;
+
+    $("result").style.display = "block";
+    renderText();
+    renderHistory();
+    $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function resetTest(newText = false) {
+    clearInterval(interval);
+    interval = null;
+    started = false;
+    finished = false;
+
+    totalTime = Number($("duration").value);
+    timeLeft = totalTime;
+
+    if (newText || !targetText) {
+        targetText = generateText();
+    }
+
+    $("typingInput").value = "";
+    $("typingInput").disabled = false;
+    $("typingInput").placeholder = "Click here and start typing...";
+    $("result").style.display = "none";
+
+    updateTimer();
+    calculateStats();
+    renderText();
+}
+
+function renderHistory() {
+    const history = getHistory();
+    $("bestScore").textContent = getBest() + " WPM";
+
+    const list = $("historyList");
+    list.innerHTML = "";
+
+    if (!history.length) {
+        list.innerHTML = '<div class="empty">No test history yet. Complete your first test!</div>';
+        return;
+    }
+
+    history.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-row";
+
+        const left = document.createElement("span");
+        left.textContent = item.date + " · " +
+            (item.language === "bn" ? "বাংলা" : "English") +
+            " · " + item.difficulty;
+
+        const right = document.createElement("strong");
+        right.textContent = item.wpm + " WPM · " + item.accuracy + "%";
+
+        row.append(left, right);
+        list.appendChild(row);
+    });
+}
+
+$("typingInput").addEventListener("input", () => {
+    if (finished) return;
+
+    if ($("typingInput").value.length > targetText.length) {
+        $("typingInput").value =
+            $("typingInput").value.slice(0, targetText.length);
+    }
+
+    if (!started && $("typingInput").value.length > 0) {
+        startTest();
+    }
+
+    calculateStats();
+    renderText();
+
+    if ($("typingInput").value.length >= targetText.length) {
+        finishTest();
+    }
+});
+
+$("restartBtn").addEventListener("click", () => {
+    resetTest(false);
+    $("typingInput").focus();
+});
+
+$("newTextBtn").addEventListener("click", () => {
+    resetTest(true);
+    $("typingInput").focus();
+});
+
+$("tryAgainBtn").addEventListener("click", () => {
+    resetTest(true);
+    $("typingInput").focus();
+});
+
+["language", "difficulty", "duration"].forEach(id => {
+    $(id).addEventListener("change", () => {
+        resetTest(true);
+    });
+});
+
+$("themeBtn").addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    const dark = document.body.classList.contains("dark");
+    $("themeBtn").textContent = dark ? "☀️ Light Mode" : "🌙 Dark Mode";
+    localStorage.setItem("easytools_typing_theme", dark ? "dark" : "light");
+});
+
+$("clearHistoryBtn").addEventListener("click", () => {
+    if (!confirm("Are you sure you want to clear your typing history and personal best?")) {
+        return;
+    }
+
+    localStorage.removeItem(HISTORY_KEY);
+    localStorage.removeItem(BEST_KEY);
+    renderHistory();
+});
+
+if (localStorage.getItem("easytools_typing_theme") === "dark") {
+    document.body.classList.add("dark");
+    $("themeBtn").textContent = "☀️ Light Mode";
+}
+
+targetText = generateText();
+resetTest(false);
+renderHistory();
+</script>
+</body>
+</html>
