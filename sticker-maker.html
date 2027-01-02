@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyTools - Sticker Maker</title>
+<style>
+:root{--bg:#f2f5fb;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#dce3ed;--primary:#4f46e5}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body.dark{--bg:#111827;--card:#1f2937;--text:#f3f4f6;--muted:#aab5c5;--border:#374151}
+.container{max-width:1100px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{font-size:24px;font-weight:800}.logo span{color:var(--primary)}
+button{padding:10px 14px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.primary{background:var(--primary);color:white}
+.secondary{background:var(--bg);border:1px solid var(--border);color:var(--text)}
+.danger{background:#fee2e2;color:#b42318}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px}
+h1{text-align:center;margin-bottom:5px}
+.subtitle{text-align:center;color:var(--muted);margin-bottom:22px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.workspace{display:grid;grid-template-columns:1fr 270px;gap:15px}
+.canvas-area{min-width:0;overflow:hidden;background-color:#fff;background-image:linear-gradient(45deg,#e8e8e8 25%,transparent 25%),linear-gradient(-45deg,#e8e8e8 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e8e8e8 75%),linear-gradient(-45deg,transparent 75%,#e8e8e8 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0px;border-radius:10px;border:1px solid var(--border);display:flex;justify-content:center;align-items:center;padding:10px;min-height:380px}
+canvas{max-width:100%;height:auto;touch-action:none;display:block}
+.panel h3{margin:4px 0 12px}
+.control{margin-bottom:14px}
+.control label{display:block;font-size:13px;color:var(--muted);font-weight:bold;margin-bottom:6px}
+input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}
+input[type=color]{width:100%;height:38px;border:0;background:none}
+input[type=range]{width:100%}
+.emoji-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.emoji-grid button{font-size:22px;padding:7px;background:var(--bg)}
+.status{font-size:12px;color:var(--muted);margin-top:8px}
+.history{display:flex;flex-wrap:wrap;gap:8px}
+.history button{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.canvas-area{min-height:280px}.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel h3{grid-column:1/-1}.control{min-width:0}}
+@media(max-width:450px){body{padding:10px}.panel{grid-template-columns:1fr}.toolbar button{flex:1}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">Easy<span>Tools</span></div>
+<button class="secondary" id="themeBtn">🌙 Dark Mode</button>
+</header>
+
+<h1>🎨 Sticker Maker</h1>
+<p class="subtitle">Create custom stickers from your photos, text and emojis.</p>
+
+<div class="card">
+<div class="toolbar">
+<button class="primary" id="uploadBtn">📁 Upload Image</button>
+<input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<button class="secondary" id="addText">＋ Add Text</button>
+<button class="secondary" id="undoBtn">↶ Undo</button>
+<button class="secondary" id="redoBtn">↷ Redo</button>
+<button class="secondary" id="deleteBtn">🗑 Delete Selected</button>
+<button class="secondary" id="clearBtn">Clear All</button>
+<button class="primary" id="downloadBtn">⬇ Download PNG</button>
+</div>
+<div class="workspace">
+<div>
+<div class="canvas-area">
+<canvas id="canvas" width="600" height="600"></canvas>
+</div>
+<div class="status" id="status">Upload an image or add text / emoji to begin. Drag an object to move it.</div>
+</div>
+<div class="panel">
+<h3>Sticker Editor</h3>
+<div class="control">
+<label>Canvas Size</label>
+<select id="canvasSize">
+<option value="600">600 × 600</option>
+<option value="800">800 × 800</option>
+<option value="1000">1000 × 1000</option>
+<option value="512">512 × 512</option>
+</select>
+</div>
+<div class="control">
+<label>Selected Text</label>
+<input id="textValue" type="text" placeholder="Type sticker text">
+</div>
+<div class="control">
+<label>Font</label>
+<select id="fontFamily">
+<option>Arial</option><option>Georgia</option><option>Impact</option><option>Verdana</option><option>Courier New</option>
+</select>
+</div>
+<div class="control">
+<label>Text Color</label>
+<input type="color" id="textColor" value="#ffffff">
+</div>
+<div class="control">
+<label>Text Size: <span id="fontSizeValue">48</span>px</label>
+<input type="range" id="fontSize" min="12" max="150" value="48">
+</div>
+<div class="control">
+<label>Outline Color</label>
+<input type="color" id="outlineColor" value="#222222">
+</div>
+<div class="control">
+<label>Outline Width: <span id="outlineValue">3</span></label>
+<input type="range" id="outlineWidth" min="0" max="15" value="3">
+</div>
+<div class="control">
+<label>Object Scale: <span id="scaleValue">100</span>%</label>
+<input type="range" id="scale" min="10" max="250" value="100">
+</div>
+<div class="control">
+<label>Rotation: <span id="rotationValue">0</span>°</label>
+<input type="range" id="rotation" min="-180" max="180" value="0">
+</div>
+<div class="control">
+<label>Opacity: <span id="opacityValue">100</span>%</label>
+<input type="range" id="opacity" min="10" max="100" value="100">
+</div>
+<div class="control">
+<label>Emoji Stickers</label>
+<div class="emoji-grid" id="emojiGrid"></div>
+</div>
+<div class="control">
+<button class="secondary" id="flipBtn">↔ Flip Selected</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Uploaded Images</h3>
+<div class="history" id="imageList"><span class="status">No images uploaded yet.</span></div>
+</div>
+<footer>EasyTools — Create your own stickers.</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$("canvas"),ctx=canvas.getContext("2d");
+let objects=[],selected=-1,history=[],redoStack=[],dragging=false,dragOffset={x:0,y:0},flip=false;
+
+function snapshot(){
+ history.push(JSON.stringify(objects));
+ if(history.length>40)history.shift();
+ redoStack=[];
+}
+function restore(data){
+ objects=JSON.parse(data);selected=-1;render();
+}
+function saveState(){snapshot();render()}
+function render(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ objects.forEach((o,i)=>{
+  ctx.save();
+  ctx.translate(o.x,o.y);
+  ctx.rotate((o.rotation||0)*Math.PI/180);
+  ctx.scale((o.scale||100)/100*(o.flip?-1:1),(o.scale||100)/100);
+  ctx.globalAlpha=(o.opacity||100)/100;
+  if(o.type==="image"){
+   if(o.img&&o.img.complete){
+    ctx.drawImage(o.img,-o.w/2,-o.h/2,o.w,o.h);
+   }
+  }else if(o.type==="text"){
+   ctx.font=`bold ${o.fontSize}px "${o.font}"`;
+   ctx.textAlign="center";ctx.textBaseline="middle";
+   if(o.outlineWidth>0){
+    ctx.lineWidth=o.outlineWidth;ctx.strokeStyle=o.outline;
+    ctx.lineJoin="round";ctx.strokeText(o.text,0,0);
+   }
+   ctx.fillStyle=o.color;ctx.fillText(o.text,0,0);
+  }else if(o.type==="emoji"){
+   ctx.font=`${o.fontSize}px Arial`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(o.text,0,0);
+  }
+  ctx.restore();
+  if(i===selected){
+   ctx.save();ctx.strokeStyle="#4f46e5";ctx.lineWidth=2;ctx.setLineDash([7,4]);
+   const w=(o.w||Math.max(80,o.fontSize*o.text.length*.6))*(o.scale||100)/100;
+   const h=(o.h||o.fontSize*1.5)*(o.scale||100)/100;
+   ctx.translate(o.x,o.y);ctx.rotate((o.rotation||0)*Math.PI/180);
+   ctx.strokeRect(-w/2-6,-h/2-6,w+12,h+12);ctx.restore();
+  }
+ });
+ updateControls();
+}
+function updateControls(){
+ const o=objects[selected];
+ const disabled=!o;
+ ["textValue","fontFamily","textColor","fontSize","outlineColor","outlineWidth","scale","rotation","opacity","flipBtn","deleteBtn"].forEach(id=>$(id).disabled=disabled);
+ if(!o)return;
+ $("textValue").value=o.text||"";
+ $("fontFamily").value=o.font||"Arial";
+ $("textColor").value=o.color||"#ffffff";
+ $("fontSize").value=o.fontSize||48;
+ $("fontSizeValue").textContent=o.fontSize||48;
+ $("outlineColor").value=o.outline||"#222222";
+ $("outlineWidth").value=o.outlineWidth||0;
+ $("outlineValue").textContent=o.outlineWidth||0;
+ $("scale").value=o.scale||100;$("scaleValue").textContent=o.scale||100;
+ $("rotation").value=o.rotation||0;$("rotationValue").textContent=o.rotation||0;
+ $("opacity").value=o.opacity||100;$("opacityValue").textContent=o.opacity||100;
+}
+function addText(){
+ snapshot();
+ objects.push({type:"text",text:"Your Sticker",x:canvas.width/2,y:canvas.height/2,font:"Arial",fontSize:48,color:"#ffffff",outline:"#222222",outlineWidth:3,scale:100,rotation:0,opacity:100,flip:false});
+ selected=objects.length-1;render();
+}
+function addEmoji(emoji){
+ snapshot();
+ objects.push({type:"emoji",text:emoji,x:canvas.width/2,y:canvas.height/2,fontSize:85,scale:100,rotation:0,opacity:100,flip:false});
+ selected=objects.length-1;render();
+}
+function addImage(file){
+ if(!file.type.match(/^image\/(png|jpeg|webp)$/)){alert("Please choose JPG, PNG or WebP image.");return}
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{
+  snapshot();
+  const ratio=Math.min(350/img.width,350/img.height,1);
+  objects.push({type:"image",img,src:url,x:canvas.width/2,y:canvas.height/2,w:img.width*ratio,h:img.height*ratio,scale:100,rotation:0,opacity:100,flip:false});
+  selected=objects.length-1;render();updateImageList();
+ };
+ img.onerror=()=>{URL.revokeObjectURL(url);alert("Could not load this image.")};
+ img.src=url;
+}
+function updateImageList(){
+ const list=$("imageList");list.innerHTML="";
+ objects.forEach((o,i)=>{
+  if(o.type!=="image")return;
+  const b=document.createElement("button");b.textContent="Image "+(i+1);
+  b.onclick=()=>{selected=i;render()};
+  list.appendChild(b);
+ });
+ if(!list.children.length)list.textContent="No images uploaded yet.";
+}
+function pointerPos(e){
+ const r=canvas.getBoundingClientRect();
+ return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
+}
+function hitTest(p){
+ for(let i=objects.length-1;i>=0;i--){
+  const o=objects[i],w=(o.w||Math.max(80,(o.fontSize||48)*(o.text||"").length*.65))*(o.scale||100)/100;
+  const h=(o.h||((o.fontSize||48)*1.5))*(o.scale||100)/100;
+  if(Math.abs(p.x-o.x)<=w/2+10&&Math.abs(p.y-o.y)<=h/2+10)return i;
+ }
+ return -1;
+}
+canvas.addEventListener("pointerdown",e=>{
+ const p=pointerPos(e),i=hitTest(p);
+ selected=i;
+ if(i>=0){dragging=true;dragOffset={x:p.x-objects[i].x,y:p.y-objects[i].y};canvas.setPointerCapture(e.pointerId)}
+ render();
+});
+canvas.addEventListener("pointermove",e=>{
+ if(!dragging||selected<0)return;
+ const p=pointerPos(e);objects[selected].x=p.x-dragOffset.x;objects[selected].y=p.y-dragOffset.y;render();
+});
+canvas.addEventListener("pointerup",()=>{if(dragging)snapshot();dragging=false});
+canvas.addEventListener("pointercancel",()=>{dragging=false});
+
+$("uploadBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=e=>{[...e.target.files].forEach(addImage);e.target.value=""};
+$("addText").onclick=addText;
+$("emojiGrid").innerHTML=["😀","😂","😍","😎","🥳","❤️","⭐","🔥","👍","🎉","🐱","🐶","🌈","🍕","⚽","💯","✨","🎂","🌸","🚀"].map(x=>`<button type="button">${x}</button>`).join("");
+$("emojiGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>addEmoji(b.textContent));
+
+function updateSelected(change){
+ if(selected<0)return;
+ snapshot();change(objects[selected]);render();
+}
+$("textValue").oninput=()=>{if(selected>=0){objects[selected].text=$("textValue").value;render()}};
+$("fontFamily").onchange=()=>updateSelected(o=>o.font=$("fontFamily").value);
+$("textColor").oninput=()=>updateSelected(o=>o.color=$("textColor").value);
+$("fontSize").oninput=()=>{if(selected<0)return;objects[selected].fontSize=+$("fontSize").value;$("fontSizeValue").textContent=$("fontSize").value;render()};
+$("outlineColor").oninput=()=>updateSelected(o=>o.outline=$("outlineColor").value);
+$("outlineWidth").oninput=()=>{if(selected<0)return;objects[selected].outlineWidth=+$("outlineWidth").value;$("outlineValue").textContent=$("outlineWidth").value;render()};
+$("scale").oninput=()=>{if(selected<0)return;objects[selected].scale=+$("scale").value;$("scaleValue").textContent=$("scale").value;render()};
+$("rotation").oninput=()=>{if(selected<0)return;objects[selected].rotation=+$("rotation").value;$("rotationValue").textContent=$("rotation").value;render()};
+$("opacity").oninput=()=>{if(selected<0)return;objects[selected].opacity=+$("opacity").value;$("opacityValue").textContent=$("opacity").value;render()};
+$("flipBtn").onclick=()=>updateSelected(o=>o.flip=!o.flip);
+$("deleteBtn").onclick=()=>{if(selected<0)return;snapshot();objects.splice(selected,1);selected=-1;render();updateImageList()};
+$("clearBtn").onclick=()=>{if(!objects.length)return;if(confirm("Clear all stickers?")){snapshot();objects=[];selected=-1;render();updateImageList()}};
+$("undoBtn").onclick=()=>{
+ if(!history.length)return;
+ redoStack.push(JSON.stringify(objects));restore(history.pop());updateImageList();
+};
+$("redoBtn").onclick=()=>{
+ if(!redoStack.length)return;
+ history.push(JSON.stringify(objects));restore(redoStack.pop());updateImageList();
+};
+$("canvasSize").onchange=()=>{
+ snapshot();const size=+$("canvasSize").value;
+ const old=canvas.width;canvas.width=size;canvas.height=size;
+ const ratio=size/old;objects.forEach(o=>{o.x*=ratio;o.y*=ratio;if(o.w)o.w*=ratio;if(o.h)o.h*=ratio});
+ render();
+};
+$("downloadBtn").onclick=()=>{
+ if(!objects.length){alert("Add an image, text or emoji first.");return}
+ const a=document.createElement("a");a.download="easytools-sticker.png";a.href=canvas.toDataURL("image/png");a.click();
+};
+$("themeBtn").onclick=()=>{
+ document.body.classList.toggle("dark");
+ const d=document.body.classList.contains("dark");
+ $("themeBtn").textContent=d?"☀️ Light Mode":"🌙 Dark Mode";
+};
+render();updateImageList();
+</script>
+</body>
+</html>
