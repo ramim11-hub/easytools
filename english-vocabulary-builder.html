@@ -260,6 +260,8 @@ textarea{resize:vertical;min-height:70px}
 
 <script>
 const $=id=>document.getElementById(id);
+// Read and trim a form field safely.
+function val(id){const el=$(id);return el?String(el.value??'').trim():'';}
 const STORAGE='easytools_vocabulary_builder_v1';
 
 const starter=[
@@ -307,7 +309,7 @@ function load(){
 try{
 const saved=JSON.parse(localStorage.getItem(STORAGE));
 if(saved){
-if(Array.isArray(saved.words))words=saved.words;
+if(Array.isArray(saved.words)&&saved.words.length>0)words=saved.words;
 quizHistory=Array.isArray(saved.quizHistory)?saved.quizHistory:[];
 goal=Number(saved.goal)||10;
 practiceAttempts=Number(saved.practiceAttempts)||0;
