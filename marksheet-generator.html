@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyTools - Marksheet Generator</title>
+<style>
+:root {
+  --bg:#f2f5fb;--card:#fff;--text:#1d2939;--muted:#667085;
+  --border:#dce3ee;--primary:#315fce;--green:#16865d;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+body.dark{--bg:#111827;--card:#1f2937;--text:#f3f4f6;--muted:#aab5c5;--border:#3a4658}
+.container{max-width:1050px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
+.logo{font-size:24px;font-weight:800}.logo span{color:var(--primary)}
+h1{text-align:center;margin:10px 0 5px}
+.subtitle{text-align:center;color:var(--muted);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px}
+h2{font-size:19px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px;color:var(--muted)}
+input,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.primary{background:var(--primary);color:white}
+.secondary{background:var(--bg);border:1px solid var(--border);color:var(--text)}
+.danger{background:#fee2e2;color:#b42318}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 7px;border-bottom:1px solid var(--border);text-align:left}
+th{font-size:13px;color:var(--muted)}
+td input{min-width:65px}
+.subject-name{min-width:130px}
+.table-wrap{overflow-x:auto}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.preview{background:white;color:#182230;padding:28px;position:relative;overflow:hidden}
+.preview:after{content:"SAMPLE • UNOFFICIAL";position:absolute;top:48%;left:8%;font-size:clamp(25px,6vw,65px);font-weight:900;color:rgba(180,30,30,.10);transform:rotate(-25deg);pointer-events:none;white-space:nowrap}
+.preview h2,.preview p{text-align:center}
+.preview table{margin-top:18px}
+.preview th,.preview td{border:1px solid #b9c4d3;color:#182230}
+.preview .student-info{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;margin-top:20px}
+.preview .student-info div{padding:6px;border-bottom:1px dotted #bbb}
+.preview .summary{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.preview .summary div{border:1px solid #bbc5d2;padding:12px;flex:1;text-align:center;min-width:100px}
+.preview .watermark-label{text-align:center;color:#b42318;font-weight:bold;margin-top:15px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
+@media(max-width:650px){body{padding:10px}.grid{grid-template-columns:1fr}.card{padding:14px}.preview{padding:15px}.preview .student-info{grid-template-columns:1fr}}
+@media print{
+  body{background:white;padding:0}
+  header,.subtitle,.editor,.actions,.note,footer,.no-print{display:none!important}
+  .container{max-width:none}
+  .card{border:0;padding:0;margin:0;box-shadow:none}
+  #previewCard{display:block!important}
+  .preview{padding:15mm;min-height:260mm}
+  @page{size:A4;margin:10mm}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="logo">Easy<span>Tools</span></div>
+  <button class="secondary" id="themeBtn">🌙 Dark Mode</button>
+</header>
+
+<h1>📋 Marksheet Generator</h1>
+<p class="subtitle">Create and preview your own sample marksheet</p>
+
+<section class="card editor">
+<h2>Student Information</h2>
+<div class="grid">
+  <div class="field"><label>Institution Name</label><input id="institution" placeholder="School / College Name"></div>
+  <div class="field"><label>Exam Name</label><input id="exam" placeholder="Annual Examination"></div>
+  <div class="field"><label>Student Name</label><input id="student" placeholder="Student name"></div>
+  <div class="field"><label>Father's Name</label><input id="father" placeholder="Father's name"></div>
+  <div class="field"><label>Roll Number</label><input id="roll" placeholder="Roll"></div>
+  <div class="field"><label>Registration Number</label><input id="registration" placeholder="Registration"></div>
+  <div class="field"><label>Class</label><input id="className" placeholder="Class"></div>
+  <div class="field"><label>Group</label><input id="group" placeholder="Science / Arts / Commerce"></div>
+  <div class="field"><label>Session</label><input id="session" placeholder="2026-2027"></div>
+  <div class="field"><label>Exam Year</label><input id="year" type="number" value="2027"></div>
+</div>
+</section>
+
+<section class="card editor">
+<h2>Subject & Marks</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Subject</th><th>Full Marks</th><th>Obtained</th><th>Grade</th><th>Action</th></tr></thead>
+<tbody id="subjectRows"></tbody>
+</table>
+</div>
+<div class="actions">
+<button class="primary" id="addSubject">＋ Add Subject</button>
+<button class="secondary" id="calculate">Calculate Result</button>
+</div>
+<p class="note">এই টুলটি সাধারণ নম্বরভিত্তিক নমুনা হিসাব করে। প্রতিষ্ঠানের নিজস্ব গ্রেডিং নিয়ম থাকলে সেটি আলাদাভাবে যাচাই করতে হবে।</p>
+</section>
+
+<section class="card editor">
+<h2>Marksheet Preview</h2>
+<div class="actions">
+<button class="primary" id="updatePreview">Update Preview</button>
+<button class="secondary" id="downloadPng">Download PNG</button>
+<button class="secondary" id="printPdf">Download PDF / Print</button>
+<button class="secondary" id="reset">Reset All</button>
+</div>
+</section>
+
+<section class="card" id="previewCard">
+<div class="preview" id="preview">
+<h2 id="pInstitution">Institution Name</h2>
+<p id="pExam">Examination</p>
+<div class="watermark-label">SAMPLE / UNOFFICIAL MARKSHEET</div>
+<div class="student-info" id="studentInfo"></div>
+<table>
+<thead><tr><th>Subject</th><th>Full Marks</th><th>Obtained Marks</th><th>Grade</th></tr></thead>
+<tbody id="previewRows"></tbody>
+</table>
+<div class="summary">
+<div><strong>Total Marks</strong><br><span id="pTotal">0 / 0</span></div>
+<div><strong>Average</strong><br><span id="pAverage">0%</span></div>
+<div><strong>GPA</strong><br><span id="pGpa">0.00</span></div>
+<div><strong>Result</strong><br><span id="pResult">N/A</span></div>
+</div>
+<p class="note" style="text-align:center;margin-top:25px;color:#555">Sample document for personal practice. Not an official academic record.</p>
+</div>
+</section>
+<footer>EasyTools — Marksheet Generator</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let subjects=[
+ {name:"Bangla",full:100,marks:0},
+ {name:"English",full:100,marks:0},
+ {name:"Mathematics",full:100,marks:0}
+];
+
+function gradeFromPercent(p){
+ if(p>=80)return {grade:"A+",point:5};
+ if(p>=70)return {grade:"A",point:4};
+ if(p>=60)return {grade:"A-",point:3.5};
+ if(p>=50)return {grade:"B",point:3};
+ if(p>=40)return {grade:"C",point:2};
+ if(p>=33)return {grade:"D",point:1};
+ return {grade:"F",point:0};
+}
+function safeNumber(v){return Math.max(0,Number(v)||0)}
+function renderSubjects(){
+ const body=$("subjectRows");body.innerHTML="";
+ subjects.forEach((s,i)=>{
+  const tr=document.createElement("tr");
+  const name=document.createElement("input");name.className="subject-name";name.value=s.name;name.setAttribute("aria-label","Subject name");
+  name.addEventListener("input",()=>{subjects[i].name=name.value});
+  const full=document.createElement("input");full.type="number";full.min="1";full.value=s.full;
+  full.addEventListener("input",()=>{subjects[i].full=safeNumber(full.value)});
+  const marks=document.createElement("input");marks.type="number";marks.min="0";marks.value=s.marks;
+  marks.addEventListener("input",()=>{subjects[i].marks=safeNumber(marks.value)});
+  const grade=document.createElement("span");grade.textContent=gradeFromPercent(s.full?s.marks/s.full*100:0).grade;
+  const remove=document.createElement("button");remove.className="danger";remove.textContent="Remove";
+  remove.addEventListener("click",()=>{subjects.splice(i,1);renderSubjects()});
+  [name,full,marks].forEach(el=>{const td=document.createElement("td");td.appendChild(el);tr.appendChild(td)});
+  const gtd=document.createElement("td");gtd.appendChild(grade);tr.appendChild(gtd);
+  const rtd=document.createElement("td");rtd.appendChild(remove);tr.appendChild(rtd);
+  body.appendChild(tr);
+ });
+}
+function val(id){return $(id).value.trim()}
+function calculate(){
+ let total=0,fullTotal=0,points=0,fail=false,count=0;
+ subjects.forEach(s=>{
+  const full=safeNumber(s.full),marks=safeNumber(s.marks);
+  if(!s.name.trim()||full<=0||marks>full)throw new Error("প্রতিটি Subject-এর নাম ও সঠিক Marks দাও। Obtained Marks Full Marks-এর বেশি হতে পারবে না।");
+  const g=gradeFromPercent(marks/full*100);
+  total+=marks;fullTotal+=full;points+=g.point;count++;
+  if(g.grade==="F")fail=true;
+ });
+ return {total,fullTotal,average:fullTotal?total/fullTotal*100:0,gpa:count?points/count:0,fail,count};
+}
+function updatePreview(){
+ try{
+  const r=calculate();
+  $("pInstitution").textContent=val("institution")||"Institution Name";
+  $("pExam").textContent=(val("exam")||"Examination")+" — "+(val("year")||"");
+  const fields=[
+   ["Student Name",val("student")],["Father's Name",val("father")],
+   ["Roll",val("roll")],["Registration",val("registration")],
+   ["Class",val("className")],["Group",val("group")],["Session",val("session")]
+  ];
+  $("studentInfo").innerHTML="";
+  fields.forEach(([k,v])=>{
+   const div=document.createElement("div");
+   const b=document.createElement("b");b.textContent=k+": ";
+   div.append(b,document.createTextNode(v||"—"));$("studentInfo").appendChild(div);
+  });
+  $("previewRows").innerHTML="";
+  subjects.forEach(s=>{
+   const g=gradeFromPercent(s.marks/s.full*100);
+   const tr=document.createElement("tr");
+   [s.name,s.full,s.marks,g.grade].forEach(x=>{
+    const td=document.createElement("td");td.textContent=x;tr.appendChild(td);
+   });
+   $("previewRows").appendChild(tr);
+  });
+  $("pTotal").textContent=r.total+" / "+r.fullTotal;
+  $("pAverage").textContent=r.average.toFixed(2)+"%";
+  $("pGpa").textContent=(r.fail?0:r.gpa).toFixed(2);
+  $("pResult").textContent=r.fail?"FAIL":"PASS";
+ }catch(e){alert(e.message)}
+}
+$("addSubject").onclick=()=>{subjects.push({name:"New Subject",full:100,marks:0});renderSubjects()};
+$("calculate").onclick=updatePreview;
+$("updatePreview").onclick=updatePreview;
+$("printPdf").onclick=()=>{updatePreview();window.print()};
+$("reset").onclick=()=>{
+ if(!confirm("সব তথ্য Reset করবে?"))return;
+ ["institution","exam","student","father","roll","registration","className","group","session"].forEach(id=>$(id).value="");
+ $("year").value="2027";
+ subjects=[{name:"Bangla",full:100,marks:0},{name:"English",full:100,marks:0},{name:"Mathematics",full:100,marks:0}];
+ renderSubjects();updatePreview();
+};
+$("themeBtn").onclick=()=>{
+ document.body.classList.toggle("dark");
+ const dark=document.body.classList.contains("dark");
+ $("themeBtn").textContent=dark?"☀️ Light Mode":"🌙 Dark Mode";
+};
+$("downloadPng").onclick=async()=>{
+ updatePreview();
+ if(!window.html2canvas){
+  alert("PNG Export-এর জন্য Internet Connection প্রয়োজন।");
+  return;
+ }
+ try{
+  const canvas=await html2canvas($("preview"),{scale:2,backgroundColor:"#ffffff"});
+  const a=document.createElement("a");a.download="sample-marksheet.png";
+  a.href=canvas.toDataURL("image/png");a.click();
+ }catch(e){alert("PNG তৈরি করা যায়নি। আবার চেষ্টা করো।")}
+};
+renderSubjects();updatePreview();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body>
+</html>
