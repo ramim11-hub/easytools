@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyTools Office Writer</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.9.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html-docx-js/0.3.1/html-docx.js"></script>
+
+<style>
+:root{
+ --blue:#185abd;
+ --bg:#f3f4f6;
+ --panel:#fff;
+ --text:#242424;
+ --line:#d6d9de;
+ --muted:#666;
+ --ribbon:#f8f9fb;
+ --page:#fff;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:"Segoe UI",Arial,sans-serif;font-size:14px
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.top{
+ height:48px;background:#185abd;color:white;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 12px;gap:10px
+}
+.brand{font-weight:700;font-size:16px;white-space:nowrap}
+.title-input{
+ background:transparent;color:white;border:1px solid #ffffff55;
+ padding:5px 8px;border-radius:4px;width:min(240px,35vw)
+}
+.top-actions{display:flex;gap:5px;align-items:center}
+.top button{
+ border:0;background:#ffffff20;color:white;
+ padding:7px 10px;border-radius:5px
+}
+.top button:hover{background:#ffffff40}
+.tabs{
+ display:flex;gap:0;background:white;border-bottom:1px solid var(--line);
+ overflow-x:auto;white-space:nowrap;padding-left:8px
+}
+.tab{
+ background:transparent;color:#333;border:0;
+ padding:11px 14px;border-bottom:3px solid transparent
+}
+.tab.active{border-bottom-color:var(--blue);color:var(--blue);font-weight:700}
+.ribbon{
+ background:var(--ribbon);border-bottom:1px solid var(--line);
+ min-height:105px;padding:8px;display:flex;gap:12px;
+ overflow-x:auto;align-items:stretch
+}
+.group{
+ display:flex;flex-direction:column;justify-content:space-between;
+ border-right:1px solid var(--line);padding:0 10px;min-width:max-content
+}
+.group-tools{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.group-title{text-align:center;color:var(--muted);font-size:11px;padding-top:5px}
+.tool{
+ border:1px solid transparent;background:transparent;color:#222;
+ border-radius:4px;padding:6px 8px;min-height:30px
+}
+.tool:hover{background:#e6edf8;border-color:#b6c9e8}
+.tool.big{font-size:18px;min-width:32px}
+.tool.selected{background:#dbeafe;border-color:#93c5fd}
+.ribbon select,.ribbon input{
+ border:1px solid #cbd5e1;background:white;padding:5px;border-radius:4px
+}
+.font-select{width:145px}
+.size-select{width:55px}
+.color-control{display:flex;align-items:center;gap:4px;font-size:11px}
+.color-control input{width:28px;height:25px;padding:0}
+.workspace{
+ height:calc(100vh - 235px);min-height:380px;
+ overflow:auto;padding:28px 15px 50px;
+ display:flex;flex-direction:column;align-items:center;gap:20px
+}
+.page{
+ width:794px;min-height:1123px;background:var(--page);
+ color:#222;box-shadow:0 2px 12px #0002;
+ padding:90px 82px 85px;position:relative;
+ outline:none;flex-shrink:0
+}
+.page[contenteditable="true"]{cursor:text}
+.page:focus{outline:none}
+.page-header{
+ position:absolute;top:30px;left:82px;right:82px;
+ min-height:20px;color:#666;font-size:12px
+}
+.page-footer{
+ position:absolute;bottom:28px;left:82px;right:82px;
+ text-align:center;color:#666;font-size:12px
+}
+.page-content{min-height:900px;outline:none}
+.page-content p{margin:0 0 10px}
+.page-content table{border-collapse:collapse;width:100%;margin:10px 0}
+.page-content td,.page-content th{border:1px solid #777;padding:7px;min-width:40px}
+.page-content img{max-width:100%;height:auto}
+.status{
+ height:30px;background:#185abd;color:white;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 12px;font-size:12px;gap:8px
+}
+.status button{background:transparent;border:0;color:white}
+.status-right{display:flex;align-items:center;gap:8px}
+.zoom-range{width:100px}
+.modal-bg{
+ display:none;position:fixed;inset:0;background:#0008;
+ z-index:20;align-items:center;justify-content:center;padding:15px
+}
+.modal{
+ background:white;color:#222;width:min(420px,100%);
+ padding:20px;border-radius:10px;box-shadow:0 10px 40px #0004
+}
+.modal h3{margin-top:0}
+.modal input,.modal select{
+ width:100%;padding:9px;margin:5px 0 12px;border:1px solid #bbb;border-radius:5px
+}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px}
+.primary{background:#185abd;color:white;border:0;padding:9px 15px;border-radius:5px}
+.secondary{background:#e5e7eb;color:#222;border:0;padding:9px 15px;border-radius:5px}
+#fileInput{display:none}
+body.dark{
+ --bg:#20242c;--panel:#292e38;--text:#eee;--line:#414957;
+ --ribbon:#292e38;--page:#fff
+}
+body.dark .tabs{background:#292e38}
+body.dark .tab{color:#eee}
+body.dark .tab.active{color:#7db4ff}
+body.dark .tool{color:#eee}
+body.dark .tool:hover{background:#39465b}
+body.dark .ribbon select,body.dark .ribbon input{background:#333;color:white;border-color:#555}
+body.dark .group-title{color:#bbb}
+body.dark .workspace{background:#20242c}
+@media(max-width:700px){
+ .brand{font-size:13px}
+ .top{padding:0 5px}
+ .top button{padding:6px}
+ .workspace{padding:15px 5px;height:calc(100vh - 225px)}
+ .page{transform-origin:top center;width:794px}
+ .ribbon{min-height:95px}
+}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:white!important}
+ .top,.tabs,.ribbon,.status,.modal-bg{display:none!important}
+ .workspace{display:block;height:auto;overflow:visible;padding:0;margin:0}
+ .page{
+  width:210mm;min-height:297mm;height:297mm;
+  box-shadow:none;margin:0;padding:22mm 22mm;
+  page-break-after:always;break-after:page
+ }
+ .page:last-child{page-break-after:auto;break-after:auto}
+ .page-header{left:22mm;right:22mm;top:10mm}
+ .page-footer{left:22mm;right:22mm;bottom:10mm}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="brand">📘 EasyTools</div>
+ <input id="docTitle" class="title-input" value="Document1" aria-label="Document name">
+ <div class="top-actions">
+  <button onclick="newDocument()" title="New">＋</button>
+  <button onclick="undo()" title="Undo">↶</button>
+  <button onclick="redo()" title="Redo">↷</button>
+  <button onclick="saveLocal()" title="Save">💾</button>
+  <button onclick="toggleDark()" title="Theme">◐</button>
+ </div>
+</header>
+
+<nav class="tabs" id="tabs">
+ <button class="tab active" data-tab="Home">Home</button>
+ <button class="tab" data-tab="Insert">Insert</button>
+ <button class="tab" data-tab="Draw">Draw</button>
+ <button class="tab" data-tab="Design">Design</button>
+ <button class="tab" data-tab="Layout">Layout</button>
+ <button class="tab" data-tab="References">References</button>
+ <button class="tab" data-tab="Mailings">Mailings</button>
+ <button class="tab" data-tab="Review">Review</button>
+ <button class="tab" data-tab="View">View</button>
+</nav>
+
+<section class="ribbon" id="ribbon"></section>
+
+<input type="file" id="fileInput" accept=".docx,.txt,.html,.htm,.doc">
+
+<main class="workspace" id="workspace">
+ <section class="page">
+  <div class="page-header" contenteditable="true">Header</div>
+  <div class="page-content" contenteditable="true">
+   <h1>Welcome to EasyTools Office Writer</h1>
+   <p>Start typing your document here.</p>
+  </div>
+  <div class="page-footer" contenteditable="true">Page 1</div>
+ </section>
+</main>
+
+<footer class="status">
+ <div>
+  <span id="pageStatus">Page 1 of 1</span>
+  &nbsp; | &nbsp;
+  <span id="wordStatus">Words: 10</span>
+  &nbsp; | &nbsp;
+  <span id="saveStatus">Ready</span>
+ </div>
+ <div class="status-right">
+  <button onclick="setZoom(75)">−</button>
+  <input class="zoom-range" type="range" min="50" max="150" value="100" id="zoom">
+  <button onclick="setZoom(150)">+</button>
+  <span id="zoomLabel">100%</span>
+ </div>
+</footer>
+
+<div class="modal-bg" id="modalBg">
+ <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+let activeTab="Home";
+let zoom=100;
+let history=[];
+let future=[];
+let savedSelection=null;
+let autoSaveTimer=null;
+
+const workspace=$("workspace");
+
+function pages(){
+ return [...workspace.querySelectorAll(".page")];
+}
+function activePage(){
+ return pages()[0]?.querySelector(".page-content");
+}
+function editor(){
+ return document.activeElement?.classList?.contains("page-content")
+ ? document.activeElement : activePage();
+}
+function focusEditor(){
+ const e=editor();
+ if(e)e.focus();
+}
+function selectionSave(){
+ const s=window.getSelection();
+ if(s&&s.rangeCount){
+  savedSelection=s.getRangeAt(0).cloneRange();
+ }
+}
+function restoreSelection(){
+ if(!savedSelection)return;
+ try{
+  const s=window.getSelection();
+  s.removeAllRanges();
+  s.addRange(savedSelection);
+ }catch(e){}
+}
+document.addEventListener("selectionchange",selectionSave);
+
+function snapshot(){
+ const state=pages().map(p=>p.innerHTML);
+ if(history.length && JSON.stringify(history[history.length-1])===JSON.stringify(state))return;
+ history.push(state);
+ if(history.length>50)history.shift();
+ future=[];
+}
+function restoreState(state){
+ workspace.innerHTML=state.map(html=>'<section class="page">'+html+'</section>').join("");
+ attachEditors();
+ updateStatus();
+}
+function undo(){
+ if(!history.length)return;
+ future.push(pages().map(p=>p.innerHTML));
+ restoreState(history.pop());
+}
+function redo(){
+ if(!future.length)return;
+ history.push(pages().map(p=>p.innerHTML));
+ restoreState(future.pop());
+}
+
+function attachEditors(){
+ pages().forEach((p,i)=>{
+  const content=p.querySelector(".page-content");
+  if(!content)return;
+  content.contentEditable="true";
+  content.addEventListener("input",()=>{
+   updateStatus();
+   scheduleAutoSave();
+  });
+  const h=p.querySelector(".page-header");
+  const f=p.querySelector(".page-footer");
+  if(h)h.contentEditable="true";
+  if(f)f.contentEditable="true";
+ });
+}
+attachEditors();
+
+function updateStatus(){
+ const text=pages().map(p=>p.querySelector(".page-content")?.innerText||"").join(" ");
+ const words=text.trim()?text.trim().split(/\s+/).length:0;
+ $("wordStatus").textContent="Words: "+words;
+ $("pageStatus").textContent="Pages: "+pages().length;
+}
+
+function run(command,value=null){
+ focusEditor();
+ restoreSelection();
+ snapshot();
+ try{document.execCommand(command,false,value)}catch(e){}
+ updateStatus();
+ scheduleAutoSave();
+}
+
+function makeGroup(title,html){
+ return '<div class="group"><div class="group-tools">'+html+'</div><div class="group-title">'+title+'</div></div>';
+}
+function btn(label,action,title="",extra=""){
+ return '<button class="tool '+extra+'" title="'+title+'" onclick="'+action+'">'+label+'</button>';
+}
+
+function renderRibbon(){
+ let h="";
+ if(activeTab==="Home"){
+  h+=makeGroup("Clipboard",
+   btn("📋","pasteText()","Paste")+
+   btn("✂️","run('cut')","Cut")+
+   btn("▣","run('copy')","Copy"));
+  h+=makeGroup("Font",
+   '<select class="font-select" onchange="run(\'fontName\',this.value)">'+
+   ['Arial','Calibri','Times New Roman','Georgia','Verdana','Courier New','Tahoma','Trebuchet MS'].map(x=>'<option>'+x+'</option>').join("")+
+   '</select>'+
+   '<select class="size-select" onchange="run(\'fontSize\',this.value)">'+
+   [1,2,3,4,5,6,7].map((x,i)=>'<option value="'+x+'" '+(x===3?'selected':'')+'>'+[8,10,12,14,18,24,36][i]+'</option>').join("")+
+   '</select>'+
+   btn("<b>B</b>","run('bold')","Bold","big")+
+   btn("<i>I</i>","run('italic')","Italic","big")+
+   btn("<u>U</u>","run('underline')","Underline","big")+
+   btn("S̶","run('strikeThrough')","Strike")+
+   '<label class="color-control">Text <input type="color" value="#222222" onchange="run(\'foreColor\',this.value)"></label>'+
+   '<label class="color-control">Highlight <input type="color" value="#ffff00" onchange="run(\'hiliteColor\',this.value)"></label>');
+  h+=makeGroup("Paragraph",
+   btn("≡","run('justifyLeft')","Align Left","big")+
+   btn("☰","run('justifyCenter')","Center","big")+
+   btn("≣","run('justifyRight')","Align Right","big")+
+   btn("▤","run('justifyFull')","Justify","big")+
+   btn("• List","run('insertUnorderedList')","Bullets")+
+   btn("1. List","run('insertOrderedList')","Numbering")+
+   btn("↤","run('outdent')","Decrease Indent")+
+   btn("↦","run('indent')","Increase Indent"));
+  h+=makeGroup("Styles",
+   btn("Normal","run('formatBlock','P')")+
+   btn("Heading 1","run('formatBlock','H1')")+
+   btn("Heading 2","run('formatBlock','H2')")+
+   btn("Quote","run('formatBlock','BLOCKQUOTE')"));
+  h+=makeGroup("Editing",
+   btn("🔎 Find","showFind()")+
+   btn("Replace","showReplace()")+
+   btn("Select All","run('selectAll')"));
+ }
+ else if(activeTab==="Insert"){
+  h+=makeGroup("Pages",
+   btn("Page Break","insertPageBreak()")+
+   btn("Blank Page","addPage()"));
+  h+=makeGroup("Tables",
+   btn("▦ Table","showTable()")+
+   btn("Add Row","tableRow(1)")+
+   btn("Remove Row","tableRow(-1)")+
+   btn("Add Column","tableCol(1)")+
+   btn("Remove Column","tableCol(-1)"));
+  h+=makeGroup("Illustrations",
+   btn("🖼 Picture","uploadImage()")+
+   btn("Shapes","showShapes()")+
+   btn("Horizontal Line","run('insertHorizontalRule')"));
+  h+=makeGroup("Links",
+   btn("🔗 Link","insertLink()")+
+   btn("Remove Link","run('unlink')"));
+  h+=makeGroup("Text",
+   btn("Header","editHeader()")+
+   btn("Footer","editFooter()")+
+   btn("Page Number","insertPageNumbers()")+
+   btn("Date","insertDate()")+
+   btn("Symbol","insertSymbol()"));
+ }
+ else if(activeTab==="Draw"){
+  h+=makeGroup("Drawing",
+   btn("✏️ Pen","drawMode('pen')")+
+   btn("🖍 Highlighter","drawMode('highlight')")+
+   btn("Eraser","drawMode('erase')")+
+   btn("Stop Drawing","drawMode('off')"));
+  h+=makeGroup("Ink",
+   '<label class="color-control">Color <input type="color" id="drawColor" value="#185abd"></label>'+
+   '<label class="color-control">Width <input type="number" id="drawWidth" min="1" max="20" value="3" style="width:48px"></label>');
+ }
+ else if(activeTab==="Design"){
+  h+=makeGroup("Document Formatting",
+   btn("Page Color","pageColor()")+
+   btn("Page Border","pageBorder()")+
+   btn("Watermark","watermark()")+
+   btn("Themes","themePreset()"));
+ }
+ else if(activeTab==="Layout"){
+  h+=makeGroup("Page Setup",
+   btn("Margins","pageMargins()")+
+   btn("Orientation","orientation()")+
+   btn("Size","pageSize()")+
+   btn("Columns","columns()"));
+  h+=makeGroup("Paragraph",
+   btn("Line Spacing","lineSpacing()")+
+   btn("Indent","indentDialog()"));
+ }
+ else if(activeTab==="References"){
+  h+=makeGroup("Table of Contents",
+   btn("Insert TOC","insertTOC()")+
+   btn("Update TOC","insertTOC()"));
+  h+=makeGroup("Footnotes",
+   btn("Insert Footnote","insertFootnote()")+
+   btn("Insert Citation","insertCitation()")+
+   btn("Bibliography","insertBibliography()"));
+ }
+ else if(activeTab==="Mailings"){
+  h+=makeGroup("Create",
+   btn("Envelopes","showNotice('Envelope layout tool')")+
+   btn("Labels","showNotice('Label creation tool')"));
+  h+=makeGroup("Mail Merge",
+   btn("Start Mail Merge","showNotice('Mail merge setup')")+
+   btn("Select Recipients","showNotice('Recipient data setup')")+
+   btn("Preview Results","showNotice('Mail merge preview')"));
+ }
+ else if(activeTab==="Review"){
+  h+=makeGroup("Proofing",
+   btn("Spelling","spellCheck()")+
+   btn("Word Count","wordCount()")+
+   btn("Language","showNotice('Document language: English')"));
+  h+=makeGroup("Comments",
+   btn("New Comment","addComment()")+
+   btn("Delete Comments","deleteComments()"));
+  h+=makeGroup("Changes",
+   btn("Track Changes","toggleTrack()")+
+   btn("Accept","showNotice('No pending tracked changes')")+
+   btn("Reject","showNotice('No pending tracked changes')"));
+ }
+ else if(activeTab==="View"){
+  h+=makeGroup("Views",
+   btn("Print Layout","showNotice('Print Layout is active')")+
+   btn("Focus","focusMode()")+
+   btn("Navigation","showFind()"));
+  h+=makeGroup("Show",
+   btn("Ruler","toggleRuler()")+
+   btn("Page Width","setZoom(100)")+
+   btn("One Page","setZoom(75)")+
+   btn("Multiple Pages","setZoom(65)"));
+ }
+ $("ribbon").innerHTML=h;
+}
+
+$("tabs").addEventListener("click",e=>{
+ const b=e.target.closest(".tab");
+ if(!b)return;
+ activeTab=b.dataset.tab;
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+ renderRibbon();
+});
+renderRibbon();
+
+function modal(title,body,actionLabel,action){
+ $("modalContent").innerHTML=
+ '<h3>'+title+'</h3>'+body+
+ '<div class="modal-actions"><button class="secondary" onclick="closeModal()">Cancel</button>'+
+ '<button class="primary" id="modalAction">'+actionLabel+'</button></div>';
+ $("modalBg").style.display="flex";
+ $("modalAction").onclick=()=>{action();closeModal()};
+}
+function closeModal(){$("modalBg").style.display="none"}
+$("modalBg").addEventListener("click",e=>{if(e.target===$("modalBg"))closeModal()});
+
+function showNotice(t){
+ modal("EasyTools Office Writer",'<p>'+t+'</p>',"OK",()=>{});
+}
+
+function addPage(){
+ snapshot();
+ const p=document.createElement("section");
+ p.className="page";
+ p.innerHTML='<div class="page-header" contenteditable="true"></div>'+
+ '<div class="page-content" contenteditable="true"><p><br></p></div>'+
+ '<div class="page-footer" contenteditable="true">Page '+(pages().length+1)+'</div>';
+ workspace.appendChild(p);
+ attachEditors();
+ p.querySelector(".page-content").focus();
+ updateStatus();
+}
+function insertPageBreak(){
+ snapshot();
+ const e=editor();
+ if(!e)return;
+ const p=document.createElement("section");
+ p.className="page";
+ p.innerHTML='<div class="page-header" contenteditable="true"></div>'+
+ '<div class="page-content" contenteditable="true"><p><br></p></div>'+
+ '<div class="page-footer" contenteditable="true"></div>';
+ workspace.appendChild(p);
+ attachEditors();
+ p.querySelector(".page-content").focus();
+ updateStatus();
+}
+
+function newDocument(){
+ if(!confirm("Create a new document? Unsaved changes may be lost."))return;
+ snapshot();
+ workspace.innerHTML='<section class="page"><div class="page-header" contenteditable="true"></div>'+
+ '<div class="page-content" contenteditable="true"><h1></h1><p><br></p></div>'+
+ '<div class="page-footer" contenteditable="true">Page 1</div></section>';
+ $("docTitle").value="Document"+Date.now().toString().slice(-4);
+ attachEditors();updateStatus();saveLocal();
+}
+
+function showTable(){
+ modal("Insert Table",
+ '<label>Rows</label><input id="tableRows" type="number" min="1" max="30" value="3">'+
+ '<label>Columns</label><input id="tableCols" type="number" min="1" max="15" value="3">',
+ "Insert",()=>{
+  const r=Math.max(1,Math.min(30,+$("tableRows").value||3));
+  const c=Math.max(1,Math.min(15,+$("tableCols").value||3));
+  let html='<table><tbody>';
+  for(let i=0;i<r;i++){
+   html+='<tr>';
+   for(let j=0;j<c;j++)html+='<td><br></td>';
+   html+='</tr>';
+  }
+  html+='</tbody></table><p><br></p>';
+  run("insertHTML",html);
+ });
+}
+function tableRow(delta){
+ const cell=window.getSelection()?.anchorNode?.parentElement?.closest("td,th");
+ const row=cell?.parentElement;
+ const table=row?.closest("table");
+ if(!table){showNotice("Place the cursor inside a table first.");return}
+ snapshot();
+ if(delta>0){
+  const nr=row.cloneNode(true);
+  [...nr.cells].forEach(c=>c.innerHTML="<br>");
+  row.after(nr);
+ }else if(table.rows.length>1)row.remove();
+ updateStatus();
+}
+function tableCol(delta){
+ const cell=window.getSelection()?.anchorNode?.parentElement?.closest("td,th");
+ const table=cell?.closest("table");
+ if(!table){showNotice("Place the cursor inside a table first.");return}
+ const index=cell.cellIndex;
+ snapshot();
+ [...table.rows].forEach(row=>{
+  if(delta>0){
+   const c=row.insertCell(index+1);c.innerHTML="<br>";
+  }else if(row.cells.length>1)row.deleteCell(index);
+ });
+}
+function uploadImage(){
+ const inp=document.createElement("input");
+ inp.type="file";inp.accept="image/*";
+ inp.onchange=()=>{
+  const f=inp.files[0];if(!f)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+   run("insertHTML",'<img src="'+reader.result+'" alt="Inserted image">');
+  };
+  reader.readAsDataURL(f);
+ };
+ inp.click();
+}
+function insertLink(){
+ modal("Insert Link",
+ '<label>URL</label><input id="linkUrl" type="url" placeholder="https://example.com">',
+ "Insert",()=>{
+  const url=$("linkUrl").value.trim();
+  if(/^https?:\/\//i.test(url))run("createLink",url);
+ });
+}
+function insertDate(){run("insertText",new Date().toLocaleDateString())}
+function insertSymbol(){
+ modal("Insert Symbol",
+ '<label>Choose a symbol</label><select id="symbolSelect">'+
+ ['©','®','™','€','£','¥','°','±','÷','×','√','∞','∑','π','→','←','★','✓'].map(s=>'<option>'+s+'</option>').join("")+
+ '</select>',"Insert",()=>run("insertText",$("symbolSelect").value));
+}
+function editHeader(){
+ const h=pages()[0]?.querySelector(".page-header");
+ if(h){h.focus();showNotice("Click the header area on the page to edit it.");}
+}
+function editFooter(){
+ const f=pages()[0]?.querySelector(".page-footer");
+ if(f){f.focus();showNotice("Click the footer area on the page to edit it.");}
+}
+function insertPageNumbers(){
+ pages().forEach((p,i)=>p.querySelector(".page-footer").textContent="Page "+(i+1));
+}
+function showShapes(){
+ modal("Insert Shape",
+ '<label>Shape</label><select id="shapeType"><option>Rectangle</option><option>Circle</option><option>Arrow</option><option>Triangle</option></select>',
+ "Insert",()=>{
+  const s=$("shapeType").value;
+  const shape=s==="Circle"?"●":s==="Arrow"?"➜":s==="Triangle"?"▲":"■";
+  run("insertText",shape);
+ });
+}
+function pageColor(){
+ modal("Page Color",
+ '<label>Color</label><input type="color" id="pageColorInput" value="#ffffff">',
+ "Apply",()=>{
+  pages().forEach(p=>p.style.background=$("pageColorInput").value);
+ });
+}
+function pageBorder(){
+ pages().forEach(p=>p.style.border="2px solid #555");
+}
+function watermark(){
+ modal("Watermark",
+ '<label>Text</label><input id="watermarkText" value="CONFIDENTIAL">',
+ "Apply",()=>{
+  pages().forEach(p=>{
+   const w=document.createElement("div");
+   w.textContent=$("watermarkText").value;
+   w.style.cssText="position:absolute;top:45%;left:15%;font-size:48px;color:#0002;transform:rotate(-35deg);pointer-events:none;z-index:2";
+   p.appendChild(w);
+  });
+ });
+}
+function themePreset(){
+ modal("Document Theme",
+ '<select id="themeChoice"><option value="#185abd">Blue</option><option value="#15803d">Green</option><option value="#7c3aed">Purple</option><option value="#b45309">Orange</option></select>',
+ "Apply",()=>{
+  document.documentElement.style.setProperty("--blue",$("themeChoice").value);
+ });
+}
+function pageMargins(){
+ modal("Page Margins",
+ '<label>Margin in pixels</label><input id="marginValue" type="number" min="20" max="180" value="82">',
+ "Apply",()=>{
+  const n=Math.max(20,Math.min(180,+$("marginValue").value||82));
+  pages().forEach(p=>{p.style.paddingLeft=n+"px";p.style.paddingRight=n+"px"});
+ });
+}
+function orientation(){
+ modal("Orientation",
+ '<select id="orientationValue"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select>',
+ "Apply",()=>{
+  const landscape=$("orientationValue").value==="landscape";
+  pages().forEach(p=>{
+   p.style.width=landscape?"1123px":"794px";
+   p.style.minHeight=landscape?"794px":"1123px";
+  });
+ });
+}
+function pageSize(){
+ modal("Page Size",
+ '<select id="sizeValue"><option value="a4">A4</option><option value="a5">A5</option><option value="letter">Letter</option></select>',
+ "Apply",()=>{
+  const v=$("sizeValue").value;
+  const sizes={a4:[794,1123],a5:[559,794],letter:[816,1056]};
+  pages().forEach(p=>{
+   p.style.width=sizes[v][0]+"px";
+   p.style.minHeight=sizes[v][1]+"px";
+  });
+ });
+}
+function columns(){
+ modal("Columns",
+ '<select id="columnValue"><option value="1">One</option><option value="2">Two</option><option value="3">Three</option></select>',
+ "Apply",()=>{
+  const n=+$("columnValue").value;
+  editor().style.columnCount=n;
+ });
+}
+function lineSpacing(){
+ modal("Line Spacing",
+ '<select id="lineValue"><option>1</option><option>1.15</option><option>1.5</option><option>2</option><option>2.5</option></select>',
+ "Apply",()=>run("insertHTML",'<div style="line-height:'+$("lineValue").value+'">'+(window.getSelection()?.toString()||"")+'</div>'));
+}
+function indentDialog(){
+ modal("Paragraph Indent",
+ '<label>Indent (pixels)</label><input id="indentValue" type="number" value="30">',
+ "Apply",()=>{editor().style.paddingLeft=Math.max(0,+$("indentValue").value||0)+"px"});
+}
+function insertTOC(){
+ const headings=[...workspace.querySelectorAll("h1,h2,h3")].map(h=>h.innerText).filter(Boolean);
+ const html="<h2>Table of Contents</h2><ol>"+headings.map(x=>"<li>"+escapeHTML(x)+"</li>").join("")+"</ol>";
+ run("insertHTML",html);
+}
+function insertFootnote(){run("insertHTML",'<sup>[1]</sup><small> [1] Footnote text.</small>')}
+function insertCitation(){run("insertText"," (Author, Year)")}
+function insertBibliography(){run("insertHTML","<h2>Bibliography</h2><p>Author. Title. Publisher, Year.</p>")}
+function spellCheck(){
+ const e=editor();
+ if(e){e.focus();showNotice("Browser spell checking is enabled where supported. Right-click underlined words for suggestions.");}
+}
+function wordCount(){
+ const t=pages().map(p=>p.innerText).join(" ");
+ const words=t.trim()?t.trim().split(/\s+/).length:0;
+ const chars=t.length;
+ showNotice("Words: "+words+" | Characters: "+chars);
+}
+function addComment(){
+ modal("Add Comment",
+ '<textarea id="commentText" style="width:100%;height:90px" placeholder="Write a comment"></textarea>',
+ "Insert",()=>run("insertHTML",'<blockquote style="border-left:3px solid #185abd;padding-left:10px;color:#555">Comment: '+escapeHTML($("commentText").value)+'</blockquote>'));
+}
+function deleteComments(){
+ document.querySelectorAll(".comment-mark").forEach(x=>x.remove());
+ showNotice("Comment markers removed where present.");
+}
+let track=false;
+function toggleTrack(){
+ track=!track;
+ showNotice("Track Changes "+(track?"enabled":"disabled")+". Basic editing continues normally; full revision history is not implemented.");
+}
+function focusMode(){
+ document.querySelector(".top").style.display="none";
+ document.querySelector(".tabs").style.display="none";
+ $("ribbon").style.display="none";
+ showNotice("Focus mode enabled. Reload the page to restore the full toolbar.");
+}
+function toggleRuler(){
+ const w=$("workspace");
+ w.style.backgroundImage=w.style.backgroundImage?"":"linear-gradient(to right,#94a3b8 1px,transparent 1px)";
+ w.style.backgroundSize="50px 100%";
+}
+function drawMode(mode){
+ showNotice(mode==="off"?"Drawing mode off":"Drawing mode selected. Drawing overlay is not available in this version.");
+}
+function showFind(){
+ modal("Find",
+ '<label>Search text</label><input id="findText" placeholder="Find">',
+ "Find",()=>{
+  const q=$("findText").value;
+  if(!q)return;
+  const found=window.find(q);
+  if(!found)showNotice("Text not found.");
+ });
+}
+function showReplace(){
+ modal("Find and Replace",
+ '<label>Find</label><input id="findText" value="">'+
+ '<label>Replace with</label><input id="replaceText" value="">',
+ "Replace All",()=>{
+  const a=$("findText").value,b=$("replaceText").value;
+  if(!a)return;
+  snapshot();
+  pages().forEach(p=>{
+   const e=p.querySelector(".page-content");
+   e.innerHTML=e.innerHTML.split(a).join(escapeHTML(b));
+  });
+  updateStatus();
+ });
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function pasteText(){
+ navigator.clipboard?.readText().then(t=>run("insertText",t)).catch(()=>showNotice("Clipboard permission was not granted. Use your device's Paste command."));
+}
+function toggleDark(){document.body.classList.toggle("dark")}
+function setZoom(n){
+ zoom=Math.max(50,Math.min(150,n));
+ $("zoom").value=zoom;$("zoomLabel").textContent=zoom+"%";
+ pages().forEach(p=>p.style.zoom=zoom/100);
+}
+$("zoom").addEventListener("input",e=>setZoom(+e.target.value));
+
+function uploadFile(){
+ $("fileInput").click();
+}
+$("fileInput").addEventListener("change",async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ snapshot();
+ try{
+  if(file.name.toLowerCase().endsWith(".docx")){
+   if(!window.mammoth)throw Error("DOCX reader library unavailable");
+   const buffer=await file.arrayBuffer();
+   const result=await mammoth.convertToHtml({arrayBuffer:buffer});
+   workspace.innerHTML='<section class="page"><div class="page-header" contenteditable="true"></div><div class="page-content" contenteditable="true">'+result.value+'</div><div class="page-footer" contenteditable="true"></div></section>';
+  }else{
+   const text=await file.text();
+   if(/\.(html?|txt)$/i.test(file.name)){
+    const html=/\.html?$/i.test(file.name)?text:"<p>"+escapeHTML(text).replace(/\n/g,"<br>")+"</p>";
+    workspace.innerHTML='<section class="page"><div class="page-header" contenteditable="true"></div><div class="page-content" contenteditable="true">'+html+'</div><div class="page-footer" contenteditable="true"></div></section>';
+   }else if(file.name.toLowerCase().endsWith(".doc")){
+    throw Error("Legacy .doc files are not supported. Convert to .docx first.");
+   }
+  }
+  $("docTitle").value=file.name.replace(/\.[^.]+$/,"");
+  attachEditors();updateStatus();showNotice("File opened. Check the imported layout before editing.");
+ }catch(err){showNotice("Could not open file: "+err.message)}
+ e.target.value="";
+});
+
+function getDocumentHTML(){
+ const title=escapeHTML($("docTitle").value||"Document");
+ const body=pages().map(p=>{
+  const clone=p.cloneNode(true);
+  clone.style.zoom="1";
+  return clone.outerHTML;
+ }).join("");
+ return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+title+'</title>'+
+ '<style>body{font-family:Arial} .page{width:794px;min-height:1123px;padding:80px;margin:auto;page-break-after:always}table{border-collapse:collapse}td,th{border:1px solid #777;padding:6px}</style>'+
+ '</head><body>'+body+'</body></html>';
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function downloadTXT(){
+ const text=pages().map(p=>p.querySelector(".page-content").innerText).join("\n\n");
+ downloadBlob(new Blob([text],{type:"text/plain;charset=utf-8"}),$("docTitle").value+".txt");
+}
+function downloadHTML(){
+ downloadBlob(new Blob([getDocumentHTML()],{type:"text/html;charset=utf-8"}),$("docTitle").value+".html");
+}
+function downloadDOCX(){
+ if(!window.htmlDocx||!window.htmlDocx.asBlob){
+  showNotice("DOCX export library unavailable. Check your internet connection.");return;
+ }
+ const html=getDocumentHTML();
+ try{
+  const blob=window.htmlDocx.asBlob(html);
+  downloadBlob(blob,$("docTitle").value+".docx");
+ }catch(e){showNotice("DOCX export failed: "+e.message)}
+}
+function exportPDF(){
+ window.print();
+}
+function printDocument(){window.print()}
+
+function showFileMenu(){
+ modal("File",
+ '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+ '<button class="primary" onclick="closeModal();newDocument()">＋ New</button>'+
+ '<button class="primary" onclick="closeModal();uploadFile()">📂 Open / Upload</button>'+
+ '<button class="primary" onclick="closeModal();saveLocal()">💾 Save</button>'+
+ '<button class="primary" onclick="closeModal();downloadDOCX()">DOCX Download</button>'+
+ '<button class="primary" onclick="closeModal();downloadTXT()">TXT Download</button>'+
+ '<button class="primary" onclick="closeModal();downloadHTML()">HTML Download</button>'+
+ '<button class="primary" onclick="closeModal();exportPDF()">PDF / Print</button>'+
+ '<button class="primary" onclick="closeModal();printDocument()">🖨 Print</button>'+
+ '</div>',"Close",()=>{});
+}
+const fileTab=document.createElement("button");
+fileTab.className="tab";
+fileTab.textContent="File";
+fileTab.style.fontWeight="bold";
+fileTab.addEventListener("click",showFileMenu);
+$("tabs").prepend(fileTab);
+
+function saveLocal(){
+ try{
+  const data={
+   title:$("docTitle").value,
+   pages:pages().map(p=>p.innerHTML)
+  };
+  localStorage.setItem("easytools_office_writer",JSON.stringify(data));
+  $("saveStatus").textContent="Saved";
+ }catch(e){showNotice("Unable to save. Browser storage may be full.")}
+}
+function loadLocal(){
+ const raw=localStorage.getItem("easytools_office_writer");
+ if(!raw)return;
+ try{
+  const data=JSON.parse(raw);
+  if(!Array.isArray(data.pages))return;
+  $("docTitle").value=data.title||"Document";
+  workspace.innerHTML=data.pages.map(h=>'<section class="page">'+h+'</section>').join("");
+  attachEditors();updateStatus();
+ }catch(e){}
+}
+function scheduleAutoSave(){
+ $("saveStatus").textContent="Editing...";
+ clearTimeout(autoSaveTimer);
+ autoSaveTimer=setTimeout(saveLocal,1000);
+}
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){
+  e.preventDefault();saveLocal();
+ }
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="o"){
+  e.preventDefault();uploadFile();
+ }
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="p"){
+  e.preventDefault();printDocument();
+ }
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="n"){
+  e.preventDefault();newDocument();
+ }
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){
+  e.preventDefault();undo();
+ }
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){
+  e.preventDefault();redo();
+ }
+});
+
+loadLocal();
+updateStatus();
+setZoom(100);
+</script>
+</body>
+</html>
