@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyTools - Flashcard Maker</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{
+--bg:#f3f6fc;--card:#fff;--text:#172033;--muted:#68758b;
+--primary:#635bff;--border:#e2e7f0;--soft:#eef0ff;
+--green:#16a36a;--red:#e34d59;--shadow:0 8px 28px #26345b12
+}
+body.dark{
+--bg:#111827;--card:#1d293b;--text:#f2f5fc;--muted:#a6b1c4;
+--primary:#938cff;--border:#344256;--soft:#303052;
+--green:#35c98b;--red:#ff737e;--shadow:0 8px 28px #0003
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--border);padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:800;color:var(--primary)}
+.logo span{color:var(--text)}
+button{border:0;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:600;font-size:13px;background:var(--soft);color:var(--text)}
+button:hover{filter:brightness(.95)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--primary);color:white}
+.green{background:var(--green);color:white}
+.red{background:var(--red);color:white}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.container{max-width:1100px;margin:28px auto;padding:0 18px}
+h1{font-size:27px;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:25px}
+.layout{display:grid;grid-template-columns:350px 1fr;gap:20px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:19px;box-shadow:var(--shadow)}
+.panel h2{font-size:17px;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px}
+input,textarea,select{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;outline:none}
+textarea{min-height:85px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--primary)}
+.form-buttons{display:flex;gap:8px;margin-top:15px}
+.form-buttons button{flex:1}
+.upload-box{border:1px dashed var(--primary);border-radius:11px;padding:14px;background:var(--soft);margin-top:10px}
+.upload-box p{font-size:12px;color:var(--muted);margin:5px 0 10px}
+.upload-box input{background:var(--card);font-size:12px}
+.preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.preview-item{position:relative;border:1px solid var(--border);border-radius:8px;overflow:hidden;height:80px;background:var(--bg)}
+.preview-item img{width:100%;height:100%;object-fit:cover}
+.preview-item button{position:absolute;top:3px;right:3px;padding:4px 7px;background:#e34d59;color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--bg);border:1px solid var(--border);padding:13px;border-radius:11px;text-align:center}
+.stat strong{display:block;font-size:22px;margin-bottom:4px}
+.stat small{color:var(--muted);font-size:11px}
+.study-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.progress{height:7px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.progress-bar{height:100%;width:0;background:var(--primary);transition:.2s}
+.flashcard{min-height:280px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;border-radius:17px;border:2px solid var(--border);background:linear-gradient(140deg,var(--card),var(--soft));cursor:pointer;user-select:none}
+.card-content{width:100%}
+.card-label{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--primary);margin-bottom:20px}
+.card-text{font-size:23px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.tap-hint{font-size:12px;color:var(--muted);margin-top:20px}
+.study-image{max-width:100%;max-height:150px;object-fit:contain;border-radius:8px;margin:12px auto}
+.study-controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:17px}
+.study-controls button{min-width:85px}
+.card-number{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+.answer-actions{display:flex;gap:10px;margin-top:15px}
+.answer-actions button{flex:1}
+.empty{text-align:center;padding:45px 15px;color:var(--muted);border:1px dashed var(--border);border-radius:14px}
+.empty strong{display:block;color:var(--text);font-size:18px;margin-bottom:8px}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:25px 0 12px}
+.list-head h2{font-size:18px;margin:0}
+.card-list{display:grid;gap:9px}
+.list-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:11px}
+.list-item .info{flex:1;min-width:0}
+.list-item strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.list-item small{display:block;color:var(--muted);margin-top:5px}
+.list-item .actions{display:flex;gap:5px;flex-wrap:wrap}
+.list-item .actions button{padding:8px;font-size:11px}
+.tag{display:inline-block;color:var(--primary);background:var(--soft);padding:4px 7px;border-radius:5px;font-size:10px;margin-top:6px;margin-right:4px}
+.list-images{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.list-images img{width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--border)}
+.hidden{display:none!important}
+#status{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.container{margin:20px auto}.flashcard{min-height:230px}header{padding:13px 18px}}
+@media(max-width:450px){.stats{gap:6px}.stat{padding:10px 4px}.stat strong{font-size:19px}.list-item{align-items:flex-start}.list-item .actions{max-width:90px}.study-controls button{min-width:70px;padding:9px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">EasyTools <span>Flashcard Maker</span></div>
+<div class="header-actions">
+<button id="themeBtn">🌙 Dark Mode</button>
+<button id="exportBtn">Export JSON</button>
+<button id="importBtn">Import JSON</button>
+<input type="file" id="importFile" accept=".json,application/json" class="hidden">
+</div>
+</header>
+
+<main class="container">
+<h1>Flashcard Maker</h1>
+<div class="subtitle">Create, upload, organize and study your flashcards.</div>
+
+<div class="layout">
+<section class="panel">
+<h2 id="formTitle">➕ Create Flashcard</h2>
+<form id="cardForm">
+<label for="question">Question / Front</label>
+<textarea id="question" placeholder="Write your question..." required maxlength="500"></textarea>
+
+<label for="answer">Answer / Back</label>
+<textarea id="answer" placeholder="Write the answer..." required maxlength="10000"></textarea>
+
+<label for="category">Category</label>
+<input id="category" placeholder="Example: English, Science">
+
+<div class="upload-box">
+<strong>🖼️ Upload Images</strong>
+<p>Choose one or multiple JPG, PNG or WebP images for this card.</p>
+<input type="file" id="imageFiles" accept="image/jpeg,image/png,image/webp" multiple>
+<div class="preview-grid" id="imagePreview"></div>
+</div>
+
+<div class="form-buttons">
+<button type="submit" class="primary" id="saveBtn">Add Card</button>
+<button type="button" id="cancelEdit" class="hidden">Cancel</button>
+</div>
+</form>
+
+<div class="upload-box" style="margin-top:22px">
+<strong>📄 Import PDF</strong>
+<p>Upload a text-based PDF. Each page will become a flashcard. Page text will be placed in the Answer field.</p>
+<input type="file" id="pdfFile" accept="application/pdf,.pdf">
+<div id="status"></div>
+</div>
+</section>
+
+<section class="panel">
+<div class="stats">
+<div class="stat"><strong id="totalCount">0</strong><small>Total Cards</small></div>
+<div class="stat"><strong id="knownCount">0</strong><small>Known</small></div>
+<div class="stat"><strong id="unknownCount">0</strong><small>Need Practice</small></div>
+</div>
+
+<div class="study-top">
+<h2 style="margin:0">📚 Study Cards</h2>
+<select id="studyCategory" style="width:auto;max-width:160px">
+<option value="all">All Categories</option>
+</select>
+</div>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<div id="studyArea">
+<div class="empty"><strong>No Flashcards Yet</strong>Create or import your first card.</div>
+</div>
+</section>
+</div>
+
+<div class="list-head">
+<h2>📋 Your Flashcards</h2>
+<div style="display:flex;gap:7px;flex-wrap:wrap">
+<input id="search" placeholder="Search cards..." style="width:160px">
+<select id="listCategory" style="width:145px"><option value="all">All Categories</option></select>
+<button id="shuffleBtn">🔀 Shuffle</button>
+</div>
+</div>
+<div class="card-list" id="cardList">
+<div class="empty">Your created cards will appear here.</div>
+</div>
+</main>
+<footer>EasyTools • Flashcard Maker</footer>
+
+<script>
+(()=>{
+"use strict";
+
+const $=id=>document.getElementById(id);
+const DB_NAME="EasyToolsFlashcardDB";
+const DB_VERSION=1;
+const STORE="cards";
+
+let db=null;
+let cards=[];
+let studyIds=[];
+let currentIndex=0;
+let showingAnswer=false;
+let editingId=null;
+let pendingImages=[];
+let saving=false;
+
+function makeId(){
+return "fc_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,9);
+}
+function esc(v){
+return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+}
+function openDB(){
+return new Promise((resolve,reject)=>{
+if(!window.indexedDB){reject(new Error("IndexedDB unavailable"));return;}
+const request=indexedDB.open(DB_NAME,DB_VERSION);
+request.onupgradeneeded=()=>{
+const database=request.result;
+if(!database.objectStoreNames.contains(STORE)){
+database.createObjectStore(STORE,{keyPath:"id"});
+}
+};
+request.onsuccess=()=>resolve(request.result);
+request.onerror=()=>reject(request.error);
+});
+}
+function dbRequest(mode,callback){
+return new Promise((resolve,reject)=>{
+const tx=db.transaction(STORE,mode);
+const store=tx.objectStore(STORE);
+let request;
+try{request=callback(store);}catch(e){reject(e);return;}
+if(request){
+request.onsuccess=()=>resolve(request.result);
+request.onerror=()=>reject(request.error);
+}else{
+tx.oncomplete=()=>resolve();
+tx.onerror=()=>reject(tx.error);
+}
+});
+}
+async function saveAll(){
+if(!db)return;
+await dbRequest("readwrite",store=>{
+store.clear();
+cards.forEach(card=>store.put(card));
+});
+}
+async function loadAll(){
+const old=localStorage.getItem("easytools_flashcards_v1");
+const all=await dbRequest("readonly",store=>store.getAll());
+cards=Array.isArray(all)?all:[];
+if(cards.length===0&&old){
+try{
+const previous=JSON.parse(old);
+if(Array.isArray(previous)){
+cards=previous.filter(c=>c&&typeof c.question==="string"&&typeof c.answer==="string")
+.map(c=>({
+id:typeof c.id==="string"?c.id:makeId(),
+question:c.question,answer:c.answer,
+category:String(c.category||"General"),
+status:c.status==="known"?"known":"unknown",
+images:Array.isArray(c.images)?c.images:[]
+}));
+await saveAll();
+}
+}catch(e){}
+}
+}
+async function persist(){
+try{await saveAll();return true;}
+catch(e){alert("Could not save data. Browser storage may be full.");return false;}
+}
+function dataURL(file){
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.onerror=()=>reject(reader.error);
+reader.readAsDataURL(file);
+});
+}
+function validImage(file){
+return ["image/jpeg","image/png","image/webp"].includes(file.type);
+}
+function refreshPreview(){
+$("imagePreview").innerHTML=pendingImages.map((img,i)=>`
+<div class="preview-item">
+<img src="${img.data}" alt="${esc(img.name)}">
+<button type="button" data-remove-image="${i}">×</button>
+</div>`).join("");
+}
+$("imageFiles").addEventListener("change",async e=>{
+const files=[...e.target.files];
+for(const file of files){
+if(!validImage(file)){alert("Only JPG, PNG and WebP images are supported.");continue;}
+if(file.size>8*1024*1024){alert(file.name+" is larger than 8 MB.");continue;}
+try{
+pendingImages.push({name:file.name,data:await dataURL(file)});
+}catch(err){alert("Could not read "+file.name);}
+}
+refreshPreview();
+e.target.value="";
+});
+$("imagePreview").addEventListener("click",e=>{
+const b=e.target.closest("[data-remove-image]");
+if(!b)return;
+pendingImages.splice(Number(b.dataset.removeImage),1);
+refreshPreview();
+});
+
+function getStudyCards(){
+return studyIds.map(id=>cards.find(c=>c.id===id)).filter(Boolean);
+}
+function rebuildStudy(reset=true){
+const category=$("studyCategory").value;
+const oldId=getStudyCards()[currentIndex]?.id;
+studyIds=cards.filter(c=>category==="all"||c.category===category).map(c=>c.id);
+currentIndex=reset?0:Math.max(0,studyIds.indexOf(oldId));
+showingAnswer=false;
+renderStudy();
+}
+function renderStats(){
+$("totalCount").textContent=cards.length;
+$("knownCount").textContent=cards.filter(c=>c.status==="known").length;
+$("unknownCount").textContent=cards.filter(c=>c.status!=="known").length;
+}
+function refreshCategories(){
+const categories=[...new Set(cards.map(c=>c.category||"General"))].sort();
+for(const [id,label] of [["studyCategory","All Categories"],["listCategory","All Categories"]]){
+const el=$(id),previous=el.value;
+el.innerHTML="";
+const all=document.createElement("option");
+all.value="all";all.textContent=label;el.appendChild(all);
+categories.forEach(cat=>{
+const op=document.createElement("option");
+op.value=cat;op.textContent=cat;el.appendChild(op);
+});
+el.value=categories.includes(previous)?previous:"all";
+}
+}
+function renderStudy(){
+const list=getStudyCards(),area=$("studyArea");
+if(!list.length){
+area.innerHTML='<div class="empty"><strong>No Cards Found</strong>Create a card or select another category.</div>';
+$("progressBar").style.width="0%";
+return;
+}
+currentIndex=Math.min(currentIndex,list.length-1);
+const card=list[currentIndex];
+$("progressBar").style.width=((currentIndex+1)/list.length*100)+"%";
+const images=Array.isArray(card.images)?card.images:[];
+area.innerHTML=`
+<div class="flashcard" id="flipCard" role="button" tabindex="0">
+<div class="card-content">
+<div class="card-label">${showingAnswer?"ANSWER":"QUESTION"}</div>
+<div class="card-text">${esc(showingAnswer?card.answer:card.question).replace(/\n/g,"<br>")}</div>
+${images.map(im=>`<img class="study-image" src="${im.data}" alt="${esc(im.name||"Flashcard image")}">`).join("")}
+<div class="tap-hint">↻ Click card to ${showingAnswer?"see question":"reveal answer"}</div>
+</div></div>
+<div class="study-controls">
+<button id="prevBtn" ${currentIndex===0?"disabled":""}>← Previous</button>
+<button id="flipBtn" class="primary">↻ Flip Card</button>
+<button id="nextBtn" ${currentIndex===list.length-1?"disabled":""}>Next →</button>
+</div>
+<div class="card-number">Card ${currentIndex+1} of ${list.length} • ${esc(card.category)}</div>
+<div class="answer-actions">
+<button class="green" id="knownBtn">✓ I Know This</button>
+<button class="red" id="unknownBtn">× Need Practice</button>
+</div>`;
+$("flipCard").addEventListener("click",e=>{
+if(e.target.tagName!=="IMG")flip();
+});
+$("flipCard").addEventListener("keydown",e=>{
+if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}
+});
+$("flipBtn").addEventListener("click",flip);
+$("prevBtn").addEventListener("click",()=>move(-1));
+$("nextBtn").addEventListener("click",()=>move(1));
+$("knownBtn").addEventListener("click",()=>mark("known"));
+$("unknownBtn").addEventListener("click",()=>mark("unknown"));
+}
+function flip(){if(getStudyCards().length){showingAnswer=!showingAnswer;renderStudy();}}
+function move(n){
+const next=currentIndex+n;
+if(next<0||next>=getStudyCards().length)return;
+currentIndex=next;showingAnswer=false;renderStudy();
+}
+async function mark(status){
+const card=getStudyCards()[currentIndex];
+if(!card)return;
+card.status=status;
+await persist();
+renderStats();renderStudy();renderList();
+}
+function renderList(){
+const search=$("search").value.trim().toLowerCase();
+const category=$("listCategory").value;
+const filtered=cards.filter(c=>
+(category==="all"||c.category===category)&&
+(c.question+" "+c.answer+" "+c.category).toLowerCase().includes(search)
+);
+if(!filtered.length){
+$("cardList").innerHTML='<div class="empty">No matching flashcards found.</div>';
+return;
+}
+$("cardList").innerHTML=filtered.map(c=>`
+<div class="list-item">
+<div class="info">
+<strong>${esc(c.question)}</strong>
+<small>${esc(c.answer.slice(0,120))}${c.answer.length>120?"...":""}</small>
+<span class="tag">${esc(c.category)}</span>
+<span class="tag">${c.status==="known"?"✓ Known":"Practice"}</span>
+${c.images?.length?`<div class="list-images">${c.images.map(im=>`<img src="${im.data}" alt="${esc(im.name||"Image")}">`).join("")}</div>`:""}
+</div>
+<div class="actions">
+<button data-action="study" data-id="${esc(c.id)}">Study</button>
+<button data-action="edit" data-id="${esc(c.id)}">Edit</button>
+<button class="red" data-action="delete" data-id="${esc(c.id)}">Delete</button>
+</div>
+</div>`).join("");
+}
+function renderAll(){
+refreshCategories();renderStats();renderList();rebuildStudy(true);
+}
+function resetForm(){
+$("cardForm").reset();
+editingId=null;pendingImages=[];
+refreshPreview();
+$("formTitle").textContent="➕ Create Flashcard";
+$("saveBtn").textContent="Add Card";
+$("cancelEdit").classList.add("hidden");
+}
+$("cardForm").addEventListener("submit",async e=>{
+e.preventDefault();
+if(saving)return;
+const question=$("question").value.trim();
+const answer=$("answer").value.trim();
+const category=$("category").value.trim()||"General";
+if(!question||!answer){alert("Please enter both question and answer.");return;}
+saving=true;$("saveBtn").disabled=true;
+try{
+if(editingId){
+const card=cards.find(c=>c.id===editingId);
+if(card){
+card.question=question;card.answer=answer;card.category=category;
+card.images=pendingImages.slice();
+}
+}else{
+cards.push({id:makeId(),question,answer,category,status:"unknown",images:pendingImages.slice()});
+}
+if(await persist()){resetForm();renderAll();}
+}catch(err){alert("Unable to save this flashcard.");}
+finally{saving=false;$("saveBtn").disabled=false;}
+});
+$("cancelEdit").addEventListener("click",resetForm);
+
+$("cardList").addEventListener("click",async e=>{
+const b=e.target.closest("button[data-action]");
+if(!b)return;
+const card=cards.find(c=>c.id===b.dataset.id);
+if(!card)return;
+if(b.dataset.action==="delete"){
+if(!confirm("Delete this flashcard?"))return;
+cards=cards.filter(c=>c.id!==card.id);
+await persist();renderAll();
+}
+if(b.dataset.action==="edit"){
+editingId=card.id;
+$("question").value=card.question;
+$("answer").value=card.answer;
+$("category").value=card.category;
+pendingImages=Array.isArray(card.images)?card.images.slice():[];
+refreshPreview();
+$("formTitle").textContent="✏️ Edit Flashcard";
+$("saveBtn").textContent="Save Changes";
+$("cancelEdit").classList.remove("hidden");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+if(b.dataset.action==="study"){
+$("studyCategory").value="all";
+rebuildStudy(true);
+currentIndex=studyIds.indexOf(card.id);
+showingAnswer=false;renderStudy();
+document.querySelector(".study-top").scrollIntoView({behavior:"smooth"});
+}
+});
+$("search").addEventListener("input",renderList);
+$("listCategory").addEventListener("change",renderList);
+$("studyCategory").addEventListener("change",()=>rebuildStudy(true));
+$("shuffleBtn").addEventListener("click",()=>{
+const category=$("studyCategory").value;
+studyIds=cards.filter(c=>category==="all"||c.category===category).map(c=>c.id);
+for(let i=studyIds.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[studyIds[i],studyIds[j]]=[studyIds[j],studyIds[i]];
+}
+currentIndex=0;showingAnswer=false;renderStudy();
+});
+
+$("themeBtn").addEventListener("click",()=>{
+document.body.classList.toggle("dark");
+const dark=document.body.classList.contains("dark");
+$("themeBtn").textContent=dark?"☀️ Light Mode":"🌙 Dark Mode";
+localStorage.setItem("easytools_flashcard_theme",dark?"dark":"light");
+});
+function applyTheme(){
+const dark=localStorage.getItem("easytools_flashcard_theme")==="dark";
+document.body.classList.toggle("dark",dark);
+$("themeBtn").textContent=dark?"☀️ Light Mode":"🌙 Dark Mode";
+}
+
+$("exportBtn").addEventListener("click",()=>{
+const blob=new Blob([JSON.stringify(cards,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download="easytools-flashcards.json";a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",async e=>{
+const file=e.target.files[0];if(!file)return;
+try{
+const data=JSON.parse(await file.text());
+if(!Array.isArray(data)||data.length>1000)throw new Error("Invalid file");
+const imported=data.map(c=>{
+if(!c||typeof c.question!=="string"||typeof c.answer!=="string")throw new Error("Invalid card");
+return {
+id:makeId(),question:c.question,answer:c.answer,
+category:String(c.category||"General"),
+status:c.status==="known"?"known":"unknown",
+images:Array.isArray(c.images)?c.images.filter(im=>im&&typeof im.data==="string"&&im.data.startsWith("data:image/")):[]
+};
+});
+if(confirm("Import "+imported.length+" cards? They will be added to your current cards.")){
+cards.push(...imported);
+if(await persist()){renderAll();alert("Flashcards imported successfully.");}
+}
+}catch(err){alert("Invalid JSON file or unsupported card format.");}
+e.target.value="";
+});
+
+$("pdfFile").addEventListener("change",async e=>{
+const file=e.target.files[0];
+if(!file)return;
+const status=$("status");
+if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){
+status.textContent="Please choose a PDF file.";e.target.value="";return;
+}
+if(!window.pdfjsLib){
+status.textContent="PDF reader library could not load. Check your internet connection.";return;
+}
+status.textContent="Reading PDF...";
+try{
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const buffer=await file.arrayBuffer();
+const pdf=await pdfjsLib.getDocument({data:buffer}).promise;
+const extracted=[];
+for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
+status.textContent="Extracting page "+pageNo+" of "+pdf.numPages+"...";
+const page=await pdf.getPage(pageNo);
+const content=await page.getTextContent();
+const text=content.items.map(item=>item.str).join(" ").replace(/\s+/g," ").trim();
+if(text){
+extracted.push({
+id:makeId(),
+question:file.name.replace(/\.pdf$/i,"")+" - Page "+pageNo,
+answer:text,
+category:"PDF Import",
+status:"unknown",
+images:[]
+});
+}
+}
+if(!extracted.length){
+status.textContent="No selectable text found. This may be a scanned PDF; OCR is not included.";
+}else{
+if(confirm("Extracted text from "+extracted.length+" page(s). Add them as flashcards?")){
+cards.push(...extracted);
+if(await persist()){renderAll();status.textContent="Successfully imported "+extracted.length+" PDF page(s).";}
+}else status.textContent="PDF import cancelled.";
+}
+}catch(err){
+console.error(err);
+status.textContent="Could not read this PDF. Please try another PDF file.";
+}
+e.target.value="";
+});
+
+async function init(){
+applyTheme();
+try{
+db=await openDB();
+await loadAll();
+renderAll();
+}catch(err){
+console.error(err);
+$("status").textContent="Browser storage is unavailable. Please enable IndexedDB and reload.";
+}
+}
+init();
+
+})();
+</script>
+</body>
+</html>
