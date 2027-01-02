@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasyTools - Multivariable Calculus Lab</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+<style>
+:root{--bg:#f3f6fc;--panel:#fff;--text:#172238;--muted:#64748b;--line:#dce4ee;--primary:#2563eb;--soft:#eaf1ff;--green:#07875c;--red:#dc3545}
+body.dark{--bg:#101827;--panel:#1b2940;--text:#edf3ff;--muted:#aab8ce;--line:#35445e;--primary:#83aaff;--soft:#293b58;--green:#45d6a1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Arial,sans-serif}
+header{padding:22px 5%;background:linear-gradient(120deg,#10234b,#2563eb);color:white;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{margin:0;font-size:24px}header p{margin:4px 0;color:#dce8ff}
+main{max-width:1200px;margin:auto;padding:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{font-size:21px;margin:0 0 10px}h3{font-size:16px;margin:14px 0 7px}
+p{margin:7px 0}.muted{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:14px}
+button{padding:10px 14px;border:0;border-radius:8px;background:var(--primary);color:white;font-weight:bold;cursor:pointer;margin:3px}
+button.secondary{background:var(--soft);color:var(--text)}
+.tabs button{white-space:nowrap}.tabs button.active{background:#10234b;color:white}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);margin:4px 0 10px;font:inherit}
+label{display:block;font-size:13px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.formula{background:var(--soft);padding:12px;border-radius:9px;font:18px Cambria,serif;overflow-wrap:anywhere;margin:9px 0}
+.result{background:var(--soft);padding:14px;border-radius:9px;margin-top:12px;overflow-wrap:anywhere}
+.step{padding:10px 13px;border-left:4px solid var(--primary);background:var(--bg);margin:9px 0;border-radius:5px}
+.hidden{display:none!important}.good{color:var(--green);font-weight:bold}.bad{color:var(--red);font-weight:bold}
+canvas{width:100%;max-width:700px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:550px){header h1{font-size:20px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>∂ Multivariable Calculus Lab</h1>
+  <p>Learn, calculate and explore functions of several variables</p>
+ </div>
+ <button class="secondary" onclick="toggleTheme()">🌙 Theme</button>
+</header>
+
+<main>
+<div class="tabs">
+ <button class="active" onclick="showPage('home',this)">Overview</button>
+ <button onclick="showPage('basics',this)">Basics</button>
+ <button onclick="showPage('partial',this)">Partial Derivatives</button>
+ <button onclick="showPage('chain',this)">Chain Rule</button>
+ <button onclick="showPage('integrals',this)">Multiple Integrals</button>
+ <button onclick="showPage('jacobian',this)">Jacobian</button>
+ <button onclick="showPage('optimization',this)">Optimization</button>
+ <button onclick="showPage('visualizer',this)">3D Visualizer</button>
+ <button onclick="showPage('quiz',this)">Quiz</button>
+</div>
+
+<section id="home" class="section">
+ <div class="panel">
+  <h2>What is Multivariable Calculus?</h2>
+  <p>Multivariable calculus studies functions that depend on two or more independent variables.</p>
+  <p><b>বাংলা:</b> যে function একাধিক independent variable-এর উপর নির্ভর করে, সেগুলো নিয়ে যে calculus কাজ করে তাকে Multivariable Calculus বলে।</p>
+  <div class="formula">z = f(x,y)</div>
+  <p>Example: z = x² + y². Here, z depends on both x and y.</p>
+ </div>
+ <div class="panel">
+  <h2>Topics Included</h2>
+  <div class="grid">
+   <div class="result"><b>Functions of Several Variables</b><br>Domain, range, level curves and surfaces.</div>
+   <div class="result"><b>Partial Derivatives</b><br>First and higher-order partial derivatives.</div>
+   <div class="result"><b>Chain Rule</b><br>Composite multivariable functions.</div>
+   <div class="result"><b>Multiple Integrals</b><br>Double and triple integrals.</div>
+   <div class="result"><b>Jacobian</b><br>Transformation and change of variables.</div>
+   <div class="result"><b>Optimization</b><br>Critical points and constrained optimization concepts.</div>
+   <div class="result"><b>Gradient</b><br>Direction of maximum increase.</div>
+   <div class="result"><b>3D Visualization</b><br>Explore a function surface.</div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Recommended Learning Order</h2>
+  <ol>
+   <li>Functions of several variables</li>
+   <li>Limits and continuity</li>
+   <li>Partial derivatives</li>
+   <li>Higher-order derivatives</li>
+   <li>Chain rule</li>
+   <li>Gradient and directional derivatives</li>
+   <li>Double and triple integrals</li>
+   <li>Jacobian and coordinate transformations</li>
+   <li>Critical points and optimization</li>
+   <li>Constrained optimization and Lagrange multipliers</li>
+  </ol>
+ </div>
+</section>
+
+<section id="basics" class="section hidden">
+ <div class="panel">
+  <h2>1. Functions of Several Variables</h2>
+  <p>A function of two variables assigns an output to each valid pair (x,y).</p>
+  <div class="formula">z = f(x,y)</div>
+  <p><b>Example:</b> f(x,y) = x² + y².</p>
+  <p>If x=2 and y=3, then:</p>
+  <div class="step">f(2,3) = 2² + 3² = 4 + 9 = 13.</div>
+  <p><b>বাংলা:</b> এখানে x ও y-এর মান বসিয়ে z-এর মান পাওয়া যায়।</p>
+ </div>
+ <div class="panel">
+  <h2>2. Domain and Range</h2>
+  <p><b>Domain:</b> All allowed input values.</p>
+  <p><b>Range:</b> All possible output values.</p>
+  <div class="step">Example: f(x,y)=√(x+y). For real outputs, x+y must be greater than or equal to zero.</div>
+ </div>
+ <div class="panel">
+  <h2>3. Level Curves and Level Surfaces</h2>
+  <p>A level curve is formed by setting f(x,y)=c for a constant c.</p>
+  <div class="formula">x² + y² = c</div>
+  <p>For c greater than zero, this is a circle in the xy-plane.</p>
+  <p>A level surface for f(x,y,z)=c describes a surface in 3D space.</p>
+ </div>
+ <div class="panel">
+  <h2>4. Limits and Continuity</h2>
+  <p>A multivariable limit exists if the function approaches the same value along every possible path toward the point.</p>
+  <div class="formula">lim (x,y)→(a,b) f(x,y) = L</div>
+  <p>Continuity at (a,b) requires the limit to exist and equal f(a,b).</p>
+  <div class="step">Important: Checking only two paths cannot prove that a multivariable limit exists. Different path limits can, however, prove that it does not exist.</div>
+ </div>
+</section>
+
+<section id="partial" class="section hidden">
+ <div class="panel">
+  <h2>5. Partial Derivatives</h2>
+  <p>A partial derivative measures how a function changes with respect to one variable while keeping the other variables constant.</p>
+  <p><b>বাংলা:</b> x অনুযায়ী derivative করার সময় y-কে constant ধরতে হয়। একইভাবে y অনুযায়ী derivative করার সময় x-কে constant ধরতে হয়।</p>
+  <div class="formula">∂f/∂x = fₓ</div>
+  <div class="formula">∂f/∂y = fᵧ</div>
+  <h3>Example</h3>
+  <p>f(x,y) = x²y + 3xy²</p>
+  <div class="step">With respect to x: fₓ = 2xy + 3y².</div>
+  <div class="step">With respect to y: fᵧ = x² + 6xy.</div>
+ </div>
+ <div class="panel">
+  <h2>Partial Derivative Calculator</h2>
+  <p class="muted">Use math.js expression syntax. Examples: x^2*y+3*x*y^2, sin(x*y), exp(x)+y^3.</p>
+  <label>Function f(x,y)</label>
+  <input id="partialFn" value="x^2*y + 3*x*y^2">
+  <div class="grid">
+   <div><label>x value</label><input id="partialX" type="number" value="2" step="any"></div>
+   <div><label>y value</label><input id="partialY" type="number" value="1" step="any"></div>
+  </div>
+  <label>Derivative</label>
+  <select id="partialType">
+   <option value="x">∂f/∂x</option>
+   <option value="y">∂f/∂y</option>
+   <option value="xx">∂²f/∂x²</option>
+   <option value="yy">∂²f/∂y²</option>
+   <option value="xy">∂²f/∂y∂x</option>
+   <option value="yx">∂²f/∂x∂y</option>
+   <option value="gradient">Gradient (fₓ, fᵧ)</option>
+   <option value="laplacian">Laplacian (fₓₓ + fᵧᵧ)</option>
+  </select>
+  <button onclick="calculatePartial()">Calculate</button>
+  <div class="result" id="partialResult">Your result will appear here.</div>
+ </div>
+ <div class="panel">
+  <h2>6. Higher-Order Partial Derivatives</h2>
+  <p>Differentiate a function more than once.</p>
+  <div class="formula">fₓₓ = ∂²f/∂x²</div>
+  <div class="formula">fᵧᵧ = ∂²f/∂y²</div>
+  <div class="formula">fₓᵧ = ∂²f/∂y∂x</div>
+  <p>Under suitable smoothness conditions, mixed partial derivatives are equal: fₓᵧ = fᵧₓ.</p>
+ </div>
+</section>
+
+<section id="chain" class="section hidden">
+ <div class="panel">
+  <h2>7. Multivariable Chain Rule</h2>
+  <p>If z=f(x,y), where x and y both depend on t, then:</p>
+  <div class="formula">dz/dt = (∂z/∂x)(dx/dt) + (∂z/∂y)(dy/dt)</div>
+  <p><b>বাংলা:</b> z-এর পরিবর্তন বের করতে x ও y-এর মাধ্যমে হওয়া দুইটি পরিবর্তন যোগ করতে হয়।</p>
+  <h3>Example</h3>
+  <p>z=x²+y², x=2t, y=3t.</p>
+  <div class="step">∂z/∂x=2x and ∂z/∂y=2y.</div>
+  <div class="step">dx/dt=2 and dy/dt=3.</div>
+  <div class="step">dz/dt = 2x(2)+2y(3) = 4x+6y.</div>
+  <p>At t=1, x=2 and y=3, so dz/dt=8+18=26.</p>
+ </div>
+ <div class="panel">
+  <h2>Chain Rule Calculator</h2>
+  <p>For z=f(x,y), x=a·t and y=b·t.</p>
+  <label>Function f(x,y)</label>
+  <input id="chainFn" value="x^2+y^2">
+  <div class="grid">
+   <div><label>x = a·t, a =</label><input id="chainA" type="number" value="2" step="any"></div>
+   <div><label>y = b·t, b =</label><input id="chainB" type="number" value="3" step="any"></div>
+   <div><label>t value</label><input id="chainT" type="number" value="1" step="any"></div>
+  </div>
+  <button onclick="calculateChain()">Calculate dz/dt</button>
+  <div class="result" id="chainResult"></div>
+ </div>
+ <div class="panel">
+  <h2>8. Total Differential</h2>
+  <div class="formula">dz = fₓ dx + fᵧ dy</div>
+  <p>The total differential gives a first-order approximation of the change in a function.</p>
+ </div>
+</section>
+
+<section id="integrals" class="section hidden">
+ <div class="panel">
+  <h2>9. Double Integrals</h2>
+  <p>A double integral accumulates a function over a two-dimensional region.</p>
+  <div class="formula">∬R f(x,y) dA</div>
+  <p>For a rectangular region:</p>
+  <div class="formula">∫ₐᵇ ∫cᵈ f(x,y) dy dx</div>
+  <p><b>বাংলা:</b> দুইটি variable-এর উপর ধারাবাহিক integration করলে double integral পাওয়া যায়।</p>
+ </div>
+ <div class="panel">
+  <h2>Double Integral Calculator</h2>
+  <p class="muted">Numerical approximation using the midpoint rule. Choose a continuous function and rectangular limits.</p>
+  <label>Function f(x,y)</label>
+  <input id="doubleFn" value="x+y">
+  <div class="grid">
+   <div><label>x lower limit</label><input id="doubleX1" type="number" value="0" step="any"></div>
+   <div><label>x upper limit</label><input id="doubleX2" type="number" value="1" step="any"></div>
+   <div><label>y lower limit</label><input id="doubleY1" type="number" value="0" step="any"></div>
+   <div><label>y upper limit</label><input id="doubleY2" type="number" value="1" step="any"></div>
+   <div><label>Subdivisions per axis</label><select id="doubleN"><option>20</option><option selected>50</option><option>100</option><option>150</option></select></div>
+  </div>
+  <button onclick="calculateDouble()">Calculate Double Integral</button>
+  <div class="result" id="doubleResult"></div>
+ </div>
+ <div class="panel">
+  <h2>10. Triple Integrals</h2>
+  <p>A triple integral accumulates a function over a three-dimensional region.</p>
+  <div class="formula">∭V f(x,y,z) dV</div>
+  <p>It is commonly used to calculate volume, mass and other quantities.</p>
+  <h3>Triple Integral Calculator</h3>
+  <label>Function f(x,y,z)</label>
+  <input id="tripleFn" value="1">
+  <div class="grid">
+   <div><label>x lower</label><input id="tx1" type="number" value="0"></div>
+   <div><label>x upper</label><input id="tx2" type="number" value="1"></div>
+   <div><label>y lower</label><input id="ty1" type="number" value="0"></div>
+   <div><label>y upper</label><input id="ty2" type="number" value="1"></div>
+   <div><label>z lower</label><input id="tz1" type="number" value="0"></div>
+   <div><label>z upper</label><input id="tz2" type="number" value="1"></div>
+   <div><label>Subdivisions per axis</label><select id="tripleN"><option>10</option><option selected>20</option><option>30</option><option>40</option></select></div>
+  </div>
+  <button onclick="calculateTripleIntegral()">Calculate Triple Integral</button>
+  <div class="result" id="tripleResult"></div>
+  <p class="muted">This uses a numerical midpoint approximation. More subdivisions generally improve accuracy for smooth functions but take longer.</p>
+ </div>
+</section>
+
+<section id="jacobian" class="section hidden">
+ <div class="panel">
+  <h2>11. Jacobian Determinant</h2>
+  <p>The Jacobian describes how a coordinate transformation locally changes area or volume.</p>
+  <div class="formula">J = ∂(u,v)/∂(x,y) = | uₓ uᵧ ; vₓ vᵧ |</div>
+  <div class="formula">J = uₓvᵧ − uᵧvₓ</div>
+  <p><b>বাংলা:</b> Coordinate transformation-এর কারণে area বা volume কীভাবে scale হয়, Jacobian তা বুঝতে সাহায্য করে।</p>
+  <h3>Jacobian Calculator</h3>
+  <p>Enter u(x,y) and v(x,y).</p>
+  <div class="grid">
+   <div><label>u(x,y)</label><input id="jacU" value="x^2+y"></div>
+   <div><label>v(x,y)</label><input id="jacV" value="x-y^2"></div>
+   <div><label>x value</label><input id="jacX" type="number" value="1" step="any"></div>
+   <div><label>y value</label><input id="jacY" type="number" value="2" step="any"></div>
+  </div>
+  <button onclick="calculateJacobian()">Calculate Jacobian</button>
+  <div class="result" id="jacResult"></div>
+ </div>
+ <div class="panel">
+  <h2>12. Polar Coordinates</h2>
+  <div class="formula">x = r cosθ, y = r sinθ</div>
+  <div class="formula">dA = r dr dθ</div>
+  <p>The factor r is the Jacobian for the polar coordinate transformation.</p>
+ </div>
+ <div class="panel">
+  <h2>13. Cylindrical and Spherical Coordinates</h2>
+  <p><b>Cylindrical:</b></p>
+  <div class="formula">x=r cosθ, y=r sinθ, z=z</div>
+  <div class="formula">dV = r dr dθ dz</div>
+  <p><b>Spherical:</b> Using ρ as radial distance and φ as the angle measured from the positive z-axis:</p>
+  <div class="formula">x=ρ sinφ cosθ</div>
+  <div class="formula">y=ρ sinφ sinθ, z=ρ cosφ</div>
+  <div class="formula">dV = ρ² sinφ dρ dφ dθ</div>
+ </div>
+</section>
+
+<section id="optimization" class="section hidden">
+ <div class="panel">
+  <h2>14. Gradient</h2>
+  <p>The gradient points in the direction of the greatest local increase of a differentiable scalar function.</p>
+  <div class="formula">∇f = (fₓ, fᵧ)</div>
+  <p>In three variables:</p>
+  <div class="formula">∇f = (fₓ, fᵧ, fᵤ)</div>
+ </div>
+ <div class="panel">
+  <h2>15. Directional Derivative</h2>
+  <div class="formula">Dᵤf = ∇f · u</div>
+  <p>Here u must be a unit direction vector.</p>
+  <label>Function f(x,y)</label>
+  <input id="dirFn" value="x^2+y^2">
+  <div class="grid">
+   <div><label>x value</label><input id="dirX" type="number" value="1"></div>
+   <div><label>y value</label><input id="dirY" type="number" value="2"></div>
+   <div><label>Direction x component</label><input id="dirA" type="number" value="1"></div>
+   <div><label>Direction y component</label><input id="dirB" type="number" value="1"></div>
+  </div>
+  <button onclick="calculateDirectional()">Calculate Directional Derivative</button>
+  <div class="result" id="dirResult"></div>
+ </div>
+ <div class="panel">
+  <h2>16. Critical Points and Optimization</h2>
+  <p>A critical point occurs where the gradient is zero or a partial derivative does not exist.</p>
+  <div class="formula">fₓ = 0 and fᵧ = 0</div>
+  <p>The second derivative test uses:</p>
+  <div class="formula">D = fₓₓfᵧᵧ − (fₓᵧ)²</div>
+  <ul>
+   <li>D greater than 0 and fₓₓ greater than 0: local minimum.</li>
+   <li>D greater than 0 and fₓₓ less than 0: local maximum.</li>
+   <li>D less than 0: saddle point.</li>
+   <li>D equals 0: test is inconclusive.</li>
+  </ul>
+ </div>
+ <div class="panel">
+  <h2>Critical Point Checker</h2>
+  <p>Evaluate the derivatives and Hessian test at a point you provide.</p>
+  <label>Function f(x,y)</label>
+  <input id="critFn" value="x^2+y^2">
+  <div class="grid">
+   <div><label>x value</label><input id="critX" type="number" value="0"></div>
+   <div><label>y value</label><input id="critY" type="number" value="0"></div>
+  </div>
+  <button onclick="checkCritical()">Check Point</button>
+  <div class="result" id="critResult"></div>
+  <p class="muted">This checks the Hessian classification at the entered point. It does not automatically find every critical point.</p>
+ </div>
+ <div class="panel">
+  <h2>17. Lagrange Multipliers</h2>
+  <p>For optimizing f(x,y) subject to g(x,y)=c:</p>
+  <div class="formula">∇f = λ∇g</div>
+  <p>This method helps find constrained extrema. The system of equations must be solved together with the constraint.</p>
+  <p><b>বাংলা:</b> কোনো constraint মেনে maximum বা minimum বের করার জন্য Lagrange multiplier ব্যবহার করা হয়।</p>
+ </div>
+</section>
+
+<section id="visualizer" class="section hidden">
+ <div class="panel">
+  <h2>18. 3D Function Surface Visualizer</h2>
+  <p>Explore z=f(x,y) using a rotatable 3D-style surface projection.</p>
+  <label>Function z=f(x,y)</label>
+  <input id="surfaceFn" value="x^2+y^2">
+  <div class="grid">
+   <div><label>Range minimum</label><input id="surfaceMin" type="number" value="-3"></div>
+   <div><label>Range maximum</label><input id="surfaceMax" type="number" value="3"></div>
+   <div><label>Grid resolution</label><select id="surfaceRes"><option value="12">12</option><option value="18" selected>18</option><option value="24">24</option></select></div>
+  </div>
+  <button onclick="drawSurface()">Draw Surface</button>
+  <button class="secondary" onclick="resetSurface()">Reset View</button>
+  <canvas id="surfaceCanvas" width="760" height="500"></canvas>
+  <p class="muted">Drag to rotate. Use mouse wheel or the buttons to zoom. This is a projected mesh visualization, not a full 3D renderer.</p>
+  <div class="row"><button class="secondary" onclick="zoomSurface(1.15)">Zoom In</button><button class="secondary" onclick="zoomSurface(.87)">Zoom Out</button></div>
+ </div>
+</section>
+
+<section id="quiz" class="section hidden">
+ <div class="panel">
+  <h2>Multivariable Calculus Quiz</h2>
+  <div id="quizQuestion"></div>
+  <div id="quizOptions"></div>
+  <button onclick="checkQuiz()">Check Answer</button>
+  <button class="secondary" onclick="nextQuiz()">Next Question</button>
+  <div class="result" id="quizFeedback"></div>
+  <p id="quizScore"></p>
+ </div>
+</section>
+</main>
+
+<footer>EasyTools • Multivariable Calculus Lab</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const val=id=>Number($(id).value);
+const fmt=x=>Number.isFinite(x)?Number(x.toFixed(7)):x;
+const mathReady=()=>typeof math!=="undefined";
+const parse=(expr)=>{if(!mathReady())throw Error("Math.js could not load. Connect to the internet and refresh.");return math.parse(expr)};
+const evaluate=(expr,scope)=>{if(!mathReady())throw Error("Math.js could not load. Connect to the internet and refresh.");return math.evaluate(expr,scope)};
+function showPage(id,btn){
+ document.querySelectorAll(".section").forEach(s=>s.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});
+}
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("multivar_theme",document.body.classList.contains("dark")?"dark":"light");
+}
+if(localStorage.getItem("multivar_theme")==="dark")document.body.classList.add("dark");
+
+function derivative(expr,variable,scope,h=0.0005){
+ let s1={...scope},s2={...scope};
+ s1[variable]=(scope[variable]||0)+h;
+ s2[variable]=(scope[variable]||0)-h;
+ return (evaluate(expr,s1)-evaluate(expr,s2))/(2*h);
+}
+function secondDerivative(expr,v1,v2,scope,h=0.001){
+ if(v1===v2){
+  let s1={...scope},s2={...scope};
+  s1[v1]=(scope[v1]||0)+h;s2[v1]=(scope[v1]||0)-h;
+  return (evaluate(expr,s1)-2*evaluate(expr,scope)+evaluate(expr,s2))/(h*h);
+ }
+ let pp={...scope},pm={...scope},mp={...scope},mm={...scope};
+ pp[v1]+=h;pp[v2]+=h;
+ pm[v1]+=h;pm[v2]-=h;
+ mp[v1]-=h;mp[v2]+=h;
+ mm[v1]-=h;mm[v2]-=h;
+ return (evaluate(expr,pp)-evaluate(expr,pm)-evaluate(expr,mp)+evaluate(expr,mm))/(4*h*h);
+}
+function calculatePartial(){
+ try{
+  const fn=$("partialFn").value,x=val("partialX"),y=val("partialY"),type=$("partialType").value,scope={x,y};
+  let result,details="";
+  if(type==="x"||type==="y"){
+   result=derivative(fn,type,scope);
+   details=`Numerical central difference approximation for f_${type}.`;
+  }else if(type==="xx"||type==="yy"){
+   const v=type[0];result=secondDerivative(fn,v,v,scope);
+   details=`Second derivative with respect to ${v}.`;
+  }else if(type==="xy"||type==="yx"){
+   result=secondDerivative(fn,"x","y",scope);
+   details="Mixed second partial derivative.";
+  }else if(type==="gradient"){
+   const fx=derivative(fn,"x",scope),fy=derivative(fn,"y",scope);
+   $("partialResult").innerHTML=`<b>Gradient:</b><div class="formula">∇f ≈ (${fmt(fx)}, ${fmt(fy)})</div><div class="step">fₓ ≈ ${fmt(fx)}<br>fᵧ ≈ ${fmt(fy)}</div>`;
+   return;
+  }else{
+   const fxx=secondDerivative(fn,"x","x",scope),fyy=secondDerivative(fn,"y","y",scope);
+   result=fxx+fyy;details=`fₓₓ ≈ ${fmt(fxx)}, fᵧᵧ ≈ ${fmt(fyy)}.`;
+  }
+  $("partialResult").innerHTML=`<b>Numerical result:</b><div class="formula">${fmt(result)}</div><div class="step">${details}<br>At x=${x}, y=${y}.</div><p class="muted">Derivative is estimated numerically using central differences, not symbolic algebra.</p>`;
+ }catch(e){$("partialResult").textContent="Error: "+e.message}
+}
+function calculateChain(){
+ try{
+  const fn=$("chainFn").value,a=val("chainA"),b=val("chainB"),t=val("chainT");
+  const x=a*t,y=b*t,scope={x,y};
+  const fx=derivative(fn,"x",scope),fy=derivative(fn,"y",scope);
+  const answer=fx*a+fy*b;
+  $("chainResult").innerHTML=`<div class="step">x = ${a} × ${t} = ${fmt(x)}; y = ${b} × ${t} = ${fmt(y)}.</div><div class="step">fₓ ≈ ${fmt(fx)}; fᵧ ≈ ${fmt(fy)}.</div><div class="step">dx/dt = ${a}; dy/dt = ${b}.</div><div class="formula">dz/dt ≈ fₓ(${a}) + fᵧ(${b}) = ${fmt(answer)}</div><p class="muted">Numerical derivative approximation.</p>`;
+ }catch(e){$("chainResult").textContent="Error: "+e.message}
+}
+function calculateDouble(){
+ try{
+  const fn=$("doubleFn").value,x1=val("doubleX1"),x2=val("doubleX2"),y1=val("doubleY1"),y2=val("doubleY2"),n=+$("doubleN").value;
+  if(x2<=x1||y2<=y1)throw Error("Upper limits must be greater than lower limits.");
+  const dx=(x2-x1)/n,dy=(y2-y1)/n;let sum=0;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+   const x=x1+(i+.5)*dx,y=y1+(j+.5)*dy;
+   const z=evaluate(fn,{x,y});
+   if(!Number.isFinite(z))throw Error("Function returned a non-finite value in the integration region.");
+   sum+=z;
+  }
+  const result=sum*dx*dy;
+  $("doubleResult").innerHTML=`<b>Approximate integral:</b><div class="formula">${fmt(result)}</div><div class="step">Method: midpoint rule.<br>Subdivisions: ${n} × ${n} = ${n*n}.<br>Δx = ${dx}; Δy = ${dy}.<br>Area element = ΔxΔy.</div>`;
+ }catch(e){$("doubleResult").textContent="Error: "+e.message}
+}
+function calculateTripleIntegral(){
+ try{
+  const fn=$("tripleFn").value,x1=val("tx1"),x2=val("tx2"),y1=val("ty1"),y2=val("ty2"),z1=val("tz1"),z2=val("tz2"),n=+$("tripleN").value;
+  if(x2<=x1||y2<=y1||z2<=z1)throw Error("Every upper limit must be greater than its lower limit.");
+  const dx=(x2-x1)/n,dy=(y2-y1)/n,dz=(z2-z1)/n;let sum=0;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++){
+   const x=x1+(i+.5)*dx,y=y1+(j+.5)*dy,z=z1+(k+.5)*dz;
+   const v=evaluate(fn,{x,y,z});
+   if(!Number.isFinite(v))throw Error("Function returned a non-finite value.");
+   sum+=v;
+  }
+  $("tripleResult").innerHTML=`<b>Approximate triple integral:</b><div class="formula">${fmt(sum*dx*dy*dz)}</div><div class="step">Midpoint rule with ${n}³ = ${n*n*n} sample points.<br>ΔV = Δx × Δy × Δz = ${fmt(dx*dy*dz)}.</div>`;
+ }catch(e){$("tripleResult").textContent="Error: "+e.message}
+}
+function calculateJacobian(){
+ try{
+  const u=$("jacU").value,v=$("jacV").value,x=val("jacX"),y=val("jacY"),scope={x,y};
+  const ux=derivative(u,"x",scope),uy=derivative(u,"y",scope);
+  const vx=derivative(v,"x",scope),vy=derivative(v,"y",scope);
+  const j=ux*vy-uy*vx;
+  $("jacResult").innerHTML=`<div class="step">uₓ ≈ ${fmt(ux)}, uᵧ ≈ ${fmt(uy)}.<br>vₓ ≈ ${fmt(vx)}, vᵧ ≈ ${fmt(vy)}.</div><div class="formula">J = uₓvᵧ − uᵧvₓ<br>≈ (${fmt(ux)} × ${fmt(vy)}) − (${fmt(uy)} × ${fmt(vx)})<br>= ${fmt(j)}</div><p>At x=${x}, y=${y}.</p><p class="muted">Numerical central difference approximation.</p>`;
+ }catch(e){$("jacResult").textContent="Error: "+e.message}
+}
+function calculateDirectional(){
+ try{
+  const fn=$("dirFn").value,x=val("dirX"),y=val("dirY"),a=val("dirA"),b=val("dirB"),length=Math.hypot(a,b);
+  if(!length)throw Error("Direction vector cannot be zero.");
+  const ux=a/length,uy=b/length,scope={x,y};
+  const fx=derivative(fn,"x",scope),fy=derivative(fn,"y",scope);
+  const answer=fx*ux+fy*uy;
+  $("dirResult").innerHTML=`<div class="step">Unit direction = (${fmt(ux)}, ${fmt(uy)}).</div><div class="step">Gradient ≈ (${fmt(fx)}, ${fmt(fy)}).</div><div class="formula">Dᵤf ≈ ∇f · u = ${fmt(answer)}</div>`;
+ }catch(e){$("dirResult").textContent="Error: "+e.message}
+}
+function checkCritical(){
+ try{
+  const fn=$("critFn").value,x=val("critX"),y=val("critY"),scope={x,y};
+  const fx=derivative(fn,"x",scope),fy=derivative(fn,"y",scope);
+  const fxx=secondDerivative(fn,"x","x",scope),fyy=secondDerivative(fn,"y","y",scope),fxy=secondDerivative(fn,"x","y",scope);
+  const D=fxx*fyy-fxy*fxy;
+  let classification;
+  if(Math.hypot(fx,fy)>0.002)classification="The entered point is not approximately a critical point because the gradient is not zero.";
+  else if(D>0.00001&&fxx>0)classification="Local minimum (Hessian test).";
+  else if(D>0.00001&&fxx<0)classification="Local maximum (Hessian test).";
+  else if(D< -0.00001)classification="Saddle point (Hessian test).";
+  else classification="Inconclusive or degenerate critical point.";
+  $("critResult").innerHTML=`<div class="step">fₓ ≈ ${fmt(fx)}, fᵧ ≈ ${fmt(fy)}.</div><div class="step">fₓₓ ≈ ${fmt(fxx)}, fᵧᵧ ≈ ${fmt(fyy)}, fₓᵧ ≈ ${fmt(fxy)}.</div><div class="formula">D = fₓₓfᵧᵧ − (fₓᵧ)² ≈ ${fmt(D)}</div><b>${classification}</b><p class="muted">Numerical estimates are sensitive to rounding and step size.</p>`;
+ }catch(e){$("critResult").textContent="Error: "+e.message}
+}
+
+let yaw=.65,pitch=.55,zoom=1,dragging=false,lastX=0,lastY=0;
+function project3D(x,y,z){
+ const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const X=x*c-y*s,Y=x*s+y*c;
+ return {x:380+(X*58)*zoom,y:260+(Y*26*sp-z*34*cp)*zoom};
+}
+function drawSurface(){
+ const canvas=$("surfaceCanvas"),ctx=canvas.getContext("2d");
+ const min=val("surfaceMin"),max=val("surfaceMax"),n=+$("surfaceRes").value,fn=$("surfaceFn").value;
+ if(max<=min){alert("Maximum must be greater than minimum.");return}
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ const points=[];
+ let maxAbs=0;
+ try{
+  for(let i=0;i<=n;i++){
+   points[i]=[];
+   for(let j=0;j<=n;j++){
+    const x=min+(max-min)*i/n,y=min+(max-min)*j/n;
+    const z=evaluate(fn,{x,y});
+    if(!Number.isFinite(z))throw Error("Function is not finite over the selected range.");
+    maxAbs=Math.max(maxAbs,Math.abs(z));points[i][j]={x,y,z};
+   }
+  }
+ }catch(e){ctx.fillStyle="red";ctx.fillText("Error: "+e.message,20,30);return}
+ const scale=maxAbs>0?Math.max(1,maxAbs/3):1;
+ ctx.strokeStyle=document.body.classList.contains("dark")?"#83aaff":"#2563eb";
+ ctx.lineWidth=1;
+ for(let i=0;i<=n;i++){
+  ctx.beginPath();
+  for(let j=0;j<=n;j++){
+   const p=points[i][j],q=project3D(p.x,p.y,p.z/scale);
+   if(j===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);
+  }
+  ctx.stroke();
+ }
+ for(let j=0;j<=n;j++){
+  ctx.beginPath();
+  for(let i=0;i<=n;i++){
+   const p=points[i][j],q=project3D(p.x,p.y,p.z/scale);
+   if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);
+  }
+  ctx.stroke();
+ }
+ ctx.fillStyle=document.body.classList.contains("dark")?"#edf3ff":"#172238";
+ ctx.fillText("z = "+fn,15,22);
+}
+function resetSurface(){yaw=.65;pitch=.55;zoom=1;drawSurface()}
+function zoomSurface(factor){zoom=Math.max(.35,Math.min(3,zoom*factor));drawSurface()}
+const canvas=$("surfaceCanvas");
+canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointermove",e=>{
+ if(!dragging)return;
+ yaw+=(e.clientX-lastX)*.008;pitch+=(e.clientY-lastY)*.008;
+ pitch=Math.max(-1.3,Math.min(1.3,pitch));lastX=e.clientX;lastY=e.clientY;drawSurface();
+});
+canvas.addEventListener("pointerup",()=>dragging=false);
+canvas.addEventListener("pointercancel",()=>dragging=false);
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoomSurface(e.deltaY<0?1.08:.92)},{passive:false});
+
+const questions=[
+ {q:"What is a function of two variables commonly written as?",o:["f(x)","f(x,y)","f(x,y,z,t) only","f(t)"],a:1,e:"A two-variable function depends on x and y."},
+ {q:"When differentiating with respect to x, y is treated as:",o:["Zero","One","Constant","Variable"],a:2,e:"All other independent variables are held constant."},
+ {q:"What is ∂/∂x of x²y?",o:["2xy","x²","2x","xy"],a:0,e:"Treat y as constant, so derivative is 2xy."},
+ {q:"The gradient of f(x,y) is:",o:["(fₓ,fᵧ)","fₓ+fᵧ","fₓfᵧ","(x,y)"],a:0,e:"The gradient contains all first-order partial derivatives."},
+ {q:"The chain rule combines:",o:["Only integrals","Derivatives through dependent variables","Only matrices","Only limits"],a:1,e:"It connects the rates of change through intermediate variables."},
+ {q:"A double integral is taken over:",o:["A point","A curve only","A two-dimensional region","A single number only"],a:2,e:"A double integral accumulates over an area."},
+ {q:"The polar area element is:",o:["dr dθ","r dr dθ","r² dr dθ","ρ² sinφ"],a:1,e:"The polar Jacobian contributes the factor r."},
+ {q:"The 2D Jacobian determinant is:",o:["uₓvᵧ−uᵧvₓ","uₓ+vᵧ","u·v","uᵧ−vₓ"],a:0,e:"It is the determinant of the derivative matrix."},
+ {q:"At an interior critical point, both first partial derivatives are:",o:["1","0","Equal to x","Undefined always"],a:1,e:"For a differentiable function, an interior critical point has zero gradient."},
+ {q:"The equation ∇f=λ∇g is associated with:",o:["Matrix inverse","Lagrange multipliers","Dot product only","Taylor series"],a:1,e:"It is the Lagrange multiplier condition for constrained extrema."}
+];
+let qi=0,score=0,answered=false;
+function renderQuiz(){
+ const q=questions[qi];answered=false;
+ $("quizQuestion").innerHTML=`<h3>Question ${qi+1} / ${questions.length}</h3><p>${q.q}</p>`;
+ $("quizOptions").innerHTML=q.o.map((v,i)=>`<label style="display:block;padding:8px;background:var(--bg);border-radius:7px;margin:6px 0"><input type="radio" name="mvq" value="${i}" style="width:auto"> ${v}</label>`).join("");
+ $("quizFeedback").textContent="";$("quizScore").textContent=`Score: ${score}/${questions.length}`;
+}
+function checkQuiz(){
+ if(answered)return;
+ const selected=document.querySelector('input[name="mvq"]:checked');
+ if(!selected){$("quizFeedback").textContent="Choose an answer first.";return}
+ const q=questions[qi],correct=Number(selected.value)===q.a;
+ if(correct)score++;
+ $("quizFeedback").innerHTML=`${correct?'<span class="good">Correct! ✓</span>':"<b>Incorrect.</b>"}<br>${q.e}`;
+ $("quizScore").textContent=`Score: ${score}/${questions.length}`;answered=true;
+}
+function nextQuiz(){
+ if(!answered){$("quizFeedback").textContent="Check your answer before moving on.";return}
+ if(qi===questions.length-1){
+  $("quizQuestion").innerHTML=`<h3>Quiz Completed!</h3><p>Final score: ${score}/${questions.length} (${Math.round(score/questions.length*100)}%)</p>`;
+  $("quizOptions").innerHTML="";$("quizFeedback").textContent="Well done!";return;
+ }
+ qi++;renderQuiz();
+}
+renderQuiz();
+drawSurface();
+</script>
+</body>
+</html>
