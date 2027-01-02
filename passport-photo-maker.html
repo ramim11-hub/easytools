@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyTools - Passport Photo Maker</title>
+<style>
+:root{
+ --bg:#f3f5fa;--panel:#fff;--text:#202536;--muted:#737c91;
+ --primary:#6557e8;--border:#e1e5ef;--soft:#efedff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body.dark{--bg:#111522;--panel:#1b2232;--text:#f1f3fa;--muted:#aab2c5;--border:#30394d;--soft:#302c55}
+header{background:var(--panel);border-bottom:1px solid var(--border);padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;color:var(--primary)}
+.logo span{color:var(--text)}
+button,.file-label{border:0;border-radius:8px;padding:11px 15px;background:var(--primary);color:white;font-weight:600;cursor:pointer;font-size:13px}
+button:hover,.file-label:hover{filter:brightness(.94)}
+button.secondary,.file-label.secondary{background:var(--soft);color:var(--primary)}
+button.danger{background:#e34e60}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:10px;font:inherit}
+input[type=range]{padding:0;accent-color:var(--primary)}
+input[type=color]{height:40px;padding:3px}
+input[type=file]{display:none}
+.container{max-width:1200px;margin:auto;padding:22px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:18px;margin-bottom:17px;min-width:0}
+.panel h3{margin:0 0 15px;font-size:17px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:17px}
+.upload{border:2px dashed var(--border);border-radius:11px;padding:27px;text-align:center;cursor:pointer}
+.upload:hover{border-color:var(--primary);background:var(--soft)}
+.upload .ico{font-size:40px}
+.upload p{color:var(--muted);font-size:13px}
+.preview-area{background:#e7e9ef;border-radius:10px;min-height:350px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:15px}
+body.dark .preview-area{background:#252d40}
+canvas{max-width:100%;height:auto;display:block;box-shadow:0 3px 15px #0002;background:white}
+#previewCanvas{max-height:520px;object-fit:contain}
+.empty{color:#687087;text-align:center;padding:35px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;color:var(--muted);font-weight:600}
+.full{grid-column:1/-1}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:17px}
+.sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.sheet-preview{background:#e7e9ef;border-radius:9px;padding:12px;display:flex;justify-content:center;overflow:auto}
+.sheet-preview canvas{max-width:100%;max-height:600px;object-fit:contain}
+.note{font-size:12px;line-height:1.6;color:var(--muted);background:var(--soft);padding:12px;border-radius:8px;margin-top:12px}
+@media(max-width:800px){.layout,.sheet-grid{grid-template-columns:1fr}.container{padding:12px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:13px}header{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EasyTools <span>Passport Photo Maker</span></div>
+ <button class="secondary" id="themeBtn">🌙 Dark Mode</button>
+</header>
+
+<main class="container">
+ <section class="panel">
+  <h3>Upload Your Photo</h3>
+  <label class="upload" for="photoFile">
+   <div class="ico">📸</div>
+   <strong>Click to Upload Photo</strong>
+   <p>JPG, PNG or WebP</p>
+   <span style="color:var(--primary);font-size:13px">Choose Image</span>
+  </label>
+  <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp">
+  <div class="status" id="fileInfo">No photo selected.</div>
+ </section>
+
+ <div class="layout">
+  <section class="panel">
+   <h3>Photo Preview</h3>
+   <div class="preview-area">
+    <div class="empty" id="emptyPreview">Your photo preview will appear here.</div>
+    <canvas id="previewCanvas" width="413" height="531" style="display:none"></canvas>
+   </div>
+   <div class="status" id="photoStatus"></div>
+  </section>
+
+  <section class="panel">
+   <h3>Photo Settings</h3>
+   <div class="grid">
+    <div class="field full">
+     <label>Photo Size</label>
+     <select id="photoSize">
+      <option value="35x45">35 × 45 mm (Common Passport)</option>
+      <option value="2x2">2 × 2 inch</option>
+      <option value="40x50">40 × 50 mm</option>
+      <option value="30x40">30 × 40 mm</option>
+      <option value="custom">Custom Size</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>Width (mm)</label>
+     <input type="number" id="customW" value="35" min="10" max="100">
+    </div>
+    <div class="field">
+     <label>Height (mm)</label>
+     <input type="number" id="customH" value="45" min="10" max="150">
+    </div>
+    <div class="field full">
+     <label>Zoom</label>
+     <input type="range" id="zoom" min="100" max="250" value="100">
+    </div>
+    <div class="field">
+     <label>Horizontal Position</label>
+     <input type="range" id="posX" min="-100" max="100" value="0">
+    </div>
+    <div class="field">
+     <label>Vertical Position</label>
+     <input type="range" id="posY" min="-100" max="100" value="0">
+    </div>
+    <div class="field full">
+     <label>Canvas Background</label>
+     <input type="color" id="bgColor" value="#ffffff">
+    </div>
+    <div class="field full">
+     <label>Resolution</label>
+     <select id="resolution">
+      <option value="300">300 DPI (Print)</option>
+      <option value="200">200 DPI</option>
+      <option value="150">150 DPI</option>
+     </select>
+    </div>
+   </div>
+   <div class="actions">
+    <button id="resetBtn" class="secondary">Reset Adjustments</button>
+    <button id="downloadBtn">⬇ Download Photo PNG</button>
+   </div>
+   <div class="note">
+    Zoom and position adjust the crop. The background color fills the output canvas; it does not automatically remove or replace the background inside your uploaded photo.
+   </div>
+  </section>
+ </div>
+
+ <section class="panel">
+  <h3>A4 Photo Sheet Maker</h3>
+  <div class="grid">
+   <div class="field">
+    <label>Number of Copies</label>
+    <input type="number" id="copies" min="1" max="40" value="8">
+   </div>
+   <div class="field">
+    <label>Gap Between Photos (mm)</label>
+    <input type="number" id="gap" min="0" max="15" value="5">
+   </div>
+  </div>
+  <div class="actions">
+   <button id="makeSheetBtn">Create A4 Photo Sheet</button>
+   <button id="downloadSheetBtn" class="secondary" disabled>⬇ Download A4 PNG</button>
+  </div>
+  <div class="sheet-preview" style="margin-top:15px">
+   <canvas id="sheetCanvas" width="2480" height="3508" style="display:none"></canvas>
+   <div class="empty" id="sheetEmpty">Your A4 photo sheet will appear here.</div>
+  </div>
+  <div class="status" id="sheetStatus"></div>
+ </section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const preview=$('previewCanvas');
+const pctx=preview.getContext('2d');
+const sheet=$('sheetCanvas');
+const sctx=sheet.getContext('2d');
+
+let image=null;
+let sheetReady=false;
+
+const DPI=300;
+const mmToPx=mm=>Math.round(mm/25.4*Number($('resolution').value));
+
+function getSize(){
+ const selected=$('photoSize').value;
+ if(selected==='35x45')return {w:35,h:45};
+ if(selected==='2x2')return {w:50.8,h:50.8};
+ if(selected==='40x50')return {w:40,h:50};
+ if(selected==='30x40')return {w:30,h:40};
+ return {w:Number($('customW').value),h:Number($('customH').value)};
+}
+function validSize(size){
+ return Number.isFinite(size.w)&&Number.isFinite(size.h)&&size.w>=10&&size.h>=10&&size.w<=100&&size.h<=150;
+}
+function outputDimensions(){
+ const size=getSize();
+ if(!validSize(size))throw new Error('Enter a valid photo size.');
+ const dpi=Number($('resolution').value);
+ return {w:Math.round(size.w/25.4*dpi),h:Math.round(size.h/25.4*dpi)};
+}
+
+function renderPhoto(target,ctx){
+ if(!image)return;
+ const {w,h}=outputDimensions();
+ if(target.width!==w||target.height!==h){
+  target.width=w;target.height=h;
+ }
+ const bg=$('bgColor').value;
+ ctx.fillStyle=bg;
+ ctx.fillRect(0,0,w,h);
+
+ const base=Math.max(w/image.width,h/image.height);
+ const zoom=Number($('zoom').value)/100;
+ const drawW=image.width*base*zoom;
+ const drawH=image.height*base*zoom;
+ const offsetX=Number($('posX').value)/100*w*.5;
+ const offsetY=Number($('posY').value)/100*h*.5;
+ const x=(w-drawW)/2+offsetX;
+ const y=(h-drawH)/2+offsetY;
+
+ ctx.save();
+ ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();
+ ctx.drawImage(image,x,y,drawW,drawH);
+ ctx.restore();
+}
+
+function refresh(){
+ if(!image)return;
+ try{
+  renderPhoto(preview,pctx);
+  $('emptyPreview').style.display='none';
+  preview.style.display='block';
+  $('photoStatus').textContent=`Output: ${preview.width} × ${preview.height} px`;
+  sheetReady=false;
+  $('sheetCanvas').style.display='none';
+  $('sheetEmpty').style.display='block';
+  $('downloadSheetBtn').disabled=true;
+ }catch(err){$('photoStatus').textContent=err.message}
+}
+$('photoFile').onchange=e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')){alert('Please select an image file.');return}
+ const url=URL.createObjectURL(file);
+ const img=new Image();
+ img.onload=()=>{
+  if(image&&image._url)URL.revokeObjectURL(image._url);
+  image=img;image._url=url;
+  $('fileInfo').textContent=`${file.name} • ${img.width} × ${img.height} px`;
+  $('zoom').value=100;$('posX').value=0;$('posY').value=0;
+  refresh();
+ };
+ img.onerror=()=>{URL.revokeObjectURL(url);alert('Could not load this image.')};
+ img.src=url;
+};
+
+['photoSize','customW','customH','zoom','posX','posY','bgColor','resolution'].forEach(id=>{
+ $(id).addEventListener('input',refresh);
+ $(id).addEventListener('change',refresh);
+});
+$('photoSize').onchange=()=>{
+ const s=getSize();
+ $('customW').value=s.w;$('customH').value=s.h;
+ refresh();
+};
+$('resetBtn').onclick=()=>{
+ $('zoom').value=100;$('posX').value=0;$('posY').value=0;
+ $('bgColor').value='#ffffff';refresh();
+};
+$('downloadBtn').onclick=()=>{
+ if(!image)return alert('Upload a photo first.');
+ refresh();
+ preview.toBlob(blob=>{
+  if(!blob)return alert('Could not create PNG.');
+  download(blob,'easytools-passport-photo.png');
+ },'image/png');
+};
+
+function download(blob,name){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);
+ a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+$('makeSheetBtn').onclick=()=>{
+ if(!image)return alert('Upload a photo first.');
+ const copies=Number($('copies').value);
+ const gap=Number($('gap').value);
+ if(!Number.isInteger(copies)||copies<1||copies>40)return alert('Copies must be between 1 and 40.');
+ if(!Number.isFinite(gap)||gap<0||gap>15)return alert('Enter a valid gap.');
+ try{
+  const photo=outputDimensions();
+  const sheetDPI=300;
+  const sheetW=Math.round(210/25.4*sheetDPI);
+  const sheetH=Math.round(297/25.4*sheetDPI);
+  const gapPx=Math.round(gap/25.4*sheetDPI);
+  const cols=Math.max(1,Math.floor((sheetW+gapPx)/(photo.w+gapPx)));
+  const rows=Math.ceil(copies/cols);
+  const requiredH=rows*photo.h+(rows-1)*gapPx;
+  if(requiredH>sheetH){
+   alert('Too many photos for one A4 sheet at this size. Reduce copies or photo size.');
+   return;
+  }
+  sheet.width=sheetW;sheet.height=sheetH;
+  sctx.fillStyle='#ffffff';sctx.fillRect(0,0,sheetW,sheetH);
+  const totalW=cols*photo.w+(cols-1)*gapPx;
+  const startX=Math.round((sheetW-totalW)/2);
+  const startY=Math.round((sheetH-requiredH)/2);
+  for(let i=0;i<copies;i++){
+   const col=i%cols,row=Math.floor(i/cols);
+   const x=startX+col*(photo.w+gapPx);
+   const y=startY+row*(photo.h+gapPx);
+   sctx.drawImage(preview,x,y,photo.w,photo.h);
+  }
+  sheet.style.display='block';$('sheetEmpty').style.display='none';
+  $('downloadSheetBtn').disabled=false;
+  sheetReady=true;
+  $('sheetStatus').textContent=`Created ${copies} photos on an A4 sheet (${cols} columns × ${rows} rows).`;
+ }catch(err){alert(err.message)}
+};
+$('downloadSheetBtn').onclick=()=>{
+ if(!sheetReady)return;
+ sheet.toBlob(blob=>{
+  if(blob)download(blob,'easytools-a4-photo-sheet.png');
+ },'image/png');
+};
+$('themeBtn').onclick=()=>{
+ document.body.classList.toggle('dark');
+ $('themeBtn').textContent=document.body.classList.contains('dark')?'☀ Light Mode':'🌙 Dark Mode';
+};
+</script>
+</body>
+</html>
